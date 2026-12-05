@@ -1,0 +1,27 @@
+---
+title: "Building Ahead of Demand"
+subtitle: "AI capital spending, depreciation and revenue, compared with the telecom boom"
+date: last-modified
+---
+
+::: {.callout-note}
+**Work in progress.** This report is being built in the open. Charts and findings will appear here as the analysis is completed.
+:::
+
+## The question
+
+How large is AI-related capital spending relative to the revenue, cash flow and balance sheets of the companies doing it, and how do those ratios compare with the peak of the 1996–2001 telecom fibre boom?
+
+## What this report will cover
+
+- **Scale:** quarterly capital expenditure for 14 companies: hyperscalers, neoclouds, chip and server makers, data-centre landlords, and Apple as a control.
+- **Accounting:** how changes in the assumed useful lives of servers move reported earnings.
+- **Off-balance-sheet commitments:** leases signed but not yet started, purchase commitments, joint ventures.
+- **Financing:** the shift from paying for capex with operating cash flow to issuing bonds.
+- **Circularity:** a cited map of deals in which chip makers and cloud providers invest in their own customers.
+- **The revenue gap:** how much AI revenue is needed to earn a normal return on the capital deployed, with an interactive scenario calculator.
+- **The telecom comparison:** the same ratios for carriers and equipment vendors in 1995–2002.
+
+## What this report won't claim
+
+It does not predict a crash and is not investment advice. It presents disclosed figures, ratios, transparent scenarios and historical comparisons, and leaves the judgement to the reader.

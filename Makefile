@@ -1,0 +1,36 @@
+.PHONY: help setup ingest build models figures report preview test lint all clean
+
+help:  ## Show targets
+	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
+
+setup:  ## Install dependencies
+	uv sync
+
+ingest:  ## Download SEC XBRL, filing text, FRED (cached in data/raw)
+	@echo "Implemented in P02-P08"
+
+build:  ## Standardise tags, build panels and reference tables
+	@echo "Implemented in P05-P13"
+
+models:  ## Ratios, depreciation sensitivity, required revenue
+	@echo "Implemented in P14-P17"
+
+figures:  ## Render all charts to report/figures
+	@echo "Implemented from P05 on"
+
+report:  ## Render the Quarto site to report/_site
+	cd report && uv run quarto render
+
+preview:  ## Live-preview the report
+	cd report && uv run quarto preview
+
+test:  ## Run tests
+	uv run pytest -q
+
+lint:  ## Lint
+	uv run ruff check src tests
+
+all: ingest build models figures test report  ## Full pipeline
+
+clean:  ## Remove rendered site and interim data
+	rm -rf report/_site data/interim/*.parquet

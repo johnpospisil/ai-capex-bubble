@@ -1,0 +1,33 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - figures/
+
+execute:
+  freeze: auto
+
+website:
+  title: "Building Ahead of Demand"
+  site-url: https://johnpospisil.github.io/ai-capex-bubble/
+  repo-url: https://github.com/johnpospisil/ai-capex-bubble
+  repo-actions: [source, issue]
+  navbar:
+    left:
+      - href: index.qmd
+        text: Report
+      - href: data.qmd
+        text: Data
+    right:
+      - icon: github
+        href: https://github.com/johnpospisil/ai-capex-bubble
+  page-footer:
+    center: "Not investment advice. Code MIT · Data CC BY 4.0"
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    toc: true
+    smooth-scroll: true

@@ -1,0 +1,16 @@
+---
+title: "Data"
+---
+
+All processed data behind this report will be published here as CSV and Parquet under a CC BY 4.0 licence, with a data dictionary, sources and a citable DOI (Zenodo).
+
+| File | Contents | Status |
+|---|---|---|
+| `panel_quarterly` | Capex, D&A, operating cash flow, revenue, leases, debt, RPO by company and quarter | Coming |
+| `panel_annual` | The same, annual | Coming |
+| `telecom_financials.csv` | Telecom-era carriers and vendors, 1995–2002, every value cited | Coming |
+| `deals.csv` | Major AI deals: parties, size, structure, date, source | Coming |
+| `useful_life_changes.csv` | Server useful-life changes and disclosed earnings effects | Coming |
+| `bond_issues.csv` | Large bond issues by panel companies | Coming |
+
+Source code: [github.com/johnpospisil/ai-capex-bubble](https://github.com/johnpospisil/ai-capex-bubble)

@@ -1,0 +1,129 @@
+# CLAUDE.md — Project 31: Is the AI Capex Boom a Bubble?
+
+Spec: [31-ai-capex-bubble.md](31-ai-capex-bubble.md). This file holds the decisions, data-size estimate, and the prompt checklist to finish the project.
+
+## Working rules for Claude
+
+- Run one prompt at a time. When a prompt is done, tick it as `- [x] ✅ DONE! **Pxx: …** _Done YYYY-MM-DD: one-line result._` and add "✅ DONE" to the phase heading once every item in it is done.
+- **After every prompt, give the user links to every visual made in that prompt**: the local file (`report/figures/…`) and, once Pages is live, the URL `https://johnpospisil.github.io/ai-capex-bubble/…`. Also add them under the prompt's `Visuals:` line below and in the [Visuals log](#visuals-log).
+- At the end of each prompt, ask any questions that block the next prompt.
+- SEC User-Agent comes from `SEC_USER_AGENT` in `.env` (git-ignored). Never commit the contact email or print it in logs, figures or the report. In CI it is a GitHub Actions secret.
+- Respect SEC limits: ≤10 requests/s, cache every response under `data/raw/` and never re-download what's cached.
+- Every hand-entered number (telecom data, deals, useful-life changes, lease commitments) needs a `source_url` + `source_note` (filing, page/section). No uncited numbers.
+- No investment advice, no crash predictions: ratios, scenarios, historical comparisons.
+- Charts follow the `dataviz` skill; one shared theme in `src/acb/viz/theme.py`. Save each chart as PNG (static) + HTML (interactive) in `report/figures/`.
+
+## Decisions (2026-12-05)
+
+| Topic | Decision |
+|---|---|
+| Company panel (14) | **Hyperscalers:** MSFT, GOOGL, AMZN, META, ORCL · **Neoclouds:** CoreWeave (CRWV), Nebius (NBIS, IFRS/20-F) · **Chips/servers:** NVDA, AMD, AVGO, SMCI · **DC landlords:** EQIX, DLR · **Control:** AAPL |
+| Telecom panel | 12–15 companies, 1995–2002, hand-extracted from EDGAR 10-Ks. Candidates: WorldCom, Qwest, Global Crossing, Level 3, Williams Communications, 360networks, XO/Nextlink, McLeodUSA, Sprint, AT&T, plus vendors Lucent, Nortel (vendor-financing analogue). Finalised in P03. |
+| Report | Quarto website on GitHub Pages (`johnpospisil/ai-capex-bubble`, public). Scenario calculator in Observable JS inside the report, so no server. |
+| Data publication | Processed data (CSV + Parquet) in the repo under `data/processed/` and `data/reference/`, linked from a Data page; tagged release archived on **Zenodo** for a DOI. Code MIT, data CC BY 4.0. Raw SEC downloads are not published. |
+| Caveats to carry | Nebius files IFRS (`ifrs-full` tags, mostly semi-annual/annual); SMCI had late filings/restatement in 2024–25; CoreWeave XBRL starts at its 2025 IPO (2022–24 from S-1); REIT capex is "development"/"improvements" and their FFO doesn't map to capex/OCF cleanly; Microsoft FY ends June, Oracle May, NVDA late January. |
+
+## Data size estimate
+
+| Data | Count | Raw size (local, git-ignored) | Processed (published) |
+|---|---|---|---|
+| XBRL companyfacts JSON | 14 companies | 80–150 MB | long panel ~30k rows → **5–15 MB** Parquet/CSV |
+| EDGAR submissions index | 14 + ~15 telecom | < 20 MB | — |
+| 10-K/10-Q main documents (2015–2026, no exhibits) | ~14 × 45 ≈ 600 filings | 0.6–1.5 GB HTML (or ~150 MB if only extracted sections are kept) | useful-life, lease, RPO tables: < 1 MB |
+| 8-Ks / press releases for deals, bond 424B prospectuses | ~200–400 docs | 30–80 MB | `deals.csv`, `bond_issues.csv`: ~100–300 rows each, < 1 MB |
+| Telecom-era 10-Ks (1996–2002) | ~90–100 filings | 50–100 MB | `telecom_financials.csv`: ~100 rows, < 100 KB |
+| FRED + Census construction spending | ~10 series | < 2 MB | < 1 MB |
+| **Total** | | **≈ 1–2 GB raw** | **< 20 MB published** |
+
+Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Published data fits easily in the git repo and on Zenodo.
+
+---
+
+## Prompts
+
+### Phase 0 — Setup & day-one access check
+
+- [ ] **P01: Repo scaffold.** Scaffold the repo per spec §7 with uv (`pyproject.toml`, `src/acb/`, `tests/`, `Makefile`, `.gitignore` covering `data/raw/` and `.env`, `.env.example`), a Quarto website skeleton in `report/` with a placeholder index and a Data page, `LICENSE` (MIT) + `data/LICENSE` (CC BY 4.0), README stub. `git init`, create the public GitHub repo `ai-capex-bubble`, add a GitHub Actions workflow that renders Quarto and deploys to Pages, push, and confirm the placeholder site is live.
+  Visuals: none (placeholder site URL only).
+- [ ] **P02: SEC access check.** Write `src/acb/ingest/sec_client.py` (User-Agent from `.env`, rate limit, retry, disk cache). Resolve CIKs for all 14 companies, pull companyfacts, and build a tag-availability matrix: for each company × concept (capex, D&A, OCF, revenue, operating/finance lease liabilities, debt, RPO, segment revenue), which tags exist, from when, and at what frequency. Note the IFRS tags for Nebius. Report actual downloaded size vs the estimate above.
+  Visuals: tag-availability heatmap (company × concept).
+- [ ] **P03: Telecom access check.** Use EDGAR full-text/company search to locate 1997–2002 10-Ks for 3 telecom companies (e.g. WorldCom, Level 3, Global Crossing); extract capex, revenue, OCF, total debt by hand for one year each with citations. Then confirm which of the candidate telecom companies have usable filings and finalise the 12–15 list (ask me to approve).
+  Visuals: none.
+
+### Phase 1 — XBRL ingest & standardisation (Week 1)
+
+- [ ] **P04: Companyfacts ingest.** `ingest/sec_companyfacts.py`: flatten companyfacts into a long table (cik, ticker, taxonomy, tag, unit, value, start, end, fy, fp, form, filed, accn), keep latest-filed value per period, write `data/interim/facts_long.parquet`. Add `make ingest`.
+  Visuals: none.
+- [ ] **P05: Tag standardisation.** `build/standardise_tags.py`: map tags → canonical concepts (capex incl. `PaymentsToAcquireProductiveAssets` and finance-lease principal variants, D&A, OCF, revenue, op/fin lease liabilities, total debt, cash, RPO, EBITDA inputs); derive discrete quarters from YTD figures (Q4 = FY − 9M); add calendar-quarter alignment for odd fiscal years; map Nebius IFRS concepts. Output `data/processed/panel_quarterly.parquet` + `.csv` and `panel_annual`.
+  Visuals: Chart 2 v0 — quarterly capex by company, stacked bars.
+- [ ] **P06: Validation tests.** `tests/`: pin ~20 values checked against the filed statements (cite the filing), test YTD→quarter derivation, fiscal-to-calendar alignment (MSFT June FY, ORCL May, NVDA Jan), no duplicate periods, and sign conventions. Fix whatever breaks.
+  Visuals: none.
+- [ ] **P07: Macro ingest.** `ingest/fred.py` (no key needed via CSV endpoint, or ask for a key): 10-yr Treasury, BAA corporate yield, BEA private investment in information processing equipment, software, and Census construction spending for data centres. Save to `data/processed/macro_quarterly.csv`.
+  Visuals: macro context chart (US data-centre construction + info-processing investment over time).
+
+### Phase 2 — Text extraction, deals, financing (Week 2)
+
+- [ ] **P08: Filing text ingest.** `ingest/edgar_text.py`: download 10-K/10-Q main documents 2015–present for the 14 companies (cached), convert to text, and pull out sections: PP&E/depreciation policy, leases, commitments, RPO, segment notes. Store only extracted sections to keep raw size down.
+  Visuals: none.
+- [ ] **P09: Useful-life changes.** `build/useful_life.py`: find every server/network-equipment useful-life change (MSFT, GOOGL, AMZN incl. 2025 shortening, META, ORCL, others), with effective date, old→new life, disclosed effect on operating income/net income, and citation. Write `data/reference/useful_life_changes.csv`; I'll verify a sample.
+  Visuals: none yet (feeds Chart 3).
+- [ ] **P10: Leases, commitments, RPO.** `build/leases.py`: leases signed but not yet commenced, purchase commitments, RPO, and EQIX/DLR development pipelines over time, cited. Compare off-balance-sheet commitments to on-balance-sheet capex.
+  Visuals: commitments vs capex by company (bars); lease commitments not yet commenced over time.
+- [ ] **P11: Deal map.** `build/deals.py` + `data/reference/deals.csv`: major AI deals 2019–present (chip-maker equity stakes in customers, cloud contracts with AI labs, DC JVs/SPVs, GPU-backed loans) with parties, size, structure, date, and source URL; size relative to the revenue involved. Flag where figures are reported vs disclosed in filings.
+  Visuals: Chart 4 v1 — deal network diagram (interactive HTML).
+- [ ] **P12: Debt & bond issuance.** Debt and net debt from XBRL; large bond issues from 8-K/424B filings into `data/reference/bond_issues.csv` (cited). Show the shift from cash-flow funding to debt.
+  Visuals: Chart 6 — bond issuance and lease commitments over time.
+
+### Phase 3 — Telecom comparison & ratios (Week 3)
+
+- [ ] **P13: Telecom dataset.** `build/telecom.py` + `data/reference/telecom_financials.csv`: annual capex, revenue, OCF, D&A, total debt, cash, EBITDA for the approved 12–15 companies, 1995–2002, each value cited (filing + page). Then a second, independent pass re-reading the filings to double-check every number; log discrepancies.
+  Visuals: telecom capex and capex/revenue by company, 1995–2002.
+- [ ] **P14: Ratios.** `models/ratios.py`: capex/revenue, capex/OCF, FCF after capex, D&A growth vs revenue growth, net debt/EBITDA for both panels, with pinned tests. Group views: hyperscalers, neoclouds, landlords, chip vendors, telecom carriers, telecom vendors.
+  Visuals: ratio small multiples (one panel per ratio, lines per company).
+- [ ] **P15: Hero chart v1.** Capex as % of OCF: hyperscalers 2015–today vs telecom carriers 1995–2002, aligned on years from boom start (state the alignment choice and show a sensitivity). Include the "finding would be wrong if" test from spec §1 explicitly.
+  Visuals: Hero chart (PNG + interactive HTML).
+
+### Phase 4 — Models (Week 4)
+
+- [ ] **P16: Depreciation sensitivity.** `models/depreciation_sensitivity.py`: recompute depreciation and operating income under the old useful lives (and under a 3-year GPU life scenario); compare with companies' disclosed effects.
+  Visuals: Chart 3 — earnings effect of useful-life changes (bar per company).
+- [ ] **P17: Required-revenue model.** `models/required_revenue.py`: capital deployed × (depreciation rate + cost of capital) ÷ margin = required revenue, with scenario grid (useful life, WACC, margin); compare with reported cloud/AI revenue and growth. Export the scenario inputs as JSON for the calculator.
+  Visuals: Chart 5 — required AI revenue vs reported cloud/AI revenue (scenario fan chart).
+- [ ] **P18: Analysis QA.** Run a `data:validate-data` style review of all findings: methodology, double-counting (e.g. NVDA revenue vs hyperscaler capex), fiscal alignment, survivorship in the telecom panel, robustness checks. Write `report/methods_notes.md`.
+  Visuals: any robustness charts produced.
+
+### Phase 5 — Report & calculator (Week 5)
+
+- [ ] **P19: Report draft.** `report/index.qmd`: full article — question, headline finding, hero chart, scale, accounting, off-balance-sheet, debt, circularity, revenue gap, telecom comparison, what we don't claim, methods, sources. Plus `report/methods.qmd`.
+  Visuals: all charts embedded; link to rendered draft.
+- [ ] **P20: Scenario calculator.** Observable JS calculator in the report: sliders for useful life, margin, cost of capital, capex growth; outputs required revenue vs actual, with presets (company guidance, telecom-like, bear, bull).
+  Visuals: calculator page link + screenshot.
+- [ ] **P21: Data page & docs.** `DATA.md` + `report/data.qmd`: data dictionary for every published file, sources, licence, how to cite, download links; `CITATION.cff`; README with reproduce steps (`make all`).
+  Visuals: none.
+- [ ] **P22: Polish.** Accessibility (contrast, alt text), mobile layout, social card image, design critique pass, check every link and every citation URL resolves.
+  Visuals: social card; before/after screenshots.
+
+### Phase 6 — Review, publish, refresh (Week 6)
+
+- [ ] **P23: Reviewer packet.** Produce a short review packet for a finance professional (key claims, numbers, methods, open questions) and a feedback checklist. After I return the feedback, apply it.
+  Visuals: link to the packet.
+- [ ] **P24: Publish v1.0.** Final render and Pages deploy; tag `v1.0.0` release with processed data attached; set up Zenodo (I'll link Zenodo to GitHub once) and add the DOI badge to README, report and CITATION.cff.
+  Visuals: final report URL.
+- [ ] **P25: Quarterly refresh.** `.github/workflows/quarterly_refresh.yml`: after each earnings season, re-pull XBRL, rebuild panel, run tests, re-render, open a PR with a changelog of changed numbers (SEC User-Agent as an Actions secret). Hand-curated tables get a reminder checklist in the PR.
+  Visuals: none.
+- [ ] **P26: Distribution kit.** Draft posts for Bluesky/X, r/investing, r/stocks, a Hacker News title, and a newsletter pitch, each linking the report and the data DOI.
+  Visuals: per-platform chart crops.
+
+### Stretch
+
+- [ ] **S1: GPU rental prices** as a demand signal (public price trackers, cited).
+- [ ] **S2: Earnings-season tracker page** showing latest-quarter capex vs guidance.
+- [ ] **S3: Private AI labs** (OpenAI, Anthropic, xAI) reported funding and compute commitments, clearly labelled as non-filing sources.
+
+---
+
+## Visuals log
+
+| Prompt | Visual | Local file | Pages URL |
+|---|---|---|---|
+| — | — | — | — |
