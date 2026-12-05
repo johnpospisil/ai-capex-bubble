@@ -7,7 +7,7 @@ setup:  ## Install dependencies
 	uv sync
 
 ingest:  ## Download SEC XBRL, filing text, FRED (cached in data/raw)
-	@echo "Implemented in P02-P08"
+	uv run python -m acb.build.tag_availability
 
 build:  ## Standardise tags, build panels and reference tables
 	@echo "Implemented in P05-P13"
@@ -16,7 +16,7 @@ models:  ## Ratios, depreciation sensitivity, required revenue
 	@echo "Implemented in P14-P17"
 
 figures:  ## Render all charts to report/figures
-	@echo "Implemented from P05 on"
+	uv run python -m acb.viz.figures
 
 report:  ## Render the Quarto site to report/_site
 	cd report && uv run quarto render

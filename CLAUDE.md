@@ -21,13 +21,13 @@ Spec: [31-ai-capex-bubble.md](31-ai-capex-bubble.md). This file holds the decisi
 | Telecom panel | 12–15 companies, 1995–2002, hand-extracted from EDGAR 10-Ks. Candidates: WorldCom, Qwest, Global Crossing, Level 3, Williams Communications, 360networks, XO/Nextlink, McLeodUSA, Sprint, AT&T, plus vendors Lucent, Nortel (vendor-financing analogue). Finalised in P03. |
 | Report | Quarto website on GitHub Pages (`johnpospisil/ai-capex-bubble`, public). Scenario calculator in Observable JS inside the report, so no server. |
 | Data publication | Processed data (CSV + Parquet) in the repo under `data/processed/` and `data/reference/`, linked from a Data page; tagged release archived on **Zenodo** for a DOI. Code MIT, data CC BY 4.0. Raw SEC downloads are not published. |
-| Caveats to carry | Nebius files IFRS (`ifrs-full` tags, mostly semi-annual/annual); SMCI had late filings/restatement in 2024–25; CoreWeave XBRL starts at its 2025 IPO (2022–24 from S-1); REIT capex is "development"/"improvements" and their FFO doesn't map to capex/OCF cleanly; Microsoft FY ends June, Oracle May, NVDA late January. |
+| Caveats to carry | Nebius files a 20-F with US-GAAP tags, annual only in XBRL (quarters only in 6-K press releases); SMCI had late filings/restatement in 2024–25; CoreWeave XBRL starts at its 2025 IPO (2022–24 from S-1); REIT capex is "development"/"improvements" and their FFO doesn't map to capex/OCF cleanly; Microsoft FY ends June, Oracle May, NVDA late January. |
 
 ## Data size estimate
 
 | Data | Count | Raw size (local, git-ignored) | Processed (published) |
 |---|---|---|---|
-| XBRL companyfacts JSON | 14 companies | 80–150 MB | long panel ~30k rows → **5–15 MB** Parquet/CSV |
+| XBRL companyfacts JSON | 14 companies | **49 MB actual** (P02; est. 80–150 MB) | long panel ~30k rows → **5–15 MB** Parquet/CSV |
 | EDGAR submissions index | 14 + ~15 telecom | < 20 MB | — |
 | 10-K/10-Q main documents (2015–2026, no exhibits) | ~14 × 45 ≈ 600 filings | 0.6–1.5 GB HTML (or ~150 MB if only extracted sections are kept) | useful-life, lease, RPO tables: < 1 MB |
 | 8-Ks / press releases for deals, bond 424B prospectuses | ~200–400 docs | 30–80 MB | `deals.csv`, `bond_issues.csv`: ~100–300 rows each, < 1 MB |
@@ -45,8 +45,8 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 
 - [x] ✅ DONE! **P01: Repo scaffold.** _Done 2026-12-05: uv package (Python 3.13) + Quarto site + Pages workflow; public repo github.com/johnpospisil/ai-capex-bubble; placeholder live at johnpospisil.github.io/ai-capex-bubble. User sets SEC_USER_AGENT in .env by hand (privacy hook blocks Claude writing the email)._ Scaffold the repo per spec §7 with uv (`pyproject.toml`, `src/acb/`, `tests/`, `Makefile`, `.gitignore` covering `data/raw/` and `.env`, `.env.example`), a Quarto website skeleton in `report/` with a placeholder index and a Data page, `LICENSE` (MIT) + `data/LICENSE` (CC BY 4.0), README stub. `git init`, create the public GitHub repo `ai-capex-bubble`, add a GitHub Actions workflow that renders Quarto and deploys to Pages, push, and confirm the placeholder site is live.
   Visuals: none (placeholder site URL only).
-- [ ] **P02: SEC access check.** Write `src/acb/ingest/sec_client.py` (User-Agent from `.env`, rate limit, retry, disk cache). Resolve CIKs for all 14 companies, pull companyfacts, and build a tag-availability matrix: for each company × concept (capex, D&A, OCF, revenue, operating/finance lease liabilities, debt, RPO, segment revenue), which tags exist, from when, and at what frequency. Note the IFRS tags for Nebius. Report actual downloaded size vs the estimate above.
-  Visuals: tag-availability heatmap (company × concept).
+- [x] ✅ DONE! **P02: SEC access check.** _Done 2026-12-05: 14 CIKs, 49 MB raw; core concepts quarterly for 13/14 (Nebius 20-F annual, US GAAP not IFRS); 24 stale-tag gaps listed in docs/p02_access_check.md for P05._ Write `src/acb/ingest/sec_client.py` (User-Agent from `.env`, rate limit, retry, disk cache). Resolve CIKs for all 14 companies, pull companyfacts, and build a tag-availability matrix: for each company × concept (capex, D&A, OCF, revenue, operating/finance lease liabilities, debt, RPO, segment revenue), which tags exist, from when, and at what frequency. Note the IFRS tags for Nebius. Report actual downloaded size vs the estimate above.
+  Visuals: tag-availability heatmap (company × concept) — `report/figures/p02_tag_availability.png` · https://johnpospisil.github.io/ai-capex-bubble/figures/p02_tag_availability.html
 - [ ] **P03: Telecom access check.** Use EDGAR full-text/company search to locate 1997–2002 10-Ks for 3 telecom companies (e.g. WorldCom, Level 3, Global Crossing); extract capex, revenue, OCF, total debt by hand for one year each with citations. Then confirm which of the candidate telecom companies have usable filings and finalise the 12–15 list (ask me to approve).
   Visuals: none.
 
@@ -54,7 +54,7 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 
 - [ ] **P04: Companyfacts ingest.** `ingest/sec_companyfacts.py`: flatten companyfacts into a long table (cik, ticker, taxonomy, tag, unit, value, start, end, fy, fp, form, filed, accn), keep latest-filed value per period, write `data/interim/facts_long.parquet`. Add `make ingest`.
   Visuals: none.
-- [ ] **P05: Tag standardisation.** `build/standardise_tags.py`: map tags → canonical concepts (capex incl. `PaymentsToAcquireProductiveAssets` and finance-lease principal variants, D&A, OCF, revenue, op/fin lease liabilities, total debt, cash, RPO, EBITDA inputs); derive discrete quarters from YTD figures (Q4 = FY − 9M); add calendar-quarter alignment for odd fiscal years; map Nebius IFRS concepts. Output `data/processed/panel_quarterly.parquet` + `.csv` and `panel_annual`.
+- [ ] **P05: Tag standardisation.** `build/standardise_tags.py`: map tags → canonical concepts (capex incl. `PaymentsToAcquireProductiveAssets` and finance-lease principal variants, D&A, OCF, revenue, op/fin lease liabilities, total debt, cash, RPO, EBITDA inputs); derive discrete quarters from YTD figures (Q4 = FY − 9M); add calendar-quarter alignment for odd fiscal years; close the 24 stale-tag gaps in `docs/p02_access_check.md` (incl. parsing DLR's Q2–Q3 2026 10-Q XBRL, missing from companyfacts). Output `data/processed/panel_quarterly.parquet` + `.csv` and `panel_annual`.
   Visuals: Chart 2 v0 — quarterly capex by company, stacked bars.
 - [ ] **P06: Validation tests.** `tests/`: pin ~20 values checked against the filed statements (cite the filing), test YTD→quarter derivation, fiscal-to-calendar alignment (MSFT June FY, ORCL May, NVDA Jan), no duplicate periods, and sign conventions. Fix whatever breaks.
   Visuals: none.
@@ -127,3 +127,4 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 | Prompt | Visual | Local file | Pages URL |
 |---|---|---|---|
 | P01 | Placeholder report site | `report/_site/index.html` | https://johnpospisil.github.io/ai-capex-bubble/ |
+| P02 | Tag-availability heatmap | `report/figures/p02_tag_availability.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p02_tag_availability.html |
