@@ -8,10 +8,11 @@ setup:  ## Install dependencies
 
 ingest:  ## Download SEC XBRL, filing text, FRED (cached in data/raw)
 	uv run python -m acb.build.tag_availability
+	uv run python -m acb.ingest.xbrl_instance
 	uv run python -m acb.ingest.sec_companyfacts
 
 build:  ## Standardise tags, build panels and reference tables
-	@echo "Implemented in P05-P13"
+	uv run python -m acb.build.standardise_tags
 
 models:  ## Ratios, depreciation sensitivity, required revenue
 	@echo "Implemented in P14-P17"

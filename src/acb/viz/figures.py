@@ -7,8 +7,8 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from acb.companies import COMPANIES, GROUP_ORDER
-from acb.config import FIGURES, INTERIM
-from acb.viz.theme import LIGHT, NEUTRAL, SEQ_BLUE
+from acb.config import FIGURES, INTERIM, PROCESSED
+from acb.viz.theme import CATEGORICAL, LIGHT, NEUTRAL, SEQ_BLUE
 
 
 def save(fig: go.Figure, name: str, width: int = 1100, height: int = 700) -> list[Path]:
@@ -90,6 +90,68 @@ def tag_availability_heatmap(stale_before: str = "2026-06-01") -> list[Path]:
     return save(fig, "p02_tag_availability", width=1200, height=760)
 
 
+# Chart 2: the AI build-out buyers. Chips/servers and Apple are excluded: their capex is not
+# AI-infrastructure spending, and including suppliers would double-count the build-out.
+CAPEX_SERIES = [  # (label, tickers) in fixed categorical-slot order; colour follows the entity
+    ("Microsoft", ["MSFT"]), ("Alphabet", ["GOOGL"]), ("Amazon", ["AMZN"]), ("Meta", ["META"]),
+    ("Oracle", ["ORCL"]), ("Neoclouds (CoreWeave, Nebius)", ["CRWV", "NBIS"]),
+    ("DC landlords (Equinix, Digital Realty)", ["EQIX", "DLR"]),
+]
+
+
+def capex_stacked(since: str = "2015Q1") -> list[Path]:
+    q = pd.read_parquet(PROCESSED / "panel_quarterly.parquet")
+    q = q[(q.concept == "capex") & (q.cal_period >= since)]
+    periods = sorted(q.cal_period.unique())
+    table = pd.DataFrame(index=periods)
+    for label, tickers in CAPEX_SERIES:
+        table[label] = q[q.ticker.isin(tickers)].groupby("cal_period").value_musd.sum().reindex(periods) / 1e3
+    table = table.fillna(0).round(2)
+    table["Total"] = table.sum(axis=1).round(2)
+    table.index.name = "calendar_quarter"
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    table.to_csv(FIGURES / "p05_capex_quarterly.csv")  # table view (contrast relief + accessibility)
+
+    fig = go.Figure()
+    for i, (label, _) in enumerate(CAPEX_SERIES):
+        fig.add_trace(go.Bar(
+            x=periods, y=table[label], name=label, marker=dict(color=CATEGORICAL[i], line=dict(width=1, color=LIGHT["surface"])),
+            customdata=table["Total"], hovertemplate=f"<b>{label}</b><br>%{{x}}: &#36;%{{y:.1f}}B"
+                                                     "<br>All buyers: &#36;%{customdata:.1f}B<extra></extra>",
+        ))
+    # Direct labels at the right edge for the five hyperscalers (large segments).
+    last = table.iloc[-1]
+    cum = 0.0
+    for label, _ in CAPEX_SERIES:
+        h = last[label]
+        if h >= 8:
+            fig.add_annotation(x=periods[-1], y=cum + h / 2, text=label.split(" (")[0], xanchor="left", xshift=14,
+                               showarrow=False, font=dict(size=11, color=LIGHT["ink2"]))
+        cum += h
+    fig.add_annotation(x=periods[-1], y=last["Total"], text=f"<b>&#36;{last['Total']:.0f}B</b> in {periods[-1]}",
+                       yanchor="bottom", xanchor="right", yshift=6, showarrow=False,
+                       font=dict(size=12, color=LIGHT["ink"]))
+    first_year = table.loc[[p for p in periods if p.startswith(periods[0][:4])], "Total"].sum()
+    fig.update_layout(
+        barmode="stack", bargap=0.18,
+        title=dict(text="Quarterly capital spending by the AI build-out's buyers"
+                        "<br><sup>Purchases of property &amp; equipment, US&#36; billions per calendar quarter."
+                        " Excludes finance leases. Hyperscaler totals include non-AI capex (e.g. Amazon warehouses)."
+                        f" Full-year {periods[0][:4]}: &#36;{first_year:.0f}B.</sup>"),
+        yaxis=dict(title="US&#36; billions per quarter", rangemode="tozero"),
+        xaxis=dict(tickmode="array", tickvals=[p for p in periods if p.endswith("Q1")],
+                   ticktext=[p[:4] for p in periods if p.endswith("Q1")], showgrid=False),
+        legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", traceorder="normal"),
+        margin=dict(l=70, r=110, t=140, b=90),
+    )
+    fig.add_annotation(text="Source: SEC EDGAR XBRL filings; Nebius from 6-K filings (hand-extracted, cited)."
+                            " Calendar quarter = quarter containing the fiscal period's midpoint.",
+                       xref="paper", yref="paper", x=0, y=-0.1, yanchor="top", showarrow=False, xanchor="left",
+                       font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p05_capex_quarterly", width=1200, height=680)
+
+
 if __name__ == "__main__":
-    for p in tag_availability_heatmap():
-        print(p)
+    for fn in (tag_availability_heatmap, capex_stacked):
+        for p in fn():
+            print(p)

@@ -54,16 +54,16 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 
 - [x] ✅ DONE! **P04: Companyfacts ingest.** _Done 2026-12-05: 169,123 facts (14 cos, 2,360 tags) → facts_long.parquet (2.2 MB) with latest + first-reported values and restatement flag; spot checks MSFT/GOOGL/AMZN capex match filings; 4 unit tests._ `ingest/sec_companyfacts.py`: flatten companyfacts into a long table (cik, ticker, taxonomy, tag, unit, value, start, end, fy, fp, form, filed, accn), keep latest-filed value per period, write `data/interim/facts_long.parquet`. Add `make ingest`.
   Visuals: none.
-- [ ] **P05: Tag standardisation.** `build/standardise_tags.py`: map tags → canonical concepts (capex incl. `PaymentsToAcquireProductiveAssets` and finance-lease principal variants, D&A, OCF, revenue, op/fin lease liabilities, total debt, cash, RPO, EBITDA inputs); derive discrete quarters from YTD figures (Q4 = FY − 9M); add calendar-quarter alignment for odd fiscal years; hand-extract Nebius quarters from its 6-K earnings releases into `data/reference/nebius_quarterly.csv` with citations (user chose option b, 2026-12-05); close the 24 stale-tag gaps in `docs/p02_access_check.md` (incl. parsing DLR's Q2–Q3 2026 10-Q XBRL, missing from companyfacts). Output `data/processed/panel_quarterly.parquet` + `.csv` and `panel_annual`.
-  Visuals: Chart 2 v0 — quarterly capex by company, stacked bars.
-- [ ] **P06: Validation tests.** `tests/`: pin ~20 values checked against the filed statements (cite the filing), test YTD→quarter derivation, fiscal-to-calendar alignment (MSFT June FY, ORCL May, NVDA Jan), no duplicate periods, and sign conventions. Fix whatever breaks.
+- [x] ✅ DONE! **P05: Tag standardisation.** _Done 2026-12-05: panels built (9.3k quarterly / 2.7k annual rows) from companyfacts + 571 parsed filing instances + cited Nebius 6-K table; core series complete 2015–2026Q3; quarters reconcile to FY for all company-years except 4 documented restatements; notes in docs/p05_panel_notes.md._ `build/standardise_tags.py`: map tags → canonical concepts (capex incl. `PaymentsToAcquireProductiveAssets` and finance-lease principal variants, D&A, OCF, revenue, op/fin lease liabilities, total debt, cash, RPO, EBITDA inputs); derive discrete quarters from YTD figures (Q4 = FY − 9M); add calendar-quarter alignment for odd fiscal years; hand-extract Nebius quarters from its 6-K earnings releases into `data/reference/nebius_quarterly.csv` with citations (user chose option b, 2026-12-05); close the 24 stale-tag gaps in `docs/p02_access_check.md` (incl. parsing DLR's Q2–Q3 2026 10-Q XBRL, missing from companyfacts). Output `data/processed/panel_quarterly.parquet` + `.csv` and `panel_annual`.
+  Visuals: Chart 2 v0 — quarterly capex by company, stacked bars — `report/figures/p05_capex_quarterly.png` · https://johnpospisil.github.io/ai-capex-bubble/figures/p05_capex_quarterly.html (table: `report/figures/p05_capex_quarterly.csv`)
+- [ ] **P06: Validation tests.** (P05 already added quarter-sum reconciliation, duplicate checks and 5 pinned capex values in `tests/test_panel.py`.) `tests/`: pin ~20 values checked against the filed statements (cite the filing), test YTD→quarter derivation, fiscal-to-calendar alignment (MSFT June FY, ORCL May, NVDA Jan), no duplicate periods, and sign conventions. Fix whatever breaks.
   Visuals: none.
 - [ ] **P07: Macro ingest.** `ingest/fred.py` (no key needed via CSV endpoint, or ask for a key): 10-yr Treasury, BAA corporate yield, BEA private investment in information processing equipment, software, and Census construction spending for data centres. Save to `data/processed/macro_quarterly.csv`.
   Visuals: macro context chart (US data-centre construction + info-processing investment over time).
 
 ### Phase 2 — Text extraction, deals, financing (Week 2)
 
-- [ ] **P08: Filing text ingest.** `ingest/edgar_text.py`: download 10-K/10-Q main documents 2015–present for the 14 companies (cached), convert to text, and pull out sections: PP&E/depreciation policy, leases, commitments, RPO, segment notes. Store only extracted sections to keep raw size down.
+- [ ] **P08: Filing text ingest.** (XBRL instances incl. extension tags and segment facts already parsed in P05 via `ingest/xbrl_instance.py`.) `ingest/edgar_text.py`: download 10-K/10-Q main documents 2015–present for the 14 companies (cached), convert to text, and pull out sections: PP&E/depreciation policy, leases, commitments, RPO, segment notes. Store only extracted sections to keep raw size down.
   Visuals: none.
 - [ ] **P09: Useful-life changes.** `build/useful_life.py`: find every server/network-equipment useful-life change (MSFT, GOOGL, AMZN incl. 2025 shortening, META, ORCL, others), with effective date, old→new life, disclosed effect on operating income/net income, and citation. Write `data/reference/useful_life_changes.csv`; I'll verify a sample.
   Visuals: none yet (feeds Chart 3).
@@ -71,7 +71,7 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
   Visuals: commitments vs capex by company (bars); lease commitments not yet commenced over time.
 - [ ] **P11: Deal map.** `build/deals.py` + `data/reference/deals.csv`: major AI deals 2019–present (chip-maker equity stakes in customers, cloud contracts with AI labs, DC JVs/SPVs, GPU-backed loans) with parties, size, structure, date, and source URL; size relative to the revenue involved. Flag where figures are reported vs disclosed in filings.
   Visuals: Chart 4 v1 — deal network diagram (interactive HTML).
-- [ ] **P12: Debt & bond issuance.** Debt and net debt from XBRL; large bond issues from 8-K/424B filings into `data/reference/bond_issues.csv` (cited). Show the shift from cash-flow funding to debt.
+- [ ] **P12: Debt & bond issuance.** Debt and net debt from XBRL (finish `lt_debt`: DLR/GOOGL/SMCI/CRWV composites, META zero-debt pre-2022 — see docs/p05_panel_notes.md); large bond issues from 8-K/424B filings into `data/reference/bond_issues.csv` (cited). Show the shift from cash-flow funding to debt.
   Visuals: Chart 6 — bond issuance and lease commitments over time.
 
 ### Phase 3 — Telecom comparison & ratios (Week 3)
@@ -128,3 +128,4 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 |---|---|---|---|
 | P01 | Placeholder report site | `report/_site/index.html` | https://johnpospisil.github.io/ai-capex-bubble/ |
 | P02 | Tag-availability heatmap | `report/figures/p02_tag_availability.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p02_tag_availability.html |
+| P05 | Chart 2 v0: quarterly capex stacked | `report/figures/p05_capex_quarterly.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p05_capex_quarterly.html |
