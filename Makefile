@@ -15,6 +15,7 @@ ingest:  ## Download SEC XBRL + filing text, BEA/Treasury/Census macro (cached i
 
 build:  ## Standardise tags, build panels and reference tables
 	uv run python -m acb.build.standardise_tags
+	uv run python -m acb.build.useful_life
 
 models:  ## Ratios, depreciation sensitivity, required revenue
 	@echo "Implemented in P14-P17"
