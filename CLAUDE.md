@@ -41,7 +41,7 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 
 ## Prompts
 
-### Phase 0 — Setup & day-one access check
+### Phase 0 — Setup & day-one access check ✅ DONE
 
 - [x] ✅ DONE! **P01: Repo scaffold.** _Done 2026-12-05: uv package (Python 3.13) + Quarto site + Pages workflow; public repo github.com/johnpospisil/ai-capex-bubble; placeholder live at johnpospisil.github.io/ai-capex-bubble. User sets SEC_USER_AGENT in .env by hand (privacy hook blocks Claude writing the email)._ Scaffold the repo per spec §7 with uv (`pyproject.toml`, `src/acb/`, `tests/`, `Makefile`, `.gitignore` covering `data/raw/` and `.env`, `.env.example`), a Quarto website skeleton in `report/` with a placeholder index and a Data page, `LICENSE` (MIT) + `data/LICENSE` (CC BY 4.0), README stub. `git init`, create the public GitHub repo `ai-capex-bubble`, add a GitHub Actions workflow that renders Quarto and deploys to Pages, push, and confirm the placeholder site is live.
   Visuals: none (placeholder site URL only).
