@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 from acb.companies import COMPANIES, GROUP_ORDER
 from acb.config import FIGURES, INTERIM, PROCESSED
@@ -151,7 +152,58 @@ def capex_stacked(since: str = "2015Q1") -> list[Path]:
     return save(fig, "p05_capex_quarterly", width=1200, height=680)
 
 
+MACRO_LINES = [  # (column, label) -> categorical slots 1-3 (validated all-pairs)
+    ("computers_and_peripherals", "Computers & peripherals"),
+    ("communication_equipment", "Communication equipment"),
+    ("software", "Software"),
+]
+
+
+def macro_context() -> list[Path]:
+    m = pd.read_csv(PROCESSED / "macro_quarterly.csv")
+    m["date"] = pd.PeriodIndex(m["quarter"], freq="Q").to_timestamp(how="end").normalize()
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.12, row_heights=[0.6, 0.4],
+                        subplot_titles=("US private investment by type, % of GDP",
+                                        "US private data-centre construction, US&#36; billions (annual rate)"))
+    for i, (col, label) in enumerate(MACRO_LINES):
+        pct = m[col] / m["gdp"] * 100
+        fig.add_trace(go.Scatter(x=m["date"], y=pct, name=label, mode="lines",
+                                 line=dict(color=CATEGORICAL[i], width=2),
+                                 hovertemplate=f"<b>{label}</b><br>%{{x|%Y Q%q}}: %{{y:.2f}}% of GDP<extra></extra>"),
+                      row=1, col=1)
+        fig.add_annotation(x=m["date"].iloc[-1], y=pct.iloc[-1], text=label, xanchor="left", xshift=6,
+                           showarrow=False, font=dict(size=11, color=LIGHT["ink2"]), row=1, col=1)
+    dc = m.dropna(subset=["data_center_construction"])
+    fig.add_trace(go.Scatter(x=dc["date"], y=dc["data_center_construction"], name="Data-centre construction",
+                             mode="lines", line=dict(color=CATEGORICAL[6], width=2), fill="tozeroy",
+                             fillcolor="rgba(106,76,226,0.12)",
+                             hovertemplate="<b>Data-centre construction</b><br>%{x|%Y Q%q}: &#36;%{y:.1f}B<extra></extra>"),
+                  row=2, col=1)
+    fig.add_annotation(x=dc["date"].iloc[-1], y=dc["data_center_construction"].iloc[-1],
+                       text=f"&#36;{dc['data_center_construction'].iloc[-1]:.0f}B", xanchor="left", xshift=6,
+                       showarrow=False, font=dict(size=11, color=LIGHT["ink"]), row=2, col=1)
+    for row in (1, 2):  # telecom boom band
+        fig.add_vrect(x0="1996-01-01", x1="2001-12-31", fillcolor=NEUTRAL, opacity=0.6, line_width=0,
+                      layer="below", row=row, col=1)
+    fig.add_annotation(x="1999-01-01", y=1.0, yref="y domain", text="Telecom boom 1996–2001", showarrow=False,
+                       yanchor="bottom", font=dict(size=11, color=LIGHT["ink2"]), row=1, col=1)
+    fig.update_xaxes(range=["1995-01-01", (m["date"].iloc[-1] + pd.Timedelta(days=200)).strftime("%Y-%m-%d")])
+    fig.update_yaxes(ticksuffix="%", rangemode="tozero", row=1, col=1)
+    fig.update_yaxes(rangemode="tozero", row=2, col=1)
+    fig.update_layout(
+        title=dict(text="Computer investment is now a larger share of GDP than telecom gear was at the 2000 peak"
+                        "<br><sup>Quarterly, seasonally adjusted annual rates. Data-centre construction is reported from 2014.</sup>"),
+        showlegend=False,  # every series is direct-labelled; panel B's single series is named by its title
+        margin=dict(l=70, r=170, t=120, b=80), height=760,
+    )
+    fig.add_annotation(text="Sources: BEA NIPA (Table 5.3.5 and underlying detail), U.S. Census Bureau C30 construction "
+                            "spending. Pulled from the agencies directly.",
+                       xref="paper", yref="paper", x=0, y=-0.08, yanchor="top", showarrow=False, xanchor="left",
+                       font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p07_macro_context", width=1200, height=760)
+
+
 if __name__ == "__main__":
-    for fn in (tag_availability_heatmap, capex_stacked):
+    for fn in (tag_availability_heatmap, capex_stacked, macro_context):
         for p in fn():
             print(p)

@@ -51,7 +51,7 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 - [x] ✅ DONE! **P03: Telecom access check.** _Done 2026-12-05: 10-K text extraction works; FY2000 pilot for WorldCom/Level 3/Global Crossing (capex/OCF 150%/594%/471%) in telecom_financials.csv; 18-company panel approved._ Use EDGAR full-text/company search to locate 1997–2002 10-Ks for 3 telecom companies (e.g. WorldCom, Level 3, Global Crossing); extract capex, revenue, OCF, total debt by hand for one year each with citations. Then confirm which of the candidate telecom companies have usable filings and finalise the 12–15 list (ask me to approve).
   Visuals: none.
 
-### Phase 1 — XBRL ingest & standardisation (Week 1)
+### Phase 1 — XBRL ingest & standardisation (Week 1) ✅ DONE
 
 - [x] ✅ DONE! **P04: Companyfacts ingest.** _Done 2026-12-05: 169,123 facts (14 cos, 2,360 tags) → facts_long.parquet (2.2 MB) with latest + first-reported values and restatement flag; spot checks MSFT/GOOGL/AMZN capex match filings; 4 unit tests._ `ingest/sec_companyfacts.py`: flatten companyfacts into a long table (cik, ticker, taxonomy, tag, unit, value, start, end, fy, fp, form, filed, accn), keep latest-filed value per period, write `data/interim/facts_long.parquet`. Add `make ingest`.
   Visuals: none.
@@ -59,8 +59,8 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
   Visuals: Chart 2 v0 — quarterly capex by company, stacked bars — `report/figures/p05_capex_quarterly.png` · https://johnpospisil.github.io/ai-capex-bubble/figures/p05_capex_quarterly.html (table: `report/figures/p05_capex_quarterly.csv`)
 - [x] ✅ DONE! **P06: Validation tests.** _Done 2026-12-05: 22 values verified against the filings' printed statement rows (`make verify`, docs/p06_verification.csv) incl. ORCL mis-tag year, DLR API-gap quarter, MSFT recast vs first-reported; synthetic tests for every quarter-derivation rule, fiscal→calendar alignment (MSFT/ORCL/NVDA/AVGO/AAPL/AMD), signs, coverage; 34 tests pass._
   Visuals: none.
-- [ ] **P07: Macro ingest.** `ingest/fred.py` (no key needed via CSV endpoint, or ask for a key): 10-yr Treasury, BAA corporate yield, BEA private investment in information processing equipment, software, and Census construction spending for data centres. Save to `data/processed/macro_quarterly.csv`.
-  Visuals: macro context chart (US data-centre construction + info-processing investment over time).
+- [x] ✅ DONE! **P07: Macro ingest.** _Done 2026-12-05: FRED unreachable from this machine (timeouts), so pulled from agencies directly (`ingest/macro.py`): BEA NIPA bulk (GDP, equipment, computers, software, communication equipment), Treasury 10-yr, Census data-centre construction → macro_quarterly/annual.csv 1995–2026Q3. No Baa yield (FRED-only) → P17 uses Treasury + spread scenarios. Finding: computers & peripherals 1.55% of GDP (2026Q3) > communication-equipment telecom peak 1.24% (2000Q4)._
+  Visuals: macro context chart — `report/figures/p07_macro_context.png` · https://johnpospisil.github.io/ai-capex-bubble/figures/p07_macro_context.html
 
 ### Phase 2 — Text extraction, deals, financing (Week 2)
 
@@ -88,7 +88,7 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 
 - [ ] **P16: Depreciation sensitivity.** `models/depreciation_sensitivity.py`: recompute depreciation and operating income under the old useful lives (and under a 3-year GPU life scenario); compare with companies' disclosed effects.
   Visuals: Chart 3 — earnings effect of useful-life changes (bar per company).
-- [ ] **P17: Required-revenue model.** `models/required_revenue.py`: capital deployed × (depreciation rate + cost of capital) ÷ margin = required revenue, with scenario grid (useful life, WACC, margin); compare with reported cloud/AI revenue and growth. Export the scenario inputs as JSON for the calculator.
+- [ ] **P17: Required-revenue model.** (Cost of capital: 10-yr Treasury from macro_quarterly + explicit spread scenarios; no Baa series — see P07.) `models/required_revenue.py`: capital deployed × (depreciation rate + cost of capital) ÷ margin = required revenue, with scenario grid (useful life, WACC, margin); compare with reported cloud/AI revenue and growth. Export the scenario inputs as JSON for the calculator.
   Visuals: Chart 5 — required AI revenue vs reported cloud/AI revenue (scenario fan chart).
 - [ ] **P18: Analysis QA.** Run a `data:validate-data` style review of all findings: methodology, double-counting (e.g. NVDA revenue vs hyperscaler capex), fiscal alignment, survivorship in the telecom panel, robustness checks. Write `report/methods_notes.md`.
   Visuals: any robustness charts produced.
@@ -130,3 +130,4 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 | P01 | Placeholder report site | `report/_site/index.html` | https://johnpospisil.github.io/ai-capex-bubble/ |
 | P02 | Tag-availability heatmap | `report/figures/p02_tag_availability.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p02_tag_availability.html |
 | P05 | Chart 2 v0: quarterly capex stacked | `report/figures/p05_capex_quarterly.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p05_capex_quarterly.html |
+| P07 | Macro context: investment % GDP + data-centre construction | `report/figures/p07_macro_context.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p07_macro_context.html |
