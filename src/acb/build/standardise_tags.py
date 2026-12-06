@@ -229,7 +229,8 @@ def annual_from_durations(d: pd.DataFrame, fye_month: int | None = None) -> pd.D
     if fye_month is not None:
         a = a[a["end"].dt.month.isin([fye_month, fye_month % 12 + 1])]
     a = a.drop_duplicates("end", keep="last")
-    return a[["start", "end", "val", "val_first", "accn"]].assign(derived=False)
+    cols = [c for c in ("start", "end", "val", "val_first", "accn") if c in a]
+    return a[cols].assign(derived=False)
 
 
 def _pick(frames: list[tuple[int, str, pd.DataFrame]]) -> pd.DataFrame:

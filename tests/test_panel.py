@@ -78,3 +78,43 @@ def test_pinned_annual_values(panels, ticker, fy, concept, expected):
     _, a = panels
     got = a[(a.ticker == ticker) & (a.fiscal_year == fy) & (a.concept == concept)].value_musd
     assert len(got) == 1 and got.iloc[0] == pytest.approx(expected, abs=0.5)
+
+
+# --- P06: values verified against the printed statements (docs/p06_verification.csv) -------------
+VERIFIED = PROCESSED.parent.parent / "docs" / "p06_verification.csv"
+
+
+def test_verified_against_printed_statements(panels):
+    """Each pinned value was found in the filing's printed statement row (acb.build.verify_filed)."""
+    q, a = panels
+    v = pd.read_csv(VERIFIED)
+    assert len(v) >= 20 and v.verified.all(), v[~v.verified]
+    for r in v.itertuples():
+        if r.period.startswith("FY"):
+            row = a[(a.ticker == r.ticker) & (a.concept == r.concept) & (a.fiscal_year == int(r.period[2:]))]
+            got = row.value_first_musd if "first-reported" in str(r.note) else row.value_musd
+        else:
+            got = q[(q.ticker == r.ticker) & (q.concept == r.concept) & (q.end == r.period[2:])].value_musd
+        assert len(got) == 1 and got.iloc[0] == pytest.approx(r.value_musd, abs=0.01), (r.ticker, r.concept, r.period)
+
+
+# --- P06: sign conventions ------------------------------------------------------------------------
+@pytest.mark.parametrize("concept", ["capex", "da", "revenue", "ppe_net", "cash"])
+def test_non_negative_concepts(panels, concept):
+    q, _ = panels
+    s = q[(q.concept == concept) & (q.end >= "2015-01-01")]
+    bad = s[s.value_musd < 0]
+    assert bad.empty, bad[["ticker", "cal_period", "value_musd"]].head()
+
+
+def test_capex_is_reported_as_positive_outflow(panels):
+    # Payments tags are positive in XBRL; a sign flip would make most capex negative.
+    q, _ = panels
+    assert (q[q.concept == "capex"].value_musd > 0).mean() > 0.99
+
+
+def test_every_company_has_recent_core_data(panels):
+    q, _ = panels
+    recent = q[(q.cal_period >= "2026Q1") & q.concept.isin(CORE)]
+    assert set(recent.ticker) == {"MSFT", "GOOGL", "AMZN", "META", "ORCL", "CRWV", "NBIS", "NVDA", "AMD", "AVGO",
+                                  "SMCI", "EQIX", "DLR", "AAPL"}

@@ -1,4 +1,4 @@
-.PHONY: help setup ingest build models figures report preview test lint all clean
+.PHONY: help setup ingest build models figures report preview verify test lint all clean
 
 help:  ## Show targets
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -25,6 +25,9 @@ report:  ## Render the Quarto site to report/_site
 
 preview:  ## Live-preview the report
 	cd report && uv run quarto preview
+
+verify:  ## Check pinned panel values against the filings' printed statements (network)
+	uv run python -m acb.build.verify_filed
 
 test:  ## Run tests
 	uv run pytest -q
