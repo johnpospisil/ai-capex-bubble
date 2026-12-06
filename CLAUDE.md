@@ -52,7 +52,7 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 
 ### Phase 1 — XBRL ingest & standardisation (Week 1)
 
-- [ ] **P04: Companyfacts ingest.** `ingest/sec_companyfacts.py`: flatten companyfacts into a long table (cik, ticker, taxonomy, tag, unit, value, start, end, fy, fp, form, filed, accn), keep latest-filed value per period, write `data/interim/facts_long.parquet`. Add `make ingest`.
+- [x] ✅ DONE! **P04: Companyfacts ingest.** _Done 2026-12-05: 169,123 facts (14 cos, 2,360 tags) → facts_long.parquet (2.2 MB) with latest + first-reported values and restatement flag; spot checks MSFT/GOOGL/AMZN capex match filings; 4 unit tests._ `ingest/sec_companyfacts.py`: flatten companyfacts into a long table (cik, ticker, taxonomy, tag, unit, value, start, end, fy, fp, form, filed, accn), keep latest-filed value per period, write `data/interim/facts_long.parquet`. Add `make ingest`.
   Visuals: none.
 - [ ] **P05: Tag standardisation.** `build/standardise_tags.py`: map tags → canonical concepts (capex incl. `PaymentsToAcquireProductiveAssets` and finance-lease principal variants, D&A, OCF, revenue, op/fin lease liabilities, total debt, cash, RPO, EBITDA inputs); derive discrete quarters from YTD figures (Q4 = FY − 9M); add calendar-quarter alignment for odd fiscal years; hand-extract Nebius quarters from its 6-K earnings releases into `data/reference/nebius_quarterly.csv` with citations (user chose option b, 2026-12-05); close the 24 stale-tag gaps in `docs/p02_access_check.md` (incl. parsing DLR's Q2–Q3 2026 10-Q XBRL, missing from companyfacts). Output `data/processed/panel_quarterly.parquet` + `.csv` and `panel_annual`.
   Visuals: Chart 2 v0 — quarterly capex by company, stacked bars.
