@@ -64,7 +64,7 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 
 ### Phase 2 — Text extraction, deals, financing (Week 2)
 
-- [ ] **P08: Filing text ingest.** (XBRL instances incl. extension tags and segment facts already parsed in P05 via `ingest/xbrl_instance.py`.) `ingest/edgar_text.py`: download 10-K/10-Q main documents 2015–present for the 14 companies (cached), convert to text, and pull out sections: PP&E/depreciation policy, leases, commitments, RPO, segment notes. Store only extracted sections to keep raw size down.
+- [x] ✅ DONE! **P08: Filing text ingest.** _Done 2026-12-05: `ingest/filing_text.py` caches 576 filings as gzip text (40 MB) and extracts 10,489 topic passages (useful life, leases not yet commenced, purchase commitments, RPO, segments, financing arrangements) → data/interim/filing_passages.parquet; leases not yet commenced: MSFT \$364.6B, GOOGL \$130.5B (Sep 2026), META \$103.8B (Dec 2025)._ (XBRL instances incl. extension tags and segment facts already parsed in P05 via `ingest/xbrl_instance.py`.) `ingest/edgar_text.py`: download 10-K/10-Q main documents 2015–present for the 14 companies (cached), convert to text, and pull out sections: PP&E/depreciation policy, leases, commitments, RPO, segment notes. Store only extracted sections to keep raw size down.
   Visuals: none.
 - [ ] **P09: Useful-life changes.** `build/useful_life.py`: find every server/network-equipment useful-life change (MSFT, GOOGL, AMZN incl. 2025 shortening, META, ORCL, others), with effective date, old→new life, disclosed effect on operating income/net income, and citation. Write `data/reference/useful_life_changes.csv`; I'll verify a sample.
   Visuals: none yet (feeds Chart 3).

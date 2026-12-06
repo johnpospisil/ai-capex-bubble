@@ -6,11 +6,12 @@ help:  ## Show targets
 setup:  ## Install dependencies
 	uv sync
 
-ingest:  ## Download SEC XBRL, filing text, FRED (cached in data/raw)
+ingest:  ## Download SEC XBRL + filing text, BEA/Treasury/Census macro (cached in data/raw)
 	uv run python -m acb.build.tag_availability
 	uv run python -m acb.ingest.xbrl_instance
 	uv run python -m acb.ingest.sec_companyfacts
 	uv run python -m acb.ingest.macro
+	uv run python -m acb.ingest.filing_text
 
 build:  ## Standardise tags, build panels and reference tables
 	uv run python -m acb.build.standardise_tags
