@@ -39,7 +39,7 @@ Outputs:
   - Nvidia guarantees up to $105B of lease obligations for the Ohio campus that hosts OpenAI.
   - Nvidia must buy CoreWeave capacity that goes unsold (about $6.3B, reported).
   - Broadcom's $35B "AI XPV" vehicle finances its own accelerators for a lab customer.
-  - AMD pays OpenAI and Meta in penny warrants (up to about 10% of AMD each) for buying its GPUs.
+  - AMD pays OpenAI in penny warrants for buying its GPUs: up to 160M shares, about 10% of AMD. Meta has a warrant of the same kind; its size isn't quoted here.
   - Amazon provides a $20B facility to Anthropic.
   - Meta backstops Nebius capacity that goes unsold (up to $15B).
 - **Data centres kept off the balance sheet:** Meta's joint ventures carry $27B (Louisiana) and $14B (Texas) of development costs. Meta leases the campuses back and guarantees their residual value.
