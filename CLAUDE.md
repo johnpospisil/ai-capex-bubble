@@ -78,8 +78,8 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 
 ### Phase 3 — Telecom comparison & ratios (Week 3)
 
-- [ ] **P13: Telecom dataset.** `build/telecom.py` + `data/reference/telecom_financials.csv`: annual capex, revenue, OCF, D&A, total debt, cash, EBITDA for the approved 18 companies, 1995–2002 (as-reported and, for WorldCom, restated), each value cited (filing + page). Then a second, independent pass re-reading the filings to double-check every number; log discrepancies.
-  Visuals: telecom capex and capex/revenue by company, 1995–2002.
+- [x] ✅ DONE! **P13: Telecom dataset.** _Done 2026-12-11: `build/telecom.py` reads 693/700 values from 18 companies' 10-Ks (statement lines quoted) + 26 restated (WorldCom, Qwest 2000–01); second pass against the next 10-K: 344 match, 174 differ (restatements, spin-offs, poolings, each with a reason in telecom_discrepancies.csv); fibre/CLEC capex rose to 199% of revenue in 2000, carrier capex rose to 141% of operating cash flow; WorldCom 2001 capex/OCF rises from 99% as reported to 227% restated; notes in docs/p13_telecom.md._ `build/telecom.py` + `data/reference/telecom_financials.csv`: annual capex, revenue, OCF, D&A, total debt, cash, EBITDA for the approved 18 companies, 1995–2002 (as-reported and, for WorldCom, restated), each value cited (filing + page). Then a second, independent pass re-reading the filings to double-check every number; log discrepancies.
+  Visuals: telecom capex and capex/revenue by company — `report/figures/p13_telecom_capex.png` · https://johnpospisil.github.io/ai-capex-bubble/figures/p13_telecom_capex.html (table: `p13_telecom_capex.csv`)
 - [ ] **P14: Ratios.** `models/ratios.py`: build `capex_incl_leases` (see Decisions; headline uses it, cash-only as sensitivity); capex/revenue, capex/OCF, FCF after capex, D&A growth vs revenue growth, net debt/EBITDA for both panels, with pinned tests. Group views: hyperscalers, neoclouds, landlords, chip vendors, telecom carriers, telecom vendors.
   Visuals: ratio small multiples (one panel per ratio, lines per company).
 - [ ] **P15: Hero chart v1.** Capex as % of OCF: hyperscalers 2015–today vs telecom carriers 1995–2002, aligned on years from boom start (state the alignment choice and show a sensitivity). Include the "finding would be wrong if" test from spec §1 explicitly.
@@ -137,3 +137,4 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 | P11 | Chart 4 v1: deal network (who pays whom) | `report/figures/p11_deal_network.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p11_deal_network.html |
 | P12 | Chart 6: bonds issued + leases not yet commenced | `report/figures/p12_bonds_and_leases.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p12_bonds_and_leases.html |
 | P12 | Hyperscaler funding gap: OCF vs capex vs bonds | `report/figures/p12_funding_gap.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p12_funding_gap.html |
+| P13 | Telecom capex and capex/revenue by company, 1995–2002 | `report/figures/p13_telecom_capex.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p13_telecom_capex.html |

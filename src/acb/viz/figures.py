@@ -581,8 +581,86 @@ def funding_gap(since: int = 2015) -> list[Path]:
     return save(fig, "p12_funding_gap", width=1200, height=680)
 
 
+def _ratio_text(r: float) -> str:
+    return "" if pd.isna(r) else f"{r:.0%}" if r < 10 else f"{r:,.0f}×"
+
+
+def telecom_capex() -> list[Path]:
+    """Telecom boom, 1995-2002: capex ($B) and capex as a share of revenue, one row per company (as reported)."""
+    from acb.build.telecom import GROUP_ORDER as TG
+    w = pd.read_csv(PROCESSED / "telecom_annual.csv")
+    w = w[w.basis == "as_reported"]
+    years = list(range(1995, 2003))
+    peak = w.groupby("company").capex.max()
+    first = w.groupby("company").group.first()
+    cos = sorted(peak.index, key=lambda c: (TG.index(first[c]), -peak[c]))
+    cap = w.pivot(index="company", columns="fiscal_year", values="capex").reindex(index=cos, columns=years) / 1e3
+    rev = w.pivot(index="company", columns="fiscal_year", values="revenue").reindex(index=cos, columns=years)
+    ratio = w.pivot(index="company", columns="fiscal_year", values="capex_to_revenue").reindex(index=cos, columns=years)
+    out = pd.concat({"capex_usd_bn": cap.round(3), "revenue_usd_bn": (rev / 1e3).round(3),
+                     "capex_to_revenue": ratio.round(4)}, axis=1)
+    out.to_csv(FIGURES / "p13_telecom_capex.csv")
+
+    labels = [f"{c} · {first[c]}" for c in cos]
+    fig = make_subplots(rows=1, cols=2, shared_yaxes=True, horizontal_spacing=0.03,
+                        subplot_titles=("Capex, US$ billions", "Capex as a share of revenue"))
+    blues = [[0, SEQ_BLUE[100]], [0.5, SEQ_BLUE[400]], [1, SEQ_BLUE[700]]]
+
+    cap_txt = [[("" if pd.isna(v) else f"{v:,.1f}" if v >= 0.05 else "<0.1") for v in r] for r in cap.values]
+    fig.add_trace(go.Heatmap(z=cap.values, x=years, y=labels, colorscale=blues, zmin=0, zmax=float(cap.max().max()),
+                             xgap=2, ygap=2, colorbar=dict(orientation="h", x=0.235, xanchor="center", y=-0.07,
+                                                           yanchor="top", len=0.35, thickness=10,
+                                                           title=dict(text="capex, US$B", side="top")),
+                             customdata=[[f"revenue {'n/a' if pd.isna(v) else f'&#36;{v / 1e3:,.1f}B'}" for v in r]
+                                         for r in rev.values],
+                             hovertemplate="<b>%{y}</b>, %{x}<br>capex &#36;%{z:,.2f}B, %{customdata}<extra></extra>"),
+                  row=1, col=1)
+    capped = ratio.clip(upper=1.5)
+    fig.add_trace(go.Heatmap(z=capped.values, x=years, y=labels, colorscale=blues, zmin=0, zmax=1.5, xgap=2, ygap=2,
+                             colorbar=dict(orientation="h", x=0.765, xanchor="center", y=-0.07, yanchor="top", len=0.35,
+                                           thickness=10, title=dict(text="capex ÷ revenue", side="top"),
+                                           tickvals=[0, 0.5, 1, 1.5], ticktext=["0%", "50%", "100%", "150% or more"]),
+                             customdata=[[_ratio_text(v) for v in r] for r in ratio.values],
+                             hovertemplate="<b>%{y}</b>, %{x}<br>capex = %{customdata} of revenue<extra></extra>"),
+                  row=1, col=2)
+    zmax = float(cap.max().max())
+    for yi, c in enumerate(labels):
+        for xi, y in enumerate(years):
+            v = cap.iloc[yi, xi]
+            if not pd.isna(v):
+                fig.add_annotation(x=y, y=c, text=cap_txt[yi][xi], showarrow=False, xref="x", yref="y",
+                                   font=dict(size=10, color="#ffffff" if v > zmax * 0.45 else LIGHT["ink"]))
+            r = ratio.iloc[yi, xi]
+            if not pd.isna(r):
+                fig.add_annotation(x=y, y=c, text=_ratio_text(r), showarrow=False, xref="x2", yref="y2",
+                                   font=dict(size=10, color="#ffffff" if min(r, 1.5) > 0.7 else LIGHT["ink"]))
+    tot = w[w.fiscal_year.isin([1996, 2000, 2002])].groupby("fiscal_year").capex.sum() / 1e3
+    fig.update_layout(
+        title=dict(text=f"Telecom capex across the panel rose from &#36;{tot[1996]:,.0f}B in 1996 to "
+                        f"&#36;{tot[2000]:,.0f}B in 2000, then fell to &#36;{tot[2002]:,.0f}B in 2002"
+                        "<br><sup>As reported in each company's 10-K (fiscal years; Lucent ends September, Cisco July)."
+                        " Blank = not yet public, not in scope, or no longer filing."
+                        "<br>Many fibre builders spent more than their whole revenue on capex.</sup>",
+                   yref="container", y=0.98, yanchor="top"),
+        yaxis=dict(autorange="reversed", showgrid=False, ticks=""),
+        yaxis2=dict(autorange="reversed", showgrid=False, ticks="", showticklabels=False),
+        xaxis=dict(showgrid=False, dtick=1, ticks="", side="top"), xaxis2=dict(showgrid=False, dtick=1, ticks="", side="top"),
+        margin=dict(l=250, r=30, t=150, b=200), plot_bgcolor=LIGHT["surface"],
+    )
+    fig.update_annotations(selector=dict(text="Capex, US$ billions"), yshift=26)
+    fig.update_annotations(selector=dict(text="Capex as a share of revenue"), yshift=26)
+    fig.add_annotation(
+        text="Sources: telecom_financials.csv, statement lines quoted from EDGAR 10-K filings, each checked against the "
+             "next 10-K's comparative column.<br>Capex = purchases of property and equipment (Global Crossing adds "
+             "subsea-cable construction). WorldCom and Qwest are as originally reported;<br>their restated "
+             "2000-2001 figures are in the data. Ratios of 1,000% or more are shown as multiples (Teligent 1998: 97×).",
+        xref="paper", yref="paper", x=0, y=-0.2, yanchor="top", xanchor="left", align="left", showarrow=False,
+        font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p13_telecom_capex", width=1300, height=860)
+
+
 if __name__ == "__main__":
     for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
-               bonds_and_leases, funding_gap):
+               bonds_and_leases, funding_gap, telecom_capex):
         for p in fn():
             print(p)

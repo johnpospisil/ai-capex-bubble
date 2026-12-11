@@ -20,6 +20,7 @@ build:  ## Standardise tags, build panels and reference tables
 	uv run python -m acb.build.deals
 	uv run python -m acb.build.bonds
 	uv run python -m acb.build.debt
+	uv run python -m acb.build.telecom
 
 models:  ## Ratios, depreciation sensitivity, required revenue
 	@echo "Implemented in P14-P17"
