@@ -873,9 +873,129 @@ def hero_alignment_sensitivity() -> list[Path]:
     return save(fig, "p15_hero_alignment_sensitivity", width=1400, height=560)
 
 
+DEP_COMPANIES = ["MSFT", "GOOGL", "AMZN", "META", "ORCL", "NVDA", "CRWV", "NBIS"]
+DEP_SERIES = [  # (column, $ label, % label, legend name, categorical slot)
+    ("boost_vs_old", "boost_vs_old", "boost_pct_oi", "Longer lives since 2020 raised operating income by", 0),
+    ("cut_3y", "cut_3y", "cut_3y_pct_oi", "A 3-year life (upper bound) would lower operating income by", 1),
+]
+
+
+def depreciation_effect(year: str = "2026 TTM") -> list[Path]:
+    """Chart 3: earnings effect of server useful-life changes, by company (vintage model, P16)."""
+    y = pd.read_csv(PROCESSED / "depreciation_sensitivity.csv")
+    w = y[(y.year == year) & y.ticker.isin(DEP_COMPANIES)].set_index("ticker").loc[DEP_COMPANIES]
+    w = w.sort_values("boost_vs_old")
+    hs = y[(y.year == year) & (y.ticker == "Hyperscalers")].iloc[0]
+    prev = y[(y.year == "2025") & (y.ticker == "Hyperscalers")].iloc[0]
+    names = [COMPANIES[t][0] for t in w.index]
+    table = pd.DataFrame({
+        "company": names, "period": year,
+        "Operating income, reported (US$B)": (w.operating_income / 1e3).round(2).values,
+        "Server depreciation, modelled at actual lives (US$B)": (w.dep_actual / 1e3).round(2).values,
+        "Income raised by longer lives vs pre-2020 lives (US$B)": (w.boost_vs_old / 1e3).round(2).values,
+        "…as % of operating income": w.boost_pct_oi.round(4).values,
+        "Income lowered under a 3-year life (US$B)": (w.cut_3y / 1e3).round(2).values,
+        "…as % of operating income ": w.cut_3y_pct_oi.round(4).values,
+        "Operating income under a 3-year life (US$B)": (w.op_inc_3y / 1e3).round(2).values,
+    })
+    table.iloc[::-1].to_csv(FIGURES / "p16_depreciation_effect.csv", index=False)
+
+    fig = make_subplots(rows=1, cols=2, shared_yaxes=True, horizontal_spacing=0.05,
+                        subplot_titles=["US&#36; billions", "% of operating income"])
+    for col, _, pct, label, slot in DEP_SERIES:
+        v = w[col] / 1e3
+        fig.add_trace(go.Bar(
+            y=names, x=v, orientation="h", name=label, legendgroup=col, offsetgroup=col,
+            marker=dict(color=CATEGORICAL[slot], line=dict(width=1, color=LIGHT["surface"])),
+            text=[f"&#36;{x:,.1f}B" for x in v], textposition="outside", textfont=dict(size=10, color=LIGHT["ink"]),
+            cliponaxis=False,
+            hovertemplate=f"<b>%{{y}}</b><br>{label} &#36;%{{x:,.2f}}B<extra></extra>"), row=1, col=1)
+        pv = w[pct]
+        fig.add_trace(go.Bar(
+            y=names, x=pv.fillna(0), orientation="h", name=label, legendgroup=col, offsetgroup=col, showlegend=False,
+            marker=dict(color=CATEGORICAL[slot], line=dict(width=1, color=LIGHT["surface"])),
+            text=[f"{x:.0%}" if pd.notna(x) else "" for x in pv], textposition="outside",
+            textfont=dict(size=10, color=LIGHT["ink"]), cliponaxis=False,
+            hovertemplate=f"<b>%{{y}}</b><br>{label} %{{x:.1%}} of operating income<extra></extra>"), row=1, col=2)
+    for t, name in zip(w.index, names):
+        if not (w.at[t, "operating_income"] > 0):
+            fig.add_annotation(y=name, x=0, xref="x2", text="operating loss: no %", xanchor="left", xshift=4,
+                               showarrow=False, font=dict(size=10, color=LIGHT["ink2"]))
+    xmax = max(w.boost_vs_old.max(), w.cut_3y.max()) / 1e3
+    fig.update_xaxes(range=[0, xmax * 1.25], tickprefix="&#36;", ticksuffix="B", row=1, col=1)
+    fig.update_xaxes(range=[0, max(w.boost_pct_oi.max(), w.cut_3y_pct_oi.max()) * 1.3], tickformat=".0%",
+                     row=1, col=2)
+    fig.update_yaxes(showgrid=False)
+    fig.update_annotations(selector=dict(text="US&#36; billions"), font=dict(size=12))
+    fig.update_annotations(selector=dict(text="% of operating income"), font=dict(size=12))
+    fig.update_layout(
+        barmode="group", bargap=0.3, bargroupgap=0.08,
+        title=dict(text=f"Longer server lives raised hyperscaler operating income by &#36;{hs.boost_vs_old / 1e3:,.1f}B"
+                        f" ({hs.boost_pct_oi:.0%}) in the last 12 months, up from &#36;{prev.boost_vs_old / 1e3:,.1f}B"
+                        " in 2025"
+                        "<br><sup>Twelve months to Sep 2026 (Nvidia to Jul 2026). Modelled server and network-equipment"
+                        " depreciation at the pre-2020 lives (3 years; Oracle, Nebius 4; CoreWeave 5) and at a 3-year"
+                        " life,<br>compared with the lives in force. Where the pre-2020 life was 3 years the two bars"
+                        " are the same.</sup>", yref="container", y=0.97, yanchor="top"),
+        legend=dict(orientation="h", x=0, y=-0.07, yanchor="top", traceorder="normal"),
+        margin=dict(l=110, r=40, t=150, b=150),
+    )
+    fig.add_annotation(
+        text="Quarterly vintage model: server additions = capex incl. finance-lease principal × servers' share of gross"
+             " PP&amp;E (each company's PP&amp;E note, data/reference/server_assets.csv); straight-line, life changes"
+             "<br>applied prospectively. The 3-year case applies to all servers and network gear, so it is an upper"
+             " bound for a GPU-like life. Model vs disclosed first-year effects: median 1.1×"
+             " (see p16_model_check).",
+        xref="paper", yref="paper", x=0, y=-0.15, yanchor="top", showarrow=False, xanchor="left", align="left",
+        font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p16_depreciation_effect", width=1300, height=720)
+
+
+def model_check() -> list[Path]:
+    """Model first-year effect of each useful-life change beside the company's own disclosed figure."""
+    c = pd.read_csv(PROCESSED / "useful_life_model_check.csv")
+    c["label"] = [f"{COMPANIES[t][0]} {p}: {o:g}→{n:g} years" + (" (some servers)" if t == "AMZN" and n < o else "")
+                  for t, p, o, n in zip(c.ticker, c.period, c.old_years, c.new_years)]
+    c = c.iloc[::-1].reset_index(drop=True)
+    c.drop(columns=["source_url"]).to_csv(FIGURES / "p16_model_check.csv", index=False)
+    fig = go.Figure()
+    for lbl, d, m in zip(c.label, c.disclosed_musd / 1e3, c.model_musd / 1e3):
+        fig.add_trace(go.Scatter(x=[d, m], y=[lbl, lbl], mode="lines", showlegend=False, hoverinfo="skip",
+                                 line=dict(color=LIGHT["axis"], width=2)))
+    basis = c.basis.map({"actual": "actual", "expected": "expected (Amazon's forecast)"})
+    fig.add_trace(go.Scatter(
+        x=c.disclosed_musd / 1e3, y=c.label, mode="markers", name="Disclosed by the company",
+        marker=dict(size=11, color=CATEGORICAL[0], line=dict(width=2, color=LIGHT["surface"])),
+        customdata=pd.concat([c.metric.str.replace("_", " "), basis], axis=1),
+        hovertemplate="<b>%{y}</b><br>Disclosed: &#36;%{x:,.2f}B (%{customdata[0]}, %{customdata[1]})<extra></extra>"))
+    fig.add_trace(go.Scatter(
+        x=c.model_musd / 1e3, y=c.label, mode="markers", name="Model",
+        marker=dict(size=11, color=CATEGORICAL[1], symbol="diamond", line=dict(width=2, color=LIGHT["surface"])),
+        customdata=c.model_to_disclosed,
+        hovertemplate="<b>%{y}</b><br>Model: &#36;%{x:,.2f}B (%{customdata:.2f}× disclosed)<extra></extra>"))
+    for lbl, d, m, r in zip(c.label, c.disclosed_musd / 1e3, c.model_musd / 1e3, c.model_to_disclosed):
+        fig.add_annotation(x=max(d, m), y=lbl, text=f"{r:.2f}×", xanchor="left", xshift=10, showarrow=False,
+                           font=dict(size=10, color=LIGHT["ink"]))
+    med = c[~c.note.fillna("").str.startswith("calibrated")].model_to_disclosed.median()
+    fig.update_layout(
+        title=dict(text=f"The model reproduces most companies' own first-year effects (median {med:.2f}× disclosed)"
+                        "<br><sup>First-year effect on income of each useful-life change, US&#36; billions. Positive ="
+                        " income raised (depreciation lower); Amazon 2025 is a shortening, so income was lowered."
+                        "<br>Meta 2021–22 moved only some server cohorts and the model moves all, so it overstates"
+                        " them; Amazon 2025 is calibrated to Amazon's figure.</sup>",
+                   yref="container", y=0.97, yanchor="top"),
+        xaxis=dict(tickvals=[-1, 0, 1, 2, 3, 4], ticktext=["−&#36;1B", "&#36;0B", "&#36;1B", "&#36;2B", "&#36;3B", "&#36;4B"],
+                   range=[-1.1, 4.7], zeroline=True, zerolinecolor=LIGHT["axis"]),
+        yaxis=dict(showgrid=False),
+        legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom"),
+        margin=dict(l=280, r=60, t=140, b=60),
+    )
+    return save(fig, "p16_model_check", width=1200, height=720)
+
+
 if __name__ == "__main__":
     for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
                bonds_and_leases, funding_gap, telecom_capex, ratio_small_multiples,
-               hero_capex_to_ocf, hero_alignment_sensitivity):
+               hero_capex_to_ocf, hero_alignment_sensitivity, depreciation_effect, model_check):
         for p in fn():
             print(p)

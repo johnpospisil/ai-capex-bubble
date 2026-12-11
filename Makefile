@@ -21,10 +21,12 @@ build:  ## Standardise tags, build panels and reference tables
 	uv run python -m acb.build.bonds
 	uv run python -m acb.build.debt
 	uv run python -m acb.build.telecom
+	uv run python -m acb.build.server_assets
 
-models:  ## Ratios (P14); depreciation sensitivity and required revenue follow in P16-P17
+models:  ## Ratios (P14), hero (P15), depreciation sensitivity (P16); required revenue follows in P17
 	uv run python -m acb.models.ratios
 	uv run python -m acb.models.hero
+	uv run python -m acb.models.depreciation_sensitivity
 
 figures:  ## Render all charts to report/figures
 	uv run python -m acb.viz.figures

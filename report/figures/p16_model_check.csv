@@ -1,0 +1,17 @@
+change_id,ticker,effective,old_years,new_years,lives,metric,basis,period,disclosed_musd,model_musd,model_to_disclosed,note,label
+NBIS-2026,NBIS,2026-01-01,4,5.0,servers and network 4->5 y,depreciation_reduction,actual,9M 2026,129.2,199.3,1.54,,Nebius 9M 2026: 4→5 years
+META-2025,META,2025-01-01,5,5.5,->5.5 y (from 5 y),depreciation_reduction,actual,FY2025,2920.0,1466.5,0.5,,Meta FY2025: 5→5.5 years
+AMZN-2025,AMZN,2025-01-01,6,5.0,subset 6->5 y (shortened); plus early retirement of some servers,operating_income,expected,FY2025,-700.0,-700.0,1.0,calibrated: the subset is sized to reproduce this figure,Amazon FY2025: 6→5 years (some servers)
+ORCL-FY2025,ORCL,2024-06-01,5,6.0,servers and networking 5->6 y,operating_expense_reduction,actual,FY2025,733.0,753.8,1.03,,Oracle FY2025: 5→6 years
+AMZN-2024,AMZN,2024-01-01,5,6.0,servers 5->6 y,operating_income,expected,FY2024,3100.0,3970.7,1.28,assets held before the change only (as the company's estimate),Amazon FY2024: 5→6 years
+NVDA-FY2024,NVDA,2023-01-30,3,4.5,servers/storage/network 3->4-5 y (midpoint 4.5 used); assembly & test 5->7 y,operating_income,actual,FY2024,135.0,329.1,2.44,,Nvidia FY2024: 3→4.5 years
+GOOGL-2023,GOOGL,2023-01-01,4,6.0,servers 4->6 y; certain network 5->6 y,depreciation_reduction,actual,FY2023,3900.0,4198.1,1.08,,Alphabet FY2023: 4→6 years
+CRWV-2023,CRWV,2023-01-01,5,6.0,computing equipment 5->6 y,operating_expense_reduction,actual,FY2023,20.0,26.2,1.31,,CoreWeave FY2023: 5→6 years
+MSFT-FY2023,MSFT,2022-07-01,4,6.0,servers and network 4->6 y,operating_income,actual,FY2023,3700.0,4003.7,1.08,,Microsoft FY2023: 4→6 years
+ORCL-FY2023,ORCL,2022-06-01,4,5.0,servers 4->5 y,operating_expense_reduction,actual,FY2023,434.0,482.6,1.11,,Oracle FY2023: 4→5 years
+META-2022,META,2022-04-01,4,5.0,"4->4.5 y from Q2 2022, then ->5 y from Q4 2022",depreciation_reduction,actual,FY2022,860.0,1485.6,1.73,,Meta FY2022: 4→5 years
+AMZN-2022,AMZN,2022-01-01,4,5.0,servers 4->5 y; networking 5->6 y,operating_income,expected,FY2022,3100.0,3224.1,1.04,assets held before the change only (as the company's estimate),Amazon FY2022: 4→5 years
+META-2021,META,2021-01-01,3,4.0,"selected cohorts 3->4 y (several steps, 2021 and earlier)",depreciation_reduction,actual,FY2021,620.0,2062.1,3.33,,Meta FY2021: 3→4 years
+GOOGL-2021,GOOGL,2021-01-01,3,4.0,servers 3->4 y; certain network 3->5 y,depreciation_reduction,actual,FY2021,2600.0,2876.9,1.11,,Alphabet FY2021: 3→4 years
+MSFT-FY2021,MSFT,2020-07-01,3,4.0,servers 3->4 y; network 2->4 y,operating_income,actual,FY2021,2700.0,2368.7,0.88,,Microsoft FY2021: 3→4 years
+AMZN-2020,AMZN,2020-01-01,3,4.0,servers 3->4 y,operating_income,expected,FY2020,2300.0,1872.9,0.81,assets held before the change only (as the company's estimate),Amazon FY2020: 3→4 years
