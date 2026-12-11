@@ -315,7 +315,130 @@ def leases_not_commenced(since: str = "2019-01-01") -> list[Path]:
     return save(fig, "p10_leases_not_commenced", width=1200, height=680)
 
 
+DEAL_TYPES = [  # fixed categorical slot order
+    ("compute_contract", "Compute / cloud contract"),
+    ("equity_investment", "Equity investment"),
+    ("chip_supply_with_warrant", "Chip supply paid partly in supplier stock (warrant)"),
+    ("jv_spv", "Joint venture / special-purpose vehicle"),
+    ("vendor_financing", "Vendor financing / guarantee / backstop"),
+]
+NODE_ALIAS = {"xAI (via SPV)": "xAI", "Blue Owl-led investors": "DC JV investors\n(Blue Owl etc.)",
+              "JV investors": "DC JV investors\n(Blue Owl etc.)", "Financial partners": "Broadcom XPV\nfinanciers",
+              "SoftBank, OpenAI, Oracle, MGX": "Stargate\n(SoftBank, OpenAI,\nOracle, MGX)",
+              "Cloud providers": "Cloud providers\n(Nvidia rent-back)"}
+NODE_POS = {  # labs in the middle; buyers/clouds left, chips right, neoclouds bottom, financiers top
+    "OpenAI": (0.0, 0.18), "Anthropic": (0.05, -0.42), "xAI": (0.55, 0.62),
+    "Microsoft": (-1.0, 0.45), "Amazon": (-1.05, -0.1), "Alphabet": (-0.85, -0.62), "Oracle": (-0.55, 0.9),
+    "Meta": (-0.35, -1.0),
+    "CoreWeave": (0.35, -1.05), "Nebius": (-0.05, -1.25), "IREN": (-1.15, -0.95),
+    "Nvidia": (1.05, 0.25), "AMD": (0.95, -0.4), "Broadcom": (0.85, 0.85), "Intel": (1.35, 0.7),
+    "Stargate\n(SoftBank, OpenAI,\nOracle, MGX)": (0.0, 1.2), "DC JV investors\n(Blue Owl etc.)": (-1.15, -1.35),
+    "Broadcom XPV\nfinanciers": (1.3, 1.2), "Cloud providers\n(Nvidia rent-back)": (1.35, -0.85),
+}
+
+
+def _curve(p0, p1, bend=0.18, n=30):
+    """Quadratic Bezier from p0 to p1 bending to the left of travel, so A->B and B->A separate."""
+    import numpy as np
+    (x0, y0), (x1, y1) = p0, p1
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    dx, dy = x1 - x0, y1 - y0
+    cx, cy = mx - dy * bend, my + dx * bend
+    t = np.linspace(0, 1, n)
+    xs = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t ** 2 * x1
+    ys = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t ** 2 * y1
+    return xs, ys
+
+
+def deal_network() -> list[Path]:
+    import numpy as np
+
+    from acb.config import REFERENCE
+    d = pd.read_csv(REFERENCE / "deals.csv")
+    d = d[d.id != "NVDA-OPENAI-LOI"]  # superseded by the 2026 equity investment (kept in deals.csv)
+    d["src"] = d.payer.map(lambda x: NODE_ALIAS.get(x, x))
+    d["dst"] = d.payee.map(lambda x: NODE_ALIAS.get(x, x))
+    edges = (d.groupby(["src", "dst", "deal_type", "disclosure"], sort=False)
+             .agg(size=("size_musd", lambda v: v.sum(min_count=1)), n=("id", "size"),
+                  detail=("id", lambda v: list(v))).reset_index())
+    by_id = d.set_index("id")
+    table = edges.assign(size_usd_bn=(edges["size"] / 1e3).round(1)).drop(columns=["size"])
+    table.to_csv(FIGURES / "p11_deal_network_edges.csv", index=False)
+
+    fig = go.Figure()
+    slot = {t: i for i, (t, _) in enumerate(DEAL_TYPES)}
+    label = dict(DEAL_TYPES)
+    pair_count: dict[frozenset, int] = {}
+    plans = set(d.loc[d.size_basis == "plan", "src"] + "|" + d.loc[d.size_basis == "plan", "dst"])
+    for e in edges.itertuples():
+        p0, p1 = NODE_POS[e.src], NODE_POS[e.dst]
+        k = pair_count.get(frozenset((e.src, e.dst)), 0)
+        pair_count[frozenset((e.src, e.dst))] = k + 1
+        xs, ys = _curve(p0, p1, bend=0.18 + 0.14 * k)  # parallel deals between one pair fan out
+        undisclosed = pd.isna(e.size) or f"{e.src}|{e.dst}" in plans  # plans are not contracts: thin line
+        width = 1.5 if undisclosed else 1.2 + 9 * np.sqrt(e.size / 400_000)
+        dash = "dot" if undisclosed else ("dash" if e.disclosure == "reported" else "solid")
+        color = CATEGORICAL[slot[e.deal_type]]
+        lines = []
+        for i in e.detail:
+            r = by_id.loc[i]
+            size = "size not disclosed" if pd.isna(r.size_musd) else f"&#36;{r.size_musd / 1e3:,.1f}B ({r.size_basis})"
+            lines.append(f"{r.date} · {size}<br>  {r.structure[:90]}")
+        hover = (f"<b>{e.src.replace(chr(10), ' ')} → {e.dst.replace(chr(10), ' ')}</b><br>{label[e.deal_type]} · "
+                 f"{e.disclosure}<br>" + "<br>".join(lines))
+        fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", line=dict(color=color, width=width, dash=dash),
+                                 opacity=0.8, hoverinfo="skip", legendgroup=e.deal_type, showlegend=False,
+                                 name=label[e.deal_type]))
+        # hover target at the curve midpoint, bigger than the line
+        fig.add_trace(go.Scatter(x=[xs[15]], y=[ys[15]], mode="markers", marker=dict(size=14, color=color, opacity=0.01),
+                                 hovertext=hover, hoverinfo="text", showlegend=False, legendgroup=e.deal_type))
+        # arrowhead near the payee: money flows payer -> payee
+        fig.add_annotation(x=xs[-4], y=ys[-4], ax=xs[-8], ay=ys[-8], xref="x", yref="y", axref="x", ayref="y",
+                           showarrow=True, arrowhead=2, arrowsize=1, arrowwidth=max(1.2, min(width, 4)),
+                           arrowcolor=color, text="")
+    # Colour key (solid swatches, independent of each edge's line style)
+    for t, name in DEAL_TYPES:
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", line=dict(color=CATEGORICAL[slot[t]], width=4),
+                                 name=name, legendgroup=t, legendrank=slot[t]))
+    # Line-style key
+    for name, dash in (("Disclosed in a filing", "solid"), ("Reported (announcement / media)", "dash"),
+                       ("Size not disclosed", "dot")):
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", line=dict(color=LIGHT["ink2"], width=2, dash=dash),
+                                 name=name, legendgroup="style", legendrank=100))
+    # Nodes: size by total deal value touching the node
+    tot = pd.concat([d[["src", "size_musd"]].rename(columns={"src": "node"}),
+                     d[["dst", "size_musd"]].rename(columns={"dst": "node"})]).groupby("node").size_musd.sum()
+    names = list(NODE_POS)
+    xs = [NODE_POS[n][0] for n in names]
+    ys = [NODE_POS[n][1] for n in names]
+    sizes = [14 + 30 * np.sqrt(tot.get(n, 0) / tot.max()) for n in names]
+    fig.add_trace(go.Scatter(
+        x=xs, y=ys, mode="markers+text", text=[f"<b>{n}</b>".replace("\n", "<br>") for n in names],
+        textposition="top center", textfont=dict(size=12, color=LIGHT["ink"]),
+        marker=dict(size=sizes, color=LIGHT["ink2"], line=dict(width=2, color=LIGHT["surface"])),
+        hovertext=[f"<b>{n.replace(chr(10), ' ')}</b><br>Deals touching this party: &#36;{tot.get(n, 0) / 1e3:,.0f}B"
+                   " (disclosed sizes)" for n in names], hoverinfo="text", showlegend=False))
+    openai_out = d[(d.payer == "OpenAI")].size_musd.sum() / 1e3
+    fig.update_layout(
+        title=dict(text=f"Who pays whom in the AI build-out: OpenAI alone has committed about &#36;{openai_out:,.0f}B"
+                        " to its compute suppliers"
+                        "<br><sup>Arrows point from the party paying (or investing, or guaranteeing) to the party"
+                        " receiving. Line width = deal size. Major deals 2023–2026; hover for terms and sources.</sup>"),
+        xaxis=dict(visible=False, range=[-1.6, 1.75]), yaxis=dict(visible=False, range=[-1.55, 1.45], scaleanchor="x"),
+        legend=dict(orientation="v", x=1.0, y=1.0, xanchor="left", tracegroupgap=6),
+        margin=dict(l=20, r=300, t=110, b=70), hoverlabel=dict(align="left"),
+    )
+    fig.add_annotation(
+        text="Sources: data/reference/deals.csv. Solid = figure in a 10-K/10-Q/20-F/6-K (quote verified); dashed = company"
+             " announcement or media report; dotted = size not disclosed, or a plan rather than a contract (Stargate,"
+             "<br>&#36;500B over four years). 'Up to' amounts drawn at stated value. Not shown: Nvidia's 2025 &#36;100B letter"
+             " of intent to OpenAI, superseded by the &#36;30B equity investment (2026); it remains in deals.csv.",
+        xref="paper", yref="paper", x=0, y=-0.03, yanchor="top", showarrow=False, xanchor="left", align="left",
+        font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p11_deal_network", width=1400, height=1000)
+
+
 if __name__ == "__main__":
-    for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced):
+    for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network):
         for p in fn():
             print(p)

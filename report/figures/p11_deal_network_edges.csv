@@ -1,0 +1,39 @@
+src,dst,deal_type,disclosure,n,detail,size_usd_bn
+Microsoft,OpenAI,equity_investment,disclosed in filing,1,['MSFT-OPENAI-EQ'],13.0
+Amazon,Anthropic,equity_investment,disclosed in filing,2,"['AMZN-ANTHROPIC-NOTES', 'AMZN-ANTHROPIC-EQ-2026']",13.0
+"Stargate
+(SoftBank, OpenAI,
+Oracle, MGX)",OpenAI,jv_spv,reported,1,['STARGATE'],500.0
+OpenAI,CoreWeave,compute_contract,disclosed in filing,3,"['OPENAI-CRWV-11.9', 'OPENAI-CRWV-4.0', 'OPENAI-CRWV-6.5']",22.4
+Meta,Alphabet,compute_contract,reported,1,['META-GOOGLE-CLOUD'],10.0
+Meta,CoreWeave,compute_contract,disclosed in filing,1,['META-CRWV'],21.0
+Microsoft,Nebius,compute_contract,disclosed in filing,1,['MSFT-NBIS'],17.4
+Nvidia,CoreWeave,vendor_financing,reported,1,['NVDA-CRWV-BACKSTOP'],6.3
+Nvidia,Intel,equity_investment,disclosed in filing,1,['NVDA-INTEL-EQ'],5.0
+OpenAI,Oracle,compute_contract,reported,1,['OPENAI-ORCL-300'],300.0
+OpenAI,AMD,chip_supply_with_warrant,disclosed in filing,1,['AMD-OPENAI-WARRANT'],
+Anthropic,Alphabet,compute_contract,reported,1,['ANTHROPIC-GOOGLE-TPU'],
+"DC JV investors
+(Blue Owl etc.)",Meta,jv_spv,disclosed in filing,2,"['META-LOUISIANA-JV', 'META-TEXAS-JV']",41.0
+OpenAI,Broadcom,compute_contract,reported,1,['OPENAI-AVGO-10GW'],
+OpenAI,Microsoft,compute_contract,disclosed in filing,1,['OPENAI-AZURE-250'],250.0
+xAI,Nvidia,jv_spv,reported,1,['XAI-GPU-SPV'],20.0
+Anthropic,Microsoft,compute_contract,reported,1,['ANTHROPIC-AZURE-30'],30.0
+Microsoft,Anthropic,equity_investment,reported,1,['MSFT-ANTHROPIC-EQ'],5.0
+Microsoft,IREN,compute_contract,reported,1,['MSFT-IREN'],9.7
+Nvidia,Anthropic,equity_investment,disclosed in filing,1,['NVDA-ANTHROPIC-EQ'],10.0
+OpenAI,Amazon,compute_contract,disclosed in filing,2,"['OPENAI-AWS-38', 'OPENAI-AWS-100']",138.0
+Nvidia,CoreWeave,equity_investment,disclosed in filing,1,['NVDA-CRWV-EQ'],2.0
+Meta,AMD,chip_supply_with_warrant,disclosed in filing,1,['AMD-META-WARRANT'],
+Nvidia,OpenAI,equity_investment,reported,1,['NVDA-OPENAI-EQ'],30.0
+Amazon,Anthropic,vendor_financing,disclosed in filing,1,['AMZN-ANTHROPIC-FACILITY'],20.0
+Amazon,OpenAI,equity_investment,disclosed in filing,1,['AMZN-OPENAI-EQ'],50.0
+Meta,Nebius,compute_contract,disclosed in filing,1,['META-NBIS-12'],12.0
+Meta,Nebius,vendor_financing,disclosed in filing,1,['META-NBIS-15-BACKSTOP'],15.0
+Nvidia,Nebius,equity_investment,disclosed in filing,1,['NVDA-NBIS-EQ'],2.0
+Nvidia,"Cloud providers
+(Nvidia rent-back)",compute_contract,disclosed in filing,1,['NVDA-CLOUD-BUYBACK'],30.0
+Anthropic,Amazon,compute_contract,disclosed in filing,1,['ANTHROPIC-AWS-100'],100.0
+"Broadcom XPV
+financiers",Broadcom,vendor_financing,disclosed in filing,1,['AVGO-XPV'],35.0
+Nvidia,OpenAI,vendor_financing,disclosed in filing,1,['NVDA-SBENERGY-GUARANTEE'],105.0
