@@ -11,7 +11,7 @@ Spec: [31-ai-capex-bubble.md](31-ai-capex-bubble.md). This file holds the decisi
 - Respect SEC limits: ≤10 requests/s, cache every response under `data/raw/` and never re-download what's cached.
 - Every hand-entered number (telecom data, deals, useful-life changes, lease commitments) needs a `source_url` + `source_note` (filing, page/section). No uncited numbers.
 - No investment advice, no crash predictions: ratios, scenarios, historical comparisons.
-- **Signs are always explicit** (user, 2026-12-06): state what a positive vs negative value means for every signed column/chart (e.g. `value_musd` = effect on income, + raises / − lowers), show `+`/`−` in tables and labels, and never mix conventions (a lower cost is shown as + to income, not − depreciation).
+- **Keep direction clear** (user, 2026-12-06): always say whether a figure is an increase or a decrease (capex up/down, depreciation lower/higher, income raised/lowered). Plain words are fine; +/− notation is not required.
 - Charts follow the `dataviz` skill; one shared theme in `src/acb/viz/theme.py`. Save each chart as PNG (static) + HTML (interactive) in `report/figures/`.
 
 ## Decisions (2026-12-05)
