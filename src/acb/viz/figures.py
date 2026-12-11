@@ -493,8 +493,9 @@ def bonds_and_leases(since: int = 2015) -> list[Path]:
         title=dict(text=f"The builders borrowed &#36;{tb[y1]:,.0f}B in bonds in {y1} so far, up from &#36;{tb[y0]:,.0f}B in {y0}"
                         f" and about &#36;{pre:,.0f}B a year in {since}–2024"
                         "<br><sup>Bond issues by the five hyperscalers and the two listed neoclouds, and the leases they have signed"
-                        " that have not started yet (also off the balance sheet).</sup>"),
-        legend=dict(orientation="h", x=0, y=1.1, yanchor="bottom", traceorder="normal"),
+                        " that have not started yet (also off the balance sheet).</sup>",
+                   yref="container", y=0.98, yanchor="top"),
+        legend=dict(orientation="h", x=0, y=1.07, yanchor="bottom", traceorder="normal"),
         margin=dict(l=70, r=30, t=170, b=110),
     )
     fig.update_yaxes(rangemode="tozero", title_text=None)
