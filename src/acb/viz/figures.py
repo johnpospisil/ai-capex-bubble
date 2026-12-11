@@ -202,8 +202,120 @@ def macro_context() -> list[Path]:
                        font=dict(size=10, color=LIGHT["ink2"]))
     return save(fig, "p07_macro_context", width=1200, height=760)
 
+BUILDERS = ["MSFT", "GOOGL", "AMZN", "META", "ORCL", "CRWV", "EQIX", "DLR"]  # firms whose commitments are own build-out
+COMMIT_TYPES = [  # stacked in this order; one hue, dark -> light (the types are parts of one total)
+    ("leases_not_commenced", "Leases signed, not yet started", SEQ_BLUE[650]),
+    ("purchase_commitments", "Purchase commitments", SEQ_BLUE[400]),
+    ("construction_commitments", "Construction / equipment commitments", SEQ_BLUE[200]),
+]
+
+
+def commitments_vs_capex() -> list[Path]:
+    from acb.config import REFERENCE
+    w = pd.read_csv(REFERENCE / "commitments_latest.csv").set_index("ticker").loc[BUILDERS]
+    w = w.sort_values("off_balance_commitments")
+    names = [COMPANIES[t][0] for t in w.index]
+    table = pd.DataFrame({"company": names, "as_of": w.as_of.values})
+    for col, label, _ in COMMIT_TYPES:
+        table[label + " (US$B)"] = (w[col] / 1e3).round(1).values
+    table["Off-balance-sheet total (US$B)"] = (w.off_balance_commitments / 1e3).round(1).values
+    table["Capex, last 12 months incl. finance leases (US$B)"] = (w.capex_incl_leases_ttm / 1e3).round(1).values
+    table["Commitments ÷ capex"] = w.commitments_to_capex.values
+    table.iloc[::-1].to_csv(FIGURES / "p10_commitments_vs_capex.csv", index=False)
+
+    fig = go.Figure()
+    for col, label, color in COMMIT_TYPES:
+        v = w[col].fillna(0) / 1e3
+        fig.add_trace(go.Bar(
+            y=names, x=v, orientation="h", name=label,
+            marker=dict(color=color, line=dict(width=1, color=LIGHT["surface"])),
+            customdata=w["as_of"], hovertemplate=f"<b>%{{y}}</b><br>{label}: &#36;%{{x:,.1f}}B"
+                                                 "<br>as of %{customdata}<extra></extra>"))
+    capex = w.capex_incl_leases_ttm / 1e3
+    fig.add_trace(go.Scatter(
+        y=names, x=capex, mode="markers", name="Capex, last 12 months",
+        marker=dict(symbol="line-ns", size=22, line=dict(width=3, color=LIGHT["ink"])),
+        hovertemplate="<b>%{y}</b><br>Capex in the last 12 months (incl. finance leases): &#36;%{x:,.1f}B<extra></extra>"))
+    for name, tot, ratio in zip(names, w.off_balance_commitments / 1e3, w.commitments_to_capex):
+        fig.add_annotation(y=name, x=tot, text=f"&#36;{tot:,.0f}B · <b>{ratio:.1f}×</b> a year of capex",
+                           xanchor="left", xshift=8, showarrow=False, font=dict(size=11, color=LIGHT["ink"]))
+    fig.update_layout(
+        barmode="stack", bargap=0.35,
+        title=dict(text="Commitments signed but not yet on the balance sheet: about 1× a year of capex at the landlords,"
+                        " 7–8× at Alphabet and Meta"
+                        "<br><sup>Latest filing (Sep 2026 for most; Oracle Aug 2026). US&#36; billions, undiscounted."
+                        " Tick = capex in the last 12 months incl. finance-lease principal.</sup>"),
+        xaxis=dict(rangemode="tozero", range=[0, w.off_balance_commitments.max() / 1e3 * 1.32], tickprefix="&#36;",
+                   ticksuffix="B"),
+        yaxis=dict(showgrid=False),
+        legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", traceorder="normal"),
+        margin=dict(l=110, r=40, t=140, b=110),
+    )
+    fig.add_annotation(
+        text="Each figure is the company's own total as printed in its 10-K/10-Q (data/reference/commitments.csv cites the"
+             " sentence). Microsoft discloses no purchase-commitment total. Definitions differ: Alphabet's and Meta's"
+             "<br>purchase commitments include cloud-capacity and energy contracts; Amazon splits property &amp; equipment"
+             " from other purchase obligations (from Q3 2026); landlords' figures are construction contracts only.",
+        xref="paper", yref="paper", x=0, y=-0.1, yanchor="top", showarrow=False, xanchor="left", align="left",
+        font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p10_commitments_vs_capex", width=1200, height=680)
+
+
+LEASE_SERIES = [("MSFT", 0), ("GOOGL", 1), ("AMZN", 2), ("META", 3), ("ORCL", 4), ("CRWV", 5)]  # entity colour slots
+
+
+def leases_not_commenced(since: str = "2019-01-01") -> list[Path]:
+    from acb.config import REFERENCE
+    d = pd.read_csv(REFERENCE / "commitments.csv", parse_dates=["period_end"])
+    d = d[(d.item == "leases_not_commenced") & (d.period_end >= since)]
+    table = d.pivot_table(index="period_end", columns="ticker", values="value_musd")[[t for t, _ in LEASE_SERIES]] / 1e3
+    table.round(1).rename(columns=lambda t: COMPANIES[t][0] + " (US$B)").to_csv(
+        FIGURES / "p10_leases_not_commenced.csv", date_format="%Y-%m-%d")
+
+    fig = go.Figure()
+    ends = []
+    for t, slot in LEASE_SERIES:
+        s = table[t].dropna()
+        name = COMPANIES[t][0]
+        fig.add_trace(go.Scatter(x=s.index, y=s.values, name=name, mode="lines+markers",
+                                 line=dict(color=CATEGORICAL[slot], width=2),
+                                 marker=dict(size=8, line=dict(width=2, color=LIGHT["surface"])),
+                                 hovertemplate=f"<b>{name}</b><br>%{{x|%b %Y}}: &#36;%{{y:,.1f}}B<extra></extra>"))
+        ends.append([s.values[-1], s.index[-1], name])
+    # Direct end labels, nudged apart so they don't collide.
+    ends.sort(key=lambda e: e[0])
+    gap, prev = table.max().max() * 0.045, None
+    for v, _, name in ends:
+        y = v if prev is None else max(v, prev + gap)
+        prev = y
+        fig.add_annotation(x=table.index.max(), y=y, text=f"{name} &#36;{v:,.0f}B", xanchor="left", xshift=12,
+                           showarrow=False, font=dict(size=11, color=LIGHT["ink"]))
+    # Headline growth: the four hyperscalers that disclose throughout, latest vs two years earlier.
+    big4 = table[["MSFT", "GOOGL", "AMZN", "META"]].dropna()
+    now, then = big4.index.max(), big4.index.max() - pd.DateOffset(years=2)
+    v_now, v_then = big4.loc[now].sum(), big4.loc[big4.index <= then].iloc[-1].sum()
+    v_all = sum(e[0] for e in ends)
+    fig.update_layout(
+        title=dict(text=f"Leases signed but not yet started: Microsoft, Alphabet, Amazon and Meta went from "
+                        f"&#36;{v_then:,.0f}B to &#36;{v_now:,.0f}B in two years ({v_now / v_then:.0f}×)"
+                        "<br><sup>Future lease payments (undiscounted) for leases signed but not yet commenced, so not yet"
+                        " on the balance sheet. US&#36; billions, at each quarter-end filing."
+                        f" All six companies shown: &#36;{v_all / 1e3:,.2f} trillion.</sup>"),
+        yaxis=dict(title="US&#36; billions", rangemode="tozero"),
+        xaxis=dict(showgrid=False, range=[pd.Timestamp(since), table.index.max() + pd.Timedelta(days=330)]),
+        legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom"),
+        margin=dict(l=70, r=40, t=140, b=90),
+    )
+    fig.add_annotation(
+        text="Source: each company's 10-K/10-Q lease note (Amazon: commitments table; Oracle: \"additional lease commitments\")."
+             "<br>Where a company splits the figure (operating + finance, or short- + long-term leases) the parts are added."
+             " Oracle from 2025; CoreWeave from its 2025 IPO.",
+        xref="paper", yref="paper", x=0, y=-0.1, yanchor="top", showarrow=False, xanchor="left", align="left",
+        font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p10_leases_not_commenced", width=1200, height=680)
+
 
 if __name__ == "__main__":
-    for fn in (tag_availability_heatmap, capex_stacked, macro_context):
+    for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced):
         for p in fn():
             print(p)
