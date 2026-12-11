@@ -32,3 +32,11 @@ def test_quote_contains_the_number():
         v = abs(e.value_musd)
         forms = {f"{v:,.0f} million", f"{v:g}", f"{v / 1000:.1f} billion", f"{v / 1000:.2f} billion"}
         assert any(f in e.quote.replace("$", "") for f in forms), e
+
+
+def test_income_effect_column_matches_sign():
+    df = ul.build()
+    assert set(df.income_effect) == {"raises income", "lowers income"}
+    assert (df.value_musd.gt(0) == df.income_effect.eq("raises income")).all()
+    assert (df.value_label.str[0] == df.value_musd.gt(0).map({True: "+", False: "−"})).all()
+    assert set(df.loc[df.income_effect == "lowers income", "change_id"]) == {"AMZN-2025"}

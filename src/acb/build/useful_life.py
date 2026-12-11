@@ -6,9 +6,13 @@ filing (data/raw/sec/text, from ingest/filing_text.py), so a mistyped number or 
 the build. Candidate sentences were found with the `useful_life` passages from P08; companies with
 no server-life change since 2015 (AAPL, AMD, AVGO, SMCI, EQIX, DLR) have no rows.
 
-Output: data/reference/useful_life_changes.csv. One row per change x disclosed effect. Sign
-convention: value_musd > 0 means the change raised operating/net income (lower depreciation);
-Amazon's 2025 shortening is negative.
+Output: data/reference/useful_life_changes.csv. One row per change x disclosed effect.
+
+Sign convention (one rule for every row, whatever the metric): value_musd is the effect on
+INCOME. Positive = the change raised operating/net income (depreciation fell); negative = it
+lowered income (depreciation rose: Amazon's 2025 shortening and accelerated depreciation).
+A "depreciation_reduction" of $3.9B is therefore stored as +3900. The `income_effect` column
+spells the sign out ("raises income" / "lowers income") and `value_label` shows it as "+$3,900M".
 """
 from __future__ import annotations
 
@@ -224,10 +228,12 @@ def build() -> pd.DataFrame:
     df["company"] = df["ticker"].map(lambda t: COMPANIES[t][0])
     df = df.join(meta, on="accn")
     df["direction"] = (df["new_years"] > df["old_years"]).map({True: "extended", False: "shortened"})
+    df["income_effect"] = df["value_musd"].gt(0).map({True: "raises income", False: "lowers income"})
+    df["value_label"] = df["value_musd"].map(lambda v: f"{'+' if v > 0 else '−'}${abs(v):,.1f}M".replace(".0M", "M"))
     df["source_note"] = (df["form"] + " for period ending " + df["report_date"] + " (filed " + df["filed"]
                          + "), " + df["section"] + ': "' + df["quote"] + '"')
     cols = ["change_id", "ticker", "company", "effective", "assets", "lives", "old_years", "new_years", "direction",
-            "reason", "metric", "basis", "period", "value_musd", "eps_diluted", "form", "filed", "accn",
+            "reason", "metric", "basis", "period", "value_musd", "income_effect", "value_label", "eps_diluted", "form", "filed", "accn",
             "source_url", "source_note"]
     df = df[cols].sort_values(["effective", "ticker", "basis", "metric"]).reset_index(drop=True)
     REFERENCE.mkdir(parents=True, exist_ok=True)
