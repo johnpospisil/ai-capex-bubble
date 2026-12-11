@@ -56,7 +56,7 @@ PANEL: dict[str, tuple[str, tuple[int, ...], int]] = {
 }
 GROUP_ORDER = ["Carrier", "Fibre / CLEC", "Data centres", "Vendor"]
 YEARS = range(1995, 2003)
-METRICS = ["revenue", "operating_income", "d_and_a", "operating_cash_flow", "capex", "total_debt", "cash"]
+METRICS = ["revenue", "operating_income", "d_and_a", "operating_cash_flow", "capex", "total_debt", "cash", "impairments"]
 
 # Restated figures published after the frauds/accounting reviews (fiscal year of the filing).
 RESTATED_FILINGS = {"WorldCom": "0001193125-04-039709", "Qwest": "0001047469-03-033514"}
@@ -207,6 +207,8 @@ class Rule:
     skip_values: int = 0     # numbers inside the label to ignore ("net of proceeds of $414, $354 and $198")
     allow_pct: bool = False  # accept a line containing '%' (debt described by its coupon)
     max_values: int | None = None  # at most this many numbers (balance sheets: excludes maturity/obligation tables)
+    label_only: bool = False  # reject sentences (notes text) that happen to contain the label words
+    main_cf: bool = False  # only the first cash-flow statement, up to its operating-cash-flow total
 
 
 # metric -> terms that are added; each term is a list of alternative rules tried in order.
@@ -235,6 +237,11 @@ DEFAULT: dict[str, list[list[Rule]]] = {
                         r"|notes payable, (less|net of) current|debt and capital lease obligations"
                         r"|long-term debt and capital lease)", "BS", sum_all=True, max_values=4)]],
     "cash": [[Rule(r"^\W*cash and (cash )?equivalents|^\W*cash and temporary", "BS", max_values=4)]],
+    # Non-cash impairments and write-downs of operating assets (goodwill, intangibles, property, network),
+    # added back in the cash-flow statement. Impairments of investments sit below operating income: excluded.
+    "impairments": [[Rule(r"^(?!.*\b(investments?|securities|marketable|equity (method|investees?)|affiliates?)\b)"
+                          r"\W*.*\b(impairments?|write[- ]?downs?)\b", "CF", sum_all=True, optional=True,
+                          label_only=True, main_cf=True)]],
 }
 
 
@@ -308,6 +315,9 @@ def hits(txt: str, rule: Rule) -> list[Hit]:
         # the highest-ranked blocks the filing has: consolidated statements, else combined, else any
         top = max((lv for _, _, lv in secs), default=0)
         spans = [(a, b) for a, b, lv in secs if lv == top]
+        if rule.main_cf:  # blocks up to the first one with the operating total (a statement may split in two)
+            ends = [k for k, (a, b) in enumerate(spans) if any(OCF_TOTAL.search(" ".join(lines[i:i + 2])) for i in range(a, b))]
+            spans = spans[:ends[0] + 1] if ends else spans[:1]
     elif rule.section:  # a sub-heading inside a statement, e.g. "Long-term debt (Note 10):"
         rx = re.compile(rule.section, re.IGNORECASE)
         spans = [(i, min(len(lines), i + rule.within)) for i, ln in enumerate(lines) if rx.search(ln)]
@@ -330,13 +340,17 @@ def hits(txt: str, rule: Rule) -> list[Hit]:
                 if rx.search(ln):
                     vals = numbers(ln)
                     if (len(vals) >= need and (rule.max_values is None or len(vals) <= rule.max_values)
-                            and (rule.allow_pct or "%" not in ln) and not PROSE.search(ln)):
+                            and (rule.allow_pct or "%" not in ln) and not PROSE.search(ln)
+                            and not (rule.label_only and (SENTENCE.search(ln) or NOTE_HEAD.match(ln)))):
                         seen.add(i)
                         out.append(Hit(i + k, ln, vals, block if starts else a))
                     break
     return out
 
 
+NOTE_HEAD = re.compile(r"^\W*\(?[a-z0-9]{1,2}\)\s*\|")  # "(l) | Impairment of ..." in the notes
+OCF_TOTAL = re.compile(r"^\W*(net )?cash.{0,60}operat", re.IGNORECASE)
+SENTENCE = re.compile(r"\.\s+[A-Za-z]|\b(the|is|was|were|are|if|when|no|which|its)\b", re.IGNORECASE)
 PROSE = re.compile(r"\b(million|billion)\b", re.IGNORECASE)  # a sentence, not a statement line
 SEPARATOR = re.compile(r"^[\s\-=_|.]*$")
 
@@ -525,7 +539,8 @@ NO_CHECK: dict[tuple[str, int], str] = {
 }
 # Balance sheets with no borrowings at all (value 0).
 NO_DEBT: dict[str, str] = {"Cisco": "no short- or long-term debt on the consolidated balance sheet (fiscal 1996-2002)"}
-POSITIVE = {"capex", "d_and_a"}  # outflows/expenses stored as positive amounts
+POSITIVE = {"capex", "d_and_a", "impairments"}
+NO_LINE = {"impairments": "no impairment or write-down line in the cash-flow statement (taken as zero)"}  # outflows/expenses stored as positive amounts
 
 
 def spec(company: str, accn: str, fy: int, metric: str) -> list[list[Rule]]:
@@ -551,7 +566,7 @@ def extract(txt: str, company: str, accn: str, fy: int, metric: str, prior: bool
         if rule.note:
             notes.append(rule.note)
     if not quotes:
-        return None
+        return (0.0, "", NO_LINE[metric]) if metric in NO_LINE else None
     return (abs(total) if metric in POSITIVE else total), " || ".join(quotes), "; ".join(notes)
 
 
@@ -655,6 +670,19 @@ def _tolerance(v: float) -> float:
     return max(1.5, abs(v) * 0.002)
 
 
+_IMPAIRMENT = ("the later 10-K shows the non-cash charge on a different line (separately, or combined with "
+               "restructuring or special charges) from the first filing")
+_RESTATED = {("WorldCom", 2001), ("Qwest", 2001)}
+
+
+def _reason(r) -> str:
+    if (r.company, r.fiscal_year, r.metric) in REASONS:
+        return REASONS[(r.company, r.fiscal_year, r.metric)]
+    if r.metric == "impairments" and (r.company, r.fiscal_year) not in _RESTATED:
+        return _IMPAIRMENT
+    return REASONS.get((r.company, r.fiscal_year), _generic(r))
+
+
 def _generic(r) -> str:
     share = abs(r.difference_musd) / max(abs(r.value_musd), 1e-9)
     if share < 0.03:
@@ -667,8 +695,7 @@ def discrepancies(df: pd.DataFrame) -> pd.DataFrame:
     d = d[(d.check_value_musd - d.value_musd).abs() > d.value_musd.map(_tolerance)]
     d["difference_musd"] = (d.check_value_musd - d.value_musd).round(1)
     d["direction"] = d.difference_musd.map(lambda x: "later filing higher" if x > 0 else "later filing lower")
-    d["reason"] = [REASONS.get((r.company, r.fiscal_year, r.metric), REASONS.get((r.company, r.fiscal_year), _generic(r)))
-                   for r in d.itertuples()]
+    d["reason"] = [_reason(r) for r in d.itertuples()]
     cols = ["company", "fiscal_year", "metric", "value_musd", "check_value_musd", "difference_musd", "direction",
             "reason", "quote", "check_quote", "accession", "check_accession", "source_url", "check_url"]
     return d[cols].reset_index(drop=True)
@@ -680,7 +707,7 @@ def long_table(df: pd.DataFrame, rs: pd.DataFrame) -> pd.DataFrame:
         f"{r.form} for fiscal {r.fiscal_year} filed {r.filing_date}, accession {r.accession}; consolidated "
         + {"revenue": "income statement", "operating_income": "income statement", "d_and_a": "cash-flow statement "
            "(or income statement)", "operating_cash_flow": "cash-flow statement", "capex": "cash-flow statement",
-           "total_debt": "balance sheet", "cash": "balance sheet"}[r.metric]
+           "total_debt": "balance sheet", "cash": "balance sheet", "impairments": "cash-flow statement"}[r.metric]
         + ("; current-year column" if r.basis == "as_reported" else "; prior-year column")
         + "; line(s) quoted in `quote`" for r in out.itertuples()]
     out["checked"] = [("restated basis: not re-checked" if r.basis == "restated" else
@@ -707,18 +734,22 @@ def wide_table(long: pd.DataFrame) -> pd.DataFrame:
         if m not in w:
             w[m] = float("nan")
     w["ebitda"] = w.operating_income + w.d_and_a
+    w["ebitda_before_impairments"] = w.ebitda + w.impairments.fillna(0)
     w["net_debt"] = w.total_debt - w.cash
     w["free_cash_flow"] = w.operating_cash_flow - w.capex
     w["capex_to_revenue"] = (w.capex / w.revenue).where(w.revenue > 0)
     w["capex_to_ocf"] = (w.capex / w.operating_cash_flow).where(w.operating_cash_flow > 0)
     w["net_debt_to_ebitda"] = (w.net_debt / w.ebitda).where(w.ebitda > 0)
+    w["net_debt_to_ebitda_before_impairments"] = (w.net_debt / w.ebitda_before_impairments).where(
+        w.ebitda_before_impairments > 0)
     w["group"] = pd.Categorical(w.group, GROUP_ORDER, ordered=True)
     w = w.sort_values(["group", "company", "fiscal_year", "basis"]).reset_index(drop=True)
     w["group"] = w.group.astype(str)
     num = [c for c in w.columns if c not in ("company", "group", "fiscal_year", "basis")]
     w[num] = w[num].round(4)
-    return w[["company", "group", "fiscal_year", "basis", *METRICS, "ebitda", "net_debt", "free_cash_flow",
-              "capex_to_revenue", "capex_to_ocf", "net_debt_to_ebitda"]]
+    return w[["company", "group", "fiscal_year", "basis", *METRICS, "ebitda", "ebitda_before_impairments", "net_debt",
+              "free_cash_flow", "capex_to_revenue", "capex_to_ocf", "net_debt_to_ebitda",
+              "net_debt_to_ebitda_before_impairments"]]
 
 
 def build() -> None:

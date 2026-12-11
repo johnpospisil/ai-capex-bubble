@@ -1010,6 +1010,16 @@ AMD,AMD,Chips & servers,debt_issued,duration,2025-06-29,2025-09-27,2025,3,2025Q3
 AMD,AMD,Chips & servers,debt_issued,duration,2025-12-28,2026-03-28,2026,1,2026Q1,0.000,False,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0000002488-26-000076
 AMD,AMD,Chips & servers,debt_issued,duration,2026-03-29,2026-06-27,2026,2,2026Q2,0.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0000002488-26-000123
 AMD,AMD,Chips & servers,debt_issued,duration,2026-06-28,2026-09-26,2026,3,2026Q3,4726.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0000002488-26-000191
+AMD,AMD,Chips & servers,impairment,duration,2012-12-30,2013-03-30,2013,1,2013Q1,0.000,False,us-gaap:GoodwillImpairmentLoss,0001193125-15-054362
+AMD,AMD,Chips & servers,impairment,duration,2013-03-31,2013-06-29,2013,2,2013Q2,0.000,False,us-gaap:GoodwillImpairmentLoss,0001193125-15-054362
+AMD,AMD,Chips & servers,impairment,duration,2013-06-30,2013-09-28,2013,3,2013Q3,0.000,False,us-gaap:GoodwillImpairmentLoss,0001193125-15-054362
+AMD,AMD,Chips & servers,impairment,duration,2013-12-29,2014-03-29,2014,1,2014Q1,0.000,False,us-gaap:GoodwillImpairmentLoss,0000002488-16-000111
+AMD,AMD,Chips & servers,impairment,duration,2014-03-30,2014-06-28,2014,2,2014Q2,0.000,False,us-gaap:GoodwillImpairmentLoss,0000002488-16-000111
+AMD,AMD,Chips & servers,impairment,duration,2014-06-29,2014-09-27,2014,3,2014Q3,0.000,False,us-gaap:GoodwillImpairmentLoss,0000002488-16-000111
+AMD,AMD,Chips & servers,impairment,duration,2014-12-28,2015-03-28,2015,1,2015Q1,0.000,False,us-gaap:GoodwillImpairmentLoss,0000002488-16-000111
+AMD,AMD,Chips & servers,impairment,duration,2015-03-29,2015-06-27,2015,2,2015Q2,0.000,False,us-gaap:GoodwillImpairmentLoss,0000002488-16-000111
+AMD,AMD,Chips & servers,impairment,duration,2015-06-28,2015-09-26,2015,3,2015Q3,0.000,False,us-gaap:GoodwillImpairmentLoss,0000002488-16-000111
+AMD,AMD,Chips & servers,impairment,duration,2016-03-27,2016-06-25,2016,2,2016Q2,33.000,False,us-gaap:AssetImpairmentCharges,0000002488-17-000043
 AMD,AMD,Chips & servers,lt_debt,instant,,2011-12-31,2011,4,2011Q4,2065.000,False,us-gaap:LongTermDebt,0001193125-12-075837
 AMD,AMD,Chips & servers,lt_debt,instant,,2012-12-29,2012,4,2012Q4,2080.000,False,us-gaap:DebtInstrumentCarryingAmount,0001193125-13-069422
 AMD,AMD,Chips & servers,lt_debt,instant,,2013-06-29,2013,2,2013Q2,2027.000,False,us-gaap:LongTermDebtNoncurrent,0001193125-13-315281
@@ -1890,6 +1900,14 @@ AMZN,Amazon,Hyperscaler,fin_lease_principal,duration,2025-10-01,2025-12-31,2025,
 AMZN,Amazon,Hyperscaler,fin_lease_principal,duration,2026-01-01,2026-03-31,2026,1,2026Q1,468.000,True,us-gaap:FinanceLeasePrincipalPayments,0001018724-26-000026
 AMZN,Amazon,Hyperscaler,fin_lease_principal,duration,2026-04-01,2026-06-30,2026,2,2026Q2,395.000,False,us-gaap:FinanceLeasePrincipalPayments,0001018724-26-000026
 AMZN,Amazon,Hyperscaler,fin_lease_principal,duration,2026-07-01,2026-09-30,2026,3,2026Q3,433.000,False,us-gaap:FinanceLeasePrincipalPayments,0001018724-26-000040
+AMZN,Amazon,Hyperscaler,impairment,duration,2022-01-01,2022-03-31,2022,1,2022Q1,190.000,False,us-gaap:AssetImpairmentCharges,0001018724-23-000008
+AMZN,Amazon,Hyperscaler,impairment,duration,2022-04-01,2022-06-30,2022,2,2022Q2,70.000,True,us-gaap:AssetImpairmentCharges,0001018724-23-000012
+AMZN,Amazon,Hyperscaler,impairment,duration,2022-07-01,2022-09-30,2022,3,2022Q3,90.000,True,us-gaap:AssetImpairmentCharges,0001018724-23-000018
+AMZN,Amazon,Hyperscaler,impairment,duration,2022-10-01,2022-12-31,2022,4,2022Q4,720.000,False,us-gaap:AssetImpairmentCharges,0001018724-25-000004
+AMZN,Amazon,Hyperscaler,impairment,duration,2023-01-01,2023-03-31,2023,1,2023Q1,180.000,False,us-gaap:AssetImpairmentCharges,0001018724-23-000008
+AMZN,Amazon,Hyperscaler,impairment,duration,2023-04-01,2023-06-30,2023,2,2023Q2,70.000,True,us-gaap:AssetImpairmentCharges,0001018724-23-000012
+AMZN,Amazon,Hyperscaler,impairment,duration,2023-07-01,2023-09-30,2023,3,2023Q3,170.000,True,us-gaap:AssetImpairmentCharges,0001018724-23-000018
+AMZN,Amazon,Hyperscaler,impairment,duration,2025-10-01,2025-12-31,2025,4,2025Q4,610.000,False,us-gaap:AssetImpairmentCharges,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,lt_debt,instant,,2008-12-31,2008,4,2008Q4,409.000,False,us-gaap:LongTermDebtNoncurrent,0001193125-10-016098
 AMZN,Amazon,Hyperscaler,lt_debt,instant,,2009-06-30,2009,2,2009Q2,109.000,False,us-gaap:LongTermDebtNoncurrent,0001193125-09-154174
 AMZN,Amazon,Hyperscaler,lt_debt,instant,,2009-09-30,2009,3,2009Q3,116.000,False,us-gaap:LongTermDebtNoncurrent,0001193125-09-212134
@@ -2709,6 +2727,14 @@ AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,,2024-11-03,2024,3,2024Q3,3
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,,2025-02-02,2024,4,2024Q4,11.000,False,us-gaap:FinanceLeaseLiabilityNoncurrent,0001730168-25-000021
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,,2025-05-04,2025,1,2025Q1,7.000,False,us-gaap:FinanceLeaseLiabilityNoncurrent,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,,2025-08-03,2025,2,2025Q2,7.000,False,us-gaap:FinanceLeaseLiabilityNoncurrent,0001730168-25-000098
+AVGO,Broadcom,Chips & servers,impairment,duration,2017-10-30,2018-02-04,2017,4,2017Q4,6.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-19-000101
+AVGO,Broadcom,Chips & servers,impairment,duration,2018-02-05,2018-05-06,2018,1,2018Q1,6.000,False,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-19-000101
+AVGO,Broadcom,Chips & servers,impairment,duration,2018-05-07,2018-08-05,2018,2,2018Q2,1.000,False,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-19-000118
+AVGO,Broadcom,Chips & servers,impairment,duration,2018-08-06,2018-11-04,2018,3,2018Q3,0.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-20-000226
+AVGO,Broadcom,Chips & servers,impairment,duration,2018-11-05,2019-02-03,2018,4,2018Q4,30.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-19-000101
+AVGO,Broadcom,Chips & servers,impairment,duration,2019-02-04,2019-05-05,2019,1,2019Q1,5.000,False,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-19-000101
+AVGO,Broadcom,Chips & servers,impairment,duration,2019-05-06,2019-08-04,2019,2,2019Q2,15.000,False,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-19-000118
+AVGO,Broadcom,Chips & servers,impairment,duration,2019-08-05,2019-11-03,2019,3,2019Q3,17.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-21-000153
 AVGO,Broadcom,Chips & servers,lt_debt,instant,,2017-10-29,2017,3,2017Q3,17548.000,False,us-gaap:LongTermDebt,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,lt_debt,instant,,2018-05-06,2018,1,2018Q1,17598.000,False,us-gaap:LongTermDebt,0001730168-18-000019
 AVGO,Broadcom,Chips & servers,lt_debt,instant,,2018-08-05,2018,2,2018Q2,17604.000,False,us-gaap:LongTermDebt,0001730168-18-000039
@@ -3404,6 +3430,46 @@ DLR,Digital Realty,DC landlord,fin_lease_liab,instant,,2022-12-31,2022,4,2022Q4,
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,,2023-12-31,2023,4,2023Q4,315.178,False,us-gaap:FinanceLeaseLiability,0001558370-24-001575
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,,2024-12-31,2024,4,2024Q4,319.283,False,us-gaap:FinanceLeaseLiability,0001558370-25-001424
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,,2025-12-31,2025,4,2025Q4,340.630,False,us-gaap:FinanceLeaseLiability,0001104659-26-015365
+DLR,Digital Realty,DC landlord,impairment,duration,2010-07-01,2010-09-30,2010,3,2010Q3,0.060,True,us-gaap:AssetImpairmentCharges,0001193125-11-299989
+DLR,Digital Realty,DC landlord,impairment,duration,2010-10-01,2010-12-31,2010,4,2010Q4,0.000,True,us-gaap:AssetImpairmentCharges,0001193125-13-084894
+DLR,Digital Realty,DC landlord,impairment,duration,2011-01-01,2011-03-31,2011,1,2011Q1,0.090,False,us-gaap:AssetImpairmentCharges,0001193125-12-215321
+DLR,Digital Realty,DC landlord,impairment,duration,2011-04-01,2011-06-30,2011,2,2011Q2,-0.009,True,us-gaap:AssetImpairmentCharges,0001193125-12-341197
+DLR,Digital Realty,DC landlord,impairment,duration,2011-07-01,2011-09-30,2011,3,2011Q3,0.000,True,us-gaap:AssetImpairmentCharges,0001193125-12-460448
+DLR,Digital Realty,DC landlord,impairment,duration,2011-10-01,2011-12-31,2011,4,2011Q4,0.000,True,us-gaap:AssetImpairmentCharges,0001193125-14-078397
+DLR,Digital Realty,DC landlord,impairment,duration,2012-07-01,2012-09-30,2012,3,2012Q3,0.923,True,us-gaap:AssetImpairmentCharges,0001193125-13-438489
+DLR,Digital Realty,DC landlord,impairment,duration,2012-10-01,2012-12-31,2012,4,2012Q4,0.000,True,us-gaap:AssetImpairmentCharges,0001297996-15-000010
+DLR,Digital Realty,DC landlord,impairment,duration,2013-01-01,2013-03-31,2013,1,2013Q1,-0.036,False,us-gaap:AssetImpairmentCharges,0001193125-14-192882
+DLR,Digital Realty,DC landlord,impairment,duration,2013-04-01,2013-06-30,2013,2,2013Q2,-0.017,True,us-gaap:AssetImpairmentCharges,0001193125-14-300947
+DLR,Digital Realty,DC landlord,impairment,duration,2013-07-01,2013-09-30,2013,3,2013Q3,0.109,True,us-gaap:AssetImpairmentCharges,0001445305-14-004965
+DLR,Digital Realty,DC landlord,impairment,duration,2013-10-01,2013-12-31,2013,4,2013Q4,0.004,True,us-gaap:AssetImpairmentCharges,0001297996-16-000260
+DLR,Digital Realty,DC landlord,impairment,duration,2014-01-01,2014-03-31,2014,1,2014Q1,0.000,False,us-gaap:AssetImpairmentCharges,0001297996-15-000042
+DLR,Digital Realty,DC landlord,impairment,duration,2014-04-01,2014-06-30,2014,2,2014Q2,0.651,True,us-gaap:AssetImpairmentCharges,0001297996-15-000073
+DLR,Digital Realty,DC landlord,impairment,duration,2014-07-01,2014-09-30,2014,3,2014Q3,1.588,True,us-gaap:AssetImpairmentCharges,0001297996-15-000092
+DLR,Digital Realty,DC landlord,impairment,duration,2014-10-01,2014-12-31,2014,4,2014Q4,0.453,True,us-gaap:AssetImpairmentCharges,0001297996-17-000020
+DLR,Digital Realty,DC landlord,impairment,duration,2015-01-01,2015-03-31,2015,1,2015Q1,-0.030,False,us-gaap:AssetImpairmentCharges,0001297996-16-000172
+DLR,Digital Realty,DC landlord,impairment,duration,2015-04-01,2015-06-30,2015,2,2015Q2,-0.029,True,us-gaap:AssetImpairmentCharges,0001297996-16-000218
+DLR,Digital Realty,DC landlord,impairment,duration,2015-07-01,2015-09-30,2015,3,2015Q3,0.051,True,us-gaap:AssetImpairmentCharges,0001297996-16-000268
+DLR,Digital Realty,DC landlord,impairment,duration,2015-10-01,2015-12-31,2015,4,2015Q4,75.271,True,us-gaap:AssetImpairmentCharges,0001297996-18-000026
+DLR,Digital Realty,DC landlord,impairment,duration,2016-01-01,2016-03-31,2016,1,2016Q1,-0.001,False,us-gaap:AssetImpairmentCharges,0001297996-17-000057
+DLR,Digital Realty,DC landlord,impairment,duration,2016-04-01,2016-06-30,2016,2,2016Q2,0.000,True,us-gaap:AssetImpairmentCharges,0001297996-17-000101
+DLR,Digital Realty,DC landlord,impairment,duration,2016-07-01,2016-09-30,2016,3,2016Q3,-0.022,True,us-gaap:AssetImpairmentCharges,0001297996-17-000155
+DLR,Digital Realty,DC landlord,impairment,duration,2016-10-01,2016-12-31,2016,4,2016Q4,0.236,True,us-gaap:AssetImpairmentCharges,0001297996-19-000032
+DLR,Digital Realty,DC landlord,impairment,duration,2017-01-01,2017-03-31,2017,1,2017Q1,0.000,False,us-gaap:AssetImpairmentCharges,0001297996-18-000075
+DLR,Digital Realty,DC landlord,impairment,duration,2017-04-01,2017-06-30,2017,2,2017Q2,0.024,True,us-gaap:AssetImpairmentCharges,0001297996-18-000130
+DLR,Digital Realty,DC landlord,impairment,duration,2017-07-01,2017-09-30,2017,3,2017Q3,3.051,True,us-gaap:AssetImpairmentCharges,0001297996-18-000144
+DLR,Digital Realty,DC landlord,impairment,duration,2017-10-01,2017-12-31,2017,4,2017Q4,0.001,True,us-gaap:AssetImpairmentCharges,0001297996-19-000032
+DLR,Digital Realty,DC landlord,impairment,duration,2018-01-01,2018-03-31,2018,1,2018Q1,0.431,False,us-gaap:AssetImpairmentCharges,0001297996-19-000074
+DLR,Digital Realty,DC landlord,impairment,duration,2018-04-01,2018-06-30,2018,2,2018Q2,0.152,True,us-gaap:AssetImpairmentCharges,0001297996-19-000112
+DLR,Digital Realty,DC landlord,impairment,duration,2018-07-01,2018-09-30,2018,3,2018Q3,1.140,True,us-gaap:AssetImpairmentCharges,0001297996-19-000151
+DLR,Digital Realty,DC landlord,impairment,duration,2018-10-01,2018-12-31,2018,4,2018Q4,1.095,True,us-gaap:AssetImpairmentCharges,0001297996-19-000032
+DLR,Digital Realty,DC landlord,impairment,duration,2019-01-01,2019-03-31,2019,1,2019Q1,4.922,False,us-gaap:AssetImpairmentCharges,0001297996-19-000074
+DLR,Digital Realty,DC landlord,impairment,duration,2019-04-01,2019-06-30,2019,2,2019Q2,4.712,True,us-gaap:AssetImpairmentCharges,0001297996-19-000112
+DLR,Digital Realty,DC landlord,impairment,duration,2019-07-01,2019-09-30,2019,3,2019Q3,-0.001,True,us-gaap:AssetImpairmentCharges,0001297996-19-000151
+DLR,Digital Realty,DC landlord,impairment,duration,2023-07-01,2023-09-30,2023,3,2023Q3,113.000,False,us-gaap:AssetImpairmentCharges,0001558370-24-014149
+DLR,Digital Realty,DC landlord,impairment,duration,2023-10-01,2023-12-31,2023,4,2023Q4,5.363,True,us-gaap:AssetImpairmentCharges,0001104659-26-015365
+DLR,Digital Realty,DC landlord,impairment,duration,2024-04-01,2024-06-30,2024,2,2024Q2,168.303,False,us-gaap:AssetImpairmentCharges,0001558370-25-009991
+DLR,Digital Realty,DC landlord,impairment,duration,2024-07-01,2024-09-30,2024,3,2024Q3,0.000,True,us-gaap:AssetImpairmentCharges,0001104659-25-104945
+DLR,Digital Realty,DC landlord,impairment,duration,2024-10-01,2024-12-31,2024,4,2024Q4,22.881,True,us-gaap:AssetImpairmentCharges,0001104659-26-015365
 DLR,Digital Realty,DC landlord,lt_debt,instant,,2021-03-31,2021,1,2021Q1,13256.839,False,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:LineOfCredit,0001558370-21-006512
 DLR,Digital Realty,DC landlord,lt_debt,instant,,2021-06-30,2021,2,2021Q2,13927.821,False,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:LineOfCredit,0001558370-21-010824
 DLR,Digital Realty,DC landlord,lt_debt,instant,,2021-09-30,2021,3,2021Q3,14087.539,False,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:LineOfCredit,0001558370-21-014831
@@ -4188,6 +4254,32 @@ EQIX,Equinix,DC landlord,fin_lease_principal,duration,2025-10-01,2025-12-31,2025
 EQIX,Equinix,DC landlord,fin_lease_principal,duration,2026-01-01,2026-03-31,2026,1,2026Q1,41.000,False,us-gaap:FinanceLeasePrincipalPayments,0001101239-26-000091
 EQIX,Equinix,DC landlord,fin_lease_principal,duration,2026-04-01,2026-06-30,2026,2,2026Q2,48.000,True,us-gaap:FinanceLeasePrincipalPayments,0001101239-26-000147
 EQIX,Equinix,DC landlord,fin_lease_principal,duration,2026-07-01,2026-09-30,2026,3,2026Q3,40.000,True,us-gaap:FinanceLeasePrincipalPayments,0001101239-26-000180
+EQIX,Equinix,DC landlord,impairment,duration,2016-07-01,2016-09-30,2016,3,2016Q3,7.698,False,us-gaap:AssetImpairmentCharges,0001628280-17-010835
+EQIX,Equinix,DC landlord,impairment,duration,2016-10-01,2016-12-31,2016,4,2016Q4,0.000,True,us-gaap:AssetImpairmentCharges,0001628280-19-001771
+EQIX,Equinix,DC landlord,impairment,duration,2017-07-01,2017-09-30,2017,3,2017Q3,0.000,False,us-gaap:AssetImpairmentCharges,0001628280-17-010835
+EQIX,Equinix,DC landlord,impairment,duration,2017-10-01,2017-12-31,2017,4,2017Q4,0.000,True,us-gaap:AssetImpairmentCharges,0001628280-20-001947
+EQIX,Equinix,DC landlord,impairment,duration,2018-01-01,2018-03-31,2018,1,2018Q1,0.000,True,us-gaap:AssetImpairmentCharges,0001628280-19-009846
+EQIX,Equinix,DC landlord,impairment,duration,2018-04-01,2018-06-30,2018,2,2018Q2,0.000,False,us-gaap:AssetImpairmentCharges,0001628280-19-009846
+EQIX,Equinix,DC landlord,impairment,duration,2018-07-01,2018-09-30,2018,3,2018Q3,0.000,False,us-gaap:AssetImpairmentCharges,0001628280-19-013074
+EQIX,Equinix,DC landlord,impairment,duration,2018-10-01,2018-12-31,2018,4,2018Q4,0.000,True,us-gaap:AssetImpairmentCharges,0001628280-21-002563
+EQIX,Equinix,DC landlord,impairment,duration,2019-01-01,2019-03-31,2019,1,2019Q1,14.448,True,us-gaap:AssetImpairmentCharges,0001628280-20-011187
+EQIX,Equinix,DC landlord,impairment,duration,2019-04-01,2019-06-30,2019,2,2019Q2,0.386,False,us-gaap:AssetImpairmentCharges,0001628280-20-011187
+EQIX,Equinix,DC landlord,impairment,duration,2019-07-01,2019-09-30,2019,3,2019Q3,1.189,False,us-gaap:AssetImpairmentCharges,0001628280-20-015158
+EQIX,Equinix,DC landlord,impairment,duration,2019-10-01,2019-12-31,2019,4,2019Q4,-0.233,True,us-gaap:AssetImpairmentCharges,0001628280-22-003171
+EQIX,Equinix,DC landlord,impairment,duration,2020-01-01,2020-03-31,2020,1,2020Q1,0.000,True,us-gaap:AssetImpairmentCharges,0001628280-20-011187
+EQIX,Equinix,DC landlord,impairment,duration,2020-04-01,2020-06-30,2020,2,2020Q2,0.000,False,us-gaap:AssetImpairmentCharges,0001628280-20-011187
+EQIX,Equinix,DC landlord,impairment,duration,2020-07-01,2020-09-30,2020,3,2020Q3,7.306,False,us-gaap:AssetImpairmentCharges,0001628280-20-015158
+EQIX,Equinix,DC landlord,impairment,duration,2020-10-01,2020-12-31,2020,4,2020Q4,0.000,True,us-gaap:AssetImpairmentCharges,0001628280-23-004039
+EQIX,Equinix,DC landlord,impairment,duration,2024-04-01,2024-06-30,2024,2,2024Q2,0.000,False,us-gaap:AssetImpairmentCharges,0001101239-25-000029
+EQIX,Equinix,DC landlord,impairment,duration,2024-07-01,2024-09-30,2024,3,2024Q3,0.000,False,us-gaap:AssetImpairmentCharges,0001101239-25-000062
+EQIX,Equinix,DC landlord,impairment,duration,2024-10-01,2024-12-31,2024,4,2024Q4,233.000,True,us-gaap:AssetImpairmentCharges,0001101239-26-000032
+EQIX,Equinix,DC landlord,impairment,duration,2025-01-01,2025-03-31,2025,1,2025Q1,0.000,True,us-gaap:AssetImpairmentCharges,0001101239-26-000147
+EQIX,Equinix,DC landlord,impairment,duration,2025-04-01,2025-06-30,2025,2,2025Q2,1.000,False,us-gaap:AssetImpairmentCharges,0001101239-26-000147
+EQIX,Equinix,DC landlord,impairment,duration,2025-07-01,2025-09-30,2025,3,2025Q3,4.000,False,us-gaap:AssetImpairmentCharges,0001101239-26-000180
+EQIX,Equinix,DC landlord,impairment,duration,2025-10-01,2025-12-31,2025,4,2025Q4,63.000,True,us-gaap:AssetImpairmentCharges,0001101239-26-000032
+EQIX,Equinix,DC landlord,impairment,duration,2026-01-01,2026-03-31,2026,1,2026Q1,2.000,True,us-gaap:AssetImpairmentCharges,0001101239-26-000147
+EQIX,Equinix,DC landlord,impairment,duration,2026-04-01,2026-06-30,2026,2,2026Q2,17.000,False,us-gaap:AssetImpairmentCharges,0001101239-26-000147
+EQIX,Equinix,DC landlord,impairment,duration,2026-07-01,2026-09-30,2026,3,2026Q3,6.000,False,us-gaap:AssetImpairmentCharges,0001101239-26-000180
 EQIX,Equinix,DC landlord,lt_debt,instant,,2011-06-30,2011,2,2011Q2,1911.126,False,us-gaap:LongTermDebt,0001193125-11-202647
 EQIX,Equinix,DC landlord,lt_debt,instant,,2011-09-30,2011,3,2011Q3,2671.332,False,us-gaap:LongTermDebt,0001193125-11-286045
 EQIX,Equinix,DC landlord,lt_debt,instant,,2011-12-31,2011,4,2011Q4,2697.319,False,us-gaap:LongTermDebt,0001193125-12-077943
@@ -5650,6 +5742,21 @@ META,Meta,Hyperscaler,fin_lease_principal,duration,2025-10-01,2025-12-31,2025,4,
 META,Meta,Hyperscaler,fin_lease_principal,duration,2026-01-01,2026-03-31,2026,1,2026Q1,843.000,False,us-gaap:FinanceLeasePrincipalPayments,0001628280-26-028526
 META,Meta,Hyperscaler,fin_lease_principal,duration,2026-04-01,2026-06-30,2026,2,2026Q2,962.000,True,us-gaap:FinanceLeasePrincipalPayments,0001628280-26-050705
 META,Meta,Hyperscaler,fin_lease_principal,duration,2026-07-01,2026-09-30,2026,3,2026Q3,964.000,True,us-gaap:FinanceLeasePrincipalPayments,0001628280-26-066773
+META,Meta,Hyperscaler,impairment,duration,2011-07-01,2011-09-30,2011,3,2011Q3,0.000,True,us-gaap:AssetImpairmentCharges,0001326801-12-000006
+META,Meta,Hyperscaler,impairment,duration,2012-07-01,2012-09-30,2012,3,2012Q3,4.000,True,us-gaap:AssetImpairmentCharges,0001326801-12-000006
+META,Meta,Hyperscaler,impairment,duration,2021-10-01,2021-12-31,2021,4,2021Q4,0.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-24-000012
+META,Meta,Hyperscaler,impairment,duration,2022-01-01,2022-03-31,2022,1,2022Q1,0.000,False,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-23-000067
+META,Meta,Hyperscaler,impairment,duration,2022-04-01,2022-06-30,2022,2,2022Q2,0.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-23-000093
+META,Meta,Hyperscaler,impairment,duration,2022-07-01,2022-09-30,2022,3,2022Q3,413.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-23-000103
+META,Meta,Hyperscaler,impairment,duration,2022-10-01,2022-12-31,2022,4,2022Q4,1805.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-25-000017
+META,Meta,Hyperscaler,impairment,duration,2023-01-01,2023-03-31,2023,1,2023Q1,770.000,False,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-24-000049
+META,Meta,Hyperscaler,impairment,duration,2023-04-01,2023-06-30,2023,2,2023Q2,232.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-24-000069
+META,Meta,Hyperscaler,impairment,duration,2023-07-01,2023-09-30,2023,3,2023Q3,340.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-24-000081
+META,Meta,Hyperscaler,impairment,duration,2023-10-01,2023-12-31,2023,4,2023Q4,1090.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001628280-26-003942
+META,Meta,Hyperscaler,impairment,duration,2024-01-01,2024-03-31,2024,1,2024Q1,240.000,False,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-24-000049
+META,Meta,Hyperscaler,impairment,duration,2024-04-01,2024-06-30,2024,2,2024Q2,40.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-24-000069
+META,Meta,Hyperscaler,impairment,duration,2024-07-01,2024-09-30,2024,3,2024Q3,8.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-24-000081
+META,Meta,Hyperscaler,impairment,duration,2024-10-01,2024-12-31,2024,4,2024Q4,95.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001628280-26-003942
 META,Meta,Hyperscaler,lt_debt,instant,,2011-12-31,2011,4,2011Q4,0.000,False,us-gaap:LongTermDebtNoncurrent,0001326801-13-000003
 META,Meta,Hyperscaler,lt_debt,instant,,2012-12-31,2012,4,2012Q4,1500.000,False,us-gaap:LongTermDebtNoncurrent,0001326801-14-000007
 META,Meta,Hyperscaler,lt_debt,instant,,2013-03-31,2013,1,2013Q1,1500.000,False,us-gaap:LongTermDebtNoncurrent,0001326801-13-000011
@@ -6411,6 +6518,10 @@ MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2025-10-01,2025-12-31,20
 MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2026-01-01,2026-03-31,2026,1,2026Q1,839.000,False,us-gaap:FinanceLeasePrincipalPayments,0001193125-26-191507
 MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2026-04-01,2026-06-30,2026,2,2026Q2,922.000,True,us-gaap:FinanceLeasePrincipalPayments,0001193125-26-323660
 MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2026-07-01,2026-09-30,2026,3,2026Q3,1000.000,False,us-gaap:FinanceLeasePrincipalPayments,0001193125-26-436133
+MSFT,Microsoft,Hyperscaler,impairment,duration,2024-07-01,2024-09-30,2024,3,2024Q3,0.000,False,us-gaap:GoodwillImpairmentLoss,0000950170-24-118967
+MSFT,Microsoft,Hyperscaler,impairment,duration,2024-10-01,2024-12-31,2024,4,2024Q4,0.000,True,us-gaap:GoodwillImpairmentLoss,0000950170-25-010491
+MSFT,Microsoft,Hyperscaler,impairment,duration,2025-01-01,2025-03-31,2025,1,2025Q1,0.000,True,us-gaap:GoodwillImpairmentLoss,0000950170-25-061046
+MSFT,Microsoft,Hyperscaler,impairment,duration,2025-04-01,2025-06-30,2025,2,2025Q2,0.000,True,us-gaap:GoodwillImpairmentLoss,0000950170-25-100235
 MSFT,Microsoft,Hyperscaler,lt_debt,instant,,2009-06-30,2009,2,2009Q2,3746.000,False,us-gaap:LongTermDebtNoncurrent,0001193125-10-171791
 MSFT,Microsoft,Hyperscaler,lt_debt,instant,,2009-09-30,2009,3,2009Q3,3746.000,False,us-gaap:LongTermDebtNoncurrent,0001193125-09-212454
 MSFT,Microsoft,Hyperscaler,lt_debt,instant,,2009-12-31,2009,4,2009Q4,3746.000,False,us-gaap:LongTermDebtNoncurrent,0001193125-10-015598
@@ -8148,6 +8259,14 @@ ORCL,Oracle,Hyperscaler,fin_lease_principal,duration,2025-03-01,2025-05-31,2025,
 ORCL,Oracle,Hyperscaler,fin_lease_principal,duration,2025-06-01,2025-08-31,2025,3,2025Q3,86.000,False,us-gaap:FinanceLeasePrincipalPayments,0001193125-25-200095
 ORCL,Oracle,Hyperscaler,fin_lease_principal,duration,2025-09-01,2025-11-30,2025,4,2025Q4,113.000,True,us-gaap:FinanceLeasePrincipalPayments,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,fin_lease_principal,duration,2025-12-01,2026-02-28,2026,1,2026Q1,87.000,True,us-gaap:FinanceLeasePrincipalPayments,0001193125-26-101045
+ORCL,Oracle,Hyperscaler,impairment,duration,2018-06-01,2018-08-31,2018,3,2018Q3,0.000,False,us-gaap:AssetImpairmentCharges,0001564590-19-034717
+ORCL,Oracle,Hyperscaler,impairment,duration,2018-09-01,2018-11-30,2018,4,2018Q4,0.000,True,us-gaap:AssetImpairmentCharges,0001564590-19-045966
+ORCL,Oracle,Hyperscaler,impairment,duration,2018-12-01,2019-02-28,2019,1,2019Q1,0.000,False,us-gaap:AssetImpairmentCharges,0001564590-20-010833
+ORCL,Oracle,Hyperscaler,impairment,duration,2019-03-01,2019-05-31,2019,2,2019Q2,0.000,True,us-gaap:AssetImpairmentCharges,0001564590-20-030125
+ORCL,Oracle,Hyperscaler,impairment,duration,2019-06-01,2019-08-31,2019,3,2019Q3,0.000,False,us-gaap:AssetImpairmentCharges,0001564590-19-034717
+ORCL,Oracle,Hyperscaler,impairment,duration,2019-09-01,2019-11-30,2019,4,2019Q4,0.000,True,us-gaap:AssetImpairmentCharges,0001564590-19-045966
+ORCL,Oracle,Hyperscaler,impairment,duration,2019-12-01,2020-02-29,2020,1,2020Q1,0.000,False,us-gaap:AssetImpairmentCharges,0001564590-20-010833
+ORCL,Oracle,Hyperscaler,impairment,duration,2020-03-01,2020-05-31,2020,2,2020Q2,0.000,True,us-gaap:AssetImpairmentCharges,0001564590-20-030125
 ORCL,Oracle,Hyperscaler,lt_debt,instant,,2009-05-31,2009,2,2009Q2,9237.000,False,us-gaap:LongTermNotesPayable,0001193125-10-151896
 ORCL,Oracle,Hyperscaler,lt_debt,instant,,2009-08-31,2009,3,2009Q3,13723.000,False,us-gaap:LongTermNotesPayable,0001193125-09-195193
 ORCL,Oracle,Hyperscaler,lt_debt,instant,,2009-11-30,2009,4,2009Q4,13751.000,False,us-gaap:LongTermNotesPayable,0001193125-09-257212
@@ -8921,6 +9040,11 @@ SMCI,Super Micro,Chips & servers,fin_lease_principal,duration,2021-01-01,2021-03
 SMCI,Super Micro,Chips & servers,fin_lease_principal,duration,2021-07-01,2021-09-30,2021,3,2021Q3,0.017,False,us-gaap:FinanceLeasePrincipalPayments,0001375365-21-000083
 SMCI,Super Micro,Chips & servers,fin_lease_principal,duration,2021-10-01,2021-12-31,2021,4,2021Q4,0.021,True,us-gaap:FinanceLeasePrincipalPayments,0001375365-22-000013
 SMCI,Super Micro,Chips & servers,fin_lease_principal,duration,2022-01-01,2022-03-31,2022,1,2022Q1,0.021,True,us-gaap:FinanceLeasePrincipalPayments,0001375365-22-000058
+SMCI,Super Micro,Chips & servers,impairment,duration,2025-01-01,2025-03-31,2025,1,2025Q1,0.000,True,us-gaap:AssetImpairmentCharges,0001375365-26-000014
+SMCI,Super Micro,Chips & servers,impairment,duration,2025-07-01,2025-09-30,2025,3,2025Q3,12.000,False,us-gaap:AssetImpairmentCharges,0001375365-26-000027
+SMCI,Super Micro,Chips & servers,impairment,duration,2025-10-01,2025-12-31,2025,4,2025Q4,1.747,True,us-gaap:AssetImpairmentCharges,0001375365-26-000007
+SMCI,Super Micro,Chips & servers,impairment,duration,2026-01-01,2026-03-31,2026,1,2026Q1,0.000,True,us-gaap:AssetImpairmentCharges,0001375365-26-000014
+SMCI,Super Micro,Chips & servers,impairment,duration,2026-07-01,2026-09-30,2026,3,2026Q3,0.000,False,us-gaap:AssetImpairmentCharges,0001375365-26-000027
 SMCI,Super Micro,Chips & servers,lt_debt,instant,,2011-06-30,2011,2,2011Q2,27.596,False,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001445305-12-002860
 SMCI,Super Micro,Chips & servers,lt_debt,instant,,2011-12-31,2011,4,2011Q4,31.858,False,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001193125-12-041019
 SMCI,Super Micro,Chips & servers,lt_debt,instant,,2012-03-31,2012,1,2012Q1,33.316,False,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001193125-12-215132

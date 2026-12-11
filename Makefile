@@ -22,8 +22,8 @@ build:  ## Standardise tags, build panels and reference tables
 	uv run python -m acb.build.debt
 	uv run python -m acb.build.telecom
 
-models:  ## Ratios, depreciation sensitivity, required revenue
-	@echo "Implemented in P14-P17"
+models:  ## Ratios (P14); depreciation sensitivity and required revenue follow in P16-P17
+	uv run python -m acb.models.ratios
 
 figures:  ## Render all charts to report/figures
 	uv run python -m acb.viz.figures

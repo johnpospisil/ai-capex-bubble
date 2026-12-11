@@ -105,3 +105,7 @@ Figures are as printed: US$ millions, fiscal years (Lucent's year ends in Septem
 - Operating income includes impairment charges. WorldCom's restated 2000 operating loss of $49B is mostly impairments, so EBITDA and net debt/EBITDA for 2000–2002 failure years should be read with that in mind (P14).
 - Survivorship: the panel deliberately includes failures (WorldCom, Global Crossing, Winstar, Teligent, PSINet, Metromedia Fiber, McLeodUSA, XO, Exodus, Genuity, Williams). 360networks was dropped because it filed no 10-K.
 - Source locations are the quoted statement line plus the filing accession. Plain-text filings of the period have no stable page numbers, so the quote is the locator; `test_quotes_in_filing_text` checks that each quote appears in the cached filing.
+
+## Addendum (P14): impairments
+
+P14 added an eighth metric, `impairments`: the impairment and write-down add-back lines of the consolidated cash-flow statement, quoted and checked like the others. With it the panel holds 793 of 800 as-reported values and 30 restated values. The second pass now finds 415 matches and 183 differences; 9 of those differences are impairment lines that the later 10-K presents differently. See docs/p14_ratios.md.

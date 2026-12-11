@@ -75,8 +75,9 @@ def test_every_value_cited(long: pd.DataFrame) -> None:
     v = long[long.value_musd.notna()]
     assert v.source_url.str.startswith("https://www.sec.gov/Archives/edgar/data/").all()
     assert v.source_note.notna().all()
-    quoted = v[~((v.metric == "total_debt") & (v.company == "Cisco"))]
-    assert quoted["quote"].notna().all()
+    no_line = (v.metric == "total_debt") & (v.company == "Cisco") | v.rule_note.isin(T.NO_LINE.values())
+    assert v[~no_line]["quote"].notna().all()
+    assert (v[v.rule_note.isin(T.NO_LINE.values())].value_musd == 0).all()  # zero only when no line exists
 
 
 def test_missing_values_explained(long: pd.DataFrame) -> None:

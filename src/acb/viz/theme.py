@@ -27,15 +27,18 @@ SEQ_BLUE = {
 }
 NEUTRAL = "#efefef"
 
-# Company groups get fixed categorical slots (5 groups <= 8 slots).
+# Company groups across both eras get the eight categorical slots in fixed order; Apple, the control,
+# is a neutral reference line (grey, dashed), not a ninth hue.
 GROUP_COLORS = {
-    "Hyperscaler": CATEGORICAL[0],
-    "Neocloud": CATEGORICAL[1],
-    "Chips & servers": CATEGORICAL[2],
-    "DC landlord": CATEGORICAL[3],
-    "Control": CATEGORICAL[4],
-    "Telecom carrier": CATEGORICAL[6],
-    "Telecom vendor": CATEGORICAL[7],
+    "Hyperscalers": CATEGORICAL[0],
+    "Neoclouds": CATEGORICAL[1],
+    "Chip & server vendors": CATEGORICAL[2],
+    "Data-centre landlords": CATEGORICAL[3],
+    "Telecom fibre & CLECs": CATEGORICAL[4],
+    "Telecom data centres": CATEGORICAL[5],
+    "Telecom carriers": CATEGORICAL[6],
+    "Telecom vendors": CATEGORICAL[7],
+    "Control (Apple)": "#8a8a8a",
 }
 
 TEMPLATE = go.layout.Template(

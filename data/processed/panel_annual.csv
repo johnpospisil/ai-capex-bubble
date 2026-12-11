@@ -91,6 +91,16 @@ AAPL,Apple,Control,fin_lease_liab,instant,2023,,2023-09-30,2023,1024.000,,us-gaa
 AAPL,Apple,Control,fin_lease_liab,instant,2024,,2024-09-28,2024,896.000,,us-gaap:FinanceLeaseLiability,0000320193-24-000123
 AAPL,Apple,Control,fin_lease_liab,instant,2025,,2025-09-27,2025,1230.000,,us-gaap:FinanceLeaseLiability,0000320193-25-000079
 AAPL,Apple,Control,fin_lease_liab,instant,2026,,2026-09-26,2026,1456.000,,us-gaap:FinanceLeaseLiability,0000320193-26-000026
+AAPL,Apple,Control,impairment,duration,2008,2007-09-30,2008-09-27,2008,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-10-238044
+AAPL,Apple,Control,impairment,duration,2009,2008-09-28,2009-09-26,2009,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-11-282113
+AAPL,Apple,Control,impairment,duration,2010,2009-09-27,2010-09-25,2010,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-13-170623
+AAPL,Apple,Control,impairment,duration,2011,2010-09-26,2011-09-24,2011,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-13-416534
+AAPL,Apple,Control,impairment,duration,2012,2011-09-25,2012-09-29,2012,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-15-023732
+AAPL,Apple,Control,impairment,duration,2013,2012-09-30,2013-09-28,2013,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-15-356351
+AAPL,Apple,Control,impairment,duration,2014,2013-09-29,2014-09-27,2014,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001628280-16-020309
+AAPL,Apple,Control,impairment,duration,2015,2014-09-28,2015-09-26,2015,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000320193-17-000070
+AAPL,Apple,Control,impairment,duration,2016,2015-09-27,2016-09-24,2016,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000320193-17-000070
+AAPL,Apple,Control,impairment,duration,2017,2016-09-25,2017-09-30,2017,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000320193-17-000070
 AAPL,Apple,Control,lt_debt,instant,2012,,2012-09-29,2012,0.000,,us-gaap:LongTermDebt,0001193125-13-416534
 AAPL,Apple,Control,lt_debt,instant,2013,,2013-09-28,2013,16960.000,,us-gaap:LongTermDebt+us-gaap:CommercialPaper,0001193125-15-023732
 AAPL,Apple,Control,lt_debt,instant,2014,,2014-09-27,2014,35295.000,,us-gaap:LongTermDebt+us-gaap:CommercialPaper,0001193125-15-153166
@@ -314,6 +324,18 @@ AMD,AMD,Chips & servers,depreciation,duration,2022,2021-12-26,2022-12-31,2022,43
 AMD,AMD,Chips & servers,depreciation,duration,2023,2023-01-01,2023-12-30,2023,441.000,441.000,us-gaap:Depreciation,0000002488-26-000018
 AMD,AMD,Chips & servers,depreciation,duration,2024,2023-12-31,2024-12-28,2024,454.000,454.000,us-gaap:Depreciation,0000002488-26-000018
 AMD,AMD,Chips & servers,depreciation,duration,2025,2024-12-29,2025-12-27,2025,521.000,521.000,us-gaap:Depreciation,0000002488-26-000018
+AMD,AMD,Chips & servers,impairment,duration,2010,2009-12-27,2010-12-25,2010,0.000,0.000,us-gaap:AssetImpairmentCharges,0001193125-13-069422
+AMD,AMD,Chips & servers,impairment,duration,2011,2010-12-26,2011-12-31,2011,1.000,1.000,us-gaap:AssetImpairmentCharges,0001193125-14-057240
+AMD,AMD,Chips & servers,impairment,duration,2012,2012-01-01,2012-12-29,2012,4.000,4.000,us-gaap:AssetImpairmentCharges,0001193125-15-054362
+AMD,AMD,Chips & servers,impairment,duration,2013,2012-12-30,2013-12-28,2013,0.000,0.000,us-gaap:AssetImpairmentCharges,0001193125-15-054362
+AMD,AMD,Chips & servers,impairment,duration,2014,2013-12-29,2014-12-27,2014,6.000,6.000,us-gaap:AssetImpairmentCharges,0001193125-15-054362
+AMD,AMD,Chips & servers,impairment,duration,2015,2014-12-28,2015-12-26,2015,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000002488-17-000043
+AMD,AMD,Chips & servers,impairment,duration,2016,2015-12-27,2016-12-31,2016,0.000,0.000,us-gaap:AssetImpairmentCharges,0000002488-19-000011
+AMD,AMD,Chips & servers,impairment,duration,2017,2017-01-01,2017-12-30,2017,0.000,0.000,us-gaap:AssetImpairmentCharges,0000002488-20-000008
+AMD,AMD,Chips & servers,impairment,duration,2018,2017-12-31,2018-12-29,2018,45.000,45.000,us-gaap:AssetImpairmentCharges,0001628280-21-001185
+AMD,AMD,Chips & servers,impairment,duration,2019,2018-12-30,2019-12-28,2019,0.000,0.000,us-gaap:AssetImpairmentCharges,0001628280-21-001185
+AMD,AMD,Chips & servers,impairment,duration,2020,2019-12-29,2020-12-26,2020,0.000,0.000,us-gaap:AssetImpairmentCharges,0001628280-21-001185
+AMD,AMD,Chips & servers,impairment,duration,2021,2020-12-27,2021-12-25,2021,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000002488-22-000016
 AMD,AMD,Chips & servers,lt_debt,instant,2011,,2011-12-31,2011,2065.000,,us-gaap:LongTermDebt,0001193125-12-075837
 AMD,AMD,Chips & servers,lt_debt,instant,2012,,2012-12-29,2012,2080.000,,us-gaap:DebtInstrumentCarryingAmount,0001193125-13-069422
 AMD,AMD,Chips & servers,lt_debt,instant,2013,,2013-12-28,2013,2030.000,,us-gaap:DebtInstrumentCarryingAmount,0001193125-14-057240
@@ -553,6 +575,8 @@ AMZN,Amazon,Hyperscaler,fin_lease_principal,duration,2022,2022-01-01,2022-12-31,
 AMZN,Amazon,Hyperscaler,fin_lease_principal,duration,2023,2023-01-01,2023-12-31,2023,4384.000,4384.000,us-gaap:FinanceLeasePrincipalPayments,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,fin_lease_principal,duration,2024,2024-01-01,2024-12-31,2024,2043.000,2043.000,us-gaap:FinanceLeasePrincipalPayments,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,fin_lease_principal,duration,2025,2025-01-01,2025-12-31,2025,1557.000,1557.000,us-gaap:FinanceLeasePrincipalPayments,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,impairment,duration,2022,2022-01-01,2022-12-31,2022,1100.000,1100.000,us-gaap:AssetImpairmentCharges,0001018724-25-000004
+AMZN,Amazon,Hyperscaler,impairment,duration,2025,2025-01-01,2025-12-31,2025,1300.000,1300.000,us-gaap:AssetImpairmentCharges,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,lt_debt,instant,2008,,2008-12-31,2008,409.000,,us-gaap:LongTermDebtNoncurrent,0001193125-10-016098
 AMZN,Amazon,Hyperscaler,lt_debt,instant,2009,,2009-12-31,2009,109.000,,us-gaap:LongTermDebtNoncurrent,0001193125-11-016253
 AMZN,Amazon,Hyperscaler,lt_debt,instant,2010,,2010-12-31,2010,184.000,,us-gaap:LongTermDebtNoncurrent,0001193125-12-032846
@@ -762,6 +786,12 @@ AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,2021,,2021-10-31,2021,65.00
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,2022,,2022-10-30,2022,59.000,,us-gaap:FinanceLeaseLiability,0001730168-22-000118
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,2023,,2023-10-29,2023,49.000,,us-gaap:FinanceLeaseLiability,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,2024,,2024-11-03,2024,39.000,,us-gaap:FinanceLeaseLiability,0001730168-24-000139
+AVGO,Broadcom,Chips & servers,impairment,duration,2018,2017-10-30,2018-11-04,2018,13.000,13.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-20-000226
+AVGO,Broadcom,Chips & servers,impairment,duration,2019,2018-11-05,2019-11-03,2019,67.000,67.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-21-000153
+AVGO,Broadcom,Chips & servers,impairment,duration,2020,2019-11-04,2020-11-01,2020,19.000,19.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-22-000118
+AVGO,Broadcom,Chips & servers,impairment,duration,2021,2020-11-02,2021-10-31,2021,16.000,16.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-23-000096
+AVGO,Broadcom,Chips & servers,impairment,duration,2022,2021-11-01,2022-10-30,2022,7.000,7.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-23-000096
+AVGO,Broadcom,Chips & servers,impairment,duration,2023,2022-10-31,2023-10-29,2023,8.000,8.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,lt_debt,instant,2017,,2017-10-29,2017,17548.000,,us-gaap:LongTermDebt,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,lt_debt,instant,2018,,2018-11-04,2018,17493.000,,us-gaap:LongTermDebt,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,lt_debt,instant,2019,,2019-11-03,2019,32798.000,,us-gaap:LongTermDebt,0001730168-20-000164
@@ -951,6 +981,21 @@ DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2022,,2022-12-31,2022,325.
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2023,,2023-12-31,2023,315.178,,us-gaap:FinanceLeaseLiability,0001558370-24-001575
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2024,,2024-12-31,2024,319.283,,us-gaap:FinanceLeaseLiability,0001558370-25-001424
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2025,,2025-12-31,2025,340.630,,us-gaap:FinanceLeaseLiability,0001104659-26-015365
+DLR,Digital Realty,DC landlord,impairment,duration,2009,2009-01-01,2009-12-31,2009,0.783,0.783,us-gaap:AssetImpairmentCharges,0001193125-12-082659
+DLR,Digital Realty,DC landlord,impairment,duration,2010,2010-01-01,2010-12-31,2010,0.227,0.227,us-gaap:AssetImpairmentCharges,0001193125-13-084894
+DLR,Digital Realty,DC landlord,impairment,duration,2011,2011-01-01,2011-12-31,2011,0.081,0.081,us-gaap:AssetImpairmentCharges,0001193125-14-078397
+DLR,Digital Realty,DC landlord,impairment,duration,2012,2012-01-01,2012-12-31,2012,1.260,1.260,us-gaap:AssetImpairmentCharges,0001297996-15-000010
+DLR,Digital Realty,DC landlord,impairment,duration,2013,2013-01-01,2013-12-31,2013,0.060,0.060,us-gaap:AssetImpairmentCharges,0001297996-16-000260
+DLR,Digital Realty,DC landlord,impairment,duration,2014,2014-01-01,2014-12-31,2014,2.692,2.692,us-gaap:AssetImpairmentCharges,0001297996-17-000020
+DLR,Digital Realty,DC landlord,impairment,duration,2015,2015-01-01,2015-12-31,2015,75.263,75.263,us-gaap:AssetImpairmentCharges,0001297996-18-000026
+DLR,Digital Realty,DC landlord,impairment,duration,2016,2016-01-01,2016-12-31,2016,0.213,0.213,us-gaap:AssetImpairmentCharges,0001297996-19-000032
+DLR,Digital Realty,DC landlord,impairment,duration,2017,2017-01-01,2017-12-31,2017,3.076,3.076,us-gaap:AssetImpairmentCharges,0001297996-19-000032
+DLR,Digital Realty,DC landlord,impairment,duration,2018,2018-01-01,2018-12-31,2018,2.818,2.818,us-gaap:AssetImpairmentCharges,0001297996-19-000032
+DLR,Digital Realty,DC landlord,impairment,duration,2021,2021-01-01,2021-12-31,2021,18.291,18.291,us-gaap:AssetImpairmentCharges,0001558370-24-001575
+DLR,Digital Realty,DC landlord,impairment,duration,2022,2022-01-01,2022-12-31,2022,3.000,3.000,us-gaap:AssetImpairmentCharges,0001558370-25-001424
+DLR,Digital Realty,DC landlord,impairment,duration,2023,2023-01-01,2023-12-31,2023,118.363,118.363,us-gaap:AssetImpairmentCharges,0001104659-26-015365
+DLR,Digital Realty,DC landlord,impairment,duration,2024,2024-01-01,2024-12-31,2024,191.184,191.184,us-gaap:AssetImpairmentCharges,0001104659-26-015365
+DLR,Digital Realty,DC landlord,impairment,duration,2025,2025-01-01,2025-12-31,2025,78.553,78.553,us-gaap:AssetImpairmentCharges,0001104659-26-015365
 DLR,Digital Realty,DC landlord,lt_debt,instant,2021,,2021-12-31,2021,13448.210,,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:LineOfCredit,0001558370-23-002087
 DLR,Digital Realty,DC landlord,lt_debt,instant,2022,,2022-12-31,2022,16596.803,,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:UnsecuredDebt+us-gaap:LineOfCredit,0001558370-24-001575
 DLR,Digital Realty,DC landlord,lt_debt,instant,2023,,2023-12-31,2023,17425.907,,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:UnsecuredDebt+us-gaap:LineOfCredit,0001558370-25-001424
@@ -1150,6 +1195,21 @@ EQIX,Equinix,DC landlord,fin_lease_principal,duration,2022,2022-01-01,2022-12-31
 EQIX,Equinix,DC landlord,fin_lease_principal,duration,2023,2023-01-01,2023-12-31,2023,149.000,148.913,us-gaap:FinanceLeasePrincipalPayments,0001101239-26-000032
 EQIX,Equinix,DC landlord,fin_lease_principal,duration,2024,2024-01-01,2024-12-31,2024,140.000,140.000,us-gaap:FinanceLeasePrincipalPayments,0001101239-26-000032
 EQIX,Equinix,DC landlord,fin_lease_principal,duration,2025,2025-01-01,2025-12-31,2025,155.000,155.000,us-gaap:FinanceLeasePrincipalPayments,0001101239-26-000032
+EQIX,Equinix,DC landlord,impairment,duration,2011,2011-01-01,2011-12-31,2011,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001193125-14-076710
+EQIX,Equinix,DC landlord,impairment,duration,2012,2012-01-01,2012-12-31,2012,9.861,9.861,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001193125-15-073042
+EQIX,Equinix,DC landlord,impairment,duration,2013,2013-01-01,2013-12-31,2013,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001193125-15-073042
+EQIX,Equinix,DC landlord,impairment,duration,2014,2014-01-01,2014-12-31,2014,0.000,0.000,us-gaap:AssetImpairmentCharges,0001628280-17-008031
+EQIX,Equinix,DC landlord,impairment,duration,2015,2015-01-01,2015-12-31,2015,0.000,0.000,us-gaap:AssetImpairmentCharges,0001628280-18-002212
+EQIX,Equinix,DC landlord,impairment,duration,2016,2016-01-01,2016-12-31,2016,7.698,7.698,us-gaap:AssetImpairmentCharges,0001628280-19-001771
+EQIX,Equinix,DC landlord,impairment,duration,2017,2017-01-01,2017-12-31,2017,0.000,0.000,us-gaap:AssetImpairmentCharges,0001628280-20-001947
+EQIX,Equinix,DC landlord,impairment,duration,2018,2018-01-01,2018-12-31,2018,0.000,0.000,us-gaap:AssetImpairmentCharges,0001628280-21-002563
+EQIX,Equinix,DC landlord,impairment,duration,2019,2019-01-01,2019-12-31,2019,15.790,15.790,us-gaap:AssetImpairmentCharges,0001628280-22-003171
+EQIX,Equinix,DC landlord,impairment,duration,2020,2020-01-01,2020-12-31,2020,7.306,7.306,us-gaap:AssetImpairmentCharges,0001628280-23-004039
+EQIX,Equinix,DC landlord,impairment,duration,2021,2021-01-01,2021-12-31,2021,0.000,0.000,us-gaap:AssetImpairmentCharges,0001628280-23-004039
+EQIX,Equinix,DC landlord,impairment,duration,2022,2022-01-01,2022-12-31,2022,0.000,0.000,us-gaap:AssetImpairmentCharges,0001628280-25-005126
+EQIX,Equinix,DC landlord,impairment,duration,2023,2023-01-01,2023-12-31,2023,0.000,0.000,us-gaap:AssetImpairmentCharges,0001101239-26-000032
+EQIX,Equinix,DC landlord,impairment,duration,2024,2024-01-01,2024-12-31,2024,233.000,233.000,us-gaap:AssetImpairmentCharges,0001101239-26-000032
+EQIX,Equinix,DC landlord,impairment,duration,2025,2025-01-01,2025-12-31,2025,68.000,68.000,us-gaap:AssetImpairmentCharges,0001101239-26-000032
 EQIX,Equinix,DC landlord,lt_debt,instant,2011,,2011-12-31,2011,2697.319,,us-gaap:LongTermDebt,0001193125-12-077943
 EQIX,Equinix,DC landlord,lt_debt,instant,2012,,2012-12-31,2012,2449.688,,us-gaap:LongTermDebt,0001193125-13-076572
 EQIX,Equinix,DC landlord,lt_debt,instant,2013,,2013-12-31,2013,3272.918,,us-gaap:LongTermDebt,0001193125-14-076710
@@ -1355,6 +1415,19 @@ GOOGL,Alphabet,Hyperscaler,fin_lease_principal,duration,2022,2022-01-01,2022-12-
 GOOGL,Alphabet,Hyperscaler,fin_lease_principal,duration,2023,2023-01-01,2023-12-31,2023,705.000,705.000,us-gaap:FinanceLeasePrincipalPayments,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,fin_lease_principal,duration,2024,2024-01-01,2024-12-31,2024,405.000,405.000,us-gaap:FinanceLeasePrincipalPayments,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,fin_lease_principal,duration,2025,2025-01-01,2025-12-31,2025,1988.000,1988.000,us-gaap:FinanceLeasePrincipalPayments,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2013,2013-01-01,2013-12-31,2013,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-16-000022
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2014,2014-01-01,2014-12-31,2014,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-17-000008
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2015,2015-01-01,2015-12-31,2015,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-18-000007
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2016,2016-01-01,2016-12-31,2016,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-19-000004
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2017,2017-01-01,2017-12-31,2017,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-20-000008
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2018,2018-01-01,2018-12-31,2018,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-21-000010
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2019,2019-01-01,2019-12-31,2019,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-22-000019
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2020,2020-01-01,2020-12-31,2020,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-23-000016
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2021,2021-01-01,2021-12-31,2021,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-24-000022
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2022,2022-01-01,2022-12-31,2022,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-25-000014
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2023,2023-01-01,2023-12-31,2023,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2024,2024-01-01,2024-12-31,2024,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,impairment,duration,2025,2025-01-01,2025-12-31,2025,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2014,,2014-12-31,2014,2992.000,,us-gaap:LongTermDebtNoncurrent,0001652044-16-000022
 GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2015,,2015-12-31,2015,3225.000,,us-gaap:LongTermDebt,0001652044-16-000022
 GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2016,,2016-12-31,2016,4000.000,,us-gaap:LongTermDebt,0001652044-17-000008
@@ -1556,6 +1629,17 @@ META,Meta,Hyperscaler,fin_lease_principal,duration,2022,2022-01-01,2022-12-31,20
 META,Meta,Hyperscaler,fin_lease_principal,duration,2023,2023-01-01,2023-12-31,2023,1058.000,1058.000,us-gaap:FinanceLeasePrincipalPayments,0001628280-26-003942
 META,Meta,Hyperscaler,fin_lease_principal,duration,2024,2024-01-01,2024-12-31,2024,1969.000,1969.000,us-gaap:FinanceLeasePrincipalPayments,0001628280-26-003942
 META,Meta,Hyperscaler,fin_lease_principal,duration,2025,2025-01-01,2025-12-31,2025,2524.000,2524.000,us-gaap:FinanceLeasePrincipalPayments,0001628280-26-003942
+META,Meta,Hyperscaler,impairment,duration,2013,2013-01-01,2013-12-31,2013,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001326801-14-000007
+META,Meta,Hyperscaler,impairment,duration,2014,2014-01-01,2014-12-31,2014,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001326801-15-000006
+META,Meta,Hyperscaler,impairment,duration,2015,2015-01-01,2015-12-31,2015,0.000,0.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001326801-16-000043
+META,Meta,Hyperscaler,impairment,duration,2016,2016-01-01,2016-12-31,2016,0.000,0.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001326801-17-000007
+META,Meta,Hyperscaler,impairment,duration,2017,2017-01-01,2017-12-31,2017,0.000,0.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001326801-18-000009
+META,Meta,Hyperscaler,impairment,duration,2018,2018-01-01,2018-12-31,2018,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001326801-19-000009
+META,Meta,Hyperscaler,impairment,duration,2021,2021-01-01,2021-12-31,2021,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-24-000012
+META,Meta,Hyperscaler,impairment,duration,2022,2022-01-01,2022-12-31,2022,2218.000,2218.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001326801-25-000017
+META,Meta,Hyperscaler,impairment,duration,2023,2023-01-01,2023-12-31,2023,2432.000,2432.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001628280-26-003942
+META,Meta,Hyperscaler,impairment,duration,2024,2024-01-01,2024-12-31,2024,383.000,383.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001628280-26-003942
+META,Meta,Hyperscaler,impairment,duration,2025,2025-01-01,2025-12-31,2025,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001628280-26-003942
 META,Meta,Hyperscaler,lt_debt,instant,2011,,2011-12-31,2011,0.000,,us-gaap:LongTermDebtNoncurrent,0001326801-13-000003
 META,Meta,Hyperscaler,lt_debt,instant,2012,,2012-12-31,2012,1500.000,,us-gaap:LongTermDebtNoncurrent,0001326801-14-000007
 META,Meta,Hyperscaler,lt_debt,instant,2013,,2013-12-31,2013,0.000,,us-gaap:LongTermDebtNoncurrent,0001326801-14-000007
@@ -1776,6 +1860,17 @@ MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2023,2022-07-01,2023-06-
 MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2024,2023-07-01,2024-06-30,2024,1286.000,1286.000,us-gaap:FinanceLeasePrincipalPayments,0001193125-26-323660
 MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2025,2024-07-01,2025-06-30,2025,2283.000,2283.000,us-gaap:FinanceLeasePrincipalPayments,0001193125-26-323660
 MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2026,2025-07-01,2026-06-30,2026,3101.000,3101.000,us-gaap:FinanceLeasePrincipalPayments,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,impairment,duration,2010,2009-07-01,2010-06-30,2010,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-12-316848
+MSFT,Microsoft,Hyperscaler,impairment,duration,2011,2010-07-01,2011-06-30,2011,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-13-455144
+MSFT,Microsoft,Hyperscaler,impairment,duration,2012,2011-07-01,2012-06-30,2012,6193.000,6193.000,us-gaap:GoodwillImpairmentLoss,0001193125-14-289961
+MSFT,Microsoft,Hyperscaler,impairment,duration,2013,2012-07-01,2013-06-30,2013,0.000,0.000,us-gaap:AssetImpairmentCharges,0001193125-15-353706
+MSFT,Microsoft,Hyperscaler,impairment,duration,2014,2013-07-01,2014-06-30,2014,0.000,0.000,us-gaap:AssetImpairmentCharges,0001193125-16-662209
+MSFT,Microsoft,Hyperscaler,impairment,duration,2015,2014-07-01,2015-06-30,2015,7498.000,7498.000,us-gaap:AssetImpairmentCharges,0001564590-17-014900
+MSFT,Microsoft,Hyperscaler,impairment,duration,2016,2015-07-01,2016-06-30,2016,630.000,630.000,us-gaap:AssetImpairmentCharges,0001564590-18-019062
+MSFT,Microsoft,Hyperscaler,impairment,duration,2017,2016-07-01,2017-06-30,2017,0.000,0.000,us-gaap:AssetImpairmentCharges,0001564590-18-019062
+MSFT,Microsoft,Hyperscaler,impairment,duration,2018,2017-07-01,2018-06-30,2018,0.000,0.000,us-gaap:AssetImpairmentCharges,0001564590-18-019062
+MSFT,Microsoft,Hyperscaler,impairment,duration,2020,2019-07-01,2020-06-30,2020,161.000,161.000,us-gaap:OperatingLeaseImpairmentLoss,0001564590-21-039151
+MSFT,Microsoft,Hyperscaler,impairment,duration,2025,2024-07-01,2025-06-30,2025,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000950170-25-100235
 MSFT,Microsoft,Hyperscaler,lt_debt,instant,2009,,2009-06-30,2009,3746.000,,us-gaap:LongTermDebtNoncurrent,0001193125-10-171791
 MSFT,Microsoft,Hyperscaler,lt_debt,instant,2010,,2010-06-30,2010,4900.000,,us-gaap:LongTermDebt,0001193125-11-200680
 MSFT,Microsoft,Hyperscaler,lt_debt,instant,2011,,2011-06-30,2011,11900.000,,us-gaap:LongTermDebt,0001193125-12-316848
@@ -1970,6 +2065,14 @@ NBIS,Nebius,Neocloud,fin_lease_principal,duration,2020,2020-01-01,2020-12-31,202
 NBIS,Nebius,Neocloud,fin_lease_principal,duration,2021,2021-01-01,2021-12-31,2021,9.900,9.900,us-gaap:FinanceLeasePrincipalPayments,0001558370-22-005654
 NBIS,Nebius,Neocloud,fin_lease_principal,duration,2022,2022-01-01,2022-12-31,2022,23.600,23.600,us-gaap:FinanceLeasePrincipalPayments,0001558370-23-006319
 NBIS,Nebius,Neocloud,fin_lease_principal,duration,2023,2023-01-01,2023-12-31,2023,36.200,36.200,us-gaap:FinanceLeasePrincipalPayments,0001558370-24-005891
+NBIS,Nebius,Neocloud,impairment,duration,2013,2013-01-01,2013-12-31,2013,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001047469-14-003438
+NBIS,Nebius,Neocloud,impairment,duration,2014,2014-01-01,2014-12-31,2014,1.300,1.300,us-gaap:GoodwillImpairmentLoss,0001047469-15-004230
+NBIS,Nebius,Neocloud,impairment,duration,2015,2015-01-01,2015-12-31,2015,7.900,7.900,us-gaap:GoodwillImpairmentLoss,0001047469-16-011404
+NBIS,Nebius,Neocloud,impairment,duration,2019,2019-01-01,2019-12-31,2019,9.700,9.700,us-gaap:GoodwillImpairmentLoss,0001558370-20-003563
+NBIS,Nebius,Neocloud,impairment,duration,2022,2022-01-01,2022-12-31,2022,39.000,39.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001558370-23-006319
+NBIS,Nebius,Neocloud,impairment,duration,2023,2023-01-01,2023-12-31,2023,84.000,84.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001558370-24-005891
+NBIS,Nebius,Neocloud,impairment,duration,2024,2024-01-01,2024-12-31,2024,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001104659-26-052948
+NBIS,Nebius,Neocloud,impairment,duration,2025,2025-01-01,2025-12-31,2025,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001104659-26-052948
 NBIS,Nebius,Neocloud,lt_debt,instant,2025,,2025-12-31,2025,4127.700,,manual:total_debt,0001104659-26-126238
 NBIS,Nebius,Neocloud,net_income,duration,2011,2011-01-01,2011-12-31,2011,179.300,179.300,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001047469-12-002052
 NBIS,Nebius,Neocloud,net_income,duration,2016,2016-01-01,2016-12-31,2016,111.800,111.800,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001513845-17-000004
@@ -2105,6 +2208,16 @@ NVDA,Nvidia,Chips & servers,depreciation,duration,2023,2022-01-31,2023-01-29,202
 NVDA,Nvidia,Chips & servers,depreciation,duration,2024,2023-01-30,2024-01-28,2023,894.000,894.000,us-gaap:Depreciation,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,depreciation,duration,2025,2024-01-29,2025-01-26,2024,1300.000,1300.000,us-gaap:Depreciation,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,depreciation,duration,2026,2025-01-27,2026-01-25,2025,2400.000,2400.000,us-gaap:Depreciation,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,impairment,duration,2017,2016-02-01,2017-01-29,2016,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-19-000023
+NVDA,Nvidia,Chips & servers,impairment,duration,2018,2017-01-30,2018-01-28,2017,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-19-000023
+NVDA,Nvidia,Chips & servers,impairment,duration,2019,2018-01-29,2019-01-27,2018,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-21-000010
+NVDA,Nvidia,Chips & servers,impairment,duration,2020,2019-01-28,2020-01-26,2019,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-22-000036
+NVDA,Nvidia,Chips & servers,impairment,duration,2021,2020-01-27,2021-01-31,2020,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-23-000017
+NVDA,Nvidia,Chips & servers,impairment,duration,2022,2021-02-01,2022-01-30,2021,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-24-000029
+NVDA,Nvidia,Chips & servers,impairment,duration,2023,2022-01-31,2023-01-29,2022,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-25-000023
+NVDA,Nvidia,Chips & servers,impairment,duration,2024,2023-01-30,2024-01-28,2023,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,impairment,duration,2025,2024-01-29,2025-01-26,2024,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,impairment,duration,2026,2025-01-27,2026-01-25,2025,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,lt_debt,instant,2013,,2013-01-27,2012,0.000,,us-gaap:LongTermDebt,0001045810-14-000030
 NVDA,Nvidia,Chips & servers,lt_debt,instant,2014,,2014-01-26,2013,1356.375,,us-gaap:LongTermDebt,0001045810-15-000036
 NVDA,Nvidia,Chips & servers,lt_debt,instant,2015,,2015-01-25,2014,1384.000,,us-gaap:LongTermDebt,0001045810-16-000205
@@ -2349,6 +2462,22 @@ ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2024,,2024-05-31,2024,0.000,,us-g
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2025,,2025-05-31,2025,2934.000,,us-gaap:FinanceLeaseLiability,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2026,,2026-05-31,2026,7701.000,,us-gaap:FinanceLeaseLiability,0001193125-26-389274
 ORCL,Oracle,Hyperscaler,fin_lease_principal,duration,2025,2024-06-01,2025-05-31,2025,27.000,27.000,us-gaap:FinanceLeasePrincipalPayments,0000950170-25-087926
+ORCL,Oracle,Hyperscaler,impairment,duration,2011,2010-06-01,2011-05-31,2011,0.000,0.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001193125-13-272832
+ORCL,Oracle,Hyperscaler,impairment,duration,2012,2011-06-01,2012-05-31,2012,0.000,0.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001193125-14-251351
+ORCL,Oracle,Hyperscaler,impairment,duration,2013,2012-06-01,2013-05-31,2013,0.000,0.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001193125-14-251351
+ORCL,Oracle,Hyperscaler,impairment,duration,2014,2013-06-01,2014-05-31,2014,0.000,0.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001193125-14-251351
+ORCL,Oracle,Hyperscaler,impairment,duration,2015,2014-06-01,2015-05-31,2015,186.000,186.000,us-gaap:GoodwillImpairmentLoss,0001193125-17-214833
+ORCL,Oracle,Hyperscaler,impairment,duration,2016,2015-06-01,2016-05-31,2016,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-18-201034
+ORCL,Oracle,Hyperscaler,impairment,duration,2017,2016-06-01,2017-05-31,2017,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001564590-19-023119
+ORCL,Oracle,Hyperscaler,impairment,duration,2018,2017-06-01,2018-05-31,2018,0.000,0.000,us-gaap:AssetImpairmentCharges,0001564590-20-030125
+ORCL,Oracle,Hyperscaler,impairment,duration,2019,2018-06-01,2019-05-31,2019,0.000,0.000,us-gaap:AssetImpairmentCharges,0001564590-20-030125
+ORCL,Oracle,Hyperscaler,impairment,duration,2020,2019-06-01,2020-05-31,2020,0.000,0.000,us-gaap:AssetImpairmentCharges,0001564590-20-030125
+ORCL,Oracle,Hyperscaler,impairment,duration,2021,2020-06-01,2021-05-31,2021,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000950170-23-028914
+ORCL,Oracle,Hyperscaler,impairment,duration,2022,2021-06-01,2022-05-31,2022,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000950170-24-075605
+ORCL,Oracle,Hyperscaler,impairment,duration,2023,2022-06-01,2023-05-31,2023,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000950170-25-087926
+ORCL,Oracle,Hyperscaler,impairment,duration,2024,2023-06-01,2024-05-31,2024,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,impairment,duration,2025,2024-06-01,2025-05-31,2025,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,impairment,duration,2026,2025-06-01,2026-05-31,2026,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,lt_debt,instant,2009,,2009-05-31,2009,9237.000,,us-gaap:LongTermNotesPayable,0001193125-10-151896
 ORCL,Oracle,Hyperscaler,lt_debt,instant,2010,,2010-05-31,2010,11510.000,,us-gaap:LongTermNotesPayable,0001193125-11-174819
 ORCL,Oracle,Hyperscaler,lt_debt,instant,2011,,2011-05-31,2011,14772.000,,us-gaap:LongTermNotesPayable,0001193125-12-284007
@@ -2565,6 +2694,22 @@ SMCI,Super Micro,Chips & servers,debt_issued,duration,2024,2023-07-01,2024-06-30
 SMCI,Super Micro,Chips & servers,debt_issued,duration,2025,2024-07-01,2025-06-30,2025,1387.991,1387.991,us-gaap:ProceedsFromIssuanceOfDebt,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,debt_issued,duration,2026,2025-07-01,2026-06-30,2026,4468.808,4468.808,us-gaap:ProceedsFromIssuanceOfDebt,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,fin_lease_principal,duration,2020,2019-07-01,2020-06-30,2020,0.138,0.138,us-gaap:FinanceLeasePrincipalPayments,0001375365-20-000064
+SMCI,Super Micro,Chips & servers,impairment,duration,2011,2010-07-01,2011-06-30,2011,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001445305-13-002262
+SMCI,Super Micro,Chips & servers,impairment,duration,2012,2011-07-01,2012-06-30,2012,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001445305-14-003958
+SMCI,Super Micro,Chips & servers,impairment,duration,2013,2012-07-01,2013-06-30,2013,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001628280-15-008827
+SMCI,Super Micro,Chips & servers,impairment,duration,2014,2013-07-01,2014-06-30,2014,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001628280-16-019274
+SMCI,Super Micro,Chips & servers,impairment,duration,2015,2014-07-01,2015-06-30,2015,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-19-000039
+SMCI,Super Micro,Chips & servers,impairment,duration,2016,2015-07-01,2016-06-30,2016,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-19-000039
+SMCI,Super Micro,Chips & servers,impairment,duration,2017,2016-07-01,2017-06-30,2017,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-19-000079
+SMCI,Super Micro,Chips & servers,impairment,duration,2018,2017-07-01,2018-06-30,2018,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-20-000064
+SMCI,Super Micro,Chips & servers,impairment,duration,2019,2018-07-01,2019-06-30,2019,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-21-000060
+SMCI,Super Micro,Chips & servers,impairment,duration,2020,2019-07-01,2020-06-30,2020,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-22-000103
+SMCI,Super Micro,Chips & servers,impairment,duration,2021,2020-07-01,2021-06-30,2021,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-23-000036
+SMCI,Super Micro,Chips & servers,impairment,duration,2022,2021-07-01,2022-06-30,2022,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-25-000004
+SMCI,Super Micro,Chips & servers,impairment,duration,2023,2022-07-01,2023-06-30,2023,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-25-000027
+SMCI,Super Micro,Chips & servers,impairment,duration,2024,2023-07-01,2024-06-30,2024,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,impairment,duration,2025,2024-07-01,2025-06-30,2025,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,impairment,duration,2026,2025-07-01,2026-06-30,2026,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,lt_debt,instant,2011,,2011-06-30,2011,27.596,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001445305-12-002860
 SMCI,Super Micro,Chips & servers,lt_debt,instant,2012,,2012-06-30,2012,29.957,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001445305-12-003503
 SMCI,Super Micro,Chips & servers,lt_debt,instant,2013,,2013-06-30,2013,17.432,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001445305-14-003958

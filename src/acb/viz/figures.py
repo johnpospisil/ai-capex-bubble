@@ -9,7 +9,7 @@ from plotly.subplots import make_subplots
 
 from acb.companies import COMPANIES, GROUP_ORDER
 from acb.config import FIGURES, INTERIM, PROCESSED
-from acb.viz.theme import CATEGORICAL, LIGHT, NEUTRAL, SEQ_BLUE
+from acb.viz.theme import CATEGORICAL, GROUP_COLORS, LIGHT, NEUTRAL, SEQ_BLUE
 
 
 def save(fig: go.Figure, name: str, width: int = 1100, height: int = 700) -> list[Path]:
@@ -659,8 +659,109 @@ def telecom_capex() -> list[Path]:
     return save(fig, "p13_telecom_capex", width=1300, height=860)
 
 
+# P14 small multiples: (column, label, y range, tick format, unit for labels)
+RATIO_ROWS = [
+    ("capex_to_revenue", "Capex ÷ revenue", (0, 3), ".0%"),
+    ("capex_to_ocf", "Capex ÷ operating cash flow", (0, 4.5), ".0%"),
+    ("fcf_margin", "Free cash flow after capex ÷ revenue", (-3.5, 0.6), ".0%"),
+    ("da_minus_revenue_growth", "D&A growth minus revenue growth (percentage points)", (-1, 1.8), "+.0%"),
+    ("net_debt_to_ebitda", "Net debt ÷ EBITDA", (-2, 10), ".1f"),
+]
+
+
+def _fmt(v: float, fmt: str) -> str:
+    if fmt == ".1f":
+        return f"{v:,.1f}×"
+    return f"{v * 100:+,.0f} pp" if fmt.startswith("+") else f"{v:,.0%}"
+
+
+def ratio_small_multiples() -> list[Path]:
+    """Group ratios: AI panel (2015 to the latest twelve months) beside the telecom panel (1995-2002)."""
+    from acb.models.ratios import AI_GROUPS, TELECOM_GROUPS
+    g = pd.read_csv(PROCESSED / "ratios_group.csv")
+    g = g[(g.basis == "as_reported") & ~((g.is_ttm) & (g.period != g[g.is_ttm].period.max()))]
+    ai_periods = list(dict.fromkeys(g[g.panel == "AI"].sort_values(["is_ttm", "year"]).period))
+    t_periods = [str(y) for y in range(1995, 2003)]
+    xpos = {p: int(p[:4]) for p in ai_periods + t_periods}  # numeric x; the TTM sits at its year
+    cols = ["period", "group", *[r[0] for r in RATIO_ROWS], "net_debt_to_ebitda_before_impairments"]
+    g[cols].to_csv(FIGURES / "p14_ratio_small_multiples.csv", index=False)
+
+    titles = []
+    for _, label, _, _ in RATIO_ROWS:
+        titles += [f"{label} · AI build-out", f"{label} · telecom boom"]
+    fig = make_subplots(rows=len(RATIO_ROWS), cols=2, shared_yaxes=True, horizontal_spacing=0.04,
+                        vertical_spacing=0.065, subplot_titles=titles, column_widths=[0.6, 0.4])
+    for ri, (col, label, (lo, hi), fmt) in enumerate(RATIO_ROWS, start=1):
+        for ci, (groups, periods) in enumerate(((AI_GROUPS, ai_periods), (TELECOM_GROUPS, t_periods)), start=1):
+            for grp in groups:
+                d = g[g.group == grp].set_index("period").reindex(periods)
+                variants = [(col, "solid")]
+                if col == "net_debt_to_ebitda":
+                    variants.append(("net_debt_to_ebitda_before_impairments", "dot"))
+                for vcol, dash in variants:
+                    v = d[vcol]
+                    if v.notna().sum() == 0:
+                        continue
+                    y = v.clip(lo, hi)
+                    off = v.notna() & ((v < lo) | (v > hi))
+                    color = GROUP_COLORS[grp]
+                    name = grp + ("" if dash == "solid" else " (before impairments)")
+                    fig.add_trace(go.Scatter(
+                        x=[xpos[p] for p in periods], y=y, mode="lines+markers", name=grp, legendgroup=grp,
+                        showlegend=ri == 1 and dash == "solid",
+                        line=dict(color=color, width=2, dash="dash" if grp.startswith("Control") else dash),
+                        marker=dict(size=[10 if o else 6 for o in off], color=color,
+                                    symbol=["triangle-up" if (o and val > hi) else "triangle-down" if o else "circle"
+                                            for o, val in zip(off, v.fillna(0), strict=True)],
+                                    line=dict(width=1, color=LIGHT["surface"])),
+                        customdata=[_fmt(x, fmt) if pd.notna(x) else "" for x in v],
+                        text=periods,
+                        hovertemplate=f"<b>{name}</b>, %{{text}}<br>{label}: %{{customdata}}<extra></extra>"),
+                        row=ri, col=ci)
+                    for p, val in v[off].items():
+                        fig.add_annotation(x=xpos[p], y=hi if val > hi else lo, text=_fmt(val, fmt), showarrow=False,
+                                           yshift=11 if val > hi else -11, font=dict(size=9, color=LIGHT["ink2"]),
+                                           row=ri, col=ci)
+        fig.update_yaxes(range=[lo - (hi - lo) * 0.16, hi + (hi - lo) * 0.12], tickformat=fmt if fmt != ".1f" else ".0f",
+                         ticksuffix="×" if fmt == ".1f" else "", zeroline=True, zerolinecolor=LIGHT["axis"],
+                         row=ri, col=1)
+        fig.update_yaxes(zeroline=True, zerolinecolor=LIGHT["axis"], row=ri, col=2)
+    for ri in range(1, len(RATIO_ROWS) + 1):
+        fig.update_xaxes(tickvals=[xpos[p] for p in ai_periods], ticktext=ai_periods,
+                         range=[xpos[ai_periods[0]] - 0.5, xpos[ai_periods[-1]] + 0.6], row=ri, col=1)
+        fig.update_xaxes(tickvals=list(range(1995, 2003)), range=[1994.5, 2002.5], row=ri, col=2)
+    fig.update_xaxes(showgrid=False, tickfont=dict(size=10))
+    fig.update_annotations(selector=dict(text=titles[0]), font=dict(size=12))
+    for t in titles:
+        fig.update_annotations(selector=dict(text=t), font=dict(size=12, color=LIGHT["ink"]), xanchor="left",
+                               x=0 if "AI" in t else 0.6 + 0.04)
+    h = g[(g.group == "Hyperscalers")].set_index("period")
+    c = g[(g.group == "Telecom carriers")].set_index("period")
+    last = ai_periods[-1]
+    fig.update_layout(
+        title=dict(text=f"Hyperscaler capex has risen to {h.loc[last, 'capex_to_ocf']:.0%} of operating cash flow,"
+                        f" near the telecom carriers' 1997–98 level;<br>the carriers went on to "
+                        f"{c.loc['2000', 'capex_to_ocf']:.0%} in 2000"
+                        f"<br><sup>Group totals (each item summed across the group's companies, as reported). Left: calendar"
+                        f" years, last point = twelve months to {last[:4]} Q3 ({last}). Carriers: "
+                        f"{c.loc['1997', 'capex_to_ocf']:.0%} in 1997, {c.loc['1998', 'capex_to_ocf']:.0%} in 1998."
+                        "<br>Right: fiscal years. Same scale across each row; ▲▼ marks values beyond it, labelled.</sup>",
+                   yref="container", y=0.99, yanchor="top"),
+        legend=dict(orientation="h", x=0, y=1.025, yanchor="bottom", font=dict(size=11)),
+        margin=dict(l=70, r=30, t=210, b=110), hovermode="closest",
+    )
+    fig.add_annotation(
+        text="Capex includes finance-lease principal payments (telecom builders bought networks outright). Ratios blank where"
+             " the group denominator is zero or negative (fibre builders' operating cash flow and EBITDA were negative)."
+             "<br>Net debt ÷ EBITDA: solid = EBITDA as reported, dotted = before impairments; negative = more cash than"
+             " debt. Sources: ratios_group.csv (XBRL panel, P05/P12; telecom 10-Ks, P13).",
+        xref="paper", yref="paper", x=0, y=-0.06, yanchor="top", xanchor="left", align="left", showarrow=False,
+        font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p14_ratio_small_multiples", width=1300, height=1600)
+
+
 if __name__ == "__main__":
     for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
-               bonds_and_leases, funding_gap, telecom_capex):
+               bonds_and_leases, funding_gap, telecom_capex, ratio_small_multiples):
         for p in fn():
             print(p)

@@ -82,6 +82,14 @@ CONCEPTS = [
                 "NBIS": ("manual:da|" + G + "DepreciationAndAmortization@20-F",),
             }),
     Concept("depreciation", "Depreciation of PP&E", "duration", (G + "Depreciation",)),
+    # Impairments of operating assets (goodwill, intangibles, property, leases), for EBITDA before impairments.
+    # Tags overlap (a total and its parts), so one tag per period in priority order; investment impairments
+    # (below operating income) are not included.
+    Concept("impairment", "Impairment of goodwill, intangibles, property and leases", "duration",
+            tuple(G + t for t in ("AssetImpairmentCharges", "GoodwillAndIntangibleAssetImpairment",
+                                  "ImpairmentOfLongLivedAssetsHeldForUse", "TangibleAssetImpairmentCharges",
+                                  "GoodwillImpairmentLoss", "ImpairmentOfIntangibleAssetsFinitelived",
+                                  "OperatingLeaseImpairmentLoss", "ImpairmentOfRealEstate"))),
     Concept("ocf", "Operating cash flow", "duration",
             (G + "NetCashProvidedByUsedInOperatingActivities|"
              + G + "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",),
