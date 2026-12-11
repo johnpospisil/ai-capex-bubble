@@ -17,6 +17,9 @@ build:  ## Standardise tags, build panels and reference tables
 	uv run python -m acb.build.standardise_tags
 	uv run python -m acb.build.useful_life
 	uv run python -m acb.build.leases
+	uv run python -m acb.build.deals
+	uv run python -m acb.build.bonds
+	uv run python -m acb.build.debt
 
 models:  ## Ratios, depreciation sensitivity, required revenue
 	@echo "Implemented in P14-P17"

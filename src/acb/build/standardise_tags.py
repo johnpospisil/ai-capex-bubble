@@ -107,11 +107,38 @@ CONCEPTS = [
     Concept("marketable_securities", "Marketable securities (current)", "instant",
             (G + "MarketableSecuritiesCurrent", G + "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
              G + "ShortTermInvestments")),
-    # Debt is finalised in P12 (DLR/GOOGL/SMCI composites, zero-debt periods).
-    Concept("lt_debt", "Long-term debt incl. current portion", "instant",
-            (G + "LongTermDebt", G + "LongTermNotesAndLoans", G + "DebtInstrumentCarryingAmount",
-             G + "LongTermDebtNoncurrent"),
-            {"NBIS": ("manual:total_debt", G + "LongTermDebt", G + "LongTermDebtNoncurrent")}),
+    # Total debt at carrying value: long-term incl. current portion (+ commercial paper where a company carries it).
+    # Per-company composites (P12) follow each balance sheet's own debt lines; Meta had no debt before Aug 2022
+    # (zero-filled in build/debt.py).
+    Concept("lt_debt", "Total debt (carrying value, incl. current portion)", "instant",
+            (G + "LongTermDebt", G + "LongTermDebtNoncurrent+" + G + "LongTermDebtCurrent",
+             G + "LongTermNotesAndLoans", G + "DebtInstrumentCarryingAmount", G + "LongTermDebtNoncurrent"),
+            {"NBIS": ("manual:total_debt", G + "LongTermDebt", G + "LongTermDebtNoncurrent"),
+             "AAPL": (G + "LongTermDebt+" + G + "CommercialPaper",
+                      G + "LongTermDebtNoncurrent+" + G + "LongTermDebtCurrent+" + G + "CommercialPaper",
+                      G + "LongTermDebt", G + "LongTermDebtNoncurrent+" + G + "LongTermDebtCurrent"),
+             "EQIX": (G + "SeniorLongTermNotes+" + G + "SeniorNotesCurrent+" + G + "NotesAndLoansPayable",
+                      G + "LongTermDebt"),
+             "GOOGL": (G + "LongTermDebtNoncurrent+" + G + "LongTermDebtCurrent", G + "LongTermDebt",
+                       G + "LongTermDebtNoncurrent"),
+             "ORCL": (G + "NotesPayableCurrent+" + G + "LongTermNotesAndLoans",
+                      G + "DebtCurrent+" + G + "LongTermNotesAndLoans", G + "LongTermNotesPayable",
+                      G + "LongTermNotesAndLoans"),
+             "DLR": tuple("+".join(G + t for t in parts) for parts in (
+                 ("SeniorNotes", "SecuredDebt", "UnsecuredDebt", "LineOfCredit"),
+                 ("SeniorNotes", "SecuredDebt", "UnsecuredDebt"), ("SeniorNotes", "SecuredDebt", "LineOfCredit"),
+                 ("SeniorNotes", "SecuredDebt"))),
+             "CRWV": ("+".join("crwv:" + t for t in ("RecourseDebtCurrent", "RecourseDebtNonCurrent",
+                                                "NonRecourseDebtCurrent", "NonRecourseDebtNonCurrent")),
+                      G + "LongTermDebtNoncurrent+" + G + "LongTermDebtCurrent", G + "LongTermDebt"),
+             "SMCI": ("+".join(G + t for t in ("ConvertibleLongTermNotesPayable",
+                                                "ShortTermDebtAndLongTermDebtCurrentMaturities",
+                                                "LongTermDebtExcludingConvertibleNotesAndCurrentMaturities")),
+                      G + "ConvertibleLongTermNotesPayable+" + G + "ShortTermDebtAndLongTermDebtCurrentMaturities",
+                      G + "ShortTermDebtAndLongTermDebtCurrentMaturities+" + G + "LongTermDebtNoncurrent",
+                      G + "ShortTermBorrowings+" + G + "LongTermDebtNoncurrent",
+                      G + "ShortTermBorrowings+" + G + "LongTermDebt",
+                      G + "ConvertibleLongTermNotesPayable")}),
     Concept("op_lease_liab", "Operating lease liabilities", "instant",
             (G + "OperatingLeaseLiability", G + "OperatingLeaseLiabilityNoncurrent")),
     Concept("fin_lease_liab", "Finance lease liabilities", "instant",
@@ -121,6 +148,9 @@ CONCEPTS = [
             (G + "UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount", G + "PurchaseObligation")),
 ]
 CONCEPT_BY_NAME = {c.name: c for c in CONCEPTS}
+# Periods before these dates are dropped: the tags change meaning (DLR tagged notes inside UnsecuredDebt until 2020,
+# so no composite adds up without double counting).
+DATE_FLOOR = {("DLR", "lt_debt"): "2021-01-01"}
 
 Q_MIN, Q_MAX = 80, 100
 FY_MIN, FY_MAX = 350, 380
@@ -282,6 +312,10 @@ def build() -> tuple[pd.DataFrame, pd.DataFrame]:
     for ticker, (name, group, _) in COMPANIES.items():
         for c in CONCEPTS:
             q, a = concept_series(facts, ticker, c)
+            floor = DATE_FLOOR.get((ticker, c.name))
+            if floor:
+                q = q[q["end"] >= floor] if len(q) else q
+                a = a[a["end"] >= floor] if len(a) else a
             meta = dict(ticker=ticker, company=name, group=group, concept=c.name, kind=c.kind)
             if len(q):
                 q_rows.append(q.assign(**meta))

@@ -92,20 +92,20 @@ AAPL,Apple,Control,fin_lease_liab,instant,2024,,2024-09-28,2024,896.000,,us-gaap
 AAPL,Apple,Control,fin_lease_liab,instant,2025,,2025-09-27,2025,1230.000,,us-gaap:FinanceLeaseLiability,0000320193-25-000079
 AAPL,Apple,Control,fin_lease_liab,instant,2026,,2026-09-26,2026,1456.000,,us-gaap:FinanceLeaseLiability,0000320193-26-000026
 AAPL,Apple,Control,lt_debt,instant,2012,,2012-09-29,2012,0.000,,us-gaap:LongTermDebt,0001193125-13-416534
-AAPL,Apple,Control,lt_debt,instant,2013,,2013-09-28,2013,16960.000,,us-gaap:LongTermDebt,0001193125-15-023732
-AAPL,Apple,Control,lt_debt,instant,2014,,2014-09-27,2014,28987.000,,us-gaap:LongTermDebt,0001193125-15-153166
-AAPL,Apple,Control,lt_debt,instant,2015,,2015-09-26,2015,55701.000,,us-gaap:DebtInstrumentCarryingAmount,0001628280-16-020309
-AAPL,Apple,Control,lt_debt,instant,2016,,2016-09-24,2016,78384.000,,us-gaap:DebtInstrumentCarryingAmount,0000320193-17-000070
-AAPL,Apple,Control,lt_debt,instant,2017,,2017-09-30,2017,104021.000,,us-gaap:DebtInstrumentCarryingAmount,0000320193-18-000145
-AAPL,Apple,Control,lt_debt,instant,2018,,2018-09-29,2018,104193.000,,us-gaap:DebtInstrumentCarryingAmount,0000320193-19-000119
-AAPL,Apple,Control,lt_debt,instant,2019,,2019-09-28,2019,101679.000,,us-gaap:DebtInstrumentCarryingAmount,0000320193-20-000096
-AAPL,Apple,Control,lt_debt,instant,2020,,2020-09-26,2020,106078.000,,us-gaap:DebtInstrumentCarryingAmount,0000320193-21-000105
-AAPL,Apple,Control,lt_debt,instant,2021,,2021-09-25,2021,118700.000,,us-gaap:LongTermDebt,0000320193-22-000070
-AAPL,Apple,Control,lt_debt,instant,2022,,2022-09-24,2022,110087.000,,us-gaap:LongTermDebt,0000320193-23-000106
-AAPL,Apple,Control,lt_debt,instant,2023,,2023-09-30,2023,105103.000,,us-gaap:LongTermDebt,0000320193-24-000123
-AAPL,Apple,Control,lt_debt,instant,2024,,2024-09-28,2024,96662.000,,us-gaap:LongTermDebt,0000320193-25-000079
-AAPL,Apple,Control,lt_debt,instant,2025,,2025-09-27,2025,90678.000,,us-gaap:LongTermDebt,0000320193-26-000026
-AAPL,Apple,Control,lt_debt,instant,2026,,2026-09-26,2026,78114.000,,us-gaap:LongTermDebt,0000320193-26-000026
+AAPL,Apple,Control,lt_debt,instant,2013,,2013-09-28,2013,16960.000,,us-gaap:LongTermDebt+us-gaap:CommercialPaper,0001193125-15-023732
+AAPL,Apple,Control,lt_debt,instant,2014,,2014-09-27,2014,35295.000,,us-gaap:LongTermDebt+us-gaap:CommercialPaper,0001193125-15-153166
+AAPL,Apple,Control,lt_debt,instant,2015,,2015-09-26,2015,64328.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent+us-gaap:CommercialPaper,0001628280-16-020309
+AAPL,Apple,Control,lt_debt,instant,2016,,2016-09-24,2016,87032.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent+us-gaap:CommercialPaper,0000320193-17-000070
+AAPL,Apple,Control,lt_debt,instant,2017,,2017-09-30,2017,115680.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent+us-gaap:CommercialPaper,0000320193-18-000145
+AAPL,Apple,Control,lt_debt,instant,2018,,2018-09-29,2018,114483.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent+us-gaap:CommercialPaper,0000320193-19-000119
+AAPL,Apple,Control,lt_debt,instant,2019,,2019-09-28,2019,108047.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent+us-gaap:CommercialPaper,0000320193-20-000096
+AAPL,Apple,Control,lt_debt,instant,2020,,2020-09-26,2020,112436.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent+us-gaap:CommercialPaper,0000320193-21-000105
+AAPL,Apple,Control,lt_debt,instant,2021,,2021-09-25,2021,124700.000,,us-gaap:LongTermDebt+us-gaap:CommercialPaper,0000320193-22-000070
+AAPL,Apple,Control,lt_debt,instant,2022,,2022-09-24,2022,120069.000,,us-gaap:LongTermDebt+us-gaap:CommercialPaper,0000320193-23-000106
+AAPL,Apple,Control,lt_debt,instant,2023,,2023-09-30,2023,111088.000,,us-gaap:LongTermDebt+us-gaap:CommercialPaper,0000320193-24-000123
+AAPL,Apple,Control,lt_debt,instant,2024,,2024-09-28,2024,106629.000,,us-gaap:LongTermDebt+us-gaap:CommercialPaper,0000320193-25-000079
+AAPL,Apple,Control,lt_debt,instant,2025,,2025-09-27,2025,98657.000,,us-gaap:LongTermDebt+us-gaap:CommercialPaper,0000320193-26-000026
+AAPL,Apple,Control,lt_debt,instant,2026,,2026-09-26,2026,80111.000,,us-gaap:LongTermDebt+us-gaap:CommercialPaper,0000320193-26-000026
 AAPL,Apple,Control,marketable_securities,instant,2009,,2009-09-26,2009,18201.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001193125-10-238044
 AAPL,Apple,Control,marketable_securities,instant,2010,,2010-09-25,2010,14359.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001193125-11-104388
 AAPL,Apple,Control,marketable_securities,instant,2018,,2018-09-29,2018,40388.000,,us-gaap:MarketableSecuritiesCurrent,0000320193-19-000119
@@ -325,10 +325,10 @@ AMD,AMD,Chips & servers,lt_debt,instant,2018,,2018-12-29,2018,1250.000,,us-gaap:
 AMD,AMD,Chips & servers,lt_debt,instant,2019,,2019-12-28,2019,486.000,,us-gaap:LongTermDebt,0001628280-21-001185
 AMD,AMD,Chips & servers,lt_debt,instant,2020,,2020-12-26,2020,330.000,,us-gaap:LongTermDebt,0000002488-22-000016
 AMD,AMD,Chips & servers,lt_debt,instant,2021,,2021-12-25,2021,1.000,,us-gaap:LongTermDebt,0000002488-22-000016
-AMD,AMD,Chips & servers,lt_debt,instant,2022,,2022-12-31,2022,2501.000,,us-gaap:DebtInstrumentCarryingAmount,0000002488-23-000047
-AMD,AMD,Chips & servers,lt_debt,instant,2023,,2023-12-30,2023,2500.000,,us-gaap:DebtInstrumentCarryingAmount,0000002488-24-000012
-AMD,AMD,Chips & servers,lt_debt,instant,2024,,2024-12-28,2024,1750.000,,us-gaap:DebtInstrumentCarryingAmount,0000002488-25-000012
-AMD,AMD,Chips & servers,lt_debt,instant,2025,,2025-12-27,2025,3250.000,,us-gaap:DebtInstrumentCarryingAmount,0000002488-26-000018
+AMD,AMD,Chips & servers,lt_debt,instant,2022,,2022-12-31,2022,2467.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent,0000002488-24-000012
+AMD,AMD,Chips & servers,lt_debt,instant,2023,,2023-12-30,2023,2468.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent,0000002488-25-000012
+AMD,AMD,Chips & servers,lt_debt,instant,2024,,2024-12-28,2024,1721.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent,0000002488-26-000018
+AMD,AMD,Chips & servers,lt_debt,instant,2025,,2025-12-27,2025,3222.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent,0000002488-26-000191
 AMD,AMD,Chips & servers,marketable_securities,instant,2009,,2009-12-26,2009,1019.000,,us-gaap:MarketableSecuritiesCurrent,0001193125-11-040392
 AMD,AMD,Chips & servers,marketable_securities,instant,2010,,2010-12-25,2010,1183.000,,us-gaap:MarketableSecuritiesCurrent,0001193125-12-075837
 AMD,AMD,Chips & servers,marketable_securities,instant,2011,,2011-12-31,2011,896.000,,us-gaap:MarketableSecuritiesCurrent,0001193125-13-069422
@@ -859,8 +859,8 @@ CRWV,CoreWeave,Neocloud,fin_lease_liab,instant,2025,,2025-12-31,2025,254.000,,us
 CRWV,CoreWeave,Neocloud,fin_lease_principal,duration,2023,2023-01-01,2023-12-31,2023,8.000,8.000,us-gaap:FinanceLeasePrincipalPayments,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,fin_lease_principal,duration,2024,2024-01-01,2024-12-31,2024,54.000,54.000,us-gaap:FinanceLeasePrincipalPayments,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,fin_lease_principal,duration,2025,2025-01-01,2025-12-31,2025,58.000,58.000,us-gaap:FinanceLeasePrincipalPayments,0001769628-26-000104
-CRWV,CoreWeave,Neocloud,lt_debt,instant,2024,,2024-12-31,2024,7926.000,,us-gaap:LongTermDebt,0001769628-26-000104
-CRWV,CoreWeave,Neocloud,lt_debt,instant,2025,,2025-12-31,2025,21373.000,,us-gaap:LongTermDebt,0001769628-26-000222
+CRWV,CoreWeave,Neocloud,lt_debt,instant,2024,,2024-12-31,2024,7926.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,lt_debt,instant,2025,,2025-12-31,2025,21373.000,,crwv:RecourseDebtCurrent+crwv:RecourseDebtNonCurrent+crwv:NonRecourseDebtCurrent+crwv:NonRecourseDebtNonCurrent,0001769628-26-000465
 CRWV,CoreWeave,Neocloud,marketable_securities,instant,2024,,2024-12-31,2024,0.000,,us-gaap:MarketableSecuritiesCurrent,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,marketable_securities,instant,2025,,2025-12-31,2025,34.000,,us-gaap:MarketableSecuritiesCurrent,0001769628-26-000465
 CRWV,CoreWeave,Neocloud,net_income,duration,2023,2023-01-01,2023-12-31,2023,-594.000,-594.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001769628-26-000104
@@ -951,11 +951,11 @@ DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2022,,2022-12-31,2022,325.
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2023,,2023-12-31,2023,315.178,,us-gaap:FinanceLeaseLiability,0001558370-24-001575
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2024,,2024-12-31,2024,319.283,,us-gaap:FinanceLeaseLiability,0001558370-25-001424
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2025,,2025-12-31,2025,340.630,,us-gaap:FinanceLeaseLiability,0001104659-26-015365
-DLR,Digital Realty,DC landlord,lt_debt,instant,2010,,2010-12-31,2010,2806.954,,us-gaap:LongTermDebt,0001193125-12-082659
-DLR,Digital Realty,DC landlord,lt_debt,instant,2011,,2011-12-31,2011,2940.210,,us-gaap:LongTermDebt,0001193125-12-215321
-DLR,Digital Realty,DC landlord,lt_debt,instant,2021,,2021-12-31,2021,13562.240,,us-gaap:DebtInstrumentCarryingAmount,0001558370-23-002087
-DLR,Digital Realty,DC landlord,lt_debt,instant,2022,,2022-12-31,2022,16723.855,,us-gaap:DebtInstrumentCarryingAmount,0001558370-24-001575
-DLR,Digital Realty,DC landlord,lt_debt,instant,2023,,2023-12-31,2023,17537.652,,us-gaap:DebtInstrumentCarryingAmount,0001558370-24-001575
+DLR,Digital Realty,DC landlord,lt_debt,instant,2021,,2021-12-31,2021,13448.210,,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:LineOfCredit,0001558370-23-002087
+DLR,Digital Realty,DC landlord,lt_debt,instant,2022,,2022-12-31,2022,16596.803,,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:UnsecuredDebt+us-gaap:LineOfCredit,0001558370-24-001575
+DLR,Digital Realty,DC landlord,lt_debt,instant,2023,,2023-12-31,2023,17425.907,,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:UnsecuredDebt+us-gaap:LineOfCredit,0001558370-25-001424
+DLR,Digital Realty,DC landlord,lt_debt,instant,2024,,2024-12-31,2024,16714.377,,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:UnsecuredDebt+us-gaap:LineOfCredit,0001104659-26-015365
+DLR,Digital Realty,DC landlord,lt_debt,instant,2025,,2025-12-31,2025,18402.135,,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:UnsecuredDebt+us-gaap:LineOfCredit,0001104659-26-120710
 DLR,Digital Realty,DC landlord,net_income,duration,2009,2009-01-01,2009-12-31,2009,87.662,87.662,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-12-082659
 DLR,Digital Realty,DC landlord,net_income,duration,2010,2010-01-01,2010-12-31,2010,102.294,102.294,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-13-084894
 DLR,Digital Realty,DC landlord,net_income,duration,2011,2011-01-01,2011-12-31,2011,156.265,156.265,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-14-078397
@@ -1156,15 +1156,15 @@ EQIX,Equinix,DC landlord,lt_debt,instant,2013,,2013-12-31,2013,3272.918,,us-gaap
 EQIX,Equinix,DC landlord,lt_debt,instant,2014,,2014-12-31,2014,3503.637,,us-gaap:LongTermDebt,0001193125-15-073042
 EQIX,Equinix,DC landlord,lt_debt,instant,2015,,2015-12-31,2015,5245.768,,us-gaap:LongTermDebt,0001628280-16-011802
 EQIX,Equinix,DC landlord,lt_debt,instant,2016,,2016-12-31,2016,5309.826,,us-gaap:LongTermDebt,0001628280-17-008031
-EQIX,Equinix,DC landlord,lt_debt,instant,2017,,2017-12-31,2017,8470.275,,us-gaap:LongTermDebt,0001628280-18-002212
-EQIX,Equinix,DC landlord,lt_debt,instant,2018,,2018-12-31,2018,9890.531,,us-gaap:LongTermDebt,0001628280-19-001771
-EQIX,Equinix,DC landlord,lt_debt,instant,2019,,2019-12-31,2019,10401.097,,us-gaap:LongTermDebt,0001628280-20-001947
-EQIX,Equinix,DC landlord,lt_debt,instant,2020,,2020-12-31,2020,10633.881,,us-gaap:LongTermDebt,0001628280-21-002563
-EQIX,Equinix,DC landlord,lt_debt,instant,2021,,2021-12-31,2021,11722.148,,us-gaap:LongTermDebt,0001628280-22-003171
-EQIX,Equinix,DC landlord,lt_debt,instant,2022,,2022-12-31,2022,12880.507,,us-gaap:LongTermDebt,0001628280-23-004039
-EQIX,Equinix,DC landlord,lt_debt,instant,2023,,2023-12-31,2023,13840.646,,us-gaap:LongTermDebt,0001628280-24-005350
-EQIX,Equinix,DC landlord,lt_debt,instant,2024,,2024-12-31,2024,15334.000,,us-gaap:LongTermDebt,0001628280-25-005126
-EQIX,Equinix,DC landlord,lt_debt,instant,2025,,2025-12-31,2025,686.000,,us-gaap:LongTermNotesAndLoans,0001101239-26-000180
+EQIX,Equinix,DC landlord,lt_debt,instant,2017,,2017-12-31,2017,8381.458,,us-gaap:SeniorLongTermNotes+us-gaap:SeniorNotesCurrent+us-gaap:NotesAndLoansPayable,0001628280-19-001771
+EQIX,Equinix,DC landlord,lt_debt,instant,2018,,2018-12-31,2018,9813.576,,us-gaap:SeniorLongTermNotes+us-gaap:SeniorNotesCurrent+us-gaap:NotesAndLoansPayable,0001628280-20-001947
+EQIX,Equinix,DC landlord,lt_debt,instant,2019,,2019-12-31,2019,10319.934,,us-gaap:SeniorLongTermNotes+us-gaap:SeniorNotesCurrent+us-gaap:NotesAndLoansPayable,0001628280-21-002563
+EQIX,Equinix,DC landlord,lt_debt,instant,2020,,2020-12-31,2020,10538.006,,us-gaap:SeniorLongTermNotes+us-gaap:SeniorNotesCurrent+us-gaap:NotesAndLoansPayable,0001628280-22-003171
+EQIX,Equinix,DC landlord,lt_debt,instant,2021,,2021-12-31,2021,11603.808,,us-gaap:SeniorLongTermNotes+us-gaap:SeniorNotesCurrent+us-gaap:NotesAndLoansPayable,0001628280-23-004039
+EQIX,Equinix,DC landlord,lt_debt,instant,2022,,2022-12-31,2022,12762.094,,us-gaap:SeniorLongTermNotes+us-gaap:SeniorNotesCurrent+us-gaap:NotesAndLoansPayable,0001628280-24-005350
+EQIX,Equinix,DC landlord,lt_debt,instant,2023,,2023-12-31,2023,13731.000,,us-gaap:SeniorLongTermNotes+us-gaap:SeniorNotesCurrent+us-gaap:NotesAndLoansPayable,0001628280-25-005126
+EQIX,Equinix,DC landlord,lt_debt,instant,2024,,2024-12-31,2024,15211.000,,us-gaap:SeniorLongTermNotes+us-gaap:SeniorNotesCurrent+us-gaap:NotesAndLoansPayable,0001101239-26-000032
+EQIX,Equinix,DC landlord,lt_debt,instant,2025,,2025-12-31,2025,18912.000,,us-gaap:SeniorLongTermNotes+us-gaap:SeniorNotesCurrent+us-gaap:NotesAndLoansPayable,0001101239-26-000180
 EQIX,Equinix,DC landlord,marketable_securities,instant,2009,,2009-12-31,2009,248.508,,us-gaap:ShortTermInvestments,0001193125-11-047157
 EQIX,Equinix,DC landlord,marketable_securities,instant,2010,,2010-12-31,2010,147.192,,us-gaap:ShortTermInvestments,0001193125-12-077943
 EQIX,Equinix,DC landlord,marketable_securities,instant,2011,,2011-12-31,2011,635.721,,us-gaap:ShortTermInvestments,0001193125-13-076572
@@ -1360,13 +1360,13 @@ GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2015,,2015-12-31,2015,3225.000,,us-ga
 GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2016,,2016-12-31,2016,4000.000,,us-gaap:LongTermDebt,0001652044-17-000008
 GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2017,,2017-12-31,2017,4026.000,,us-gaap:LongTermDebt,0001652044-18-000007
 GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2018,,2018-12-31,2018,4062.000,,us-gaap:LongTermDebt,0001652044-19-000004
-GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2019,,2019-12-31,2019,4685.000,,us-gaap:LongTermDebt,0001652044-20-000008
+GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2019,,2019-12-31,2019,3958.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent,0001652044-20-000032
 GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2020,,2020-12-31,2020,15319.000,,us-gaap:LongTermDebt,0001652044-21-000010
 GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2021,,2021-12-31,2021,15440.000,,us-gaap:LongTermDebt,0001652044-22-000019
 GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2022,,2022-12-31,2022,15312.000,,us-gaap:LongTermDebt,0001652044-23-000016
-GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2023,,2023-12-31,2023,13000.000,,us-gaap:LongTermDebt,0001652044-25-000014
-GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2024,,2024-12-31,2024,12000.000,,us-gaap:LongTermDebt,0001652044-25-000014
-GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2025,,2025-12-31,2025,49085.000,,us-gaap:LongTermDebt,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2023,,2023-12-31,2023,12870.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent,0001652044-25-000014
+GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2024,,2024-12-31,2024,11882.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2025,,2025-12-31,2025,48543.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent,0001652044-26-000084
 GOOGL,Alphabet,Hyperscaler,marketable_securities,instant,2017,,2017-12-31,2017,91156.000,,us-gaap:MarketableSecuritiesCurrent,0001652044-19-000004
 GOOGL,Alphabet,Hyperscaler,marketable_securities,instant,2018,,2018-12-31,2018,92439.000,,us-gaap:MarketableSecuritiesCurrent,0001652044-20-000008
 GOOGL,Alphabet,Hyperscaler,marketable_securities,instant,2019,,2019-12-31,2019,101177.000,,us-gaap:MarketableSecuritiesCurrent,0001652044-21-000010
@@ -2349,18 +2349,24 @@ ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2024,,2024-05-31,2024,0.000,,us-g
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2025,,2025-05-31,2025,2934.000,,us-gaap:FinanceLeaseLiability,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2026,,2026-05-31,2026,7701.000,,us-gaap:FinanceLeaseLiability,0001193125-26-389274
 ORCL,Oracle,Hyperscaler,fin_lease_principal,duration,2025,2024-06-01,2025-05-31,2025,27.000,27.000,us-gaap:FinanceLeasePrincipalPayments,0000950170-25-087926
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2015,,2015-05-31,2015,42162.000,,us-gaap:DebtInstrumentCarryingAmount,0001193125-16-628942
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2016,,2016-05-31,2016,40105.000,,us-gaap:LongTermNotesAndLoans,0001193125-17-214833
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2017,,2017-05-31,2017,48112.000,,us-gaap:LongTermNotesAndLoans,0001193125-18-201034
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2018,,2018-05-31,2018,56128.000,,us-gaap:LongTermNotesAndLoans,0001564590-19-023119
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2019,,2019-05-31,2019,51673.000,,us-gaap:LongTermNotesAndLoans,0001564590-20-030125
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2020,,2020-05-31,2020,69226.000,,us-gaap:LongTermNotesAndLoans,0001564590-21-033616
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2021,,2021-05-31,2021,75995.000,,us-gaap:LongTermNotesAndLoans,0001564590-22-023675
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2022,,2022-05-31,2022,0.000,,us-gaap:LongTermDebt,0001564590-22-023675
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2023,,2023-05-31,2023,86420.000,,us-gaap:LongTermNotesAndLoans,0000950170-24-075605
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2024,,2024-05-31,2024,76264.000,,us-gaap:LongTermNotesAndLoans,0000950170-25-087926
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2025,,2025-05-31,2025,85297.000,,us-gaap:LongTermNotesAndLoans,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2026,,2026-05-31,2026,122342.000,,us-gaap:LongTermNotesAndLoans,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2009,,2009-05-31,2009,9237.000,,us-gaap:LongTermNotesPayable,0001193125-10-151896
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2010,,2010-05-31,2010,11510.000,,us-gaap:LongTermNotesPayable,0001193125-11-174819
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2011,,2011-05-31,2011,14772.000,,us-gaap:LongTermNotesPayable,0001193125-12-284007
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2012,,2012-05-31,2012,13524.000,,us-gaap:LongTermNotesPayable,0001193125-13-272832
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2013,,2013-05-31,2013,18494.000,,us-gaap:LongTermNotesPayable,0001193125-14-251351
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2014,,2014-05-31,2014,22589.000,,us-gaap:LongTermNotesPayable,0001193125-15-235239
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2015,,2015-05-31,2015,39959.000,,us-gaap:LongTermNotesPayable,0001193125-16-628942
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2016,,2016-05-31,2016,43855.000,,us-gaap:DebtCurrent+us-gaap:LongTermNotesAndLoans,0001193125-17-214833
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2017,,2017-05-31,2017,57909.000,,us-gaap:DebtCurrent+us-gaap:LongTermNotesAndLoans,0001193125-18-201034
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2018,,2018-05-31,2018,60619.000,,us-gaap:DebtCurrent+us-gaap:LongTermNotesAndLoans,0001564590-19-023119
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2019,,2019-05-31,2019,56167.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001564590-20-030125
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2020,,2020-05-31,2020,71597.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001564590-21-033616
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2021,,2021-05-31,2021,84245.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001564590-22-023675
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2022,,2022-05-31,2022,75859.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0000950170-23-028914
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2023,,2023-05-31,2023,90481.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0000950170-24-075605
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2024,,2024-05-31,2024,86869.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0000950170-25-087926
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2025,,2025-05-31,2025,92568.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2026,,2026-05-31,2026,129541.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001193125-26-389274
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,2018,,2018-05-31,2018,45641.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001564590-19-023119
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,2019,,2019-05-31,2019,17313.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001564590-20-030125
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,2020,,2020-05-31,2020,5818.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001564590-21-033616
@@ -2559,18 +2565,18 @@ SMCI,Super Micro,Chips & servers,debt_issued,duration,2024,2023-07-01,2024-06-30
 SMCI,Super Micro,Chips & servers,debt_issued,duration,2025,2024-07-01,2025-06-30,2025,1387.991,1387.991,us-gaap:ProceedsFromIssuanceOfDebt,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,debt_issued,duration,2026,2025-07-01,2026-06-30,2026,4468.808,4468.808,us-gaap:ProceedsFromIssuanceOfDebt,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,fin_lease_principal,duration,2020,2019-07-01,2020-06-30,2020,0.138,0.138,us-gaap:FinanceLeasePrincipalPayments,0001375365-20-000064
-SMCI,Super Micro,Chips & servers,lt_debt,instant,2011,,2011-06-30,2011,27.596,,us-gaap:LongTermDebtNoncurrent,0001445305-12-002860
-SMCI,Super Micro,Chips & servers,lt_debt,instant,2012,,2012-06-30,2012,32.757,,us-gaap:LongTermDebt,0001445305-13-002262
-SMCI,Super Micro,Chips & servers,lt_debt,instant,2013,,2013-06-30,2013,35.171,,us-gaap:LongTermDebt,0001445305-13-002262
-SMCI,Super Micro,Chips & servers,lt_debt,instant,2014,,2014-06-30,2014,46.287,,us-gaap:LongTermDebt,0001445305-14-003958
-SMCI,Super Micro,Chips & servers,lt_debt,instant,2015,,2015-06-30,2015,0.933,,us-gaap:LongTermDebtNoncurrent,0001628280-16-019274
-SMCI,Super Micro,Chips & servers,lt_debt,instant,2016,,2016-06-30,2016,40.000,,us-gaap:LongTermDebtNoncurrent,0001375365-19-000037
-SMCI,Super Micro,Chips & servers,lt_debt,instant,2017,,2017-06-30,2017,0.000,,us-gaap:LongTermDebtNoncurrent,0001375365-19-000039
-SMCI,Super Micro,Chips & servers,lt_debt,instant,2019,,2019-06-30,2019,0.000,,us-gaap:LongTermDebt,0001375365-20-000064
-SMCI,Super Micro,Chips & servers,lt_debt,instant,2020,,2020-06-30,2020,5.697,,us-gaap:LongTermDebt,0001375365-21-000060
-SMCI,Super Micro,Chips & servers,lt_debt,instant,2021,,2021-06-30,2021,34.700,,us-gaap:LongTermDebt,0001375365-22-000103
-SMCI,Super Micro,Chips & servers,lt_debt,instant,2022,,2022-06-30,2022,147.618,,us-gaap:LongTermDebt,0001375365-23-000036
-SMCI,Super Micro,Chips & servers,lt_debt,instant,2023,,2023-06-30,2023,120.179,,us-gaap:LongTermDebt,0001375365-23-000036
+SMCI,Super Micro,Chips & servers,lt_debt,instant,2011,,2011-06-30,2011,27.596,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001445305-12-002860
+SMCI,Super Micro,Chips & servers,lt_debt,instant,2012,,2012-06-30,2012,29.957,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001445305-12-003503
+SMCI,Super Micro,Chips & servers,lt_debt,instant,2013,,2013-06-30,2013,17.432,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001445305-14-003958
+SMCI,Super Micro,Chips & servers,lt_debt,instant,2014,,2014-06-30,2014,21.432,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001445305-14-004894
+SMCI,Super Micro,Chips & servers,lt_debt,instant,2019,,2019-06-30,2019,23.647,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001375365-20-000064
+SMCI,Super Micro,Chips & servers,lt_debt,instant,2020,,2020-06-30,2020,29.401,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001375365-21-000060
+SMCI,Super Micro,Chips & servers,lt_debt,instant,2021,,2021-06-30,2021,98.190,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001375365-22-000103
+SMCI,Super Micro,Chips & servers,lt_debt,instant,2022,,2022-06-30,2022,596.764,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001375365-23-000036
+SMCI,Super Micro,Chips & servers,lt_debt,instant,2023,,2023-06-30,2023,290.302,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001375365-23-000036
+SMCI,Super Micro,Chips & servers,lt_debt,instant,2024,,2024-06-30,2024,1697.716,,us-gaap:ConvertibleLongTermNotesPayable,0001375365-25-000027
+SMCI,Super Micro,Chips & servers,lt_debt,instant,2025,,2025-06-30,2025,4645.178,,us-gaap:ConvertibleLongTermNotesPayable,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,lt_debt,instant,2026,,2026-06-30,2026,4664.139,,us-gaap:ConvertibleLongTermNotesPayable,0001375365-26-000027
 SMCI,Super Micro,Chips & servers,marketable_securities,instant,2025,,2025-06-30,2025,6.239,,us-gaap:MarketableSecuritiesCurrent,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,marketable_securities,instant,2026,,2026-06-30,2026,23.110,,us-gaap:MarketableSecuritiesCurrent,0001375365-26-000027
 SMCI,Super Micro,Chips & servers,net_income,duration,2010,2009-07-01,2010-06-30,2010,26.915,26.915,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001445305-12-002860

@@ -438,7 +438,150 @@ def deal_network() -> list[Path]:
     return save(fig, "p11_deal_network", width=1400, height=1000)
 
 
+BUILDERS_P12 = [("MSFT", "Microsoft", 0), ("GOOGL", "Alphabet", 1), ("AMZN", "Amazon", 2), ("META", "Meta", 3),
+                ("ORCL", "Oracle", 4), ("NEO", "Neoclouds (CoreWeave, Nebius)", 5)]  # entity colour slots
+
+
+def _neo(t: str) -> str:
+    return "NEO" if t in ("CRWV", "NBIS") else t
+
+
+def bonds_and_leases(since: int = 2015) -> list[Path]:
+    """Chart 6: bonds issued per year (top) and leases signed but not yet commenced (bottom), same companies."""
+    from acb.config import REFERENCE
+    b = pd.read_csv(REFERENCE / "bond_issues.csv")
+    b = b[b["year"] >= since].assign(who=lambda d: d["ticker"].map(_neo))
+    last_issue = pd.to_datetime(b["issued"]).max()
+    bonds = b.pivot_table(index="year", columns="who", values="principal_musd", aggfunc="sum").reindex(
+        range(since, last_issue.year + 1)).fillna(0) / 1e3
+    c = pd.read_csv(REFERENCE / "commitments.csv", parse_dates=["period_end"])
+    c = c[c["item"] == "leases_not_commenced"].assign(who=lambda d: d["ticker"].map(_neo), year=lambda d: d.period_end.dt.year)
+    c = c.sort_values("period_end").groupby(["ticker", "year"]).tail(1)  # last disclosure in each year
+    leases = c.pivot_table(index="year", columns="who", values="value_musd", aggfunc="sum").reindex(
+        range(since, last_issue.year + 1)) / 1e3
+    last_lease = c["period_end"].max()
+    who = [w for w, _, _ in BUILDERS_P12]
+    bonds, leases = bonds.reindex(columns=who).fillna(0), leases.reindex(columns=who)
+    out = pd.concat({"bonds_issued_usd_bn": bonds, "leases_not_commenced_usd_bn": leases}, axis=1).round(1)
+    out.to_csv(FIGURES / "p12_bonds_and_leases.csv")
+
+    labels = [str(y) for y in bonds.index]
+    labels[-1] = f"{bonds.index[-1]} (to {last_issue:%b})"
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.12,
+                        subplot_titles=("Bonds issued in the year (US&#36; billions)",
+                                        (f"Leases signed but not yet commenced, last disclosure in the year (US&#36; billions;"
+                                        f" {last_lease.year}: {last_lease:%b})")))
+    for w, name, slot in BUILDERS_P12:
+        for row, tab, unit in ((1, bonds, "issued"), (2, leases, "of leases not yet started")):
+            fig.add_trace(go.Bar(x=labels, y=[None if pd.isna(v) else float(v) for v in tab[w]], name=name, legendgroup=w, showlegend=row == 1,
+                                 marker=dict(color=CATEGORICAL[slot], line=dict(color=LIGHT["surface"], width=1)),
+                                 hovertemplate=f"<b>{name}</b><br>%{{x}}: &#36;%{{y:,.1f}}B {unit}<extra></extra>"),
+                          row=row, col=1)
+    tb = bonds.sum(axis=1)
+    tl = leases.sum(axis=1, min_count=1)
+    for i, y in enumerate(bonds.index):
+        if tb[y] >= 20:
+            fig.add_annotation(x=i, y=tb[y], text=f"&#36;{tb[y]:,.0f}B", yshift=10, showarrow=False,
+                               font=dict(size=11, color=LIGHT["ink"]), row=1, col=1)
+        if pd.notna(tl[y]) and tl[y] >= 50:
+            fig.add_annotation(x=i, y=tl[y], text=f"&#36;{tl[y]:,.0f}B", yshift=10, showarrow=False,
+                               font=dict(size=11, color=LIGHT["ink"]), row=2, col=1)
+    y0, y1 = bonds.index[-1] - 1, bonds.index[-1]
+    pre = tb.loc[since:2024].mean()
+    fig.update_layout(
+        barmode="stack", bargap=0.25,
+        title=dict(text=f"The builders borrowed &#36;{tb[y1]:,.0f}B in bonds in {y1} so far, up from &#36;{tb[y0]:,.0f}B in {y0}"
+                        f" and about &#36;{pre:,.0f}B a year in {since}–2024"
+                        "<br><sup>Bond issues by the five hyperscalers and the two listed neoclouds, and the leases they have signed"
+                        " that have not started yet (also off the balance sheet).</sup>"),
+        legend=dict(orientation="h", x=0, y=1.1, yanchor="bottom", traceorder="normal"),
+        margin=dict(l=70, r=30, t=170, b=110),
+    )
+    fig.update_yaxes(rangemode="tozero", title_text=None)
+    fig.update_xaxes(showgrid=False, type="category")
+    for a in fig.layout.annotations[:2]:
+        a.update(x=0, xanchor="left", font=dict(size=13, color=LIGHT["ink2"]))
+    fig.add_annotation(
+        text="Sources: bonds from each issuer's final prospectus supplement (424B2/424B5) cover page or 8-K (Item 2.03; Rule 144A"
+             " issues and converts), Nebius from its 6-K reports;<br>non-dollar issues at the ECB reference rate on the issue"
+             " date. Leases from the 10-K/10-Q lease notes (P10); Oracle from 2025, CoreWeave from its 2025 IPO."
+             " Loans (e.g. CoreWeave's GPU-backed term loans) not included.",
+        xref="paper", yref="paper", x=0, y=-0.1, yanchor="top", xanchor="left", align="left", showarrow=False,
+        font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p12_bonds_and_leases", width=1200, height=820)
+
+
+HYPERSCALERS = ["MSFT", "GOOGL", "AMZN", "META", "ORCL"]
+
+
+def funding_gap(since: int = 2015) -> list[Path]:
+    """Five hyperscalers combined: operating cash flow vs capex (incl. finance leases), and bonds issued."""
+    from acb.config import REFERENCE
+    f = pd.read_csv(PROCESSED / "funding_annual.csv")
+    f = f[f["ticker"].isin(HYPERSCALERS) & (f["cal_year"] >= since)]
+    nq = f.groupby("cal_year")["n_quarters"].min()
+    last = int(nq.index.max())
+    full = nq[nq == 4].index
+    g = f[f["cal_year"].isin(full)].groupby("cal_year")[["ocf", "capex_incl_leases"]].sum() / 1e3
+    b = pd.read_csv(REFERENCE / "bond_issues.csv")
+    b = b[b["ticker"].isin(HYPERSCALERS)]
+    g["bonds"] = b.groupby("year")["principal_musd"].sum().reindex(g.index).fillna(0) / 1e3
+    # The current year is partial: show the trailing twelve months to the latest quarter instead.
+    q = pd.read_parquet(PROCESSED / "panel_quarterly.parquet")
+    q = q[q["ticker"].isin(HYPERSCALERS) & q["concept"].isin(["ocf", "capex", "fin_lease_principal"])]
+    q["qi"] = q["cal_year"] * 4 + q["cal_quarter"] - 1
+    end_qi = last * 4 + int(nq[last]) - 1
+    t = q[q["qi"].between(end_qi - 3, end_qi)].groupby("concept")["value_musd"].sum() / 1e3
+    end = pd.Timestamp(year=last, month=int(nq[last]) * 3, day=1) + pd.offsets.MonthEnd(0)
+    start = end - pd.DateOffset(years=1)
+    bt = b[(pd.to_datetime(b["issued"]) > start) & (pd.to_datetime(b["issued"]) <= end)]["principal_musd"].sum() / 1e3
+    ttm_label = f"12 months to {end:%b %Y}"
+    g.loc[ttm_label] = [t["ocf"], t["capex"] + t.get("fin_lease_principal", 0), bt]
+    g["capex_to_ocf"] = g["capex_incl_leases"] / g["ocf"]
+    g.round(3).rename(columns=lambda c: c + ("" if c == "capex_to_ocf" else "_usd_bn")).to_csv(
+        FIGURES / "p12_funding_gap.csv", index_label="period")
+    labels = [str(y) for y in g.index]
+    labels[-1] = f"12 months<br>to {end:%b %Y}"
+
+    fig = go.Figure()
+    fig.add_trace(go.Bar(x=labels, y=g["bonds"], name="Bonds issued", marker=dict(color=SEQ_BLUE[250]),
+                         hovertemplate="%{x}: &#36;%{y:,.0f}B of bonds<extra></extra>"))
+    fig.add_trace(go.Scatter(x=labels, y=g["ocf"], name="Operating cash flow", mode="lines+markers",
+                             line=dict(color=CATEGORICAL[6], width=2),
+                             marker=dict(size=8, line=dict(width=2, color=LIGHT["surface"])),
+                             hovertemplate="%{x}: operating cash flow &#36;%{y:,.0f}B<extra></extra>"))
+    fig.add_trace(go.Scatter(x=labels, y=g["capex_incl_leases"], name="Capex incl. finance leases", mode="lines+markers",
+                             line=dict(color=CATEGORICAL[7], width=2),
+                             marker=dict(size=8, line=dict(width=2, color=LIGHT["surface"])),
+                             hovertemplate="%{x}: capex incl. finance leases &#36;%{y:,.0f}B<extra></extra>"))
+    lk = g.index[-1]
+    for col, name in (("ocf", "Operating cash flow"), ("capex_incl_leases", "Capex")):
+        up = g.loc[lk, col] >= g.loc[lk, "ocf" if col == "capex_incl_leases" else "capex_incl_leases"]
+        fig.add_annotation(x=labels[-1], y=g.loc[lk, col], text=f"{name} &#36;{g.loc[lk, col]:,.0f}B",
+                           xanchor="left", xshift=14, yshift=10 if up else -10, showarrow=False,
+                           font=dict(size=11, color=LIGHT["ink"]))
+    r_prev, r_last = g.loc[full.max(), "capex_to_ocf"], g.loc[lk, "capex_to_ocf"]
+    fig.update_layout(
+        title=dict(text=f"Hyperscaler capex rose to {r_last:.0%} of operating cash flow in the 12 months to {end:%b %Y}"
+                        f" (up from {r_prev:.0%} in {full.max()}), and bond issuance rose to &#36;{g.loc[lk, 'bonds']:,.0f}B"
+                        f"<br><sup>Microsoft, Alphabet, Amazon, Meta and Oracle combined, calendar years; US&#36; billions."
+                        f" The last point is the trailing 12 months (it overlaps {full.max()} by one quarter).</sup>"),
+        yaxis=dict(title="US&#36; billions", rangemode="tozero"),
+        xaxis=dict(showgrid=False, type="category"),
+        legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom"),
+        margin=dict(l=70, r=150, t=130, b=90),
+    )
+    fig.add_annotation(
+        text="Sources: operating cash flow, capex and finance-lease principal payments from 10-K/10-Q XBRL (panel_quarterly);"
+             " bonds from prospectus supplements and 8-Ks (bond_issues.csv).<br>Fiscal quarters mapped to calendar quarters"
+             " (Microsoft FY ends June, Oracle May).",
+        xref="paper", yref="paper", x=0, y=-0.12, yanchor="top", xanchor="left", align="left", showarrow=False,
+        font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p12_funding_gap", width=1200, height=680)
+
+
 if __name__ == "__main__":
-    for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network):
+    for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
+               bonds_and_leases, funding_gap):
         for p in fn():
             print(p)
