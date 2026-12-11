@@ -24,6 +24,7 @@ build:  ## Standardise tags, build panels and reference tables
 
 models:  ## Ratios (P14); depreciation sensitivity and required revenue follow in P16-P17
 	uv run python -m acb.models.ratios
+	uv run python -m acb.models.hero
 
 figures:  ## Render all charts to report/figures
 	uv run python -m acb.viz.figures

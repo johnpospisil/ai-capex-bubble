@@ -760,8 +760,122 @@ def ratio_small_multiples() -> list[Path]:
     return save(fig, "p14_ratio_small_multiples", width=1300, height=1600)
 
 
+def _hero_line(fig, x, y, text, name, color, dash="solid", width=3, show=True, row=None, col=None, size=9):
+    kw = dict(row=row, col=col) if row else {}
+    fig.add_trace(go.Scatter(
+        x=x, y=y, text=text, name=name, mode="lines+markers", showlegend=show,
+        line=dict(color=color, width=width, dash=dash),
+        marker=dict(size=size if dash == "solid" else 6, color=color, line=dict(width=2, color=LIGHT["surface"])),
+        hovertemplate=f"<b>{name}</b>, %{{text}}<br>capex = %{{y:.0%}} of operating cash flow<extra></extra>"), **kw)
+
+
+def hero_capex_to_ocf() -> list[Path]:
+    """Hero: capex as % of operating cash flow, hyperscalers vs telecom carriers, years from boom start."""
+    from acb.models.hero import AI_START, TELECOM_START, aligned, verdict, wrong_if_test
+    a, t = aligned(), wrong_if_test()
+    a.to_csv(FIGURES / "p15_hero_capex_to_ocf.csv", index=False)
+    h = a[a.series == "Hyperscalers"].sort_values("year")
+    c = a[(a.series == "Telecom carriers") & (a.basis == "as_reported")].sort_values("year")
+    cr = a[(a.series == "Telecom carriers") & (a.basis == "restated_where_available")].sort_values("year")
+    blue, purple = GROUP_COLORS["Hyperscalers"], GROUP_COLORS["Telecom carriers"]
+    hl = [f"{p} (year {y:+d})" for p, y in zip(h.period, h.year_from_start, strict=True)]
+    cl = [f"{p} (year {y:+d})" for p, y in zip(c.period, c.year_from_start, strict=True)]
+
+    fig = go.Figure()
+    fig.add_hline(y=1, line=dict(color=LIGHT["axis"], width=1.5, dash="dash"))
+    fig.add_annotation(x=h.year_from_start.min(), y=1, text="capex = operating cash flow", xanchor="left",
+                       yanchor="bottom", showarrow=False, font=dict(size=11, color=LIGHT["ink2"]))
+    fig.add_vline(x=0, line=dict(color=LIGHT["axis"], width=1))
+    fig.add_annotation(x=0, y=1.72, text=f"year 0: {AI_START} (AI) · {TELECOM_START} (telecom)", xanchor="left",
+                       xshift=4, showarrow=False, font=dict(size=11, color=LIGHT["ink2"]))
+    _hero_line(fig, cr.year_from_start, cr.capex_to_ocf, [f"{p} restated" for p in cr.period],
+               "Telecom carriers, WorldCom & Qwest restated", purple, dash="dot", width=2)
+    _hero_line(fig, h.year_from_start, h.capex_cash_to_ocf, hl, "Hyperscalers, cash capex only", blue, dash="dot",
+               width=2)
+    _hero_line(fig, c.year_from_start, c.capex_to_ocf, cl, "Telecom carriers (WorldCom, Qwest, AT&T, Sprint)", purple)
+    _hero_line(fig, h.year_from_start, h.capex_to_ocf, hl, "Hyperscalers (Microsoft, Alphabet, Amazon, Meta, Oracle)",
+               blue)
+    # direct labels at the line ends
+    hz, cz = h.iloc[-1], c.loc[c.capex_to_ocf.idxmax()]
+    fig.add_annotation(x=hz.year_from_start, y=hz.capex_to_ocf, text=f"<b>Hyperscalers</b><br>{hz.capex_to_ocf:.0%}"
+                       f" ({hz.period})", xanchor="left", yanchor="top", xshift=12, yshift=-8, showarrow=False,
+                       align="left",
+                       font=dict(size=12, color=LIGHT["ink"]))
+    fig.add_annotation(x=cz.year_from_start, y=cz.capex_to_ocf, text=f"<b>Telecom carriers</b><br>{cz.capex_to_ocf:.0%}"
+                       f" ({int(cz.year)})", xanchor="right", align="right", showarrow=True, arrowhead=0, arrowwidth=1,
+                       arrowcolor=LIGHT["ink2"], ax=-130, ay=-6,
+                       font=dict(size=12, color=LIGHT["ink"]))
+    rz = cr.loc[cr.capex_to_ocf.idxmax()]
+    fig.add_annotation(x=rz.year_from_start, y=rz.capex_to_ocf, text=f"WorldCom & Qwest restated: {rz.capex_to_ocf:.0%}",
+                       yanchor="bottom", yshift=8, showarrow=False, font=dict(size=11, color=LIGHT["ink2"]))
+    same = c[c.year_from_start == hz.year_from_start].iloc[0]
+    lines = [f"{'✓' if r.holds else '✗'} {r.condition}: {'holds' if r.holds else 'does not hold'} — "
+             f"{r.reading.replace('$', '&#36;')}" for r in t[t.basis == "as_reported"].itertuples()]
+    fig.update_layout(
+        title=dict(text=f"Three years into the AI build-out, hyperscaler capex has risen to {hz.capex_to_ocf:.0%} of"
+                        f" operating cash flow;<br>telecom carriers were at {same.capex_to_ocf:.0%} three years in"
+                        f" ({int(same.year)}) and peaked at {cz.capex_to_ocf:.0%} ({int(cz.year)})"
+                        "<br><sup>Capex (incl. finance-lease principal) ÷ operating cash flow, group totals as reported."
+                        f"<br>Years from boom start: AI year 0 = {AI_START}, telecom year 0 = {TELECOM_START}."
+                        f" Last hyperscaler point = twelve months to Q3 {hz.year} (calendar years before it).</sup>",
+                   yref="container", y=0.98, yanchor="top"),
+        xaxis=dict(title="Years from boom start", dtick=1, zeroline=False, showgrid=False,
+                   range=[h.year_from_start.min() - 0.4, max(h.year_from_start.max(), c.year_from_start.max()) + 0.6]),
+        yaxis=dict(title="Capex ÷ operating cash flow", tickformat=".0%", range=[0, 1.8]),
+        legend=dict(orientation="h", x=0, y=-0.17, yanchor="top", font=dict(size=11)),
+        margin=dict(l=80, r=40, t=160, b=250), hovermode="closest",
+    )
+    fig.add_annotation(
+        text="<b>Would the finding be wrong?</b> The spec's test: it is wrong if capex/revenue and capex/OCF stay well"
+             " below (under 75% of) telecom-era peaks <i>and</i> financing stays mostly internal."
+             "<br><b>Result: " + verdict(t) + ".</b><br>" + "<br>".join(lines) +
+             "<br>Sources: hero_aligned.csv, wrong_if_test.csv (XBRL panel P05/P12; telecom 10-Ks P13; ratios P14).",
+        xref="paper", yref="paper", x=0, y=-0.3, yanchor="top", xanchor="left", align="left", showarrow=False,
+        font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p15_hero_capex_to_ocf", width=1300, height=900)
+
+
+def hero_alignment_sensitivity() -> list[Path]:
+    """The hero comparison under three alignments: only the gap between the two start years matters."""
+    from acb.models.hero import AI_START, GAPS, aligned
+    a = aligned()
+    h = a[a.series == "Hyperscalers"].sort_values("year")
+    c = a[(a.series == "Telecom carriers") & (a.basis == "as_reported")].sort_values("year")
+    blue, purple = GROUP_COLORS["Hyperscalers"], GROUP_COLORS["Telecom carriers"]
+    hz = h.iloc[-1]
+    titles, rows = [], []
+    for gap in GAPS:
+        tel = c[c.year == hz.year - gap]
+        v = float(tel.capex_to_ocf.iloc[0]) if len(tel) else float("nan")
+        rows.append(dict(gap=gap, ai_start_if_telecom_1996=1996 + gap, telecom_start_if_ai_2023=AI_START - gap,
+                         hyperscalers=hz.capex_to_ocf, telecom_same_year=v, telecom_year=hz.year - gap))
+        tag = " (headline)" if gap == 27 else ""
+        titles.append(f"AI {1996 + gap} = telecom 1996{tag}<br><sup>same as AI 2023 = telecom {AI_START - gap};"
+                      f" at {hz.period}: carriers {v:.0%} ({hz.year - gap})</sup>")
+    pd.DataFrame(rows).round(4).to_csv(FIGURES / "p15_hero_alignment_sensitivity.csv", index=False)
+    fig = make_subplots(rows=1, cols=3, shared_yaxes=True, subplot_titles=titles, horizontal_spacing=0.04)
+    for k, gap in enumerate(GAPS, start=1):
+        fig.add_hline(y=1, line=dict(color=LIGHT["axis"], width=1, dash="dash"), row=1, col=k)
+        _hero_line(fig, c.year + gap, c.capex_to_ocf, [f"{y}" for y in c.year], "Telecom carriers", purple,
+                   show=k == 1, row=1, col=k, width=2.5, size=7)
+        _hero_line(fig, h.year, h.capex_to_ocf, list(h.period), "Hyperscalers", blue, show=k == 1, row=1, col=k,
+                   width=2.5, size=7)
+        fig.update_xaxes(range=[2014.5, 2031.5], dtick=2, showgrid=False, title="AI calendar year", row=1, col=k)
+    fig.update_yaxes(tickformat=".0%", range=[0, 1.6], row=1, col=1, title="Capex ÷ operating cash flow")
+    fig.update_annotations(font=dict(size=12))
+    fig.update_layout(
+        title=dict(text="Whichever start years are used, hyperscaler capex/OCF is below the carriers' level at the"
+                        " same stage<br><sup>Only the gap between the two start years matters: telecom carriers"
+                        " shifted forward by 26, 27 or 28 years onto the AI calendar. As reported.</sup>",
+                   yref="container", y=0.97, yanchor="top"),
+        legend=dict(orientation="h", x=0, y=-0.2, yanchor="top"), margin=dict(l=80, r=30, t=150, b=110),
+    )
+    return save(fig, "p15_hero_alignment_sensitivity", width=1400, height=560)
+
+
 if __name__ == "__main__":
     for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
-               bonds_and_leases, funding_gap, telecom_capex, ratio_small_multiples):
+               bonds_and_leases, funding_gap, telecom_capex, ratio_small_multiples,
+               hero_capex_to_ocf, hero_alignment_sensitivity):
         for p in fn():
             print(p)

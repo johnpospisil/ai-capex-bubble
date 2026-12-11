@@ -1,0 +1,6 @@
+condition,basis,hyperscalers,hyperscalers_period,telecom,telecom_period,share_of_peak,threshold,holds,reading
+Capex ÷ operating cash flow well below the telecom carriers' peak,as_reported,0.9719,2026 TTM,1.4069,2000,0.6908,under 75% of the peak,True,hyperscalers 97% = 69% of the carriers' 2000 peak (141%); below the peak
+Capex ÷ operating cash flow well below the telecom carriers' peak,restated_where_available,0.9719,2026 TTM,1.6196,2000,0.6001,under 75% of the peak,True,hyperscalers 97% = 60% of the carriers' 2000 peak (162%); below the peak
+Capex ÷ revenue well below the telecom carriers' peak,as_reported,0.3648,2026 TTM,0.2805,2000,1.3005,under 75% of the peak,False,hyperscalers 36% = 130% of the carriers' 2000 peak (28%); above the peak
+Capex ÷ revenue well below the telecom carriers' peak,restated_where_available,0.3648,2026 TTM,0.2899,2000,1.2584,under 75% of the peak,False,hyperscalers 36% = 126% of the carriers' 2000 peak (29%); above the peak
+Financing remains mostly internal cash flow,as_reported,1.0289,2025Q3 to 2026Q3,,,,operating cash flow >= capex and net-debt rise < 50% of capex,True,"operating cash flow covers 103% of capex ($724B vs $703B); net debt rose $96B (14% of capex), gross debt rose $309B and bonds issued were $285B (40% of capex)"
