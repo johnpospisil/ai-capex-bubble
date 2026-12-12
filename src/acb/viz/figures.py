@@ -993,9 +993,165 @@ def model_check() -> list[Path]:
     return save(fig, "p16_model_check", width=1200, height=720)
 
 
+def _q_end(q) -> pd.Timestamp:
+    return pd.Period(str(q), "Q").end_time.normalize()
+
+
+def required_revenue_fan(since: str = "2022Q1") -> list[Path]:
+    """Chart 5: revenue the AI capex needs (scenario fan) vs reported cloud and AI revenue (P17)."""
+    from acb.models.required_revenue import CENTRAL, DISCLOSED, LEASE_PAYMENT_SHARE, TTM_END
+    s = pd.read_csv(PROCESSED / "required_revenue_quarterly.csv")
+    s = s[s.quarter >= since]
+    comp = pd.read_csv(PROCESSED / "required_revenue_comparators.csv")
+    comp = comp[comp.quarter >= since]
+    latest = pd.read_csv(PROCESSED / "required_revenue_latest.csv")
+    labs = pd.read_csv(INTERIM.parent / "reference" / "ai_lab_revenue.csv")
+    band = s.groupby("quarter").required_hyperscalers_musd.agg(["min", "max"]) / 1e3
+    cen = s[s.is_central].set_index("quarter").required_hyperscalers_musd / 1e3
+    x = [_q_end(q) for q in band.index]
+    xc = [_q_end(q) for q in comp.quarter]
+    c = latest[latest.is_central].iloc[0]
+    blue, orange, green = CATEGORICAL[0], CATEGORICAL[1], CATEGORICAL[2]
+
+    table = pd.DataFrame({
+        "quarter": band.index,
+        "Required AI revenue, central case (US$B a year)": cen.reindex(band.index).round(1).values,
+        "Required, most favourable assumptions (US$B)": band["min"].round(1).values,
+        "Required, least favourable assumptions (US$B)": band["max"].round(1).values,
+    }).merge(comp[["quarter", "cloud_ttm", "added_since_2022"]].assign(
+        cloud_ttm=lambda d: (d.cloud_ttm / 1e3).round(1), added_since_2022=lambda d: (d.added_since_2022 / 1e3).round(1)
+    ).rename(columns={"cloud_ttm": "Cloud revenue, last 12 months (US$B)",
+                      "added_since_2022": "Revenue added since 2022: cloud + Meta (US$B)"}), on="quarter", how="left")
+    table.to_csv(FIGURES / "p17_required_revenue.csv", index=False)
+
+    fig = make_subplots(rows=2, cols=1, row_heights=[0.64, 0.36], vertical_spacing=0.17,
+                        subplot_titles=["",
+                                        f"Twelve months to {TTM_END[:4]} Q{TTM_END[-1]}, central case, US&#36; billions"])
+    # fan: full scenario range
+    fig.add_trace(go.Scatter(x=x, y=band["max"], mode="lines", line=dict(width=0), hoverinfo="skip",
+                             showlegend=False), row=1, col=1)
+    fig.add_trace(go.Scatter(
+        x=x, y=band["min"], mode="lines", line=dict(width=0), fill="tonexty", fillcolor="rgba(37,125,224,0.16)",
+        name="Required: range across 108 scenarios", customdata=band["max"],
+        hovertemplate="%{x|%b %Y}: scenarios &#36;%{y:,.0f}B to &#36;%{customdata:,.0f}B<extra></extra>"), row=1, col=1)
+    fig.add_trace(go.Scatter(
+        x=x, y=cen.reindex(band.index), mode="lines+markers", name="Required AI revenue, central case",
+        line=dict(color=blue, width=3), marker=dict(size=8, color=blue, line=dict(width=2, color=LIGHT["surface"])),
+        hovertemplate="%{x|%b %Y}: required &#36;%{y:,.0f}B a year (central)<extra></extra>"), row=1, col=1)
+    fig.add_trace(go.Scatter(
+        x=xc, y=comp.cloud_ttm / 1e3, mode="lines+markers", name="Cloud revenue (Microsoft Cloud, Google Cloud, AWS, OCI)",
+        line=dict(color=orange, width=2), marker=dict(size=8, color=orange, line=dict(width=2, color=LIGHT["surface"])),
+        hovertemplate="%{x|%b %Y}: cloud revenue &#36;%{y:,.0f}B (last 12 months)<extra></extra>"), row=1, col=1)
+    fig.add_trace(go.Scatter(
+        x=xc, y=comp.added_since_2022 / 1e3, mode="lines+markers", name="Revenue added since 2022 (cloud + all of Meta's)",
+        line=dict(color=green, width=2), marker=dict(size=8, color=green, line=dict(width=2, color=LIGHT["surface"])),
+        hovertemplate="%{x|%b %Y}: revenue added since 2022 &#36;%{y:,.0f}B<extra></extra>"), row=1, col=1)
+    names = {"MSFT": "Microsoft", "AMZN": "AWS"}
+    fig.add_trace(go.Scatter(
+        x=[_q_end(d.quarter) for d in DISCLOSED], y=[d.run_rate_musd / 1e3 for d in DISCLOSED], mode="markers",
+        name="AI revenue run rate disclosed in 8-K releases (Microsoft, AWS)", text=[f"{names[d.ticker]} AI &#36;{d.run_rate_musd / 1e3:.0f}B"
+                                                                   for d in DISCLOSED],
+        marker=dict(symbol="diamond", size=10, color=LIGHT["ink"], line=dict(width=2, color=LIGHT["surface"])),
+        hovertemplate="%{text} (annual run rate)<extra></extra>"), row=1, col=1)
+    lab_x = [pd.Period(a, "M").end_time.normalize() for a in labs.as_of]
+    keep = [xx >= _q_end(since) for xx in lab_x]
+    fig.add_trace(go.Scatter(
+        x=[xx for xx, k in zip(lab_x, keep) if k], y=labs.annualized_revenue_musd[keep] / 1e3, mode="markers",
+        name="AI labs' run rate (OpenAI, Anthropic; reported, not filed)",
+        text=[f"{p} &#36;{v / 1e3:.0f}B" for p, v in zip(labs.party[keep], labs.annualized_revenue_musd[keep])],
+        marker=dict(symbol="circle-open", size=9, color=LIGHT["ink2"], line=dict(width=2)),
+        hovertemplate="%{text} (annualised, press reports)<extra></extra>"), row=1, col=1)
+    # direct labels at the line ends
+    lx = x[-1]
+    added_last = comp.added_since_2022.iloc[-1] / 1e3
+    up = 9 if cen.iloc[-1] >= added_last else -9
+    for y, txt, dy in ((cen.iloc[-1], f"<b>Required</b> &#36;{cen.iloc[-1]:,.0f}B", up),
+                       (comp.cloud_ttm.iloc[-1] / 1e3, f"Cloud &#36;{comp.cloud_ttm.iloc[-1] / 1e3:,.0f}B", 0),
+                       (added_last, f"Added since 2022 &#36;{added_last:,.0f}B", -up)):
+        fig.add_annotation(x=lx, y=y, text=txt, xanchor="left", xshift=10, yshift=dy, showarrow=False, row=1, col=1,
+                           font=dict(size=11, color=LIGHT["ink"]))
+    ymax = 800
+    top = band["max"].iloc[-1]
+    fig.add_annotation(x=lx, y=min(top, ymax), text=f"least favourable &#36;{top:,.0f}B" + (" ↑ (off scale)" if top > ymax
+                       else ""), xanchor="left", xshift=10, yanchor="top", showarrow=False, row=1, col=1,
+                       font=dict(size=10, color=LIGHT["ink2"]))
+    fig.add_annotation(x=lx, y=band["min"].iloc[-1], text=f"most favourable &#36;{band['min'].iloc[-1]:,.0f}B",
+                       xanchor="left", xshift=10, yshift=-4, showarrow=False, row=1, col=1,
+                       font=dict(size=10, color=LIGHT["ink2"]))
+
+    # bottom: the latest twelve months, layers
+    msft = max((d for d in DISCLOSED if d.ticker == "MSFT"), key=lambda d: d.quarter)
+    amzn = max((d for d in DISCLOSED if d.ticker == "AMZN"), key=lambda d: d.quarter)
+    lab_latest = labs.sort_values("as_of").groupby("party").tail(1)
+    rows = ["Required: hyperscalers + neoclouds + leases once they start", "Cloud revenue",
+            "Revenue added since 2022 (cloud + Meta)", "AI run rates disclosed (Microsoft + AWS)",
+            "AI labs' run rates (OpenAI + Anthropic)"]
+    segs = [
+        (rows[0], c.required_hyperscalers_musd, "Hyperscalers' AI capex", dict(color=blue)),
+        (rows[0], c.required_neoclouds_musd, "Neoclouds' capex (CoreWeave, Nebius)", dict(color=SEQ_BLUE[300])),
+        (rows[0], c.required_leases_musd, "Leases signed, not yet started",
+         dict(color=SEQ_BLUE[100], pattern=dict(shape="/", fgcolor=SEQ_BLUE[300], size=8))),
+        (rows[1], c.cloud_ttm_musd, "Cloud revenue", dict(color=orange)),
+        (rows[2], c.added_since_2022_musd, "Revenue added since 2022", dict(color=green)),
+        (rows[3], msft.run_rate_musd + amzn.run_rate_musd, "Disclosed AI run rates", dict(color=LIGHT["ink"])),
+        (rows[4], lab_latest.annualized_revenue_musd.sum(), "AI labs", dict(color="#8a8a8a")),
+    ]
+    for row, v, label, mk in segs:
+        fig.add_trace(go.Bar(
+            y=[row], x=[v / 1e3], orientation="h", name=label, showlegend=False,
+            marker=dict(**mk, line=dict(width=2, color=LIGHT["surface"])),
+            text=[f"&#36;{v / 1e3:,.0f}B"], textposition="inside" if v / 1e3 > 40 else "outside",
+            insidetextanchor="middle",
+            textfont=dict(size=11, color=LIGHT["ink"] if mk["color"] in (SEQ_BLUE[100], SEQ_BLUE[300]) else "#ffffff"),
+            hovertemplate=f"<b>{label}</b>: &#36;%{{x:,.0f}}B a year<extra></extra>"), row=2, col=1)
+    fig.update_traces(selector=dict(type="bar"), cliponaxis=False)
+    total = c.required_all_layers_musd / 1e3
+    fig.add_annotation(x=total, y=rows[0], text=f"<b>&#36;{total:,.0f}B</b>", xanchor="left", xshift=6, showarrow=False,
+                       row=2, col=1, font=dict(size=11, color=LIGHT["ink"]))
+    fig.update_yaxes(autorange="reversed", showgrid=False, row=2, col=1, tickfont=dict(size=11, color=LIGHT["ink"]))
+    fig.update_xaxes(tickprefix="&#36;", ticksuffix="B", row=2, col=1, range=[0, total * 1.12])
+    fig.update_yaxes(tickprefix="&#36;", ticksuffix="B", row=1, col=1, range=[0, ymax],
+                     title=dict(text="Revenue a year (last 12 months or run rate)", font=dict(size=12)))
+    fig.update_xaxes(showgrid=False, row=1, col=1, range=[x[0] - pd.Timedelta(days=30), x[-1] + pd.Timedelta(days=170)],
+                     dtick="M6", tickformat="%b %Y")
+    fig.update_layout(barmode="stack", bargap=0.35)
+    fig.update_annotations(selector=dict(xref="paper", yref="paper"), font=dict(size=12))
+
+    r = c.cost_of_capital
+    fig.update_layout(
+        title=dict(text=f"The AI capex bought so far needs about &#36;{cen.iloc[-1]:,.0f}B a year of revenue in the"
+                        f" central case;<br>cloud revenue is &#36;{c.cloud_ttm_musd / 1e3:,.0f}B, of which"
+                        f" &#36;{(comp.cloud_added_since_2022.iloc[-1]) / 1e3:,.0f}B was added since 2022"
+                        "<br><sup>Revenue needed to recover the hyperscalers' AI capex (capex above each company's 2022"
+                        " level) plus a cost of capital, out of the margin left after running costs.<br>Central case:"
+                        f" {CENTRAL['ai_share']:.0%} of the extra capex is AI, {CENTRAL['life']}-year life,"
+                        f" cost of capital {r:.1%} (10-yr Treasury + {CENTRAL['spread']:.0%}),"
+                        f" {CENTRAL['margin']:.0%} margin before depreciation."
+                        " Band: lives 3–6 years, +2–6% spread, 25–45% margin, 50–100% AI share.</sup>",
+                   yref="container", y=0.985, yanchor="top"),
+        legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", font=dict(size=11), traceorder="normal"),
+        margin=dict(l=90, r=190, t=235, b=150), hovermode="closest",
+    )
+    fig.update_yaxes(automargin=True, row=2, col=1)
+    fig.add_annotation(
+        text="Required = sum, over capex bought in the last L years, of capex × r ÷ (1 − (1+r)<sup>−L</sup>) ÷ margin."
+             " Capex incl. finance-lease principal; capital counts from the quarter it is spent."
+             f"<br>Leases signed but not yet started (P10) enter at {LEASE_PAYMENT_SHARE:.1%} a year of the committed"
+             " total (Amazon's own payment schedule). Layers overlap: neoclouds rent much of their"
+             "<br>capacity to the hyperscalers and AI labs, and the labs' revenue is largely spent on these clouds."
+             " Meta has no cloud segment; its AI pays back through ads, so all its revenue growth"
+             "<br>since 2022 is counted in green. Oracle OCI is tagged only from fiscal 2024 (its 2022 baseline is fiscal"
+             " 2024). Sources: required_revenue_*.csv, cloud_revenue_quarterly.csv,"
+             "<br>ai_revenue_disclosed.csv (8-K quotes, checked), ai_lab_revenue.csv (press reports).",
+        xref="paper", yref="paper", x=-0.2, y=-0.07, yanchor="top", xanchor="left", align="left", showarrow=False,
+        font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p17_required_revenue", width=1300, height=1150)
+
+
 if __name__ == "__main__":
     for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
                bonds_and_leases, funding_gap, telecom_capex, ratio_small_multiples,
-               hero_capex_to_ocf, hero_alignment_sensitivity, depreciation_effect, model_check):
+               hero_capex_to_ocf, hero_alignment_sensitivity, depreciation_effect, model_check,
+               required_revenue_fan):
         for p in fn():
             print(p)
