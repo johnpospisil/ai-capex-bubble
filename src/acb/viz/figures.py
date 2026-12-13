@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
@@ -1214,10 +1215,79 @@ def robustness() -> list[Path]:
     return save(fig, "p18_robustness", width=1400, height=820)
 
 
+def fragile_end() -> list[Path]:
+    """P19: the fragile end of each boom: neoclouds vs the telecom fibre & CLEC builders, capex ÷ revenue by
+    years from boom start (AI year 0 = 2023, telecom year 0 = 1996, as in the hero chart)."""
+    from acb.models.hero import AI_START, TELECOM_START
+    g = pd.read_parquet(PROCESSED / "ratios_group.parquet")
+    g = g[g.basis == "as_reported"]
+    neo = g[(g.group == "Neoclouds") & ~((g.is_ttm) & (g.period != "2026 TTM"))].copy()
+    neo = neo[neo.year >= AI_START]
+    neo.loc[neo.period == "2026 TTM", "year"] = 2026
+    neo["x"] = neo.year - AI_START
+    fib = g[(g.group == "Telecom fibre & CLECs") & ~g.is_ttm].copy()
+    fib["x"] = fib.year - TELECOM_START
+    table = pd.concat([
+        neo.assign(series="Neoclouds (CoreWeave, Nebius)")[["series", "period", "x", "n_companies", "revenue",
+                                                             "capex_incl_leases", "ocf", "capex_to_revenue"]],
+        fib.assign(series="Telecom fibre & CLEC builders")[["series", "period", "x", "n_companies", "revenue",
+                                                              "capex_incl_leases", "ocf", "capex_to_revenue"]],
+    ]).rename(columns={"x": "years_from_boom_start"})
+    table.to_csv(FIGURES / "p19_fragile_end.csv", index=False)
+    ymax = 5.0
+    orange, pink = GROUP_COLORS["Neoclouds"], GROUP_COLORS["Telecom fibre & CLECs"]
+    fig = go.Figure()
+    fig.add_hline(y=1, line=dict(color=LIGHT["axis"], width=1.5, dash="dash"))
+    fig.add_annotation(x=-0.3, y=1, text="capex = revenue", xanchor="left", yanchor="bottom", showarrow=False,
+                       font=dict(size=11, color=LIGHT["ink2"]))
+    for d, col, name, sym in ((fib, pink, "Telecom fibre & CLEC builders (as reported)", "circle"),
+                              (neo, orange, "Neoclouds: CoreWeave, Nebius", "circle")):
+        y = d.capex_to_revenue.clip(upper=ymax)
+        lab = [f"{p}, {n} companies, OCF {'negative' if o < 0 else 'positive'}" for p, n, o in
+               zip(d.period, d.n_companies, d.ocf, strict=True)]
+        fig.add_trace(go.Scatter(
+            x=d.x, y=y, mode="lines+markers", name=name, customdata=np.stack([d.capex_to_revenue, lab], axis=1),
+            line=dict(color=col, width=3), marker=dict(size=9, color=col, symbol=sym,
+                                                       line=dict(width=2, color=LIGHT["surface"])),
+            hovertemplate="%{customdata[1]}<br>capex = %{customdata[0]:.0%} of revenue<extra></extra>"))
+    for d in (fib, neo):
+        for r in d.itertuples():
+            if r.capex_to_revenue > ymax:
+                fig.add_annotation(x=r.x, y=ymax, text=f"{r.capex_to_revenue:.1f}× ↑ off scale ({r.period}: start-up,"
+                                   f" revenue &#36;{r.revenue / 1e3:.1f}B)", yanchor="bottom", xanchor="left", xshift=-6,
+                                   yshift=8, showarrow=False, font=dict(size=10, color=LIGHT["ink2"]))
+    pk, nl = fib.loc[fib.capex_to_revenue.idxmax()], neo.iloc[-1]
+    fig.add_annotation(x=pk.x, y=pk.capex_to_revenue, text=f"<b>Fibre & CLECs</b> peak {pk.capex_to_revenue:.1f}×"
+                       f" ({pk.period})", xanchor="left", xshift=10, showarrow=False, font=dict(size=12, color=LIGHT["ink"]))
+    fig.add_annotation(x=nl.x, y=nl.capex_to_revenue, text=f"<b>Neoclouds</b> {nl.capex_to_revenue:.1f}×"
+                       f"<br>(12 months to Sep 2026)", xanchor="left", xshift=10, showarrow=False, align="left",
+                       font=dict(size=12, color=LIGHT["ink"]))
+    fig.update_layout(
+        title=dict(text="At the fragile end, today's neoclouds spend more on capex relative to revenue than the fibre"
+                        " builders did at their peak<br><sup>Capex (incl. finance-lease principal) ÷ revenue, group"
+                        f" totals. Years from boom start: AI year 0 = {AI_START}, telecom year 0 = {TELECOM_START}."
+                        "<br>The fibre builders' operating cash flow was negative every year; the neoclouds' is positive,"
+                        " helped by customer prepayments, and 98% of CoreWeave's revenue is under committed contracts.</sup>",
+                   yref="container", y=0.97, yanchor="top"),
+        xaxis=dict(title="Years from boom start", dtick=1, showgrid=False, range=[-0.5, 6.9]),
+        yaxis=dict(title="Capex ÷ revenue", tickformat=".0%", range=[0, ymax * 1.08]),
+        legend=dict(orientation="h", x=0, y=-0.15, yanchor="top"),
+        margin=dict(l=80, r=40, t=140, b=150), hovermode="closest",
+    )
+    fig.add_annotation(
+        text="Fibre & CLECs: Level 3, Global Crossing, Williams Communications, XO, McLeodUSA, Metromedia Fiber, Genuity,"
+             " PSINet, Winstar, Teligent (members file in different years; bankrupt firms drop out, so 2001–02 cover"
+             "<br>survivors only). Neoclouds: CoreWeave from 2023 (S-1), Nebius from 2023 (AI business after the Yandex"
+             " split). Sources: ratios_group.csv (P13 telecom 10-Ks; P05 XBRL panel).",
+        xref="paper", yref="paper", x=0, y=-0.27, yanchor="top", xanchor="left", align="left", showarrow=False,
+        font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p19_fragile_end", width=1200, height=720)
+
+
 if __name__ == "__main__":
     for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
                bonds_and_leases, funding_gap, telecom_capex, ratio_small_multiples,
                hero_capex_to_ocf, hero_alignment_sensitivity, depreciation_effect, model_check,
-               required_revenue_fan, robustness):
+               required_revenue_fan, robustness, fragile_end):
         for p in fn():
             print(p)

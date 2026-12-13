@@ -17,6 +17,10 @@ website:
     left:
       - href: index.qmd
         text: Report
+      - href: methods.qmd
+        text: Methods
+      - href: methods_notes.md
+        text: QA
       - href: data.qmd
         text: Data
     right:

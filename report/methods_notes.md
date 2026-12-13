@@ -1,5 +1,5 @@
 ---
-title: "Methods notes and analysis QA"
+title: "Analysis QA"
 date: 2026-12-12
 ---
 

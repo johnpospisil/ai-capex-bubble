@@ -1,0 +1,103 @@
+---
+title: "Methods"
+date: last-modified
+---
+
+How each figure in the [report](index.qmd) was built. The step-by-step notes for every stage are in the repository's [`docs/`](https://github.com/johnpospisil/ai-capex-bubble/tree/main/docs) folder. The QA review of all findings is in the [analysis QA notes](methods_notes.md).
+
+## Companies and periods
+
+| Group | Companies | Data |
+|---|---|---|
+| Hyperscalers | Microsoft, Alphabet, Amazon, Meta, Oracle | 2015 to the twelve months ending September 2026 |
+| Neoclouds | CoreWeave, Nebius | CoreWeave from 2023 (S-1, then 10-K/10-Q); Nebius from 2022 (20-F, quarters from 6-K releases) |
+| Chips & servers | Nvidia, AMD, Broadcom, Super Micro | 2015 onwards |
+| Data-centre landlords | Equinix, Digital Realty | 2015 onwards |
+| Control | Apple | 2015 onwards |
+| Telecom carriers | WorldCom, Qwest, AT&T, Sprint | 1995–2002 |
+| Telecom fibre & CLECs | Level 3, Global Crossing, Williams Communications, XO (Nextlink), McLeodUSA, Metromedia Fiber, Genuity, PSINet, Winstar, Teligent | the years each filed a 10-K, 1995–2002 |
+| Telecom data centres | Exodus | 1997–2000 |
+| Telecom vendors | Lucent, Nortel, Cisco | 1996–2002 |
+
+**Fiscal years and calendar quarters.**
+
+- Each fiscal quarter is assigned to the calendar quarter that contains most of it.
+- "Twelve months to September 2026" is the sum of the last four calendar quarters. For Oracle those four quarters end on 31 August 2026.
+- Nvidia's and Broadcom's latest quarters fall in calendar Q2 2026, so their twelve months end one quarter earlier.
+- Telecom figures are fiscal years.
+
+## Sources
+
+- **AI era:**
+  - SEC XBRL company facts, plus the XBRL instance of each 10-K, 10-Q and 20-F. The instances cover company-specific tags, segment revenue and filings the API lagged on.
+  - Filing text was used for useful lives, leases and commitments.
+  - 8-K, 424B and 6-K filings were used for bonds and AI revenue disclosures.
+- **Telecom era:** the 10-Ks of 18 companies, read by hand. Each value is quoted from its statement line. A second pass against the next year's 10-K compared every value: 344 matched and 174 differed, each with a recorded reason (restatement, spin-off, pooling).
+- **Macro:** BEA (GDP and fixed investment), US Treasury (10-year yield), Census (data-centre construction), ECB (exchange rates).
+- **Reported, not filed:** AI labs' revenue run rates and 12 of the 39 deals. These are flagged in the data and labelled in the report.
+
+**Citations.** Every hand-entered number carries a source URL and a note, and verbatim quotes are checked against the cached filing text when the data is built.
+
+## Definitions
+
+| Term | Definition |
+|---|---|
+| **Capex** (headline) | Cash purchases of property and equipment **plus finance-lease principal payments** (`capex_incl_leases`). Telecom builders bought fibre outright, while today's companies lease much of their capacity, so leases are included. Cash-only capex is shown as a sensitivity. |
+| **Operating cash flow (OCF)** | As reported. It adds back stock-based compensation; the robustness checks also show OCF less stock compensation. |
+| **Free cash flow after capex** | OCF − capex. |
+| **EBITDA** | Operating income + depreciation and amortisation. Shown as reported and before impairments. |
+| **Net debt** | Borrowings (notes, loans, commercial paper; not leases) − cash and marketable securities. |
+| **Leases not yet commenced** | Lease payments committed in signed leases that have not started. These are undiscounted and not on the balance sheet. |
+| **RPO** | Remaining performance obligations: contracted revenue not yet recognised. |
+
+**Group ratios** are ratios of group totals, not averages of company ratios.
+
+## Hero comparison
+
+- **Aligned on years from boom start:** 2023 for AI, the first full year after ChatGPT; 1996 for telecom, the Telecommunications Act.
+- **The start-year gap was varied** from 26 to 28 years. The conclusion holds across that range ([chart](figures/p15_hero_alignment_sensitivity.html)).
+- **A falsification test was written down before the comparison.** The finding would be wrong if capex ÷ revenue and capex ÷ OCF were both under 75% of the telecom carriers' peak *and* financing were mostly internal. "Mostly internal" means OCF covers capex and net debt rose by less than half of capex.
+
+## Depreciation model
+
+- **Server additions.** Each quarter's server purchases = capex × the servers-and-network share of gross PP&E, read from each company's property note.
+- **Depreciation.** Each quarter's purchases are depreciated straight-line. Life changes are applied prospectively, as accounting rules require.
+- **Three life paths are compared:** the lives each company disclosed, the lives in force before 2020, and a 3-year life. The 3-year case is an upper bound for a GPU-like life.
+- **Check.** The model's first-year effects match the companies' own disclosed effects at a median ratio of 1.1×.
+
+## Required-revenue model
+
+- **AI capex.** Hyperscaler capex above each company's 2022 average quarter, multiplied by an AI share of 50%, 75% or 100%.
+- **Annual capital charge.** Each quarter's AI capex is charged a level annual amount over its life, the capital recovery factor *r* ÷ (1 − (1 + *r*)<sup>−L</sup>). This is depreciation plus cost of capital, spread evenly.
+- **Required revenue** = the charges of all purchases still within their life ÷ the margin left after running costs, measured before depreciation.
+- **Grid:**
+  - life 3–6 years;
+  - cost of capital = the 10-year Treasury yield (4.76%) + 2, 4 or 6 points;
+  - margin 25%, 35% or 45%;
+  - AI share 50%, 75% or 100%.
+
+  The QA added margins of 55% and 65% as a sensitivity.
+- **Comparisons:**
+  - cloud segment revenue from XBRL (Microsoft Cloud, Google Cloud, AWS, Oracle Cloud Infrastructure);
+  - revenue added since 2022, including all of Meta's;
+  - AI revenue run rates disclosed in 8-K earnings releases;
+  - AI labs' reported run rates.
+
+## Limits
+
+- **The telecom panel was chosen with hindsight.** The carrier comparison holds on the survivors alone. The fibre/CLEC group's 2001–02 figures cover survivors only.
+- **The AI panel is today's largest spenders.** The neoclouds stand in for the fragile end.
+- **Dollar figures are nominal.** Comparisons across eras use ratios only.
+- **No company discloses the AI share of its capex or its margin on AI.** The revenue requirement is therefore a range, not a point.
+
+## Reproduce
+
+```bash
+git clone https://github.com/johnpospisil/ai-capex-bubble
+cd ai-capex-bubble
+uv sync
+# set SEC_USER_AGENT in .env (see .env.example)
+make all   # ingest, build, models, qa, figures, test, report
+```
+
+Raw SEC downloads are cached locally and are not published. The processed data is on the [Data](data.qmd) page.

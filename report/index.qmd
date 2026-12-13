@@ -1,27 +1,283 @@
 ---
 title: "Building Ahead of Demand"
-subtitle: "AI capital spending, depreciation and revenue, compared with the telecom boom"
+subtitle: "AI capital spending, depreciation and revenue, compared with the telecom boom of 1996–2002"
 date: last-modified
+description: "Read from SEC filings: how much the largest tech companies spend on AI infrastructure, how they pay for it, how much revenue it needs, and how that compares with the telecom fibre boom."
 ---
 
-::: {.callout-note}
-**Work in progress.** This report is being built in the open. Charts and findings will appear here as the analysis is completed.
+::: {.callout-note appearance="simple"}
+**Draft.** Data to the twelve months ending September 2026 (filings to November 2026). Every figure comes from company filings or official statistics unless it is marked as reported in the press. Code and data are open: [GitHub](https://github.com/johnpospisil/ai-capex-bubble) · [Data](data.qmd) · [Methods](methods.qmd).
 :::
 
 ## The question
 
-How large is AI-related capital spending relative to the revenue, cash flow and balance sheets of the companies doing it, and how do those ratios compare with the peak of the 1996–2001 telecom fibre boom?
+Microsoft, Alphabet, Amazon, Meta and Oracle (the "hyperscalers") are spending on data centres, chips and power at a pace never seen in corporate history. The comparison people reach for is the telecom boom of the late 1990s. Then, carriers and fibre builders laid far more network than the internet of the day could use, borrowed to pay for it, and many went bankrupt in 2001–02.
 
-## What this report will cover
+This report asks a narrower question that the filings can answer: **on the measures that went wrong in the telecom boom, how does the AI build-out compare?** Those measures are:
 
-- **Scale:** quarterly capital expenditure for 14 companies: hyperscalers, neoclouds, chip and server makers, data-centre landlords, and Apple as a control.
-- **Accounting:** how changes in the assumed useful lives of servers move reported earnings.
-- **Off-balance-sheet commitments:** leases signed but not yet started, purchase commitments, joint ventures.
-- **Financing:** the shift from paying for capex with operating cash flow to issuing bonds.
-- **Circularity:** a cited map of deals in which chip makers and cloud providers invest in their own customers.
-- **The revenue gap:** how much AI revenue is needed to earn a normal return on the capital deployed, with an interactive scenario calculator.
-- **The telecom comparison:** the same ratios for carriers and equipment vendors in 1995–2002.
+- spending relative to cash flow and revenue;
+- the shift to borrowing;
+- commitments kept off the balance sheet;
+- accounting choices that flatter earnings;
+- money flowing in circles between suppliers and customers;
+- the revenue the spending will need.
 
-## What this report won't claim
+It does not predict a crash and it is not investment advice.
 
-It does not predict a crash and is not investment advice. It presents disclosed figures, ratios, transparent scenarios and historical comparisons, and leaves the judgement to the reader.
+## The short answer
+
+::: {.callout-tip appearance="simple"}
+## In short
+
+- **The hyperscalers now spend almost all their operating cash on capex: 97% in the last twelve months**, up from 70% in 2025 and 43% in 2023. Leaving out the stock pay that cash flow adds back, capex is **112%** of cash flow. The telecom carriers reached **126%** at the same stage of their boom and peaked at **141%** in 2000, or 162% on restated figures.
+- **Relative to revenue, the hyperscalers already spend more than the carriers did at their peak:** 36% of revenue, against 28%.
+- **The money increasingly comes from borrowing and from commitments that are not yet on the balance sheet.** Bond issues rose to **$286B** in 2026 (to November), up from $108B in 2025. Leases signed but not yet started rose to **$1.35 trillion**.
+- **Longer accounting lives for servers raised reported operating income by $32.6B (6%)** in the last twelve months.
+- **The capex bought so far needs roughly $440B a year of revenue** to pay back its cost with a normal return (central case; the plausible range is about $130B to $1.3T). That is about as much revenue as the hyperscalers have *added* since 2022 across their clouds and Meta's ads. The AI revenue the companies disclose separately is about $62B.
+- **The fragile end looks more like 2000 than the big companies do.** Neoclouds (CoreWeave, Nebius) spend 3.7 times their revenue on capex. The fibre builders peaked at 2.0 times.
+:::
+
+The rest of this page shows each finding with its chart and how it was measured.
+
+## 1. How the AI build-out compares with the telecom boom
+
+The clearest test is **capex as a share of operating cash flow**:
+
+- **Capex** (capital expenditure) is money spent on long-lived assets such as buildings, servers and fibre. Here it includes finance-lease payments.
+- **Operating cash flow** is the cash the business itself generates.
+
+Below 100%, a company pays for its build-out from its own cash. Above 100%, it has to borrow, sell shares or run down savings.
+
+![Hyperscaler capex as a share of operating cash flow, compared with the telecom carriers (WorldCom, Qwest, AT&T, Sprint), aligned on years from the start of each boom.](figures/p15_hero_capex_to_ocf.png){fig-alt="Line chart. Hyperscaler capex rises from 43% of operating cash flow in 2023 (year 0) to 97% in the twelve months to September 2026 (year 3). Telecom carriers rise from 79% in 1996 (year 0) to 126% in 1999 (year 3), peak at 141% in 2000 (162% restated) and fall to 65% in 2002."}
+
+[Interactive chart](figures/p15_hero_capex_to_ocf.html) · [Data](figures/p15_hero_capex_to_ocf.csv)
+
+- **Year 0 is 2023 for AI**, the first full year after ChatGPT. **For telecom it is 1996**, the year of the Telecommunications Act.
+  - Three years in, the hyperscalers are at **97%** and the carriers were at **126%**.
+  - Shifting either start year by one year changes the comparison, but the hyperscalers stay below the carriers at the same stage under every alignment tested ([sensitivity](figures/p15_hero_alignment_sensitivity.html)).
+- **Two hyperscalers already spend more than they generate:** Oracle (162% of operating cash flow) and Amazon (129%).
+- **Measured against revenue, the hyperscalers have passed the carriers.** Their capex is **36% of revenue**, against the carriers' 28% peak in 2000.
+- **Free cash flow after capex has fallen to 1% of revenue,** down from 11% in 2025 and 21% in 2015.
+
+**A test set in advance.** Before the comparison was run, the project wrote down what would prove the "boom like telecom" reading wrong: capex well below the telecom peaks on *both* measures, *and* financing still mostly internal. Two of the three conditions hold: capex ÷ cash flow is below the peak, and cash flow still covers capex. The third does not: capex ÷ revenue is above the peak. So the reading is not ruled out, and it is not confirmed either.
+
+![The same comparison for every ratio, by group: capex ÷ revenue, capex ÷ operating cash flow, free cash flow margin, depreciation growth minus revenue growth, and net debt ÷ EBITDA.](figures/p14_ratio_small_multiples.png){fig-alt="Small multiples, one row per ratio, AI era on the left and telecom era on the right, one line per company group."}
+
+[Interactive chart](figures/p14_ratio_small_multiples.html) · [Data](figures/p14_ratio_small_multiples.csv)
+
+## 2. Scale
+
+Hyperscaler capex, including finance leases:
+
+| Period | Capex |
+|---|---|
+| 2015 | $26B |
+| 2023 | $161B |
+| 2025 | $420B |
+| 12 months to Sep 2026 | **$703B** |
+
+That is more than four times the 2023 level. The neoclouds, chip makers and data-centre landlords add to it.
+
+![Quarterly capex by company, 2015 to Q3 2026.](figures/p05_capex_quarterly.png){fig-alt="Stacked bar chart of quarterly capex by company, rising steeply from 2023, led by Amazon, Alphabet, Microsoft and Meta."}
+
+[Interactive chart](figures/p05_capex_quarterly.html) · [Data](figures/p05_capex_quarterly.csv)
+
+**In the national accounts:**
+
+- US investment in **computers and peripherals has risen to 1.55% of GDP** (Q3 2026). That is above the 1.24% peak in communication equipment at the height of the telecom boom (Q4 2000).
+- **Private data-centre construction** is running at **$89B a year**, up from $14B at the end of 2022.
+
+![US investment in computers, software and communication equipment as a share of GDP, 1995–2026, and private data-centre construction.](figures/p07_macro_context.png){fig-alt="Line chart of equipment investment as a share of GDP since 1995, with computers and peripherals rising above the 2000 communication-equipment peak in 2026; second panel shows data-centre construction rising from about $14B to $89B a year since 2022."}
+
+[Interactive chart](figures/p07_macro_context.html)
+
+## 3. Accounting: longer server lives raise reported profits
+
+When a company buys a server, it spreads the cost over the server's "useful life" as depreciation. **A longer life means less depreciation each year and higher reported profit.** The cash spent is the same.
+
+- **Every hyperscaler lengthened server lives at least twice between 2020 and 2025,** most from 3 years to 5 or 6. Each change raised that year's operating income by about 3–5%.
+- **Amazon is the only one to reverse.** From 2025 it shortened the life of part of its fleet to five years, citing the "increased pace of technology development, particularly in the area of artificial intelligence and machine learning".
+- **The effect builds up over time.** A model of each company's server purchases, checked against the effects the companies disclosed, puts the cumulative boost at:
+  - **$32.6B in the last twelve months, 6% of hyperscaler operating income**;
+  - up from $3.6B in 2020.
+- **If AI chips really last only about three years,** operating income would fall:
+  - by **6%** for the hyperscalers;
+  - by **19%** at Oracle.
+
+  CoreWeave's near-break-even result (−$0.08B) would become a loss of about **$2.9B**.
+
+![Effect of server useful-life changes on operating income, by company, twelve months to September 2026.](figures/p16_depreciation_effect.png){fig-alt="Grouped horizontal bars: income raised by longer lives and income lowered under a 3-year life, in dollars and as a share of operating income, for Microsoft, Alphabet, Amazon, Meta, Oracle, Nvidia, CoreWeave and Nebius."}
+
+[Interactive chart](figures/p16_depreciation_effect.html) · [Data](figures/p16_depreciation_effect.csv) · [Model vs disclosed effects](figures/p16_model_check.html)
+
+The telecom parallel is close. Fibre builders' reported profits also depended on long asset lives. When demand fell short, the assets were written down in 2001–02.
+
+## 4. Off the balance sheet
+
+Much of the build-out is committed but not yet on the balance sheet. A lease is recorded only when the company takes possession, often years after signing.
+
+- **Leases signed but not yet started have risen about fivefold in two years.** For Microsoft, Alphabet, Amazon and Meta they went from $191B (September 2024) to **$1,016B**. With Oracle and CoreWeave the total is **$1.35 trillion**, mostly for data centres.
+- **Each company's off-balance-sheet commitments, against one year of its capex:**
+
+  | Company | Commitments ÷ a year of capex |
+  |---|---|
+  | Meta | 7.8× |
+  | Alphabet | 6.6× |
+  | Oracle | 4.3× |
+  | Microsoft (leases only) | 2.7× |
+  | Amazon | 1.9× |
+
+- **Meta also keeps data-centre joint ventures off its balance sheet:** $27B in Louisiana and $14B in Texas. Meta leases the campuses back and guarantees their value.
+
+![Leases signed but not yet started, by company, 2019–2026.](figures/p10_leases_not_commenced.png){fig-alt="Line chart of leases not yet commenced for Microsoft, Alphabet, Amazon, Meta, Oracle and CoreWeave, rising steeply from 2024 to about $1.35 trillion in total."}
+
+[Interactive chart](figures/p10_leases_not_commenced.html) · [Data](figures/p10_leases_not_commenced.csv) · [Commitments vs a year of capex](figures/p10_commitments_vs_capex.html)
+
+## 5. Debt: from cash flow to bonds
+
+Until 2024, the hyperscalers paid for almost everything from cash flow. That has changed.
+
+- **Bond issuance rose sharply.** The five hyperscalers issued about $14–43B a year in 2015–2024. That rose to **$108B in 2025** and **$286B in 2026** to November. Microsoft's November issue was its first bond since 2017.
+- **Net cash has turned into net debt at some companies:**
+  - **Amazon** went from $54B of net cash at the end of 2025 to **$67B of net debt** in September 2026.
+  - **Meta's** net cash has fallen to about zero.
+  - **Oracle's** net debt has risen to **$88B**.
+- **The group as a whole still holds about as much cash as debt.** Its net debt ÷ EBITDA has risen from −1.3× in 2018 to about zero; a negative figure means more cash than debt. The telecom carriers were at 2–3.4× in 1999–2001.
+- **The neoclouds borrow for almost everything.** CoreWeave's debt rose from $21B to $47B in nine months of 2026. It also bought $11.2B of equipment in 2025 that was financed by the vendors, more than its whole cash capex. Lucent and Nortel financed their customers in the same way in 1999–2000.
+
+![Hyperscalers' operating cash flow, capex and bond issues, 2015 to 2026.](figures/p12_funding_gap.png){fig-alt="Chart showing operating cash flow and capex converging by 2026 while bond issuance rises to $286B."}
+
+[Interactive chart](figures/p12_funding_gap.html) · [Data](figures/p12_funding_gap.csv) · [Bonds and leases by company](figures/p12_bonds_and_leases.html)
+
+## 6. Circularity: money that flows both ways
+
+Several of the largest AI deals send money from a supplier to a customer that then buys from the supplier:
+
+- **OpenAI has committed about $710B to compute suppliers:**
+
+  | Supplier | Commitment |
+  |---|---|
+  | Oracle (reported) | $300B |
+  | Microsoft | $250B |
+  | Amazon | $138B |
+  | CoreWeave | $22B |
+
+  That is about **35 times** OpenAI's annual revenue at the end of 2025 ($20B). It equals about **35% of those four suppliers' entire contracted backlog**.
+- **Investors are also customers:**
+  - **Amazon** invests $50B in OpenAI, which commits $138B to AWS.
+  - **Nvidia** invests in CoreWeave, Nebius, Anthropic and OpenAI. It also rents back capacity built on its own chips ($30B).
+- **Vendor financing like 2000:**
+  - Nvidia guarantees up to **$105B** of lease obligations for a campus that hosts OpenAI.
+  - Broadcom's $35B vehicle finances its own chips for a customer.
+  - AMD pays OpenAI in warrants (up to about 10% of AMD) for buying its GPUs.
+
+![Who pays whom: the major AI deals between chip makers, clouds and AI labs.](figures/p11_deal_network.png){fig-alt="Network diagram linking OpenAI, Anthropic and xAI with Microsoft, Amazon, Alphabet, Oracle, Meta, CoreWeave, Nebius, Nvidia, AMD and Broadcom by deal size and type."}
+
+[Interactive chart](figures/p11_deal_network.html) · [Deal edges (CSV)](figures/p11_deal_network_edges.csv)
+
+27 of the 39 deals are disclosed in filings, and each quote is checked against the filing. The other 12 are company announcements or press reports and are labelled as such.
+
+## 7. The revenue gap
+
+How much revenue does the capital already bought need? A data centre earns its keep only if its revenue covers its running costs, the wear on its equipment (depreciation) and a normal return on the money tied up (the cost of capital).
+
+The central case makes four assumptions:
+
+- **75%** of the hyperscalers' capex above their 2022 level is for AI;
+- the equipment lasts **5 years**;
+- the cost of capital is **8.8%**, the 10-year Treasury yield plus 4 points;
+- **35%** of AI revenue is left after running costs.
+
+On those assumptions, **the capex bought so far needs about $439B a year of revenue**. That requirement **tripled** in the last year.
+
+![Revenue the AI capex needs, across 108 scenarios, compared with cloud revenue, revenue added since 2022, and disclosed AI revenue.](figures/p17_required_revenue.png){fig-alt="Fan chart: the required revenue band widens from 2024 to a range of $186B to $1,278B in Q3 2026, with the central case at $439B. Cloud revenue rises to $506B and revenue added since 2022 to $416B. Bars below compare the central requirement plus neoclouds and leases ($698B) with cloud revenue, revenue added since 2022, disclosed AI run rates ($62B) and AI labs' run rates ($85B)."}
+
+[Interactive chart](figures/p17_required_revenue.html) · [Data](figures/p17_required_revenue.csv)
+
+**What the requirement is compared with:**
+
+- **Cloud revenue** (Microsoft Cloud, Google Cloud, AWS, Oracle Cloud Infrastructure): **$506B** in the last twelve months.
+- **Revenue added since 2022:** **$416B**. This is the generous yardstick. It credits all cloud growth and all of Meta's growth (through ads) to AI.
+  - **The central requirement has just passed it:** $439B against $416B.
+- **AI revenue the companies disclose:** Microsoft's AI business at a $37B run rate and AWS's at more than $25B. Together that is **$62B**, about **14%** of the central requirement.
+- **AI labs' run rates** (press reports): OpenAI $20B at the end of 2025, Anthropic more than $65B by July 2026. Much of this money is paid *to* the clouds, so it is not extra revenue on top of theirs.
+
+**The answer depends on assumptions the companies do not disclose:**
+
+| Assumption | Effect on the $439B central case |
+|---|---|
+| A **55–65% margin** (typical of a mature cloud business) | lowers it to $237–280B |
+| A **3-year life** | raises it to $661B |
+| Counting **all** the extra capex as AI | raises it to $586B |
+
+- **Across all combinations** it runs from about **$130B to $1.3 trillion** a year.
+- **Two more layers would add to it:**
+  - the neoclouds' capex, about $48B;
+  - the leases not yet started, about $211B a year once they begin.
+
+The [scenario calculator](#calculator) lets you set the assumptions yourself.
+
+## 8. The fragile end
+
+The hyperscalers resemble the big telecom carriers: large, profitable incumbents. The telecom companies that failed fastest were the fibre builders and new local carriers (CLECs): Level 3, Global Crossing, Metromedia Fiber, Winstar and others. Today's closest counterparts are the **neoclouds**, companies that build GPU data centres and rent them out.
+
+![Capex as a share of revenue: neoclouds (CoreWeave, Nebius) against the telecom fibre and CLEC builders, by years from boom start.](figures/p19_fragile_end.png){fig-alt="Line chart. Neoclouds' capex is 4.7 times revenue in 2024, 2.5 times in 2025 and 3.7 times in the twelve months to September 2026. The fibre and CLEC builders rose from 0.4 times in 1997 to a peak of 2.0 times in 2000, then fell to 0.1 times in 2002."}
+
+[Interactive chart](figures/p19_fragile_end.html) · [Data](figures/p19_fragile_end.csv)
+
+**Where the neoclouds look worse:**
+
+- **Capex relative to revenue.** The neoclouds spend **3.7 times** their revenue on capex, against the fibre builders' peak of **2.0 times** in 2000.
+- **Leverage.** Net debt is **8.7 times** EBITDA.
+- **Customer concentration.** Microsoft alone was **67%** of CoreWeave's 2025 revenue.
+
+**Where they look better:**
+
+- **Contracted revenue.** 98% of CoreWeave's revenue comes from committed, take-or-pay contracts, and its contracted backlog is $132B.
+- **Cash flow.** Operating cash flow is positive, helped by customer prepayments. The fibre builders' operating cash flow was negative every year, and much of their capacity was built before it was sold.
+
+**The two booms' weakest firms fail in different ways.** The fibre builders sold capacity that did not yet have buyers. The neoclouds have buyers under contract, but they depend on a few of them, and those customers depend in turn on AI revenue that has not yet arrived.
+
+## 9. How robust are these findings?
+
+Every headline number was recomputed by a second, independent route. All 20 match. Each comparison was then re-run under alternative definitions:
+
+- **Leave-one-out.** Hyperscaler capex ÷ cash flow ranges from **88% to 107%** when any one company is dropped.
+  - It is pulled up by Amazon and down by Microsoft.
+- **Without stock pay.** Excluding stock compensation from cash flow gives **112%**.
+- **Telecom survivors only.** On AT&T and Sprint alone, the carriers' 2000 peak is still **129%**.
+  - The telecom panel was chosen knowing which firms failed, so this test matters.
+- **Restatements** change the hyperscaler ratios by less than one percentage point in any year.
+
+![The headline findings under alternative definitions, company sets and assumptions.](figures/p18_robustness.png){fig-alt="Dot plots. Left: every hyperscaler variant of capex ÷ operating cash flow (88% to 112%) lies below every telecom-carrier variant (129% to 162%). Right: required AI revenue variants from $129B to $661B around the $439B central case, with cloud revenue ($506B) and revenue added since 2022 ($416B) as reference lines."}
+
+[Interactive chart](figures/p18_robustness.html) · [Data](figures/p18_robustness.csv) · [Full QA notes](methods_notes.md)
+
+## 10. What this report does not claim
+
+- **It does not predict a crash or say when one might come.** The telecom comparison shows how far today's ratios are from the levels that preceded the 2001–02 bust. It does not show that the same outcome will follow.
+- **It does not say AI will or will not earn its keep.** The revenue requirement is a set of scenarios, and its two biggest inputs, the AI share of capex and the margin on AI revenue, are not disclosed.
+- **It does not value any company and is not investment advice.**
+- **Some figures are reported, not filed:** AI labs' revenue and some deal sizes. They are labelled wherever they appear.
+
+## The scenario calculator {#calculator}
+
+*Coming in the next version:* set the useful life, margin, cost of capital, AI share and future capex growth, and see the revenue requirement against reported revenue, with presets for company guidance, telecom-like, bear and bull cases.
+
+## Methods and sources
+
+- **Companies.** 14 companies: five hyperscalers, two neoclouds, four chip and server makers, two data-centre landlords, and Apple as a control.
+- **AI-era data.** Read from SEC XBRL data and each filing's own documents, 2015 to the twelve months ending September 2026.
+- **Telecom-era data.** 18 telecom companies' 10-Ks for 1995–2002, read by hand. Each number is quoted from its filing and checked a second time against the following year's 10-K.
+- **Macro data.** From the Bureau of Economic Analysis, the US Treasury and the Census Bureau.
+
+Full details are on the [Methods](methods.qmd) page. Every dataset is on the [Data](data.qmd) page, and the analysis QA is in the [methods notes](methods_notes.md).
+
+**Main sources:**
+
+- [SEC EDGAR](https://www.sec.gov/edgar/search/): 10-K, 10-Q, 20-F, 6-K, 8-K and 424B filings, and XBRL company facts
+- [BEA National Income and Product Accounts](https://apps.bea.gov/iTable/): fixed investment and GDP
+- [US Treasury](https://home.treasury.gov/resource-center/data-chart-center/interest-rates): 10-year yield
+- [US Census Bureau](https://www.census.gov/construction/c30/c30index.html): construction spending
+- [ECB](https://data.ecb.europa.eu/): exchange rates for non-dollar bonds
+- AI labs' revenue: company statements and press reports, as cited in [`ai_lab_revenue.csv`](https://github.com/johnpospisil/ai-capex-bubble/blob/main/data/reference/ai_lab_revenue.csv)

@@ -96,8 +96,8 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 
 ### Phase 5 — Report & calculator (Week 5)
 
-- [ ] **P19: Report draft.** `report/index.qmd`: full article — question, headline finding, hero chart, scale, accounting, off-balance-sheet, debt, circularity, revenue gap, telecom comparison, what we don't claim, methods, sources. Plus `report/methods.qmd`.
-  Visuals: all charts embedded; link to rendered draft.
+- [x] ✅ DONE! **P19: Report draft.** _Done 2026-12-12: report/index.qmd full article (in-short box, 10 sections, 14 charts embedded with alt text + interactive/data links; leads with 97% capex/OCF and 112% without stock pay beside it) + new fragile-end section (neoclouds 3.7× capex/revenue vs fibre/CLEC peak 2.0×); report/methods.qmd; navbar Report · Methods · QA · Data; all local links resolve; calculator placeholder for P20._ `report/index.qmd`: full article — question, headline finding, hero chart, scale, accounting, off-balance-sheet, debt, circularity, revenue gap, telecom comparison, what we don't claim, methods, sources. Plus `report/methods.qmd`.
+  Visuals: rendered draft — https://johnpospisil.github.io/ai-capex-bubble/ · methods — https://johnpospisil.github.io/ai-capex-bubble/methods.html; new chart, fragile end (neoclouds vs fibre/CLECs) — `report/figures/p19_fragile_end.png` · https://johnpospisil.github.io/ai-capex-bubble/figures/p19_fragile_end.html (table: `p19_fragile_end.csv`)
 - [ ] **P20: Scenario calculator.** Observable JS calculator in the report: sliders for useful life, margin, cost of capital, capex growth; outputs required revenue vs actual, with presets (company guidance, telecom-like, bear, bull).
   Visuals: calculator page link + screenshot.
 - [ ] **P21: Data page & docs.** `DATA.md` + `report/data.qmd`: data dictionary for every published file, sources, licence, how to cite, download links; `CITATION.cff`; README with reproduce steps (`make all`).
@@ -145,3 +145,5 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 | P16 | Model vs disclosed first-year effects of each life change | `report/figures/p16_model_check.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p16_model_check.html |
 | P17 | Chart 5: required AI revenue (scenario fan) vs cloud and AI revenue | `report/figures/p17_required_revenue.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p17_required_revenue.html |
 | P18 | Robustness: capex/OCF variants (leave-one-out, survivors, stock comp) and required-revenue variants | `report/figures/p18_robustness.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p18_robustness.html |
+| P19 | Report draft (all charts embedded) | `report/index.qmd` | https://johnpospisil.github.io/ai-capex-bubble/ |
+| P19 | Fragile end: neoclouds vs telecom fibre & CLEC builders, capex ÷ revenue | `report/figures/p19_fragile_end.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p19_fragile_end.html |
