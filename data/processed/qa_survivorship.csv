@@ -1,0 +1,51 @@
+group,year,n_companies,companies,capex_to_ocf,capex_to_revenue
+Carrier,1995,3,"AT&T, Sprint, WorldCom",0.629869731330459,0.08550940487845522
+Carrier,1996,3,"AT&T, Sprint, WorldCom",0.7900482589899126,0.13335020887012153
+Carrier,1997,4,"AT&T, Qwest, Sprint, WorldCom",0.992258182734373,0.17505556229037866
+Carrier,1998,4,"AT&T, Qwest, Sprint, WorldCom",1.0149124551793096,0.20912403907928845
+Carrier,1999,4,"AT&T, Qwest, Sprint, WorldCom",1.26400801505266,0.2515770070667425
+Carrier,2000,4,"AT&T, Qwest, Sprint, WorldCom",1.4069177396527321,0.28051399231902213
+Carrier,2001,4,"AT&T, Qwest, Sprint, WorldCom",1.2748836015690874,0.26049664781452486
+Carrier,2002,4,"AT&T, Qwest, Sprint, WorldCom",0.650299164317856,0.11736934171069542
+Data centres,1997,1,Exodus,,1.814516129032258
+Data centres,1998,1,Exodus,,0.8462998102466793
+Data centres,1999,1,Exodus,,1.171003717472119
+Data centres,2000,1,Exodus,17.21447721179625,1.5691593352883677
+Fibre / CLEC,1996,3,"McLeodUSA, PSINet, Winstar",,0.5609756097560976
+Fibre / CLEC,1997,6,"McLeodUSA, Metromedia Fiber, PSINet, Teligent, Williams Communications, Winstar",,0.35861742921678835
+Fibre / CLEC,1998,9,"Global Crossing, Level 3, McLeodUSA, Metromedia Fiber, PSINet, Teligent, Williams Communications, Winstar, XO (Nextlink)",,0.7961823302388653
+Fibre / CLEC,1999,10,"Genuity, Global Crossing, Level 3, McLeodUSA, Metromedia Fiber, PSINet, Teligent, Williams Communications, Winstar, XO (Nextlink)",,1.451619624402711
+Fibre / CLEC,2000,9,"Genuity, Global Crossing, Level 3, McLeodUSA, Metromedia Fiber, PSINet, Teligent, Williams Communications, XO (Nextlink)",,1.9879013271062167
+Fibre / CLEC,2001,6,"Genuity, Global Crossing, Level 3, McLeodUSA, Williams Communications, XO (Nextlink)",,0.9100351535036326
+Fibre / CLEC,2002,4,"Global Crossing, Level 3, McLeodUSA, XO (Nextlink)",,0.09780413339596056
+Vendor,1996,2,"Cisco, Lucent",0.8398883283538228,0.06262508217076912
+Vendor,1997,2,"Cisco, Lucent",0.5800596204362327,0.05991731757733185
+Vendor,1998,3,"Cisco, Lucent, Nortel",0.4660438313105737,0.04811873904671239
+Vendor,1999,3,"Cisco, Lucent, Nortel",0.6899596851602995,0.05009478144513827
+Vendor,2000,3,"Cisco, Lucent, Nortel",0.8749421742482653,0.06834827021297099
+Vendor,2001,3,"Cisco, Lucent, Nortel",1.460836277974087,0.08119742053749714
+Vendor,2002,3,"Cisco, Lucent, Nortel",0.6533765738267837,0.08194564073117044
+"Carriers, constant 3 (AT&T, Sprint, WorldCom: all years)",1995,3,"AT&T, Sprint, WorldCom",0.629869731330459,0.08550940487845522
+"Carriers, constant 3 (AT&T, Sprint, WorldCom: all years)",1996,3,"AT&T, Sprint, WorldCom",0.7900482589899126,0.13335020887012153
+"Carriers, constant 3 (AT&T, Sprint, WorldCom: all years)",1997,3,"AT&T, Sprint, WorldCom",0.9631724810037916,0.17201197101610868
+"Carriers, constant 3 (AT&T, Sprint, WorldCom: all years)",1998,3,"AT&T, Sprint, WorldCom",0.9411932706090291,0.19839882410805662
+"Carriers, constant 3 (AT&T, Sprint, WorldCom: all years)",1999,3,"AT&T, Sprint, WorldCom",1.184775536759922,0.243940421470374
+"Carriers, constant 3 (AT&T, Sprint, WorldCom: all years)",2000,3,"AT&T, Sprint, WorldCom",1.3508383422967416,0.265456467004445
+"Carriers, constant 3 (AT&T, Sprint, WorldCom: all years)",2001,3,"AT&T, Sprint, WorldCom",1.1285978574194382,0.23050966608084358
+"Carriers, constant 3 (AT&T, Sprint, WorldCom: all years)",2002,3,"AT&T, Sprint, WorldCom",0.580636145117111,0.10745580004758801
+Carriers without WorldCom,1995,3,"AT&T, Qwest, Sprint",0.6324473182004848,0.085027080101457
+Carriers without WorldCom,1996,3,"AT&T, Qwest, Sprint",0.7876632996632997,0.13245919065299486
+Carriers without WorldCom,1997,3,"AT&T, Qwest, Sprint",0.8787639543274333,0.15475350428168208
+Carriers without WorldCom,1998,3,"AT&T, Qwest, Sprint",0.9272847508765647,0.18541735537190085
+Carriers without WorldCom,1999,3,"AT&T, Qwest, Sprint",1.6473931270666038,0.25879512931524257
+Carriers without WorldCom,2000,3,"AT&T, Qwest, Sprint",1.3741257099938975,0.2756299197770329
+Carriers without WorldCom,2001,3,"AT&T, Qwest, Sprint",1.3944406990613494,0.2734956670328329
+Carriers without WorldCom,2002,3,"AT&T, Qwest, Sprint",0.604058245282027,0.14391453548080055
+"Carriers that survived intact (AT&T, Sprint)",1995,2,"AT&T, Sprint",0.6324473182004848,0.085027080101457
+"Carriers that survived intact (AT&T, Sprint)",1996,2,"AT&T, Sprint",0.7876632996632997,0.13245919065299486
+"Carriers that survived intact (AT&T, Sprint)",1997,2,"AT&T, Sprint",0.8467840216655382,0.1511582057894427
+"Carriers that survived intact (AT&T, Sprint)",1998,2,"AT&T, Sprint",0.8324880462121004,0.17124164798819738
+"Carriers that survived intact (AT&T, Sprint)",1999,2,"AT&T, Sprint",1.5029071906969897,0.24805937875824535
+"Carriers that survived intact (AT&T, Sprint)",2000,2,"AT&T, Sprint",1.2868005901713766,0.2530973056231444
+"Carriers that survived intact (AT&T, Sprint)",2001,2,"AT&T, Sprint",1.2030952849367171,0.2333473245061752
+"Carriers that survived intact (AT&T, Sprint)",2002,2,"AT&T, Sprint",0.5229192881538738,0.1353841857867548

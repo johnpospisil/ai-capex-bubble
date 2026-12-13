@@ -1,0 +1,29 @@
+test,variant,value,unit,note
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026","Headline: five hyperscalers, capex incl. leases",0.9719,ratio,
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Cash capex only,0.9548,ratio,
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Microsoft,1.0685,ratio,leave-one-out
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Alphabet,0.9924,ratio,leave-one-out
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Amazon,0.876,ratio,leave-one-out
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Meta,1.0081,ratio,leave-one-out
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Oracle,0.9272,ratio,leave-one-out
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026","Plus neoclouds (CoreWeave, Nebius)",1.0171,ratio,
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",OCF less stock compensation,1.118,ratio,"stock compensation US$94.6B; telecom-era options were not expensed, so no add-back then"
+"Telecom carriers' capex ÷ OCF, peak year 2000","Headline: four carriers, as reported",1.4069,ratio,
+"Telecom carriers' capex ÷ OCF, peak year 2000",WorldCom & Qwest restated,1.6196,ratio,
+"Telecom carriers' capex ÷ OCF, peak year 2000",Without WorldCom,1.3741,ratio,leave-one-out
+"Telecom carriers' capex ÷ OCF, peak year 2000",Without Qwest,1.3508,ratio,leave-one-out
+"Telecom carriers' capex ÷ OCF, peak year 2000",Without AT&T,1.6111,ratio,leave-one-out
+"Telecom carriers' capex ÷ OCF, peak year 2000",Without Sprint,1.3631,ratio,leave-one-out
+"Telecom carriers' capex ÷ OCF, peak year 2000","Survivors only (AT&T, Sprint)",1.2868,ratio,survivorship
+"Required AI revenue, central case, US$B a year (Sep 2026)","Central: 5 yrs, +4%, 35% margin, 75% AI",439.2965,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",Margin 45% (top of grid),341.675,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",Margin 55% (mature cloud),279.5523,US$B,extension asked 2026-12-12
+"Required AI revenue, central case, US$B a year (Sep 2026)",Margin 65% (mature cloud),236.5443,US$B,extension asked 2026-12-12
+"Required AI revenue, central case, US$B a year (Sep 2026)","Simple formula, capital × (1/L + r)",494.479,US$B,spec form
+"Required AI revenue, central case, US$B a year (Sep 2026)",Baseline 2021 instead of 2022,495.5769,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",Baseline 2023 instead of 2022,455.4163,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",6-year life (most companies' guidance),380.8977,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",3-year life (GPU-like),661.0939,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",AI share 50%,292.8643,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",AI share 100%,585.7286,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)","Most favourable: 6 yrs, +2%, 65%, 50% AI",128.6492,US$B,extension asked 2026-12-12

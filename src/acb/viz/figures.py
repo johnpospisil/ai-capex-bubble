@@ -1148,10 +1148,76 @@ def required_revenue_fan(since: str = "2022Q1") -> list[Path]:
     return save(fig, "p17_required_revenue", width=1300, height=1150)
 
 
+def robustness() -> list[Path]:
+    """P18: headline findings under alternative definitions, company sets and assumptions."""
+    r = pd.read_csv(PROCESSED / "qa_robustness.csv")
+    r = r[~r.note.fillna("").str.startswith("first-reported")]
+    latest = pd.read_csv(PROCESSED / "required_revenue_latest.csv").iloc[0]
+    cloud, added = latest.cloud_ttm_musd / 1e3, latest.added_since_2022_musd / 1e3
+    r.to_csv(FIGURES / "p18_robustness.csv", index=False)
+    hyp = r[r.test.str.startswith("Hyperscaler")]
+    tel = r[r.test.str.startswith("Telecom")]
+    req = r[r.test.str.startswith("Required")].iloc[::-1]
+    blue, purple = GROUP_COLORS["Hyperscalers"], GROUP_COLORS["Telecom carriers"]
+
+    fig = make_subplots(rows=1, cols=2, horizontal_spacing=0.27, column_widths=[0.5, 0.5],
+                        subplot_titles=["Capex ÷ operating cash flow", "Required AI revenue, US&#36; billions a year"])
+    rows_l = list(tel.variant.iloc[::-1]) + list(hyp.variant.iloc[::-1])
+    for d, col, name in ((tel, purple, "Telecom carriers, 2000 (peak)"), (hyp, blue, "Hyperscalers, 12 months to Sep 2026")):
+        head = d.variant.str.startswith("Headline")
+        fig.add_trace(go.Scatter(
+            x=d.value, y=d.variant, mode="markers+text", name=name,
+            marker=dict(size=[13 if h else 9 for h in head], color=col, symbol=["diamond" if h else "circle" for h in head],
+                        line=dict(width=2, color=LIGHT["surface"])),
+            text=[f"{v:.0%}" for v in d.value], textposition="middle right", textfont=dict(size=10, color=LIGHT["ink"]),
+            hovertemplate="%{y}: %{x:.1%}<extra></extra>"), row=1, col=1)
+    fig.add_vline(x=1, line=dict(color=LIGHT["axis"], dash="dash", width=1.5), row=1, col=1)
+    lo_tel = tel.value.min()
+    fig.add_vrect(x0=hyp.value.max(), x1=lo_tel, fillcolor=NEUTRAL, opacity=0.6, line_width=0, layer="below", row=1, col=1)
+    fig.add_annotation(x=(hyp.value.max() + lo_tel) / 2, y=0.42, yref="y domain", xref="x",
+                       text="gap in<br>every<br>variant", showarrow=False, font=dict(size=10, color=LIGHT["ink2"]))
+    fig.update_yaxes(categoryorder="array", categoryarray=rows_l, row=1, col=1, showgrid=False)
+    fig.update_xaxes(tickformat=".0%", range=[0.6, 1.8], row=1, col=1)
+
+    head = req.variant.str.startswith("Central")
+    ext = req.note.fillna("").str.startswith("extension")
+    fig.add_trace(go.Scatter(
+        x=req.value, y=req.variant, mode="markers+text", name="Required AI revenue (hyperscalers), Sep 2026",
+        marker=dict(size=[13 if h else 9 for h in head], color=[blue if not e else LIGHT["surface"] for e in ext],
+                    symbol=["diamond" if h else "circle" for h in head], line=dict(width=2, color=blue)),
+        text=[f"&#36;{v:,.0f}B" for v in req.value], textposition="middle right",
+        textfont=dict(size=10, color=LIGHT["ink"]), hovertemplate="%{y}: &#36;%{x:,.0f}B<extra></extra>"), row=1, col=2)
+    for x, lab, dash in ((cloud, f"cloud revenue &#36;{cloud:,.0f}B", "dash"),
+                         (added, f"added since 2022 &#36;{added:,.0f}B", "dot")):
+        fig.add_vline(x=x, line=dict(color=LIGHT["ink2"], dash=dash, width=1.5), row=1, col=2)
+        fig.add_annotation(x=x, y=0.0, xref="x2", yref="y2 domain", text=lab, showarrow=False, yanchor="bottom",
+                           xanchor="left" if x == cloud else "right", xshift=4 if x == cloud else -4,
+                           bgcolor=LIGHT["surface"], font=dict(size=10, color=LIGHT["ink2"]))
+    fig.update_yaxes(categoryorder="array", categoryarray=list(req.variant), row=1, col=2, showgrid=False)
+    fig.update_xaxes(tickprefix="&#36;", ticksuffix="B", range=[0, 780], row=1, col=2)
+    fig.update_layout(
+        title=dict(text="The headline comparisons survive every alternative tested, except that the revenue requirement"
+                        "<br>swings with the margin, life and AI-share assumptions"
+                        "<br><sup>Left: hyperscaler capex ÷ operating cash flow stays below the telecom carriers' 2000 peak"
+                        " whichever company is dropped, whether leases are counted, and with only the carriers that"
+                        " survived.<br>Right: the P17 central case and one-at-a-time changes; open circles are margins of"
+                        " 55–65% (mature-cloud economics), outside the original grid.</sup>",
+                   yref="container", y=0.97, yanchor="top"),
+        legend=dict(orientation="h", x=0, y=-0.1, yanchor="top", font=dict(size=11)),
+        margin=dict(l=300, r=60, t=150, b=130), hovermode="closest",
+    )
+    fig.add_annotation(
+        text="Diamonds = headline values. Leave-one-out drops one company from the group total. Sources: qa_robustness.csv"
+             " (P18), ratios from the XBRL panel (P05/P14) and telecom 10-Ks (P13), required revenue from P17.",
+        xref="paper", yref="paper", x=-0.25, y=-0.2, yanchor="top", xanchor="left", showarrow=False, align="left",
+        font=dict(size=10, color=LIGHT["ink2"]))
+    return save(fig, "p18_robustness", width=1400, height=820)
+
+
 if __name__ == "__main__":
     for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
                bonds_and_leases, funding_gap, telecom_capex, ratio_small_multiples,
                hero_capex_to_ocf, hero_alignment_sensitivity, depreciation_effect, model_check,
-               required_revenue_fan):
+               required_revenue_fan, robustness):
         for p in fn():
             print(p)

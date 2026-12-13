@@ -1,0 +1,21 @@
+prompt,claim,stated,recomputed,tolerance,unit,ok,doc
+P12/P14,"Hyperscaler capex incl. finance-lease principal ÷ operating cash flow, 12 months to Sep 2026",0.97,0.9719,0.005,ratio,True,docs/p14_ratios.md
+P14,"Hyperscaler free cash flow after capex ÷ revenue, 12 months to Sep 2026",0.01,0.0105,0.005,ratio,True,docs/p14_ratios.md
+P15,"Hyperscaler capex ÷ revenue, 12 months to Sep 2026",0.36,0.3648,0.005,ratio,True,docs/p15_hero.md
+P13/P15,"Telecom carriers' capex ÷ operating cash flow, 2000, as reported",1.41,1.4069,0.005,ratio,True,docs/p13_telecom.md
+P13/P15,"Telecom carriers' capex ÷ operating cash flow, 2000, restated where available",1.62,1.6196,0.005,ratio,True,docs/p15_hero.md
+P15,"Telecom carriers' capex ÷ revenue, 2000, as reported",0.28,0.2805,0.005,ratio,True,docs/p15_hero.md
+P15,"Telecom carriers' capex ÷ operating cash flow, 1999 (year 3)",1.26,1.264,0.005,ratio,True,docs/p15_hero.md
+P10,"Leases signed, not yet commenced: Microsoft + Alphabet + Amazon + Meta (US$B)",1016.0,1015.752,0.5,US$B,True,docs/p10_commitments.md
+P10,…plus Oracle and CoreWeave (US$T),1.35,1.3512,0.005,US$T,True,docs/p10_commitments.md
+P12,Bond issues found (count),154.0,154.0,0.0,count,True,docs/p12_debt.md
+P12,"Bond issues, total principal (US$B)",990.0,990.3108,0.5,US$B,True,docs/p12_debt.md
+P12,Hyperscaler bonds issued in 2025 (US$B),108.0,107.8966,0.5,US$B,True,docs/p12_debt.md
+P12,Hyperscaler bonds issued in 2026 to November (US$B),286.0,286.3684,0.5,US$B,True,docs/p12_debt.md
+P11,OpenAI compute commitments (US$B),710.0,710.4,0.5,US$B,True,docs/p11_deals.md
+P11,…as a multiple of OpenAI's end-2025 run rate ($20B),35.0,35.52,0.6,×,True,docs/p11_deals.md
+P16,"Longer server lives raised hyperscaler operating income, 12 months to Sep 2026 (US$B)",32.6,32.5782,0.05,US$B,True,docs/p16_depreciation.md
+P07,"Computers & peripherals investment ÷ GDP, 2026Q3",0.0155,0.0155,5e-05,ratio,True,CLAUDE.md P07
+P07,"Communication equipment investment ÷ GDP, 2000Q4 (telecom peak)",0.0124,0.0124,5e-05,ratio,True,CLAUDE.md P07
+P17,"Required AI revenue, central case, 12 months to Sep 2026 (US$B)",439.0,439.2965,0.5,US$B,True,docs/p17_required_revenue.md
+P17,"Cloud revenue (Microsoft Cloud, Google Cloud, AWS, OCI), 12 months to Sep 2026 (US$B)",506.0,505.893,0.5,US$B,True,docs/p17_required_revenue.md
