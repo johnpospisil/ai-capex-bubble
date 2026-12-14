@@ -107,8 +107,8 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 
 ### Phase 6 — Review, publish, refresh (Week 6)
 
-- [ ] **P23: Reviewer packet.** Produce a short review packet for a finance professional (key claims, numbers, methods, open questions) and a feedback checklist. After I return the feedback, apply it.
-  Visuals: link to the packet.
+- [ ] **P23: Reviewer packet.** _Packet done 2026-12-13, waiting for feedback: report/review.qmd → 5-page PDF + web page (13 key claims, pre-set test, methods, 8 known weak points, 6 open questions, 17-item A/D/U checklist); feedback template docs/p23_feedback.csv._ Produce a short review packet for a finance professional (key claims, numbers, methods, open questions) and a feedback checklist. After I return the feedback, apply it.
+  Visuals: packet — https://johnpospisil.github.io/ai-capex-bubble/review.pdf · web version https://johnpospisil.github.io/ai-capex-bubble/review.html (source `report/review.qmd`)
 - [ ] **P24: Publish v1.0.** Final render and Pages deploy; tag `v1.0.0` release with processed data attached; set up Zenodo (I'll link Zenodo to GitHub once) and add the DOI badge to README, report and CITATION.cff.
   Visuals: final report URL.
 - [ ] **P25: Quarterly refresh.** `.github/workflows/quarterly_refresh.yml`: after each earnings season, re-pull XBRL, rebuild panel, run tests, re-render, open a PR with a changelog of changed numbers (SEC User-Agent as an Actions secret). Hand-curated tables get a reminder checklist in the PR.
@@ -151,3 +151,4 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 | P22 | Social card (Open Graph / X) | `report/figures/social_card.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/social_card.png |
 | P22 | Before/after: mobile Data page | `report/figures/p22_before_after_mobile_data.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p22_before_after_mobile_data.png |
 | P22 | Before/after: mobile calculator | `report/figures/p22_before_after_mobile_calculator.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p22_before_after_mobile_calculator.png |
+| P23 | Reviewer packet (PDF + web) | `report/review.qmd` | https://johnpospisil.github.io/ai-capex-bubble/review.pdf |

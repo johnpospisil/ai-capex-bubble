@@ -1,0 +1,147 @@
+---
+title: "Reviewer packet: Is the AI Capex Boom a Bubble?"
+subtitle: "Key claims, methods, weak points and a feedback checklist"
+date: 2026-12-13
+date-format: "D MMMM YYYY"
+format:
+  html:
+    toc: true
+  typst:
+    papersize: us-letter
+    margin:
+      x: 0.85in
+      y: 0.8in
+    fontsize: 10pt
+    columns: 1
+    section-numbering: "1."
+    toc: false
+format-links: [typst]
+---
+
+::: {.callout-note appearance="simple"}
+**For the reviewer.** Thank you for reading. This packet takes about **10 minutes to read** and **45–60 minutes to review**. Please work through the [feedback checklist](#checklist) in section 6. Mark each item agree, disagree or unsure, and add a comment where you can. The full report is at <https://johnpospisil.github.io/ai-capex-bubble/>, and every number traces to a file on the [Data page](https://johnpospisil.github.io/ai-capex-bubble/data.html). This is a draft (v0.9): data runs to the twelve months ending September 2026 (filings to November 2026).
+:::
+
+# What the report asks and answers
+
+**Question.** On the measures that went wrong in the 1996–2002 telecom boom, how does today's AI build-out compare? The measures are:
+
+- spending relative to cash flow and revenue;
+- the shift to borrowing;
+- commitments kept off the balance sheet;
+- accounting choices that raise reported profit;
+- money flowing in circles between suppliers and customers;
+- the revenue the spending will need.
+
+**What it does not do.** It makes no prediction of a crash and gives no investment advice. It values no company. It presents disclosed figures, ratios, scenarios and historical comparisons only.
+
+**Panels.**
+
+- **AI era:** 14 companies, 2015 to Q3 2026, from SEC XBRL data and filing text.
+  - Five hyperscalers: Microsoft, Alphabet, Amazon, Meta, Oracle.
+  - Two neoclouds: CoreWeave, Nebius.
+  - Four chip and server makers.
+  - Two data-centre landlords.
+  - Apple as a control.
+- **Telecom era:** 18 companies, 1995–2002, read by hand from their 10-Ks.
+  - Four carriers: WorldCom, Qwest, AT&T, Sprint.
+  - Ten fibre builders and competitive local exchange carriers (CLECs).
+  - One data-centre operator: Exodus.
+  - Three equipment vendors: Lucent, Nortel, Cisco.
+
+# Key claims
+
+All figures are for the five hyperscalers combined, over the twelve months to September 2026, unless the row says otherwise. Each one is recomputed independently by the project's QA step.
+
+| # | Claim | Figure | How it is computed |
+|---|---|---|---|
+| 1 | Capex as a share of operating cash flow (OCF) | **97%**, up from 70% (2025) and 43% (2023) | Capex incl. finance-lease principal ÷ OCF, group totals |
+| 2 | Same, with stock compensation taken out of OCF | **112%** | OCF less $94.6B of stock pay added back in OCF |
+| 3 | Telecom carriers at the same stage, and at their peak | **126%** (1999); peak **141%** (2000), **162%** restated | Same ratio; WorldCom and Qwest restated |
+| 4 | Capex as a share of revenue | **36%** vs carriers' peak **28%** | Capex incl. leases ÷ revenue |
+| 5 | Free cash flow after capex | **1% of revenue**, down from 17% (2023) | (OCF − capex) ÷ revenue |
+| 6 | Bonds issued by the hyperscalers | **$286B** in 2026 to November, up from $108B (2025) and $14–43B a year (2015–24) | 154 issues read from 424B prospectuses, 8-K Item 2.03 and 6-Ks |
+| 7 | Leases signed but not yet started | **$1.35T** (Microsoft, Alphabet, Amazon, Meta, Oracle, CoreWeave); the first four rose from $191B to $1,016B in two years | Lease notes in 10-Ks and 10-Qs, quoted |
+| 8 | Longer server lives raise reported profit | **+$32.6B (6%)** of operating income; a 3-year life would lower it by $34.2B | Vintage depreciation model on each company's server PP&E; matches disclosed effects at median 1.11× |
+| 9 | Revenue the AI capex needs (central case) | **$439B a year**; plausible range about $130B–$1.3T | Capital recovery factor on capex above the 2022 level × AI share ÷ margin |
+| 10 | Yardsticks for claim 9 | Cloud revenue **$506B**; revenue added since 2022 **$416B**; disclosed AI revenue **$62B** | Segment XBRL; Microsoft and Amazon 8-K run rates |
+| 11 | OpenAI's compute commitments | **$710B ≈ 35×** its end-2025 revenue run rate ($20B) | $410B disclosed in suppliers' filings; $300B (Oracle) reported in the press |
+| 12 | The fragile end: neoclouds | Capex **3.7× revenue** vs fibre and CLEC builders' peak 2.0× (2000) | Same ratio, group totals |
+| 13 | Scale | Computers and peripherals investment **1.55% of GDP** (2026Q3) vs communication equipment **1.24%** at the telecom peak (2000Q4) | BEA national accounts |
+
+: Headline claims, each recomputed by the QA step {tbl-colwidths="[5,27,36,32]"}
+
+![Hyperscaler capex as a share of operating cash flow, aligned on years from boom start (AI 2023 = telecom 1996 = year 0), against the telecom carriers.](figures/p15_hero_capex_to_ocf.png){fig-alt="Line chart. Hyperscaler capex rises from 43% of operating cash flow in 2023 (year 0) to 97% in the twelve months to September 2026 (year 3). Telecom carriers rise from 79% in 1996 to 126% in 1999 and peak at 141% in 2000 (162% restated)." width="85%"}
+
+**The pre-set test.** Before the data was in, the project wrote down when the finding would be wrong. That happens if capex ÷ OCF *and* capex ÷ revenue both stay well below (under 75% of) the telecom peaks *and* financing stays mostly internal.
+
+- Capex ÷ OCF: holds (97% is 69% of the 141% peak).
+- Financing internal: holds, just. OCF covers 103% of capex and net debt rose by only 14% of capex, though bonds issued equalled 40% of capex.
+- Capex ÷ revenue: does not hold (36% is above the 28% peak).
+
+So the comparison is **not ruled out**. The report calls the result mixed: cash-flow strain is below the telecom peak, while spending relative to revenue is above it.
+
+# Methods in brief
+
+- **Capex definition.** Headline capex = cash purchases of property and equipment + finance-lease principal payments. Telecom builders bought fibre outright, while hyperscalers lease much of their capacity. Cash-only capex is kept as a sensitivity (claim 1 becomes 95%).
+- **Periods.** Discrete quarters are derived from year-to-date filings (Q4 = full year − nine months). Fiscal quarters are mapped to the calendar quarter holding most of them, because Microsoft's year ends in June, Oracle's in May and Nvidia's in late January. The latest point is the twelve months to September 2026; the telecom points are fiscal years.
+- **Alignment.** Year 0 is 2023 for AI (ChatGPT's first full year) and 1996 for telecom (the Telecommunications Act). Moving the gap one year either way puts the carriers at 141% or 101% at the same stage. The hyperscalers' 97% doesn't change.
+- **Telecom data.** 693 values were read from the 18 companies' 10-Ks, each with its statement line quoted. A second pass checked them against the following year's 10-K: 344 matched, 174 differed, each with a logged reason (restatement, spin-off, pooling, discontinued operations).
+- **Revenue requirement.** For each quarter of AI capex (capex above the 2022 level × an AI share), the model charges a capital recovery factor (useful life *L*, rate *r* = 10-year Treasury + spread). It then divides by the margin before depreciation. Central case: 5 years, 4.75% + 4 points = 8.8%, 35% margin, 75% AI share. The grid has 108 scenarios. The report's calculator lets readers set their own inputs.
+- **QA.** 20 headline claims are recomputed independently, and all match. The QA also covers:
+  - leave-one-out tests, and survivors only for telecom;
+  - stock compensation, and first-reported vs restated figures (under 1 point);
+  - double counting: Nvidia's data-centre revenue is 46% of hyperscaler and neocloud capex, and the two are never added together.
+
+# Known weak points
+
+1. **The two largest inputs to the revenue requirement are not disclosed:** the AI share of capex and the margin on AI revenue. Hence the wide range ($130B–$1.3T). Margins of 55% or 65% lower the central case to $280B or $237B.
+2. **The cloud yardstick is broad.** Microsoft Cloud and Google Cloud include productivity software (Microsoft 365, Workspace), so "cloud revenue" overstates infrastructure revenue. Microsoft changed its segments in September 2026, leaving no narrower series that runs continuously.
+3. **Survivorship in the telecom panel.** Bankrupt companies stop filing, so late years are thin: the fibre group falls from 10 companies to 4. On survivors only (AT&T, Sprint), the carriers' peak is 129%.
+4. **Leases not yet started are undiscounted totals.** They also include non-AI facilities and run over 15+ years. Comparing them with one year of capex shows scale, not a debt-like liability.
+5. **Neocloud history is short.** CoreWeave's XBRL starts at its 2025 IPO (earlier years come from the S-1). Nebius files annual XBRL only, so its quarters come from 6-K releases.
+6. **The depreciation model is an estimate.** It splits capex by each company's server share of gross PP&E and runs a vintage schedule. It matches the companies' disclosed first-year effects within a median 1.11×. The 3-year life is an upper bound, not a forecast.
+7. **Some figures are reported rather than filed:** AI labs' revenue, Oracle's $300B OpenAI contract, the $500B Stargate plan. They are labelled wherever they appear, and Stargate is left out of the $710B to avoid counting it twice.
+8. **No corporate bond yield series.** The cost of capital is the Treasury yield plus a chosen spread (2, 4 or 6 points), not a market-implied rate.
+
+# Open questions for the reviewer
+
+1. Which measure better captures "building ahead of demand": capex ÷ OCF (below the telecom peak) or capex ÷ revenue (above it)? Should the report weight one more heavily?
+2. Should the $1.35T of leases not yet started be turned into a debt-like figure (discounted, as rating agencies adjust leases)? If so, at what rate?
+3. What margin before depreciation is realistic for AI infrastructure revenue (GPU cloud, model APIs)? Is the central 35% too low or too high?
+4. Is 8.8% a reasonable cost of capital for hyperscalers' AI assets? Should neoclouds carry a higher one?
+5. Is the carrier group (WorldCom, Qwest, AT&T, Sprint) the right analogue for the hyperscalers, or would a blend with the fibre builders be fairer?
+6. Is any wording likely to read as a prediction or a recommendation?
+
+# Feedback checklist {#checklist}
+
+For each statement, mark **A** (agree), **D** (disagree) or **U** (unsure), and comment where you can. A short email with item numbers is fine. So are notes on a printed copy, or the CSV template at `docs/p23_feedback.csv` in the repository.
+
+| # | Statement | A / D / U | Comment |
+|---|---|---|---|
+| 1 | Including finance-lease principal in capex is the right headline definition for the telecom comparison. | | |
+| 2 | Capex ÷ operating cash flow is a sound headline measure. | | |
+| 3 | Showing 112% (OCF less stock pay) beside the 97% headline is fair and needed. | | |
+| 4 | Comparing a twelve-month figure (to Sep 2026) with telecom fiscal years is acceptable. | | |
+| 5 | Aligning on years from boom start (2023 = 1996), with the ±1-year sensitivity, is reasonable. | | |
+| 6 | The four carriers are the right comparator for the five hyperscalers. | | |
+| 7 | The bond-issuance figures support "a shift from cash-flow funding to debt". | | |
+| 8 | Comparing leases not yet started with a year of capex is presented fairly, with the caveats in weak point 4. | | |
+| 9 | The depreciation sensitivity (+$32.6B now; −$34.2B under a 3-year life) is reasonable and fairly framed. | | |
+| 10 | The revenue-requirement formula (capital recovery factor ÷ margin, on capex above 2022) is appropriate. | | |
+| 11 | The central-case inputs (5 years, 8.8%, 35% margin, 75% AI share) are defensible. | | |
+| 12 | Cloud revenue and revenue added since 2022 are suitable yardsticks, given weak point 2. | | |
+| 13 | The circular-deal section (OpenAI commitments, vendor financing) separates filed from reported figures clearly enough. | | |
+| 14 | The neocloud vs fibre-builder comparison (3.7× vs 2.0× revenue) is fair. | | |
+| 15 | The robustness checks cover the main ways the headline could be wrong. | | |
+| 16 | The report stays clear of prediction and advice, and its tone is neutral. | | |
+| 17 | The most important thing missing is: ______ | | |
+
+: Feedback checklist: A = agree, D = disagree, U = unsure {tbl-colwidths="[5,55,12,28]"}
+
+# Where to look
+
+- Report: <https://johnpospisil.github.io/ai-capex-bubble/> (the scenario calculator is at the end)
+- Methods: <https://johnpospisil.github.io/ai-capex-bubble/methods.html> · QA: <https://johnpospisil.github.io/ai-capex-bubble/methods_notes.html>
+- Data and dictionary: <https://johnpospisil.github.io/ai-capex-bubble/data.html>
+- Code: <https://github.com/johnpospisil/ai-capex-bubble>
