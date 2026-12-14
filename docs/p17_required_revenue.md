@@ -1,5 +1,7 @@
 # P17 — Required-revenue model
 
+> **Revised 2026-12-14 (P23 review).** The central case changed (author's choice): half of AI capex over the server life and half over 20 years, a 21% tax gross-up, and a 50% margin, on capex including finance-lease assets taken on. Central requirement $259B a year (was $439B); grid of 108 scenarios $110B–$703B (margins 35/50/65%). Neocloud layer $26B, lease layer $148B. The steps between the two are in `data/processed/p23_method_changes.csv`. See [p23_method_changes.md](p23_method_changes.md). The figures below are as first built.
+
 How much AI revenue would the AI capital already deployed need, every year, to pay back its cost plus a normal return? This is a version of Sequoia's 2024 "AI's $600B question", built from the filings.
 
 Code: [models/required_revenue.py](../src/acb/models/required_revenue.py) · Chart 5: [p17_required_revenue](../report/figures/p17_required_revenue.png) · Calculator inputs: [report/data/required_revenue_inputs.json](../report/data/required_revenue_inputs.json)

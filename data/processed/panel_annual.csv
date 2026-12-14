@@ -74,6 +74,22 @@ AAPL,Apple,Control,debt_issued,duration,2023,2022-09-25,2023-09-30,2023,5228.000
 AAPL,Apple,Control,debt_issued,duration,2024,2023-10-01,2024-09-28,2024,0.000,0.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0000320193-26-000026
 AAPL,Apple,Control,debt_issued,duration,2025,2024-09-29,2025-09-27,2025,4481.000,4481.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0000320193-26-000026
 AAPL,Apple,Control,debt_issued,duration,2026,2025-09-28,2026-09-26,2026,0.000,0.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0000320193-26-000026
+AAPL,Apple,Control,deferred_tax,duration,2007,2006-10-01,2007-09-29,2007,73.000,78.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-10-012091
+AAPL,Apple,Control,deferred_tax,duration,2008,2007-09-30,2008-09-27,2008,398.000,-368.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-10-238044
+AAPL,Apple,Control,deferred_tax,duration,2009,2008-09-28,2009-09-26,2009,1040.000,-519.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-11-282113
+AAPL,Apple,Control,deferred_tax,duration,2010,2009-09-27,2010-09-25,2010,1440.000,1440.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-13-170623
+AAPL,Apple,Control,deferred_tax,duration,2011,2010-09-26,2011-09-24,2011,2868.000,2868.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-13-416534
+AAPL,Apple,Control,deferred_tax,duration,2012,2011-09-25,2012-09-29,2012,4405.000,4405.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-15-023732
+AAPL,Apple,Control,deferred_tax,duration,2013,2012-09-30,2013-09-28,2013,1141.000,1141.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-15-356351
+AAPL,Apple,Control,deferred_tax,duration,2014,2013-09-29,2014-09-27,2014,2347.000,2347.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-16-020309
+AAPL,Apple,Control,deferred_tax,duration,2015,2014-09-28,2015-09-26,2015,1382.000,1382.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000320193-17-000070
+AAPL,Apple,Control,deferred_tax,duration,2016,2015-09-27,2016-09-24,2016,4938.000,4938.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000320193-18-000145
+AAPL,Apple,Control,deferred_tax,duration,2017,2016-09-25,2017-09-30,2017,5966.000,5966.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000320193-19-000119
+AAPL,Apple,Control,deferred_tax,duration,2018,2017-10-01,2018-09-29,2018,-32590.000,-32590.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000320193-20-000096
+AAPL,Apple,Control,deferred_tax,duration,2019,2018-09-30,2019-09-28,2019,-340.000,-340.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000320193-21-000105
+AAPL,Apple,Control,deferred_tax,duration,2020,2019-09-29,2020-09-26,2020,-215.000,-215.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000320193-22-000108
+AAPL,Apple,Control,deferred_tax,duration,2021,2020-09-27,2021-09-25,2021,-4774.000,-4774.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000320193-22-000108
+AAPL,Apple,Control,deferred_tax,duration,2022,2021-09-26,2022-09-24,2022,895.000,895.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000320193-22-000108
 AAPL,Apple,Control,depreciation,duration,2017,2016-09-25,2017-09-30,2017,8200.000,8200.000,us-gaap:Depreciation,0000320193-19-000119
 AAPL,Apple,Control,depreciation,duration,2018,2017-10-01,2018-09-29,2018,9300.000,9300.000,us-gaap:Depreciation,0000320193-20-000096
 AAPL,Apple,Control,depreciation,duration,2019,2018-09-30,2019-09-28,2019,11300.000,11300.000,us-gaap:Depreciation,0000320193-21-000105
@@ -245,6 +261,26 @@ AAPL,Apple,Control,revenue,duration,2023,2022-09-25,2023-09-30,2023,383285.000,3
 AAPL,Apple,Control,revenue,duration,2024,2023-10-01,2024-09-28,2024,391035.000,391035.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0000320193-26-000026
 AAPL,Apple,Control,revenue,duration,2025,2024-09-29,2025-09-27,2025,416161.000,416161.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0000320193-26-000026
 AAPL,Apple,Control,revenue,duration,2026,2025-09-28,2026-09-26,2026,478834.000,478834.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0000320193-26-000026
+AAPL,Apple,Control,sbc,duration,2007,2006-10-01,2007-09-29,2007,242.000,242.000,us-gaap:ShareBasedCompensation,0001193125-10-012091
+AAPL,Apple,Control,sbc,duration,2008,2007-09-30,2008-09-27,2008,516.000,516.000,us-gaap:ShareBasedCompensation,0001193125-10-238044
+AAPL,Apple,Control,sbc,duration,2009,2008-09-28,2009-09-26,2009,710.000,710.000,us-gaap:ShareBasedCompensation,0001193125-11-282113
+AAPL,Apple,Control,sbc,duration,2010,2009-09-27,2010-09-25,2010,879.000,879.000,us-gaap:ShareBasedCompensation,0001193125-13-170623
+AAPL,Apple,Control,sbc,duration,2011,2010-09-26,2011-09-24,2011,1168.000,1168.000,us-gaap:ShareBasedCompensation,0001193125-13-416534
+AAPL,Apple,Control,sbc,duration,2012,2011-09-25,2012-09-29,2012,1740.000,1740.000,us-gaap:ShareBasedCompensation,0001193125-15-023732
+AAPL,Apple,Control,sbc,duration,2013,2012-09-30,2013-09-28,2013,2253.000,2253.000,us-gaap:ShareBasedCompensation,0001193125-15-356351
+AAPL,Apple,Control,sbc,duration,2014,2013-09-29,2014-09-27,2014,2863.000,2863.000,us-gaap:ShareBasedCompensation,0001628280-16-020309
+AAPL,Apple,Control,sbc,duration,2015,2014-09-28,2015-09-26,2015,3586.000,3586.000,us-gaap:ShareBasedCompensation,0000320193-17-000070
+AAPL,Apple,Control,sbc,duration,2016,2015-09-27,2016-09-24,2016,4210.000,4210.000,us-gaap:ShareBasedCompensation,0000320193-18-000145
+AAPL,Apple,Control,sbc,duration,2017,2016-09-25,2017-09-30,2017,4840.000,4840.000,us-gaap:ShareBasedCompensation,0000320193-19-000119
+AAPL,Apple,Control,sbc,duration,2018,2017-10-01,2018-09-29,2018,5340.000,5340.000,us-gaap:ShareBasedCompensation,0000320193-20-000096
+AAPL,Apple,Control,sbc,duration,2019,2018-09-30,2019-09-28,2019,6068.000,6068.000,us-gaap:ShareBasedCompensation,0000320193-21-000105
+AAPL,Apple,Control,sbc,duration,2020,2019-09-29,2020-09-26,2020,6829.000,6829.000,us-gaap:ShareBasedCompensation,0000320193-22-000108
+AAPL,Apple,Control,sbc,duration,2021,2020-09-27,2021-09-25,2021,7906.000,7906.000,us-gaap:ShareBasedCompensation,0000320193-23-000106
+AAPL,Apple,Control,sbc,duration,2022,2021-09-26,2022-09-24,2022,9038.000,9038.000,us-gaap:ShareBasedCompensation,0000320193-24-000123
+AAPL,Apple,Control,sbc,duration,2023,2022-09-25,2023-09-30,2023,10833.000,10833.000,us-gaap:ShareBasedCompensation,0000320193-25-000079
+AAPL,Apple,Control,sbc,duration,2024,2023-10-01,2024-09-28,2024,11688.000,11688.000,us-gaap:ShareBasedCompensation,0000320193-26-000026
+AAPL,Apple,Control,sbc,duration,2025,2024-09-29,2025-09-27,2025,12863.000,12863.000,us-gaap:ShareBasedCompensation,0000320193-26-000026
+AAPL,Apple,Control,sbc,duration,2026,2025-09-28,2026-09-26,2026,13789.000,13789.000,us-gaap:ShareBasedCompensation,0000320193-26-000026
 AMD,AMD,Chips & servers,capex,duration,2008,2007-12-30,2008-12-27,2008,624.000,624.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-11-040392
 AMD,AMD,Chips & servers,capex,duration,2009,2008-12-28,2009-12-26,2009,466.000,466.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-12-075837
 AMD,AMD,Chips & servers,capex,duration,2010,2009-12-27,2010-12-25,2010,148.000,148.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-13-069422
@@ -307,6 +343,24 @@ AMD,AMD,Chips & servers,debt_issued,duration,2015,2014-12-28,2015-12-26,2015,0.0
 AMD,AMD,Chips & servers,debt_issued,duration,2016,2015-12-27,2016-12-31,2016,782.000,782.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0000002488-19-000011
 AMD,AMD,Chips & servers,debt_issued,duration,2017,2017-01-01,2017-12-30,2017,0.000,0.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0000002488-19-000011
 AMD,AMD,Chips & servers,debt_issued,duration,2018,2017-12-31,2018-12-29,2018,0.000,0.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0000002488-19-000011
+AMD,AMD,Chips & servers,deferred_tax,duration,2008,2007-12-30,2008-12-27,2008,82.000,82.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-11-040392
+AMD,AMD,Chips & servers,deferred_tax,duration,2009,2008-12-28,2009-12-26,2009,128.000,130.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-12-075837
+AMD,AMD,Chips & servers,deferred_tax,duration,2010,2009-12-27,2010-12-25,2010,-5.000,-5.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-13-069422
+AMD,AMD,Chips & servers,deferred_tax,duration,2011,2010-12-26,2011-12-31,2011,-6.000,-6.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-14-057240
+AMD,AMD,Chips & servers,deferred_tax,duration,2012,2012-01-01,2012-12-29,2012,-40.000,-40.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-15-054362
+AMD,AMD,Chips & servers,deferred_tax,duration,2013,2012-12-30,2013-12-28,2013,1.000,1.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000002488-16-000111
+AMD,AMD,Chips & servers,deferred_tax,duration,2014,2013-12-29,2014-12-27,2014,0.000,0.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000002488-17-000043
+AMD,AMD,Chips & servers,deferred_tax,duration,2015,2014-12-28,2015-12-26,2015,-1.000,-1.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000002488-18-000042
+AMD,AMD,Chips & servers,deferred_tax,duration,2016,2015-12-27,2016-12-31,2016,20.000,20.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000002488-19-000011
+AMD,AMD,Chips & servers,deferred_tax,duration,2017,2017-01-01,2017-12-30,2017,-16.000,-16.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000002488-20-000008
+AMD,AMD,Chips & servers,deferred_tax,duration,2018,2017-12-31,2018-12-29,2018,-4.000,-4.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-21-001185
+AMD,AMD,Chips & servers,deferred_tax,duration,2019,2018-12-30,2019-12-28,2019,-7.000,-7.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000002488-22-000016
+AMD,AMD,Chips & servers,deferred_tax,duration,2020,2019-12-29,2020-12-26,2020,1223.000,-1223.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000002488-23-000047
+AMD,AMD,Chips & servers,deferred_tax,duration,2021,2020-12-27,2021-12-25,2021,-308.000,308.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000002488-24-000012
+AMD,AMD,Chips & servers,deferred_tax,duration,2022,2021-12-26,2022-12-31,2022,-1505.000,1505.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000002488-25-000012
+AMD,AMD,Chips & servers,deferred_tax,duration,2023,2023-01-01,2023-12-30,2023,-1019.000,1019.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000002488-26-000018
+AMD,AMD,Chips & servers,deferred_tax,duration,2024,2023-12-31,2024-12-28,2024,-1163.000,-1163.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000002488-26-000018
+AMD,AMD,Chips & servers,deferred_tax,duration,2025,2024-12-29,2025-12-27,2025,252.000,252.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000002488-26-000018
 AMD,AMD,Chips & servers,depreciation,duration,2009,2008-12-28,2009-12-26,2009,948.000,948.000,us-gaap:Depreciation,0001193125-12-075837
 AMD,AMD,Chips & servers,depreciation,duration,2010,2009-12-27,2010-12-25,2010,256.000,256.000,us-gaap:Depreciation,0001193125-13-069422
 AMD,AMD,Chips & servers,depreciation,duration,2011,2010-12-26,2011-12-31,2011,217.000,217.000,us-gaap:Depreciation,0001193125-14-057240
@@ -324,6 +378,7 @@ AMD,AMD,Chips & servers,depreciation,duration,2022,2021-12-26,2022-12-31,2022,43
 AMD,AMD,Chips & servers,depreciation,duration,2023,2023-01-01,2023-12-30,2023,441.000,441.000,us-gaap:Depreciation,0000002488-26-000018
 AMD,AMD,Chips & servers,depreciation,duration,2024,2023-12-31,2024-12-28,2024,454.000,454.000,us-gaap:Depreciation,0000002488-26-000018
 AMD,AMD,Chips & servers,depreciation,duration,2025,2024-12-29,2025-12-27,2025,521.000,521.000,us-gaap:Depreciation,0000002488-26-000018
+AMD,AMD,Chips & servers,fin_lease_rou_added,duration,2009,2008-12-28,2009-12-26,2009,36.000,36.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-12-075837
 AMD,AMD,Chips & servers,impairment,duration,2010,2009-12-27,2010-12-25,2010,0.000,0.000,us-gaap:AssetImpairmentCharges,0001193125-13-069422
 AMD,AMD,Chips & servers,impairment,duration,2011,2010-12-26,2011-12-31,2011,1.000,1.000,us-gaap:AssetImpairmentCharges,0001193125-14-057240
 AMD,AMD,Chips & servers,impairment,duration,2012,2012-01-01,2012-12-29,2012,4.000,4.000,us-gaap:AssetImpairmentCharges,0001193125-15-054362
@@ -412,6 +467,14 @@ AMD,AMD,Chips & servers,op_lease_liab,instant,2022,,2022-12-31,2022,489.000,,us-
 AMD,AMD,Chips & servers,op_lease_liab,instant,2023,,2023-12-30,2023,641.000,,us-gaap:OperatingLeaseLiability,0000002488-24-000012
 AMD,AMD,Chips & servers,op_lease_liab,instant,2024,,2024-12-28,2024,600.000,,us-gaap:OperatingLeaseLiability,0000002488-25-000012
 AMD,AMD,Chips & servers,op_lease_liab,instant,2025,,2025-12-27,2025,784.000,,us-gaap:OperatingLeaseLiability,0000002488-26-000018
+AMD,AMD,Chips & servers,op_lease_rou_added,duration,2018,2017-12-31,2018-12-29,2018,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001628280-21-001185
+AMD,AMD,Chips & servers,op_lease_rou_added,duration,2019,2018-12-30,2019-12-28,2019,22.000,22.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0000002488-22-000016
+AMD,AMD,Chips & servers,op_lease_rou_added,duration,2020,2019-12-29,2020-12-26,2020,45.000,45.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0000002488-23-000047
+AMD,AMD,Chips & servers,op_lease_rou_added,duration,2021,2020-12-27,2021-12-25,2021,227.000,227.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0000002488-24-000012
+AMD,AMD,Chips & servers,op_lease_rou_added,duration,2022,2021-12-26,2022-12-31,2022,115.000,115.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0000002488-25-000012
+AMD,AMD,Chips & servers,op_lease_rou_added,duration,2023,2023-01-01,2023-12-30,2023,273.000,273.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0000002488-26-000018
+AMD,AMD,Chips & servers,op_lease_rou_added,duration,2024,2023-12-31,2024-12-28,2024,102.000,102.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0000002488-26-000018
+AMD,AMD,Chips & servers,op_lease_rou_added,duration,2025,2024-12-29,2025-12-27,2025,285.000,285.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0000002488-26-000018
 AMD,AMD,Chips & servers,operating_income,duration,2008,2007-12-30,2008-12-27,2008,-1955.000,-1955.000,us-gaap:OperatingIncomeLoss,0001193125-11-040392
 AMD,AMD,Chips & servers,operating_income,duration,2009,2008-12-28,2009-12-26,2009,664.000,664.000,us-gaap:OperatingIncomeLoss,0001193125-12-075837
 AMD,AMD,Chips & servers,operating_income,duration,2010,2009-12-27,2010-12-25,2010,848.000,848.000,us-gaap:OperatingIncomeLoss,0001193125-13-069422
@@ -479,6 +542,24 @@ AMD,AMD,Chips & servers,rpo,instant,2022,,2022-12-31,2022,247.000,,us-gaap:Reven
 AMD,AMD,Chips & servers,rpo,instant,2023,,2023-12-30,2023,137.000,,us-gaap:RevenueRemainingPerformanceObligation,0000002488-24-000012
 AMD,AMD,Chips & servers,rpo,instant,2024,,2024-12-28,2024,85.000,,us-gaap:RevenueRemainingPerformanceObligation,0000002488-25-000012
 AMD,AMD,Chips & servers,rpo,instant,2025,,2025-12-27,2025,315.000,,us-gaap:RevenueRemainingPerformanceObligation,0000002488-26-000018
+AMD,AMD,Chips & servers,sbc,duration,2008,2007-12-30,2008-12-27,2008,83.000,83.000,us-gaap:ShareBasedCompensation,0001193125-11-040392
+AMD,AMD,Chips & servers,sbc,duration,2009,2008-12-28,2009-12-26,2009,75.000,75.000,us-gaap:ShareBasedCompensation,0001193125-12-075837
+AMD,AMD,Chips & servers,sbc,duration,2010,2009-12-27,2010-12-25,2010,87.000,87.000,us-gaap:ShareBasedCompensation,0001193125-13-069422
+AMD,AMD,Chips & servers,sbc,duration,2011,2010-12-26,2011-12-31,2011,90.000,90.000,us-gaap:ShareBasedCompensation,0001193125-14-057240
+AMD,AMD,Chips & servers,sbc,duration,2012,2012-01-01,2012-12-29,2012,97.000,97.000,us-gaap:ShareBasedCompensation,0001193125-15-054362
+AMD,AMD,Chips & servers,sbc,duration,2013,2012-12-30,2013-12-28,2013,91.000,91.000,us-gaap:ShareBasedCompensation,0000002488-16-000111
+AMD,AMD,Chips & servers,sbc,duration,2014,2013-12-29,2014-12-27,2014,81.000,81.000,us-gaap:ShareBasedCompensation,0000002488-17-000043
+AMD,AMD,Chips & servers,sbc,duration,2015,2014-12-28,2015-12-26,2015,63.000,63.000,us-gaap:ShareBasedCompensation,0000002488-18-000042
+AMD,AMD,Chips & servers,sbc,duration,2016,2015-12-27,2016-12-31,2016,86.000,86.000,us-gaap:ShareBasedCompensation,0000002488-19-000011
+AMD,AMD,Chips & servers,sbc,duration,2017,2017-01-01,2017-12-30,2017,97.000,97.000,us-gaap:ShareBasedCompensation,0000002488-20-000008
+AMD,AMD,Chips & servers,sbc,duration,2018,2017-12-31,2018-12-29,2018,137.000,137.000,us-gaap:ShareBasedCompensation,0001628280-21-001185
+AMD,AMD,Chips & servers,sbc,duration,2019,2018-12-30,2019-12-28,2019,197.000,197.000,us-gaap:ShareBasedCompensation,0000002488-22-000016
+AMD,AMD,Chips & servers,sbc,duration,2020,2019-12-29,2020-12-26,2020,274.000,274.000,us-gaap:ShareBasedCompensation,0000002488-23-000047
+AMD,AMD,Chips & servers,sbc,duration,2021,2020-12-27,2021-12-25,2021,379.000,379.000,us-gaap:ShareBasedCompensation,0000002488-24-000012
+AMD,AMD,Chips & servers,sbc,duration,2022,2021-12-26,2022-12-31,2022,1081.000,1081.000,us-gaap:ShareBasedCompensation,0000002488-25-000012
+AMD,AMD,Chips & servers,sbc,duration,2023,2023-01-01,2023-12-30,2023,1384.000,1384.000,us-gaap:ShareBasedCompensation,0000002488-26-000018
+AMD,AMD,Chips & servers,sbc,duration,2024,2023-12-31,2024-12-28,2024,1407.000,1407.000,us-gaap:ShareBasedCompensation,0000002488-26-000018
+AMD,AMD,Chips & servers,sbc,duration,2025,2024-12-29,2025-12-27,2025,1638.000,1638.000,us-gaap:ShareBasedCompensation,0000002488-26-000018
 AMZN,Amazon,Hyperscaler,capex,duration,2007,2007-01-01,2007-12-31,2007,224.000,224.000,us-gaap:PaymentsToAcquireProductiveAssets|us-gaap:PaymentsForProceedsFromProductiveAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001193125-10-016098
 AMZN,Amazon,Hyperscaler,capex,duration,2008,2008-01-01,2008-12-31,2008,333.000,333.000,us-gaap:PaymentsToAcquireProductiveAssets|us-gaap:PaymentsForProceedsFromProductiveAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001193125-11-016253
 AMZN,Amazon,Hyperscaler,capex,duration,2009,2009-01-01,2009-12-31,2009,373.000,373.000,us-gaap:PaymentsToAcquireProductiveAssets|us-gaap:PaymentsForProceedsFromProductiveAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001193125-12-032846
@@ -547,6 +628,25 @@ AMZN,Amazon,Hyperscaler,debt_issued,duration,2022,2022-01-01,2022-12-31,2022,211
 AMZN,Amazon,Hyperscaler,debt_issued,duration,2023,2023-01-01,2023-12-31,2023,0.000,0.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,debt_issued,duration,2024,2024-01-01,2024-12-31,2024,0.000,0.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,debt_issued,duration,2025,2025-01-01,2025-12-31,2025,15673.000,15673.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2007,2007-01-01,2007-12-31,2007,-99.000,-99.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-10-016098
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2008,2008-01-01,2008-12-31,2008,-5.000,-5.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-11-016253
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2009,2009-01-01,2009-12-31,2009,81.000,81.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-12-032846
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2010,2010-01-01,2010-12-31,2010,4.000,4.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-13-028520
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2011,2011-01-01,2011-12-31,2011,136.000,136.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-14-000006
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2012,2012-01-01,2012-12-31,2012,-265.000,-265.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-15-000006
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2013,2013-01-01,2013-12-31,2013,-156.000,-156.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-16-000172
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2014,2014-01-01,2014-12-31,2014,-316.000,-316.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-17-000011
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2015,2015-01-01,2015-12-31,2015,81.000,81.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-18-000005
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2016,2016-01-01,2016-12-31,2016,-246.000,-246.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-19-000004
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2017,2017-01-01,2017-12-31,2017,-29.000,-29.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-20-000004
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2018,2018-01-01,2018-12-31,2018,441.000,441.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-21-000004
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2019,2019-01-01,2019-12-31,2019,796.000,796.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-22-000005
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2020,2020-01-01,2020-12-31,2020,-554.000,-554.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-23-000004
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2021,2021-01-01,2021-12-31,2021,-310.000,-310.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-24-000008
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2022,2022-01-01,2022-12-31,2022,-8148.000,-8148.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-25-000004
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2023,2023-01-01,2023-12-31,2023,-5876.000,-5876.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2024,2024-01-01,2024-12-31,2024,-4648.000,-4648.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,deferred_tax,duration,2025,2025-01-01,2025-12-31,2025,11470.000,11470.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,depreciation,duration,2014,2014-01-01,2014-12-31,2014,3600.000,3600.000,us-gaap:Depreciation,0001018724-17-000011
 AMZN,Amazon,Hyperscaler,depreciation,duration,2015,2015-01-01,2015-12-31,2015,4949.000,4900.000,us-gaap:Depreciation,0001018724-18-000005
 AMZN,Amazon,Hyperscaler,depreciation,duration,2016,2016-01-01,2016-12-31,2016,6362.000,6400.000,us-gaap:Depreciation,0001018724-19-000004
@@ -575,6 +675,17 @@ AMZN,Amazon,Hyperscaler,fin_lease_principal,duration,2022,2022-01-01,2022-12-31,
 AMZN,Amazon,Hyperscaler,fin_lease_principal,duration,2023,2023-01-01,2023-12-31,2023,4384.000,4384.000,us-gaap:FinanceLeasePrincipalPayments,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,fin_lease_principal,duration,2024,2024-01-01,2024-12-31,2024,2043.000,2043.000,us-gaap:FinanceLeasePrincipalPayments,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,fin_lease_principal,duration,2025,2025-01-01,2025-12-31,2025,1557.000,1557.000,us-gaap:FinanceLeasePrincipalPayments,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2015,2015-01-01,2015-12-31,2015,4717.000,4717.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001018724-18-000005
+AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2016,2016-01-01,2016-12-31,2016,5704.000,5704.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001018724-19-000004
+AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2017,2017-01-01,2017-12-31,2017,9637.000,9637.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001018724-20-000004
+AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2018,2018-01-01,2018-12-31,2018,10615.000,10615.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001018724-21-000004
+AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2019,2019-01-01,2019-12-31,2019,13723.000,13723.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001018724-22-000005
+AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2020,2020-01-01,2020-12-31,2020,11588.000,11588.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001018724-23-000004
+AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2021,2021-01-01,2021-12-31,2021,7061.000,7061.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001018724-24-000008
+AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2022,2022-01-01,2022-12-31,2022,675.000,675.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001018724-25-000004
+AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,642.000,642.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2024,2024-01-01,2024-12-31,2024,854.000,854.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,2911.000,2911.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,impairment,duration,2022,2022-01-01,2022-12-31,2022,1100.000,1100.000,us-gaap:AssetImpairmentCharges,0001018724-25-000004
 AMZN,Amazon,Hyperscaler,impairment,duration,2025,2025-01-01,2025-12-31,2025,1300.000,1300.000,us-gaap:AssetImpairmentCharges,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,lt_debt,instant,2008,,2008-12-31,2008,409.000,,us-gaap:LongTermDebtNoncurrent,0001193125-10-016098
@@ -658,6 +769,15 @@ AMZN,Amazon,Hyperscaler,op_lease_liab,instant,2022,,2022-12-31,2022,69040.000,,u
 AMZN,Amazon,Hyperscaler,op_lease_liab,instant,2023,,2023-12-31,2023,75639.000,,us-gaap:OperatingLeaseLiability,0001018724-25-000004
 AMZN,Amazon,Hyperscaler,op_lease_liab,instant,2024,,2024-12-31,2024,79596.000,,us-gaap:OperatingLeaseLiability,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,op_lease_liab,instant,2025,,2025-12-31,2025,89252.000,,us-gaap:OperatingLeaseLiability,0001018724-26-000040
+AMZN,Amazon,Hyperscaler,op_lease_rou_added,duration,2017,2017-01-01,2017-12-31,2017,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001018724-20-000004
+AMZN,Amazon,Hyperscaler,op_lease_rou_added,duration,2018,2018-01-01,2018-12-31,2018,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001018724-21-000004
+AMZN,Amazon,Hyperscaler,op_lease_rou_added,duration,2019,2019-01-01,2019-12-31,2019,7870.000,7870.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001018724-22-000005
+AMZN,Amazon,Hyperscaler,op_lease_rou_added,duration,2020,2020-01-01,2020-12-31,2020,16217.000,16217.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001018724-23-000004
+AMZN,Amazon,Hyperscaler,op_lease_rou_added,duration,2021,2021-01-01,2021-12-31,2021,25369.000,25369.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001018724-24-000008
+AMZN,Amazon,Hyperscaler,op_lease_rou_added,duration,2022,2022-01-01,2022-12-31,2022,18800.000,18800.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001018724-25-000004
+AMZN,Amazon,Hyperscaler,op_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,14052.000,14052.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,op_lease_rou_added,duration,2024,2024-01-01,2024-12-31,2024,15424.000,15424.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,op_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,19930.000,19930.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,operating_income,duration,2007,2007-01-01,2007-12-31,2007,655.000,655.000,us-gaap:OperatingIncomeLoss,0001193125-10-016098
 AMZN,Amazon,Hyperscaler,operating_income,duration,2008,2008-01-01,2008-12-31,2008,842.000,842.000,us-gaap:OperatingIncomeLoss,0001193125-11-016253
 AMZN,Amazon,Hyperscaler,operating_income,duration,2009,2009-01-01,2009-12-31,2009,1129.000,1129.000,us-gaap:OperatingIncomeLoss,0001193125-12-032846
@@ -732,6 +852,25 @@ AMZN,Amazon,Hyperscaler,rpo,instant,2022,,2022-12-31,2022,110400.000,,us-gaap:Re
 AMZN,Amazon,Hyperscaler,rpo,instant,2023,,2023-12-31,2023,155700.000,,us-gaap:RevenueRemainingPerformanceObligation,0001018724-24-000008
 AMZN,Amazon,Hyperscaler,rpo,instant,2024,,2024-12-31,2024,177000.000,,us-gaap:RevenueRemainingPerformanceObligation,0001018724-25-000004
 AMZN,Amazon,Hyperscaler,rpo,instant,2025,,2025-12-31,2025,244000.000,,us-gaap:RevenueRemainingPerformanceObligation,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,sbc,duration,2007,2007-01-01,2007-12-31,2007,185.000,185.000,us-gaap:ShareBasedCompensation,0001193125-10-016098
+AMZN,Amazon,Hyperscaler,sbc,duration,2008,2008-01-01,2008-12-31,2008,275.000,275.000,us-gaap:ShareBasedCompensation,0001193125-11-016253
+AMZN,Amazon,Hyperscaler,sbc,duration,2009,2009-01-01,2009-12-31,2009,341.000,341.000,us-gaap:ShareBasedCompensation,0001193125-12-032846
+AMZN,Amazon,Hyperscaler,sbc,duration,2010,2010-01-01,2010-12-31,2010,424.000,424.000,us-gaap:ShareBasedCompensation,0001193125-13-028520
+AMZN,Amazon,Hyperscaler,sbc,duration,2011,2011-01-01,2011-12-31,2011,557.000,557.000,us-gaap:ShareBasedCompensation,0001018724-14-000006
+AMZN,Amazon,Hyperscaler,sbc,duration,2012,2012-01-01,2012-12-31,2012,833.000,833.000,us-gaap:ShareBasedCompensation,0001018724-15-000006
+AMZN,Amazon,Hyperscaler,sbc,duration,2013,2013-01-01,2013-12-31,2013,1134.000,1134.000,us-gaap:ShareBasedCompensation,0001018724-16-000172
+AMZN,Amazon,Hyperscaler,sbc,duration,2014,2014-01-01,2014-12-31,2014,1497.000,1497.000,us-gaap:ShareBasedCompensation,0001018724-17-000011
+AMZN,Amazon,Hyperscaler,sbc,duration,2015,2015-01-01,2015-12-31,2015,2119.000,2119.000,us-gaap:ShareBasedCompensation,0001018724-18-000005
+AMZN,Amazon,Hyperscaler,sbc,duration,2016,2016-01-01,2016-12-31,2016,2975.000,2975.000,us-gaap:ShareBasedCompensation,0001018724-19-000004
+AMZN,Amazon,Hyperscaler,sbc,duration,2017,2017-01-01,2017-12-31,2017,4215.000,4215.000,us-gaap:ShareBasedCompensation,0001018724-20-000004
+AMZN,Amazon,Hyperscaler,sbc,duration,2018,2018-01-01,2018-12-31,2018,5418.000,5418.000,us-gaap:ShareBasedCompensation,0001018724-21-000004
+AMZN,Amazon,Hyperscaler,sbc,duration,2019,2019-01-01,2019-12-31,2019,6864.000,6864.000,us-gaap:ShareBasedCompensation,0001018724-22-000005
+AMZN,Amazon,Hyperscaler,sbc,duration,2020,2020-01-01,2020-12-31,2020,9208.000,9208.000,us-gaap:ShareBasedCompensation,0001018724-23-000004
+AMZN,Amazon,Hyperscaler,sbc,duration,2021,2021-01-01,2021-12-31,2021,12757.000,12757.000,us-gaap:ShareBasedCompensation,0001018724-24-000008
+AMZN,Amazon,Hyperscaler,sbc,duration,2022,2022-01-01,2022-12-31,2022,19621.000,19621.000,us-gaap:ShareBasedCompensation,0001018724-25-000004
+AMZN,Amazon,Hyperscaler,sbc,duration,2023,2023-01-01,2023-12-31,2023,24023.000,24023.000,us-gaap:ShareBasedCompensation,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,sbc,duration,2024,2024-01-01,2024-12-31,2024,22011.000,22011.000,us-gaap:ShareBasedCompensation,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,sbc,duration,2025,2025-01-01,2025-12-31,2025,19467.000,19467.000,us-gaap:ShareBasedCompensation,0001018724-26-000004
 AVGO,Broadcom,Chips & servers,capex,duration,2016,2015-11-02,2016-10-30,2016,723.000,723.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,capex,duration,2017,2016-10-31,2017-10-29,2017,1069.000,1069.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,capex,duration,2018,2017-10-30,2018-11-04,2018,635.000,635.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-20-000226
@@ -771,6 +910,16 @@ AVGO,Broadcom,Chips & servers,debt_issued,duration,2022,2021-11-01,2022-10-30,20
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2023,2022-10-31,2023-10-29,2023,0.000,0.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-25-000121
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2024,2023-10-30,2024-11-03,2024,39954.000,39954.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-25-000121
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2025,2024-11-04,2025-11-02,2025,15666.000,15666.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2016,2015-11-02,2016-10-30,2016,418.000,418.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-18-000084
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2017,2016-10-31,2017-10-29,2017,-235.000,-235.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-20-000126
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2018,2017-10-30,2018-11-04,2018,-8548.000,-8548.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-20-000226
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2019,2018-11-05,2019-11-03,2019,-787.000,-787.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-21-000153
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2020,2019-11-04,2020-11-01,2020,-1082.000,-1082.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-22-000118
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2021,2020-11-02,2021-10-31,2021,-997.000,-997.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-23-000096
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2022,2021-11-01,2022-10-30,2022,-45.000,-45.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-24-000139
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2023,2022-10-31,2023-10-29,2023,-501.000,-501.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2024,2023-10-30,2024-11-03,2024,1965.000,1965.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2025,2024-11-04,2025-11-02,2025,-2033.000,-2033.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-25-000121
 AVGO,Broadcom,Chips & servers,depreciation,duration,2016,2015-11-02,2016-10-30,2016,402.000,402.000,us-gaap:Depreciation,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,depreciation,duration,2017,2016-10-31,2017-10-29,2017,451.000,451.000,us-gaap:Depreciation,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,depreciation,duration,2018,2017-10-30,2018-11-04,2018,515.000,515.000,us-gaap:Depreciation,0001730168-20-000226
@@ -786,6 +935,11 @@ AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,2021,,2021-10-31,2021,65.00
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,2022,,2022-10-30,2022,59.000,,us-gaap:FinanceLeaseLiability,0001730168-22-000118
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,2023,,2023-10-29,2023,49.000,,us-gaap:FinanceLeaseLiability,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,2024,,2024-11-03,2024,39.000,,us-gaap:FinanceLeaseLiability,0001730168-24-000139
+AVGO,Broadcom,Chips & servers,fin_lease_rou_added,duration,2020,2019-11-04,2020-11-01,2020,74.000,74.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001730168-22-000118
+AVGO,Broadcom,Chips & servers,fin_lease_rou_added,duration,2021,2020-11-02,2021-10-31,2021,15.000,15.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001730168-23-000096
+AVGO,Broadcom,Chips & servers,fin_lease_rou_added,duration,2022,2021-11-01,2022-10-30,2022,1.000,1.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001730168-24-000139
+AVGO,Broadcom,Chips & servers,fin_lease_rou_added,duration,2023,2022-10-31,2023-10-29,2023,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001730168-24-000139
+AVGO,Broadcom,Chips & servers,fin_lease_rou_added,duration,2024,2023-10-30,2024-11-03,2024,49.000,49.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,impairment,duration,2018,2017-10-30,2018-11-04,2018,13.000,13.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-20-000226
 AVGO,Broadcom,Chips & servers,impairment,duration,2019,2018-11-05,2019-11-03,2019,67.000,67.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-21-000153
 AVGO,Broadcom,Chips & servers,impairment,duration,2020,2019-11-04,2020-11-01,2020,19.000,19.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-22-000118
@@ -828,6 +982,12 @@ AVGO,Broadcom,Chips & servers,op_lease_liab,instant,2022,,2022-10-30,2022,463.00
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,2023,,2023-10-29,2023,419.000,,us-gaap:OperatingLeaseLiability,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,2024,,2024-11-03,2024,1350.000,,us-gaap:OperatingLeaseLiability,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,2025,,2025-11-02,2025,1325.000,,us-gaap:OperatingLeaseLiability,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2020,2019-11-04,2020-11-01,2020,682.000,682.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-22-000118
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2021,2020-11-02,2021-10-31,2021,92.000,92.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-23-000096
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2022,2021-11-01,2022-10-30,2022,16.000,16.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-24-000139
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2023,2022-10-31,2023-10-29,2023,28.000,28.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2024,2023-10-30,2024-11-03,2024,1165.000,1165.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2025,2024-11-04,2025-11-02,2025,220.000,220.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-25-000121
 AVGO,Broadcom,Chips & servers,operating_income,duration,2016,2015-11-02,2016-10-30,2016,-409.000,-409.000,us-gaap:OperatingIncomeLoss,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,operating_income,duration,2017,2016-10-31,2017-10-29,2017,2371.000,2383.000,us-gaap:OperatingIncomeLoss,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,operating_income,duration,2018,2017-10-30,2018-11-04,2018,5135.000,5135.000,us-gaap:OperatingIncomeLoss,0001730168-20-000226
@@ -870,6 +1030,16 @@ AVGO,Broadcom,Chips & servers,rpo,instant,2022,,2022-10-30,2022,23600.000,,us-ga
 AVGO,Broadcom,Chips & servers,rpo,instant,2023,,2023-10-29,2023,20300.000,,us-gaap:RevenueRemainingPerformanceObligation,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,rpo,instant,2024,,2024-11-03,2024,20500.000,,us-gaap:RevenueRemainingPerformanceObligation,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,rpo,instant,2025,,2025-11-02,2025,33300.000,,us-gaap:RevenueRemainingPerformanceObligation,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,sbc,duration,2016,2015-11-02,2016-10-30,2016,679.000,679.000,us-gaap:ShareBasedCompensation,0001730168-18-000084
+AVGO,Broadcom,Chips & servers,sbc,duration,2017,2016-10-31,2017-10-29,2017,921.000,921.000,us-gaap:ShareBasedCompensation,0001730168-20-000126
+AVGO,Broadcom,Chips & servers,sbc,duration,2018,2017-10-30,2018-11-04,2018,1227.000,1227.000,us-gaap:ShareBasedCompensation,0001730168-20-000226
+AVGO,Broadcom,Chips & servers,sbc,duration,2019,2018-11-05,2019-11-03,2019,2185.000,2185.000,us-gaap:ShareBasedCompensation,0001730168-21-000153
+AVGO,Broadcom,Chips & servers,sbc,duration,2020,2019-11-04,2020-11-01,2020,1976.000,1976.000,us-gaap:ShareBasedCompensation,0001730168-22-000118
+AVGO,Broadcom,Chips & servers,sbc,duration,2021,2020-11-02,2021-10-31,2021,1704.000,1704.000,us-gaap:ShareBasedCompensation,0001730168-23-000096
+AVGO,Broadcom,Chips & servers,sbc,duration,2022,2021-11-01,2022-10-30,2022,1533.000,1533.000,us-gaap:ShareBasedCompensation,0001730168-24-000139
+AVGO,Broadcom,Chips & servers,sbc,duration,2023,2022-10-31,2023-10-29,2023,2171.000,2171.000,us-gaap:ShareBasedCompensation,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,sbc,duration,2024,2023-10-30,2024-11-03,2024,5741.000,5741.000,us-gaap:ShareBasedCompensation,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,sbc,duration,2025,2024-11-04,2025-11-02,2025,7568.000,7568.000,us-gaap:ShareBasedCompensation,0001730168-25-000121
 CRWV,CoreWeave,Neocloud,capex,duration,2023,2023-01-01,2023-12-31,2023,2943.000,2943.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,capex,duration,2024,2024-01-01,2024-12-31,2024,8702.000,8702.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,capex,duration,2025,2025-01-01,2025-12-31,2025,10309.000,10309.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001769628-26-000104
@@ -881,6 +1051,9 @@ CRWV,CoreWeave,Neocloud,da,duration,2025,2025-01-01,2025-12-31,2025,2454.000,245
 CRWV,CoreWeave,Neocloud,debt_issued,duration,2023,2023-01-01,2023-12-31,2023,1404.000,1404.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,debt_issued,duration,2024,2024-01-01,2024-12-31,2024,7018.000,7018.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,debt_issued,duration,2025,2025-01-01,2025-12-31,2025,11829.000,11829.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,deferred_tax,duration,2023,2023-01-01,2023-12-31,2023,36.000,36.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,deferred_tax,duration,2024,2024-01-01,2024-12-31,2024,113.000,113.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,deferred_tax,duration,2025,2025-01-01,2025-12-31,2025,-53.000,-53.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,depreciation,duration,2023,2023-01-01,2023-12-31,2023,101.000,101.000,us-gaap:Depreciation,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,depreciation,duration,2024,2024-01-01,2024-12-31,2024,861.000,861.000,us-gaap:Depreciation,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,depreciation,duration,2025,2025-01-01,2025-12-31,2025,2400.000,2400.000,us-gaap:Depreciation,0001769628-26-000104
@@ -889,6 +1062,9 @@ CRWV,CoreWeave,Neocloud,fin_lease_liab,instant,2025,,2025-12-31,2025,254.000,,us
 CRWV,CoreWeave,Neocloud,fin_lease_principal,duration,2023,2023-01-01,2023-12-31,2023,8.000,8.000,us-gaap:FinanceLeasePrincipalPayments,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,fin_lease_principal,duration,2024,2024-01-01,2024-12-31,2024,54.000,54.000,us-gaap:FinanceLeasePrincipalPayments,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,fin_lease_principal,duration,2025,2025-01-01,2025-12-31,2025,58.000,58.000,us-gaap:FinanceLeasePrincipalPayments,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,fin_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,fin_lease_rou_added,duration,2024,2024-01-01,2024-12-31,2024,142.000,142.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,fin_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,343.000,343.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,lt_debt,instant,2024,,2024-12-31,2024,7926.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,lt_debt,instant,2025,,2025-12-31,2025,21373.000,,crwv:RecourseDebtCurrent+crwv:RecourseDebtNonCurrent+crwv:NonRecourseDebtCurrent+crwv:NonRecourseDebtNonCurrent,0001769628-26-000465
 CRWV,CoreWeave,Neocloud,marketable_securities,instant,2024,,2024-12-31,2024,0.000,,us-gaap:MarketableSecuritiesCurrent,0001769628-26-000104
@@ -901,6 +1077,9 @@ CRWV,CoreWeave,Neocloud,ocf,duration,2024,2024-01-01,2024-12-31,2024,2749.000,27
 CRWV,CoreWeave,Neocloud,ocf,duration,2025,2025-01-01,2025-12-31,2025,3058.000,3058.000,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,op_lease_liab,instant,2024,,2024-12-31,2024,2602.000,,us-gaap:OperatingLeaseLiability,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,op_lease_liab,instant,2025,,2025-12-31,2025,8195.000,,us-gaap:OperatingLeaseLiability,0001769628-26-000465
+CRWV,CoreWeave,Neocloud,op_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,481.000,481.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,op_lease_rou_added,duration,2024,2024-01-01,2024-12-31,2024,2222.000,2222.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,op_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,5836.000,5836.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,operating_income,duration,2023,2023-01-01,2023-12-31,2023,-14.000,-14.000,us-gaap:OperatingIncomeLoss,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,operating_income,duration,2024,2024-01-01,2024-12-31,2024,324.000,324.000,us-gaap:OperatingIncomeLoss,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,operating_income,duration,2025,2025-01-01,2025-12-31,2025,-46.000,-46.000,us-gaap:OperatingIncomeLoss,0001769628-26-000104
@@ -910,6 +1089,9 @@ CRWV,CoreWeave,Neocloud,revenue,duration,2023,2023-01-01,2023-12-31,2023,229.000
 CRWV,CoreWeave,Neocloud,revenue,duration,2024,2024-01-01,2024-12-31,2024,1915.000,1915.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,revenue,duration,2025,2025-01-01,2025-12-31,2025,5131.000,5131.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,rpo,instant,2025,,2025-12-31,2025,60700.000,,us-gaap:RevenueRemainingPerformanceObligation,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,sbc,duration,2023,2023-01-01,2023-12-31,2023,15.000,15.000,us-gaap:ShareBasedCompensation,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,sbc,duration,2024,2024-01-01,2024-12-31,2024,31.000,31.000,us-gaap:ShareBasedCompensation,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,sbc,duration,2025,2025-01-01,2025-12-31,2025,630.000,630.000,us-gaap:ShareBasedCompensation,0001769628-26-000104
 DLR,Digital Realty,DC landlord,capex,duration,2009,2009-01-01,2009-12-31,2009,392.386,392.386,us-gaap:PaymentsToDevelopRealEstateAssets,0001193125-12-082659
 DLR,Digital Realty,DC landlord,capex,duration,2010,2010-01-01,2010-12-31,2010,389.741,389.741,us-gaap:PaymentsToDevelopRealEstateAssets,0001193125-13-084894
 DLR,Digital Realty,DC landlord,capex,duration,2011,2011-01-01,2011-12-31,2011,638.265,638.265,us-gaap:PaymentsToDevelopRealEstateAssets,0001193125-14-078397
@@ -974,6 +1156,7 @@ DLR,Digital Realty,DC landlord,debt_issued,duration,2022,2022-01-01,2022-12-31,2
 DLR,Digital Realty,DC landlord,debt_issued,duration,2023,2023-01-01,2023-12-31,2023,869.132,869.132,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001104659-26-015365
 DLR,Digital Realty,DC landlord,debt_issued,duration,2024,2024-01-01,2024-12-31,2024,2234.999,2234.999,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001104659-26-015365
 DLR,Digital Realty,DC landlord,debt_issued,duration,2025,2025-01-01,2025-12-31,2025,3488.908,3488.908,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001104659-26-015365
+DLR,Digital Realty,DC landlord,deferred_tax,duration,2025,2025-01-01,2025-12-31,2025,-101.085,-101.085,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001104659-26-015365
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2019,,2019-12-31,2019,178.086,,us-gaap:FinanceLeaseLiability,0001558370-21-002191
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2020,,2020-12-31,2020,233.350,,us-gaap:FinanceLeaseLiability,0001558370-21-002191
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2021,,2021-12-31,2021,218.590,,us-gaap:FinanceLeaseLiability,0001558370-22-002195
@@ -981,6 +1164,12 @@ DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2022,,2022-12-31,2022,325.
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2023,,2023-12-31,2023,315.178,,us-gaap:FinanceLeaseLiability,0001558370-24-001575
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2024,,2024-12-31,2024,319.283,,us-gaap:FinanceLeaseLiability,0001558370-25-001424
 DLR,Digital Realty,DC landlord,fin_lease_liab,instant,2025,,2025-12-31,2025,340.630,,us-gaap:FinanceLeaseLiability,0001104659-26-015365
+DLR,Digital Realty,DC landlord,fin_lease_rou_added,duration,2013,2013-01-01,2013-12-31,2013,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001297996-16-000260
+DLR,Digital Realty,DC landlord,fin_lease_rou_added,duration,2014,2014-01-01,2014-12-31,2014,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001297996-17-000020
+DLR,Digital Realty,DC landlord,fin_lease_rou_added,duration,2015,2015-01-01,2015-12-31,2015,63.692,63.962,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001297996-18-000026
+DLR,Digital Realty,DC landlord,fin_lease_rou_added,duration,2016,2016-01-01,2016-12-31,2016,118.923,118.923,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001297996-19-000032
+DLR,Digital Realty,DC landlord,fin_lease_rou_added,duration,2017,2017-01-01,2017-12-31,2017,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001297996-19-000032
+DLR,Digital Realty,DC landlord,fin_lease_rou_added,duration,2018,2018-01-01,2018-12-31,2018,75.030,75.030,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001558370-21-002191
 DLR,Digital Realty,DC landlord,impairment,duration,2009,2009-01-01,2009-12-31,2009,0.783,0.783,us-gaap:AssetImpairmentCharges,0001193125-12-082659
 DLR,Digital Realty,DC landlord,impairment,duration,2010,2010-01-01,2010-12-31,2010,0.227,0.227,us-gaap:AssetImpairmentCharges,0001193125-13-084894
 DLR,Digital Realty,DC landlord,impairment,duration,2011,2011-01-01,2011-12-31,2011,0.081,0.081,us-gaap:AssetImpairmentCharges,0001193125-14-078397
@@ -1163,6 +1352,24 @@ EQIX,Equinix,DC landlord,debt_issued,duration,2022,2022-01-01,2022-12-31,2022,11
 EQIX,Equinix,DC landlord,debt_issued,duration,2023,2023-01-01,2023-12-31,2023,902.000,902.092,us-gaap:ProceedsFromIssuanceOfSeniorLongTermDebt,0001101239-26-000032
 EQIX,Equinix,DC landlord,debt_issued,duration,2024,2024-01-01,2024-12-31,2024,2768.000,2768.000,us-gaap:ProceedsFromIssuanceOfSeniorLongTermDebt,0001101239-26-000032
 EQIX,Equinix,DC landlord,debt_issued,duration,2025,2025-01-01,2025-12-31,2025,4311.000,4311.000,us-gaap:ProceedsFromIssuanceOfSeniorLongTermDebt,0001101239-26-000032
+EQIX,Equinix,DC landlord,deferred_tax,duration,2008,2008-01-01,2008-12-31,2008,94.229,94.229,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-11-047157
+EQIX,Equinix,DC landlord,deferred_tax,duration,2009,2009-01-01,2009-12-31,2009,27.478,27.478,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-12-077943
+EQIX,Equinix,DC landlord,deferred_tax,duration,2010,2010-01-01,2010-12-31,2010,-6.227,6.633,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-13-076572
+EQIX,Equinix,DC landlord,deferred_tax,duration,2011,2011-01-01,2011-12-31,2011,10.434,10.616,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-14-076710
+EQIX,Equinix,DC landlord,deferred_tax,duration,2012,2012-01-01,2012-12-31,2012,-47.556,44.337,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-15-073042
+EQIX,Equinix,DC landlord,deferred_tax,duration,2013,2013-01-01,2013-12-31,2013,-128.516,-128.516,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-16-011802
+EQIX,Equinix,DC landlord,deferred_tax,duration,2014,2014-01-01,2014-12-31,2014,198.927,198.927,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-17-008031
+EQIX,Equinix,DC landlord,deferred_tax,duration,2015,2015-01-01,2015-12-31,2015,-93.202,-93.202,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-18-002212
+EQIX,Equinix,DC landlord,deferred_tax,duration,2016,2016-01-01,2016-12-31,2016,-35.339,-35.339,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-19-001771
+EQIX,Equinix,DC landlord,deferred_tax,duration,2017,2017-01-01,2017-12-31,2017,-46.685,-46.685,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-20-001947
+EQIX,Equinix,DC landlord,deferred_tax,duration,2018,2018-01-01,2018-12-31,2018,-46.074,-46.074,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-21-002563
+EQIX,Equinix,DC landlord,deferred_tax,duration,2019,2019-01-01,2019-12-31,2019,27.466,27.466,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-22-003171
+EQIX,Equinix,DC landlord,deferred_tax,duration,2020,2020-01-01,2020-12-31,2020,-18.792,-18.792,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-23-004039
+EQIX,Equinix,DC landlord,deferred_tax,duration,2021,2021-01-01,2021-12-31,2021,40.371,40.371,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-24-005350
+EQIX,Equinix,DC landlord,deferred_tax,duration,2022,2022-01-01,2022-12-31,2022,42.000,42.369,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-25-005126
+EQIX,Equinix,DC landlord,deferred_tax,duration,2023,2023-01-01,2023-12-31,2023,5.000,4.844,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001101239-26-000032
+EQIX,Equinix,DC landlord,deferred_tax,duration,2024,2024-01-01,2024-12-31,2024,-30.000,-30.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001101239-26-000032
+EQIX,Equinix,DC landlord,deferred_tax,duration,2025,2025-01-01,2025-12-31,2025,-56.000,-56.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001101239-26-000032
 EQIX,Equinix,DC landlord,depreciation,duration,2008,2008-01-01,2008-12-31,2008,152.437,152.437,us-gaap:Depreciation,0001193125-11-047157
 EQIX,Equinix,DC landlord,depreciation,duration,2009,2009-01-01,2009-12-31,2009,167.975,167.975,us-gaap:Depreciation,0001193125-12-077943
 EQIX,Equinix,DC landlord,depreciation,duration,2010,2010-01-01,2010-12-31,2010,246.544,246.544,us-gaap:Depreciation,0001193125-13-076572
@@ -1195,6 +1402,13 @@ EQIX,Equinix,DC landlord,fin_lease_principal,duration,2022,2022-01-01,2022-12-31
 EQIX,Equinix,DC landlord,fin_lease_principal,duration,2023,2023-01-01,2023-12-31,2023,149.000,148.913,us-gaap:FinanceLeasePrincipalPayments,0001101239-26-000032
 EQIX,Equinix,DC landlord,fin_lease_principal,duration,2024,2024-01-01,2024-12-31,2024,140.000,140.000,us-gaap:FinanceLeasePrincipalPayments,0001101239-26-000032
 EQIX,Equinix,DC landlord,fin_lease_principal,duration,2025,2025-01-01,2025-12-31,2025,155.000,155.000,us-gaap:FinanceLeasePrincipalPayments,0001101239-26-000032
+EQIX,Equinix,DC landlord,fin_lease_rou_added,duration,2019,2019-01-01,2019-12-31,2019,387.808,387.808,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001628280-21-002563
+EQIX,Equinix,DC landlord,fin_lease_rou_added,duration,2020,2020-01-01,2020-12-31,2020,487.592,487.592,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001628280-22-003171
+EQIX,Equinix,DC landlord,fin_lease_rou_added,duration,2021,2021-01-01,2021-12-31,2021,412.214,412.214,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001628280-24-005350
+EQIX,Equinix,DC landlord,fin_lease_rou_added,duration,2022,2022-01-01,2022-12-31,2022,294.000,293.858,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001628280-25-005126
+EQIX,Equinix,DC landlord,fin_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,209.000,208.683,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001101239-26-000032
+EQIX,Equinix,DC landlord,fin_lease_rou_added,duration,2024,2024-01-01,2024-12-31,2024,213.000,213.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001101239-26-000032
+EQIX,Equinix,DC landlord,fin_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,236.000,236.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001101239-26-000032
 EQIX,Equinix,DC landlord,impairment,duration,2011,2011-01-01,2011-12-31,2011,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001193125-14-076710
 EQIX,Equinix,DC landlord,impairment,duration,2012,2012-01-01,2012-12-31,2012,9.861,9.861,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001193125-15-073042
 EQIX,Equinix,DC landlord,impairment,duration,2013,2013-01-01,2013-12-31,2013,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001193125-15-073042
@@ -1285,6 +1499,13 @@ EQIX,Equinix,DC landlord,op_lease_liab,instant,2022,,2022-12-31,2022,1412.350,,u
 EQIX,Equinix,DC landlord,op_lease_liab,instant,2023,,2023-12-31,2023,1462.078,,us-gaap:OperatingLeaseLiability,0001628280-24-005350
 EQIX,Equinix,DC landlord,op_lease_liab,instant,2024,,2024-12-31,2024,1475.000,,us-gaap:OperatingLeaseLiability,0001628280-25-005126
 EQIX,Equinix,DC landlord,op_lease_liab,instant,2025,,2025-12-31,2025,1459.000,,us-gaap:OperatingLeaseLiability,0001101239-26-000032
+EQIX,Equinix,DC landlord,op_lease_rou_added,duration,2019,2019-01-01,2019-12-31,2019,145.025,145.025,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001628280-21-002563
+EQIX,Equinix,DC landlord,op_lease_rou_added,duration,2020,2020-01-01,2020-12-31,2020,108.797,108.797,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001628280-22-003171
+EQIX,Equinix,DC landlord,op_lease_rou_added,duration,2021,2021-01-01,2021-12-31,2021,10.446,10.446,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001628280-24-005350
+EQIX,Equinix,DC landlord,op_lease_rou_added,duration,2022,2022-01-01,2022-12-31,2022,355.000,355.040,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001628280-25-005126
+EQIX,Equinix,DC landlord,op_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,211.000,210.938,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001101239-26-000032
+EQIX,Equinix,DC landlord,op_lease_rou_added,duration,2024,2024-01-01,2024-12-31,2024,194.000,194.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001101239-26-000032
+EQIX,Equinix,DC landlord,op_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,89.000,89.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001101239-26-000032
 EQIX,Equinix,DC landlord,operating_income,duration,2008,2008-01-01,2008-12-31,2008,73.262,73.262,us-gaap:OperatingIncomeLoss,0001193125-11-047157
 EQIX,Equinix,DC landlord,operating_income,duration,2009,2009-01-01,2009-12-31,2009,181.079,181.079,us-gaap:OperatingIncomeLoss,0001193125-12-077943
 EQIX,Equinix,DC landlord,operating_income,duration,2010,2010-01-01,2010-12-31,2010,193.604,194.711,us-gaap:OperatingIncomeLoss,0001193125-13-076572
@@ -1348,6 +1569,24 @@ EQIX,Equinix,DC landlord,rpo,instant,2022,,2022-12-31,2022,10100.000,,us-gaap:Re
 EQIX,Equinix,DC landlord,rpo,instant,2023,,2023-12-31,2023,10100.000,,us-gaap:RevenueRemainingPerformanceObligation,0001628280-24-005350
 EQIX,Equinix,DC landlord,rpo,instant,2024,,2024-12-31,2024,11000.000,,us-gaap:RevenueRemainingPerformanceObligation,0001628280-25-005126
 EQIX,Equinix,DC landlord,rpo,instant,2025,,2025-12-31,2025,13600.000,,us-gaap:RevenueRemainingPerformanceObligation,0001101239-26-000032
+EQIX,Equinix,DC landlord,sbc,duration,2008,2008-01-01,2008-12-31,2008,55.085,55.085,us-gaap:ShareBasedCompensation,0001193125-11-047157
+EQIX,Equinix,DC landlord,sbc,duration,2009,2009-01-01,2009-12-31,2009,53.056,53.056,us-gaap:ShareBasedCompensation,0001193125-12-077943
+EQIX,Equinix,DC landlord,sbc,duration,2010,2010-01-01,2010-12-31,2010,67.489,67.489,us-gaap:ShareBasedCompensation,0001193125-13-076572
+EQIX,Equinix,DC landlord,sbc,duration,2011,2011-01-01,2011-12-31,2011,71.532,71.532,us-gaap:ShareBasedCompensation,0001193125-14-076710
+EQIX,Equinix,DC landlord,sbc,duration,2012,2012-01-01,2012-12-31,2012,83.025,84.158,us-gaap:ShareBasedCompensation,0001193125-15-073042
+EQIX,Equinix,DC landlord,sbc,duration,2013,2013-01-01,2013-12-31,2013,102.940,102.940,us-gaap:ShareBasedCompensation,0001628280-16-011802
+EQIX,Equinix,DC landlord,sbc,duration,2014,2014-01-01,2014-12-31,2014,117.990,117.990,us-gaap:ShareBasedCompensation,0001628280-17-008031
+EQIX,Equinix,DC landlord,sbc,duration,2015,2015-01-01,2015-12-31,2015,132.443,132.443,us-gaap:ShareBasedCompensation,0001628280-18-002212
+EQIX,Equinix,DC landlord,sbc,duration,2016,2016-01-01,2016-12-31,2016,155.567,155.567,us-gaap:ShareBasedCompensation,0001628280-19-001771
+EQIX,Equinix,DC landlord,sbc,duration,2017,2017-01-01,2017-12-31,2017,175.500,175.500,us-gaap:ShareBasedCompensation,0001628280-20-001947
+EQIX,Equinix,DC landlord,sbc,duration,2018,2018-01-01,2018-12-31,2018,180.716,180.716,us-gaap:ShareBasedCompensation,0001628280-21-002563
+EQIX,Equinix,DC landlord,sbc,duration,2019,2019-01-01,2019-12-31,2019,236.539,236.539,us-gaap:ShareBasedCompensation,0001628280-22-003171
+EQIX,Equinix,DC landlord,sbc,duration,2020,2020-01-01,2020-12-31,2020,294.952,294.952,us-gaap:ShareBasedCompensation,0001628280-23-004039
+EQIX,Equinix,DC landlord,sbc,duration,2021,2021-01-01,2021-12-31,2021,363.774,363.774,us-gaap:ShareBasedCompensation,0001628280-24-005350
+EQIX,Equinix,DC landlord,sbc,duration,2022,2022-01-01,2022-12-31,2022,404.000,403.983,us-gaap:ShareBasedCompensation,0001628280-25-005126
+EQIX,Equinix,DC landlord,sbc,duration,2023,2023-01-01,2023-12-31,2023,407.000,407.536,us-gaap:ShareBasedCompensation,0001101239-26-000032
+EQIX,Equinix,DC landlord,sbc,duration,2024,2024-01-01,2024-12-31,2024,462.000,462.000,us-gaap:ShareBasedCompensation,0001101239-26-000032
+EQIX,Equinix,DC landlord,sbc,duration,2025,2025-01-01,2025-12-31,2025,498.000,498.000,us-gaap:ShareBasedCompensation,0001101239-26-000032
 GOOGL,Alphabet,Hyperscaler,capex,duration,2013,2013-01-01,2013-12-31,2013,7358.000,7358.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001652044-16-000022
 GOOGL,Alphabet,Hyperscaler,capex,duration,2014,2014-01-01,2014-12-31,2014,11014.000,10959.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001652044-17-000008
 GOOGL,Alphabet,Hyperscaler,capex,duration,2015,2015-01-01,2015-12-31,2015,9950.000,9915.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001652044-18-000007
@@ -1399,6 +1638,19 @@ GOOGL,Alphabet,Hyperscaler,debt_issued,duration,2022,2022-01-01,2022-12-31,2022,
 GOOGL,Alphabet,Hyperscaler,debt_issued,duration,2023,2023-01-01,2023-12-31,2023,10790.000,10790.000,us-gaap:ProceedsFromDebtNetOfIssuanceCosts,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,debt_issued,duration,2024,2024-01-01,2024-12-31,2024,13589.000,13589.000,us-gaap:ProceedsFromDebtNetOfIssuanceCosts,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,debt_issued,duration,2025,2025-01-01,2025-12-31,2025,64564.000,64564.000,us-gaap:ProceedsFromDebtNetOfIssuanceCosts,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2013,2013-01-01,2013-12-31,2013,-493.000,-493.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-16-000022
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2014,2014-01-01,2014-12-31,2014,-8.000,-8.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-17-000008
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2015,2015-01-01,2015-12-31,2015,-258.000,-258.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-18-000007
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2016,2016-01-01,2016-12-31,2016,-120.000,-120.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-19-000004
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2017,2017-01-01,2017-12-31,2017,177.000,177.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-20-000008
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2018,2018-01-01,2018-12-31,2018,773.000,773.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-21-000010
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2019,2019-01-01,2019-12-31,2019,145.000,145.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-22-000019
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2020,2020-01-01,2020-12-31,2020,1337.000,1337.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-23-000016
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2021,2021-01-01,2021-12-31,2021,1883.000,1883.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-24-000022
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2022,2022-01-01,2022-12-31,2022,-8198.000,-8198.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-25-000014
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2023,2023-01-01,2023-12-31,2023,-7729.000,-7729.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2024,2024-01-01,2024-12-31,2024,-5256.000,-5256.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,deferred_tax,duration,2025,2025-01-01,2025-12-31,2025,8250.000,8250.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,depreciation,duration,2021,2021-01-01,2021-12-31,2021,10273.000,10273.000,us-gaap:Depreciation,0001652044-24-000022
 GOOGL,Alphabet,Hyperscaler,depreciation,duration,2022,2022-01-01,2022-12-31,2022,13475.000,13475.000,us-gaap:Depreciation,0001652044-25-000014
 GOOGL,Alphabet,Hyperscaler,depreciation,duration,2023,2023-01-01,2023-12-31,2023,11946.000,11946.000,us-gaap:Depreciation,0001652044-26-000018
@@ -1415,6 +1667,10 @@ GOOGL,Alphabet,Hyperscaler,fin_lease_principal,duration,2022,2022-01-01,2022-12-
 GOOGL,Alphabet,Hyperscaler,fin_lease_principal,duration,2023,2023-01-01,2023-12-31,2023,705.000,705.000,us-gaap:FinanceLeasePrincipalPayments,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,fin_lease_principal,duration,2024,2024-01-01,2024-12-31,2024,405.000,405.000,us-gaap:FinanceLeasePrincipalPayments,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,fin_lease_principal,duration,2025,2025-01-01,2025-12-31,2025,1988.000,1988.000,us-gaap:FinanceLeasePrincipalPayments,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,fin_lease_rou_added,duration,2022,2022-01-01,2022-12-31,2022,577.000,577.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001652044-25-000014
+GOOGL,Alphabet,Hyperscaler,fin_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,564.000,564.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,fin_lease_rou_added,duration,2024,2024-01-01,2024-12-31,2024,313.000,313.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,fin_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,1606.000,1606.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,impairment,duration,2013,2013-01-01,2013-12-31,2013,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-16-000022
 GOOGL,Alphabet,Hyperscaler,impairment,duration,2014,2014-01-01,2014-12-31,2014,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-17-000008
 GOOGL,Alphabet,Hyperscaler,impairment,duration,2015,2015-01-01,2015-12-31,2015,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-18-000007
@@ -1483,6 +1739,13 @@ GOOGL,Alphabet,Hyperscaler,op_lease_liab,instant,2022,,2022-12-31,2022,14978.000
 GOOGL,Alphabet,Hyperscaler,op_lease_liab,instant,2023,,2023-12-31,2023,15251.000,,us-gaap:OperatingLeaseLiability,0001652044-25-000014
 GOOGL,Alphabet,Hyperscaler,op_lease_liab,instant,2024,,2024-12-31,2024,14578.000,,us-gaap:OperatingLeaseLiability,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,op_lease_liab,instant,2025,,2025-12-31,2025,15954.000,,us-gaap:OperatingLeaseLiability,0001652044-26-000084
+GOOGL,Alphabet,Hyperscaler,op_lease_rou_added,duration,2019,2019-01-01,2019-12-31,2019,4391.000,4391.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001652044-21-000010
+GOOGL,Alphabet,Hyperscaler,op_lease_rou_added,duration,2020,2020-01-01,2020-12-31,2020,2765.000,2765.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001652044-23-000016
+GOOGL,Alphabet,Hyperscaler,op_lease_rou_added,duration,2021,2021-01-01,2021-12-31,2021,2951.000,2951.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001652044-24-000022
+GOOGL,Alphabet,Hyperscaler,op_lease_rou_added,duration,2022,2022-01-01,2022-12-31,2022,4383.000,4383.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001652044-25-000014
+GOOGL,Alphabet,Hyperscaler,op_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,2877.000,2877.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,op_lease_rou_added,duration,2024,2024-01-01,2024-12-31,2024,2510.000,2510.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,op_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,4070.000,4070.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,operating_income,duration,2013,2013-01-01,2013-12-31,2013,15403.000,15403.000,us-gaap:OperatingIncomeLoss,0001652044-16-000022
 GOOGL,Alphabet,Hyperscaler,operating_income,duration,2014,2014-01-01,2014-12-31,2014,16496.000,16496.000,us-gaap:OperatingIncomeLoss,0001652044-17-000008
 GOOGL,Alphabet,Hyperscaler,operating_income,duration,2015,2015-01-01,2015-12-31,2015,19360.000,19360.000,us-gaap:OperatingIncomeLoss,0001652044-18-000007
@@ -1538,6 +1801,19 @@ GOOGL,Alphabet,Hyperscaler,rpo,instant,2022,,2022-12-31,2022,64300.000,,us-gaap:
 GOOGL,Alphabet,Hyperscaler,rpo,instant,2023,,2023-12-31,2023,74100.000,,us-gaap:RevenueRemainingPerformanceObligation,0001652044-24-000022
 GOOGL,Alphabet,Hyperscaler,rpo,instant,2024,,2024-12-31,2024,93200.000,,us-gaap:RevenueRemainingPerformanceObligation,0001652044-25-000014
 GOOGL,Alphabet,Hyperscaler,rpo,instant,2025,,2025-12-31,2025,242800.000,,us-gaap:RevenueRemainingPerformanceObligation,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2013,2013-01-01,2013-12-31,2013,3343.000,3343.000,us-gaap:ShareBasedCompensation,0001652044-16-000022
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2014,2014-01-01,2014-12-31,2014,4279.000,4279.000,us-gaap:ShareBasedCompensation,0001652044-17-000008
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2015,2015-01-01,2015-12-31,2015,5200.000,5203.000,us-gaap:ShareBasedCompensation,0001652044-18-000007
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2016,2016-01-01,2016-12-31,2016,6703.000,6703.000,us-gaap:ShareBasedCompensation,0001652044-19-000004
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2017,2017-01-01,2017-12-31,2017,7679.000,7679.000,us-gaap:ShareBasedCompensation,0001652044-20-000008
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2018,2018-01-01,2018-12-31,2018,9353.000,9353.000,us-gaap:ShareBasedCompensation,0001652044-21-000010
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2019,2019-01-01,2019-12-31,2019,10794.000,10794.000,us-gaap:ShareBasedCompensation,0001652044-22-000019
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2020,2020-01-01,2020-12-31,2020,12991.000,12991.000,us-gaap:ShareBasedCompensation,0001652044-23-000016
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2021,2021-01-01,2021-12-31,2021,15376.000,15376.000,us-gaap:ShareBasedCompensation,0001652044-24-000022
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2022,2022-01-01,2022-12-31,2022,19362.000,19362.000,us-gaap:ShareBasedCompensation,0001652044-25-000014
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2023,2023-01-01,2023-12-31,2023,22460.000,22460.000,us-gaap:ShareBasedCompensation,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2024,2024-01-01,2024-12-31,2024,22785.000,22785.000,us-gaap:ShareBasedCompensation,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,sbc,duration,2025,2025-01-01,2025-12-31,2025,24953.000,24953.000,us-gaap:ShareBasedCompensation,0001652044-26-000018
 META,Meta,Hyperscaler,capex,duration,2010,2010-01-01,2010-12-31,2010,293.000,293.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001326801-13-000003
 META,Meta,Hyperscaler,capex,duration,2011,2011-01-01,2011-12-31,2011,606.000,606.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001326801-14-000007
 META,Meta,Hyperscaler,capex,duration,2012,2012-01-01,2012-12-31,2012,1235.000,1235.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001326801-15-000006
@@ -1596,6 +1872,22 @@ META,Meta,Hyperscaler,debt_issued,duration,2022,2022-01-01,2022-12-31,2022,9921.
 META,Meta,Hyperscaler,debt_issued,duration,2023,2023-01-01,2023-12-31,2023,8455.000,8455.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001628280-26-003942
 META,Meta,Hyperscaler,debt_issued,duration,2024,2024-01-01,2024-12-31,2024,10432.000,10432.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001628280-26-003942
 META,Meta,Hyperscaler,debt_issued,duration,2025,2025-01-01,2025-12-31,2025,29906.000,29906.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001628280-26-003942
+META,Meta,Hyperscaler,deferred_tax,duration,2010,2010-01-01,2010-12-31,2010,19.000,19.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-13-000003
+META,Meta,Hyperscaler,deferred_tax,duration,2011,2011-01-01,2011-12-31,2011,-30.000,-37.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-14-000007
+META,Meta,Hyperscaler,deferred_tax,duration,2012,2012-01-01,2012-12-31,2012,-186.000,-185.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-15-000006
+META,Meta,Hyperscaler,deferred_tax,duration,2013,2013-01-01,2013-12-31,2013,-37.000,-37.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-16-000043
+META,Meta,Hyperscaler,deferred_tax,duration,2014,2014-01-01,2014-12-31,2014,-210.000,-210.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-17-000007
+META,Meta,Hyperscaler,deferred_tax,duration,2015,2015-01-01,2015-12-31,2015,-795.000,-795.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-18-000009
+META,Meta,Hyperscaler,deferred_tax,duration,2016,2016-01-01,2016-12-31,2016,-457.000,-457.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-19-000009
+META,Meta,Hyperscaler,deferred_tax,duration,2017,2017-01-01,2017-12-31,2017,-377.000,-377.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-20-000013
+META,Meta,Hyperscaler,deferred_tax,duration,2018,2018-01-01,2018-12-31,2018,286.000,286.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-21-000014
+META,Meta,Hyperscaler,deferred_tax,duration,2019,2019-01-01,2019-12-31,2019,-37.000,-37.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-22-000018
+META,Meta,Hyperscaler,deferred_tax,duration,2020,2020-01-01,2020-12-31,2020,-1192.000,-1192.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-23-000013
+META,Meta,Hyperscaler,deferred_tax,duration,2021,2021-01-01,2021-12-31,2021,609.000,609.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-24-000012
+META,Meta,Hyperscaler,deferred_tax,duration,2022,2022-01-01,2022-12-31,2022,-3277.000,-3286.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001326801-25-000017
+META,Meta,Hyperscaler,deferred_tax,duration,2023,2023-01-01,2023-12-31,2023,131.000,131.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-26-003942
+META,Meta,Hyperscaler,deferred_tax,duration,2024,2024-01-01,2024-12-31,2024,-4737.000,-4737.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-26-003942
+META,Meta,Hyperscaler,deferred_tax,duration,2025,2025-01-01,2025-12-31,2025,18755.000,18755.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-26-003942
 META,Meta,Hyperscaler,depreciation,duration,2010,2010-01-01,2010-12-31,2010,129.000,129.000,us-gaap:Depreciation,0001326801-13-000003
 META,Meta,Hyperscaler,depreciation,duration,2011,2011-01-01,2011-12-31,2011,303.000,303.000,us-gaap:Depreciation,0001326801-14-000007
 META,Meta,Hyperscaler,depreciation,duration,2012,2012-01-01,2012-12-31,2012,566.000,566.000,us-gaap:Depreciation,0001326801-15-000006
@@ -1629,6 +1921,13 @@ META,Meta,Hyperscaler,fin_lease_principal,duration,2022,2022-01-01,2022-12-31,20
 META,Meta,Hyperscaler,fin_lease_principal,duration,2023,2023-01-01,2023-12-31,2023,1058.000,1058.000,us-gaap:FinanceLeasePrincipalPayments,0001628280-26-003942
 META,Meta,Hyperscaler,fin_lease_principal,duration,2024,2024-01-01,2024-12-31,2024,1969.000,1969.000,us-gaap:FinanceLeasePrincipalPayments,0001628280-26-003942
 META,Meta,Hyperscaler,fin_lease_principal,duration,2025,2025-01-01,2025-12-31,2025,2524.000,2524.000,us-gaap:FinanceLeasePrincipalPayments,0001628280-26-003942
+META,Meta,Hyperscaler,fin_lease_rou_added,duration,2019,2019-01-01,2019-12-31,2019,193.000,193.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001326801-22-000018
+META,Meta,Hyperscaler,fin_lease_rou_added,duration,2020,2020-01-01,2020-12-31,2020,121.000,121.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001326801-23-000013
+META,Meta,Hyperscaler,fin_lease_rou_added,duration,2021,2021-01-01,2021-12-31,2021,160.000,160.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001326801-24-000012
+META,Meta,Hyperscaler,fin_lease_rou_added,duration,2022,2022-01-01,2022-12-31,2022,223.000,223.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001326801-25-000017
+META,Meta,Hyperscaler,fin_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,588.000,588.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001628280-26-003942
+META,Meta,Hyperscaler,fin_lease_rou_added,duration,2024,2024-01-01,2024-12-31,2024,181.000,181.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001628280-26-003942
+META,Meta,Hyperscaler,fin_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,613.000,613.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001628280-26-003942
 META,Meta,Hyperscaler,impairment,duration,2013,2013-01-01,2013-12-31,2013,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001326801-14-000007
 META,Meta,Hyperscaler,impairment,duration,2014,2014-01-01,2014-12-31,2014,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001326801-15-000006
 META,Meta,Hyperscaler,impairment,duration,2015,2015-01-01,2015-12-31,2015,0.000,0.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001326801-16-000043
@@ -1703,6 +2002,13 @@ META,Meta,Hyperscaler,op_lease_liab,instant,2022,,2022-12-31,2022,16668.000,,us-
 META,Meta,Hyperscaler,op_lease_liab,instant,2023,,2023-12-31,2023,18849.000,,us-gaap:OperatingLeaseLiability,0001326801-24-000012
 META,Meta,Hyperscaler,op_lease_liab,instant,2024,,2024-12-31,2024,20234.000,,us-gaap:OperatingLeaseLiability,0001326801-25-000017
 META,Meta,Hyperscaler,op_lease_liab,instant,2025,,2025-12-31,2025,25153.000,,us-gaap:OperatingLeaseLiability,0001628280-26-003942
+META,Meta,Hyperscaler,op_lease_rou_added,duration,2019,2019-01-01,2019-12-31,2019,5081.000,5081.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001326801-22-000018
+META,Meta,Hyperscaler,op_lease_rou_added,duration,2020,2020-01-01,2020-12-31,2020,1158.000,1158.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001326801-23-000013
+META,Meta,Hyperscaler,op_lease_rou_added,duration,2021,2021-01-01,2021-12-31,2021,4466.000,4466.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001326801-24-000012
+META,Meta,Hyperscaler,op_lease_rou_added,duration,2022,2022-01-01,2022-12-31,2022,4366.000,4366.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001326801-25-000017
+META,Meta,Hyperscaler,op_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,4370.000,4370.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001628280-26-003942
+META,Meta,Hyperscaler,op_lease_rou_added,duration,2024,2024-01-01,2024-12-31,2024,3784.000,3784.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001628280-26-003942
+META,Meta,Hyperscaler,op_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,7017.000,7017.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001628280-26-003942
 META,Meta,Hyperscaler,operating_income,duration,2010,2010-01-01,2010-12-31,2010,1032.000,1032.000,us-gaap:OperatingIncomeLoss,0001326801-13-000003
 META,Meta,Hyperscaler,operating_income,duration,2011,2011-01-01,2011-12-31,2011,1756.000,1756.000,us-gaap:OperatingIncomeLoss,0001326801-14-000007
 META,Meta,Hyperscaler,operating_income,duration,2012,2012-01-01,2012-12-31,2012,538.000,538.000,us-gaap:OperatingIncomeLoss,0001326801-15-000006
@@ -1752,6 +2058,22 @@ META,Meta,Hyperscaler,revenue,duration,2022,2022-01-01,2022-12-31,2022,116609.00
 META,Meta,Hyperscaler,revenue,duration,2023,2023-01-01,2023-12-31,2023,134902.000,134902.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001628280-26-003942
 META,Meta,Hyperscaler,revenue,duration,2024,2024-01-01,2024-12-31,2024,164501.000,164501.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001628280-26-003942
 META,Meta,Hyperscaler,revenue,duration,2025,2025-01-01,2025-12-31,2025,200966.000,200966.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001628280-26-003942
+META,Meta,Hyperscaler,sbc,duration,2010,2010-01-01,2010-12-31,2010,20.000,20.000,us-gaap:ShareBasedCompensation,0001326801-13-000003
+META,Meta,Hyperscaler,sbc,duration,2011,2011-01-01,2011-12-31,2011,217.000,217.000,us-gaap:ShareBasedCompensation,0001326801-14-000007
+META,Meta,Hyperscaler,sbc,duration,2012,2012-01-01,2012-12-31,2012,1572.000,1572.000,us-gaap:ShareBasedCompensation,0001326801-15-000006
+META,Meta,Hyperscaler,sbc,duration,2013,2013-01-01,2013-12-31,2013,906.000,906.000,us-gaap:ShareBasedCompensation,0001326801-16-000043
+META,Meta,Hyperscaler,sbc,duration,2014,2014-01-01,2014-12-31,2014,1786.000,1786.000,us-gaap:ShareBasedCompensation,0001326801-17-000007
+META,Meta,Hyperscaler,sbc,duration,2015,2015-01-01,2015-12-31,2015,2960.000,2960.000,us-gaap:ShareBasedCompensation,0001326801-18-000009
+META,Meta,Hyperscaler,sbc,duration,2016,2016-01-01,2016-12-31,2016,3218.000,3218.000,us-gaap:ShareBasedCompensation,0001326801-19-000009
+META,Meta,Hyperscaler,sbc,duration,2017,2017-01-01,2017-12-31,2017,3723.000,3723.000,us-gaap:ShareBasedCompensation,0001326801-20-000013
+META,Meta,Hyperscaler,sbc,duration,2018,2018-01-01,2018-12-31,2018,4152.000,4152.000,us-gaap:ShareBasedCompensation,0001326801-21-000014
+META,Meta,Hyperscaler,sbc,duration,2019,2019-01-01,2019-12-31,2019,4836.000,4836.000,us-gaap:ShareBasedCompensation,0001326801-22-000018
+META,Meta,Hyperscaler,sbc,duration,2020,2020-01-01,2020-12-31,2020,6536.000,6536.000,us-gaap:ShareBasedCompensation,0001326801-23-000013
+META,Meta,Hyperscaler,sbc,duration,2021,2021-01-01,2021-12-31,2021,9164.000,9164.000,us-gaap:ShareBasedCompensation,0001326801-24-000012
+META,Meta,Hyperscaler,sbc,duration,2022,2022-01-01,2022-12-31,2022,11992.000,11992.000,us-gaap:ShareBasedCompensation,0001326801-25-000017
+META,Meta,Hyperscaler,sbc,duration,2023,2023-01-01,2023-12-31,2023,14027.000,14027.000,us-gaap:ShareBasedCompensation,0001628280-26-003942
+META,Meta,Hyperscaler,sbc,duration,2024,2024-01-01,2024-12-31,2024,16690.000,16690.000,us-gaap:ShareBasedCompensation,0001628280-26-003942
+META,Meta,Hyperscaler,sbc,duration,2025,2025-01-01,2025-12-31,2025,20427.000,20427.000,us-gaap:ShareBasedCompensation,0001628280-26-003942
 MSFT,Microsoft,Hyperscaler,capex,duration,2008,2007-07-01,2008-06-30,2008,3182.000,3182.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-10-171791
 MSFT,Microsoft,Hyperscaler,capex,duration,2009,2008-07-01,2009-06-30,2009,3119.000,3119.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-11-200680
 MSFT,Microsoft,Hyperscaler,capex,duration,2010,2009-07-01,2010-06-30,2010,1977.000,1977.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-12-316848
@@ -1820,6 +2142,25 @@ MSFT,Microsoft,Hyperscaler,debt_issued,duration,2023,2022-07-01,2023-06-30,2023,
 MSFT,Microsoft,Hyperscaler,debt_issued,duration,2024,2023-07-01,2024-06-30,2024,24395.000,24395.000,us-gaap:ProceedsFromDebtMaturingInMoreThanThreeMonths,0001193125-26-323660
 MSFT,Microsoft,Hyperscaler,debt_issued,duration,2025,2024-07-01,2025-06-30,2025,0.000,0.000,us-gaap:ProceedsFromDebtMaturingInMoreThanThreeMonths,0001193125-26-323660
 MSFT,Microsoft,Hyperscaler,debt_issued,duration,2026,2025-07-01,2026-06-30,2026,0.000,0.000,us-gaap:ProceedsFromDebtMaturingInMoreThanThreeMonths,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2008,2007-07-01,2008-06-30,2008,935.000,935.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-10-171791
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2009,2008-07-01,2009-06-30,2009,762.000,762.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-11-200680
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2010,2009-07-01,2010-06-30,2010,-220.000,-220.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-12-316848
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2011,2010-07-01,2011-06-30,2011,2.000,2.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-13-455144
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2012,2011-07-01,2012-06-30,2012,954.000,954.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-14-289961
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2013,2012-07-01,2013-06-30,2013,-19.000,-19.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-15-353706
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2014,2013-07-01,2014-06-30,2014,-331.000,-331.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-16-662209
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2015,2014-07-01,2015-06-30,2015,224.000,224.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001564590-17-014900
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2016,2015-07-01,2016-06-30,2016,2479.000,332.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001564590-18-019062
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2017,2016-07-01,2017-06-30,2017,-829.000,-3296.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001564590-19-027952
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2018,2017-07-01,2018-06-30,2018,-5143.000,-5143.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001564590-20-034944
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2019,2018-07-01,2019-06-30,2019,-6463.000,-6463.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001564590-21-039151
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2020,2019-07-01,2020-06-30,2020,11.000,11.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001564590-22-026876
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2021,2020-07-01,2021-06-30,2021,-150.000,-150.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000950170-23-035122
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2022,2021-07-01,2022-06-30,2022,-5702.000,-5702.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000950170-24-132722
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2023,2022-07-01,2023-06-30,2023,-6059.000,-6059.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000950170-25-100235
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2024,2023-07-01,2024-06-30,2024,-4738.000,-4738.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2025,2024-07-01,2025-06-30,2025,-7056.000,-7056.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,deferred_tax,duration,2026,2025-07-01,2026-06-30,2026,14424.000,14424.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-323660
 MSFT,Microsoft,Hyperscaler,depreciation,duration,2008,2007-07-01,2008-06-30,2008,1400.000,1400.000,us-gaap:Depreciation,0001193125-10-171791
 MSFT,Microsoft,Hyperscaler,depreciation,duration,2009,2008-07-01,2009-06-30,2009,1700.000,1700.000,us-gaap:Depreciation,0001193125-11-200680
 MSFT,Microsoft,Hyperscaler,depreciation,duration,2010,2009-07-01,2010-06-30,2010,1800.000,1800.000,us-gaap:Depreciation,0001193125-12-316848
@@ -1848,7 +2189,7 @@ MSFT,Microsoft,Hyperscaler,fin_lease_liab,instant,2022,,2022-06-30,2022,14902.00
 MSFT,Microsoft,Hyperscaler,fin_lease_liab,instant,2023,,2023-06-30,2023,17067.000,,us-gaap:FinanceLeaseLiability,0000950170-24-132722
 MSFT,Microsoft,Hyperscaler,fin_lease_liab,instant,2024,,2024-06-30,2024,27145.000,,us-gaap:FinanceLeaseLiability,0000950170-25-100235
 MSFT,Microsoft,Hyperscaler,fin_lease_liab,instant,2025,,2025-06-30,2025,46172.000,,us-gaap:FinanceLeaseLiability,0001193125-26-323660
-MSFT,Microsoft,Hyperscaler,fin_lease_liab,instant,2026,,2026-06-30,2026,4290.000,,us-gaap:FinanceLeaseLiability,0001193125-26-436133
+MSFT,Microsoft,Hyperscaler,fin_lease_liab,instant,2026,,2026-06-30,2026,66594.000,,us-gaap:FinanceLeaseLiabilityPaymentsDue-FinanceLeaseLiabilityUndiscountedExcessAmount,0001193125-26-323660
 MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2016,2015-07-01,2016-06-30,2016,6.000,6.000,us-gaap:FinanceLeasePrincipalPayments,0001564590-18-019062
 MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2017,2016-07-01,2017-06-30,2017,46.000,46.000,us-gaap:FinanceLeasePrincipalPayments,0001564590-19-027952
 MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2018,2017-07-01,2018-06-30,2018,144.000,144.000,us-gaap:FinanceLeasePrincipalPayments,0001564590-20-034944
@@ -1860,6 +2201,17 @@ MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2023,2022-07-01,2023-06-
 MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2024,2023-07-01,2024-06-30,2024,1286.000,1286.000,us-gaap:FinanceLeasePrincipalPayments,0001193125-26-323660
 MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2025,2024-07-01,2025-06-30,2025,2283.000,2283.000,us-gaap:FinanceLeasePrincipalPayments,0001193125-26-323660
 MSFT,Microsoft,Hyperscaler,fin_lease_principal,duration,2026,2025-07-01,2026-06-30,2026,3101.000,3101.000,us-gaap:FinanceLeasePrincipalPayments,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,fin_lease_rou_added,duration,2016,2015-07-01,2016-06-30,2016,413.000,413.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001564590-18-019062
+MSFT,Microsoft,Hyperscaler,fin_lease_rou_added,duration,2017,2016-07-01,2017-06-30,2017,1773.000,1773.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001564590-19-027952
+MSFT,Microsoft,Hyperscaler,fin_lease_rou_added,duration,2018,2017-07-01,2018-06-30,2018,1933.000,1933.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001564590-20-034944
+MSFT,Microsoft,Hyperscaler,fin_lease_rou_added,duration,2019,2018-07-01,2019-06-30,2019,2532.000,2532.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001564590-21-039151
+MSFT,Microsoft,Hyperscaler,fin_lease_rou_added,duration,2020,2019-07-01,2020-06-30,2020,3467.000,3467.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001564590-22-026876
+MSFT,Microsoft,Hyperscaler,fin_lease_rou_added,duration,2021,2020-07-01,2021-06-30,2021,3290.000,3290.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0000950170-23-035122
+MSFT,Microsoft,Hyperscaler,fin_lease_rou_added,duration,2022,2021-07-01,2022-06-30,2022,4234.000,4234.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0000950170-24-132722
+MSFT,Microsoft,Hyperscaler,fin_lease_rou_added,duration,2023,2022-07-01,2023-06-30,2023,3128.000,3128.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0000950170-25-100235
+MSFT,Microsoft,Hyperscaler,fin_lease_rou_added,duration,2024,2023-07-01,2024-06-30,2024,11633.000,11633.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,fin_lease_rou_added,duration,2025,2024-07-01,2025-06-30,2025,20511.000,20511.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,fin_lease_rou_added,duration,2026,2025-07-01,2026-06-30,2026,24608.000,24608.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-323660
 MSFT,Microsoft,Hyperscaler,impairment,duration,2010,2009-07-01,2010-06-30,2010,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-12-316848
 MSFT,Microsoft,Hyperscaler,impairment,duration,2011,2010-07-01,2011-06-30,2011,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-13-455144
 MSFT,Microsoft,Hyperscaler,impairment,duration,2012,2011-07-01,2012-06-30,2012,6193.000,6193.000,us-gaap:GoodwillImpairmentLoss,0001193125-14-289961
@@ -1946,7 +2298,18 @@ MSFT,Microsoft,Hyperscaler,op_lease_liab,instant,2022,,2022-06-30,2022,13717.000
 MSFT,Microsoft,Hyperscaler,op_lease_liab,instant,2023,,2023-06-30,2023,15137.000,,us-gaap:OperatingLeaseLiability,0000950170-24-132722
 MSFT,Microsoft,Hyperscaler,op_lease_liab,instant,2024,,2024-06-30,2024,19077.000,,us-gaap:OperatingLeaseLiability,0000950170-25-100235
 MSFT,Microsoft,Hyperscaler,op_lease_liab,instant,2025,,2025-06-30,2025,22861.000,,us-gaap:OperatingLeaseLiability,0001193125-26-323660
-MSFT,Microsoft,Hyperscaler,op_lease_liab,instant,2026,,2026-06-30,2026,5393.000,,us-gaap:OperatingLeaseLiability,0001193125-26-436133
+MSFT,Microsoft,Hyperscaler,op_lease_liab,instant,2026,,2026-06-30,2026,21925.000,,us-gaap:LesseeOperatingLeaseLiabilityPaymentsDue-LesseeOperatingLeaseLiabilityUndiscountedExcessAmount,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,op_lease_rou_added,duration,2016,2015-07-01,2016-06-30,2016,1062.000,1062.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-18-019062
+MSFT,Microsoft,Hyperscaler,op_lease_rou_added,duration,2017,2016-07-01,2017-06-30,2017,1270.000,1270.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-19-027952
+MSFT,Microsoft,Hyperscaler,op_lease_rou_added,duration,2018,2017-07-01,2018-06-30,2018,1571.000,1571.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-20-034944
+MSFT,Microsoft,Hyperscaler,op_lease_rou_added,duration,2019,2018-07-01,2019-06-30,2019,2303.000,2303.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-21-039151
+MSFT,Microsoft,Hyperscaler,op_lease_rou_added,duration,2020,2019-07-01,2020-06-30,2020,3677.000,3677.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-22-026876
+MSFT,Microsoft,Hyperscaler,op_lease_rou_added,duration,2021,2020-07-01,2021-06-30,2021,4380.000,4380.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0000950170-23-035122
+MSFT,Microsoft,Hyperscaler,op_lease_rou_added,duration,2022,2021-07-01,2022-06-30,2022,5268.000,5268.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0000950170-24-132722
+MSFT,Microsoft,Hyperscaler,op_lease_rou_added,duration,2023,2022-07-01,2023-06-30,2023,3514.000,3514.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0000950170-25-100235
+MSFT,Microsoft,Hyperscaler,op_lease_rou_added,duration,2024,2023-07-01,2024-06-30,2024,6703.000,6703.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,op_lease_rou_added,duration,2025,2024-07-01,2025-06-30,2025,7826.000,7826.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,op_lease_rou_added,duration,2026,2025-07-01,2026-06-30,2026,4555.000,4555.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-323660
 MSFT,Microsoft,Hyperscaler,operating_income,duration,2008,2007-07-01,2008-06-30,2008,22271.000,22271.000,us-gaap:OperatingIncomeLoss,0001193125-10-171791
 MSFT,Microsoft,Hyperscaler,operating_income,duration,2009,2008-07-01,2009-06-30,2009,20363.000,20363.000,us-gaap:OperatingIncomeLoss,0001193125-11-200680
 MSFT,Microsoft,Hyperscaler,operating_income,duration,2010,2009-07-01,2010-06-30,2010,24098.000,24098.000,us-gaap:OperatingIncomeLoss,0001193125-12-316848
@@ -2012,6 +2375,25 @@ MSFT,Microsoft,Hyperscaler,rpo,instant,2023,,2023-06-30,2023,229000.000,,us-gaap
 MSFT,Microsoft,Hyperscaler,rpo,instant,2024,,2024-06-30,2024,275000.000,,us-gaap:RevenueRemainingPerformanceObligation,0000950170-24-132722
 MSFT,Microsoft,Hyperscaler,rpo,instant,2025,,2025-06-30,2025,375000.000,,us-gaap:RevenueRemainingPerformanceObligation,0000950170-25-100235
 MSFT,Microsoft,Hyperscaler,rpo,instant,2026,,2026-06-30,2026,684000.000,,us-gaap:RevenueRemainingPerformanceObligation,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,sbc,duration,2008,2007-07-01,2008-06-30,2008,1479.000,1479.000,us-gaap:AllocatedShareBasedCompensationExpense,0001193125-10-171791
+MSFT,Microsoft,Hyperscaler,sbc,duration,2009,2008-07-01,2009-06-30,2009,1708.000,1708.000,us-gaap:AllocatedShareBasedCompensationExpense,0001193125-11-200680
+MSFT,Microsoft,Hyperscaler,sbc,duration,2010,2009-07-01,2010-06-30,2010,1891.000,1891.000,us-gaap:AllocatedShareBasedCompensationExpense,0001193125-12-316848
+MSFT,Microsoft,Hyperscaler,sbc,duration,2011,2010-07-01,2011-06-30,2011,2166.000,2166.000,us-gaap:AllocatedShareBasedCompensationExpense,0001193125-13-455144
+MSFT,Microsoft,Hyperscaler,sbc,duration,2012,2011-07-01,2012-06-30,2012,2244.000,2244.000,us-gaap:AllocatedShareBasedCompensationExpense,0001193125-14-289961
+MSFT,Microsoft,Hyperscaler,sbc,duration,2013,2012-07-01,2013-06-30,2013,2406.000,2406.000,us-gaap:AllocatedShareBasedCompensationExpense,0001193125-15-353706
+MSFT,Microsoft,Hyperscaler,sbc,duration,2014,2013-07-01,2014-06-30,2014,2446.000,2446.000,us-gaap:AllocatedShareBasedCompensationExpense,0001193125-16-662209
+MSFT,Microsoft,Hyperscaler,sbc,duration,2015,2014-07-01,2015-06-30,2015,2574.000,2574.000,us-gaap:ShareBasedCompensation,0001564590-17-014900
+MSFT,Microsoft,Hyperscaler,sbc,duration,2016,2015-07-01,2016-06-30,2016,2668.000,2668.000,us-gaap:ShareBasedCompensation,0001564590-18-019062
+MSFT,Microsoft,Hyperscaler,sbc,duration,2017,2016-07-01,2017-06-30,2017,3266.000,3266.000,us-gaap:ShareBasedCompensation,0001564590-19-027952
+MSFT,Microsoft,Hyperscaler,sbc,duration,2018,2017-07-01,2018-06-30,2018,3940.000,3940.000,us-gaap:ShareBasedCompensation,0001564590-20-034944
+MSFT,Microsoft,Hyperscaler,sbc,duration,2019,2018-07-01,2019-06-30,2019,4652.000,4652.000,us-gaap:ShareBasedCompensation,0001564590-21-039151
+MSFT,Microsoft,Hyperscaler,sbc,duration,2020,2019-07-01,2020-06-30,2020,5289.000,5289.000,us-gaap:ShareBasedCompensation,0001564590-22-026876
+MSFT,Microsoft,Hyperscaler,sbc,duration,2021,2020-07-01,2021-06-30,2021,6118.000,6118.000,us-gaap:ShareBasedCompensation,0000950170-23-035122
+MSFT,Microsoft,Hyperscaler,sbc,duration,2022,2021-07-01,2022-06-30,2022,7502.000,7502.000,us-gaap:ShareBasedCompensation,0000950170-24-132722
+MSFT,Microsoft,Hyperscaler,sbc,duration,2023,2022-07-01,2023-06-30,2023,9611.000,9611.000,us-gaap:ShareBasedCompensation,0000950170-25-100235
+MSFT,Microsoft,Hyperscaler,sbc,duration,2024,2023-07-01,2024-06-30,2024,10734.000,10734.000,us-gaap:ShareBasedCompensation,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,sbc,duration,2025,2024-07-01,2025-06-30,2025,11974.000,11974.000,us-gaap:ShareBasedCompensation,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,sbc,duration,2026,2025-07-01,2026-06-30,2026,12405.000,12405.000,us-gaap:ShareBasedCompensation,0001193125-26-323660
 NBIS,Nebius,Neocloud,capex,duration,2011,2011-01-01,2011-12-31,2011,172.900,172.900,manual:capex|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment@20-F,0001047469-12-002052
 NBIS,Nebius,Neocloud,capex,duration,2012,2012-01-01,2012-12-31,2012,131.200,131.200,manual:capex|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment@20-F,0001047469-13-004131
 NBIS,Nebius,Neocloud,capex,duration,2013,2013-01-01,2013-12-31,2013,150.800,150.800,manual:capex|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment@20-F,0001047469-14-003438
@@ -2046,6 +2428,19 @@ NBIS,Nebius,Neocloud,da,duration,2025,2025-01-01,2025-12-31,2025,417.900,417.900
 NBIS,Nebius,Neocloud,debt_issued,duration,2022,2022-01-01,2022-12-31,2022,720.300,720.300,us-gaap:ProceedsFromIssuanceOfDebt,0001558370-23-006319
 NBIS,Nebius,Neocloud,debt_issued,duration,2023,2023-01-01,2023-12-31,2023,2532.700,2532.700,us-gaap:ProceedsFromIssuanceOfDebt,0001558370-24-005891
 NBIS,Nebius,Neocloud,debt_issued,duration,2025,2025-01-01,2025-12-31,2025,4162.500,4162.500,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001104659-26-052948
+NBIS,Nebius,Neocloud,deferred_tax,duration,2011,2011-01-01,2011-12-31,2011,-5.300,-5.300,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001047469-12-002052
+NBIS,Nebius,Neocloud,deferred_tax,duration,2014,2014-01-01,2014-12-31,2014,2.000,2.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001047469-15-004230
+NBIS,Nebius,Neocloud,deferred_tax,duration,2015,2015-01-01,2015-12-31,2015,-2.600,-2.600,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001047469-16-011404
+NBIS,Nebius,Neocloud,deferred_tax,duration,2016,2016-01-01,2016-12-31,2016,-14.200,-14.200,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001513845-17-000004
+NBIS,Nebius,Neocloud,deferred_tax,duration,2017,2017-01-01,2017-12-31,2017,-26.300,-26.300,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001513845-18-000013
+NBIS,Nebius,Neocloud,deferred_tax,duration,2018,2018-01-01,2018-12-31,2018,-26.800,-26.800,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001513845-19-000009
+NBIS,Nebius,Neocloud,deferred_tax,duration,2019,2019-01-01,2019-12-31,2019,23.400,23.400,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001558370-20-003563
+NBIS,Nebius,Neocloud,deferred_tax,duration,2020,2020-01-01,2020-12-31,2020,9.300,9.300,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001513845-21-000014
+NBIS,Nebius,Neocloud,deferred_tax,duration,2021,2021-01-01,2021-12-31,2021,-69.500,-69.500,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001558370-22-005654
+NBIS,Nebius,Neocloud,deferred_tax,duration,2022,2022-01-01,2022-12-31,2022,-2.500,65.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001558370-25-005991
+NBIS,Nebius,Neocloud,deferred_tax,duration,2023,2023-01-01,2023-12-31,2023,-1.300,-6.500,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001104659-26-052948
+NBIS,Nebius,Neocloud,deferred_tax,duration,2024,2024-01-01,2024-12-31,2024,-2.800,-2.900,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001104659-26-052948
+NBIS,Nebius,Neocloud,deferred_tax,duration,2025,2025-01-01,2025-12-31,2025,-3.400,-3.400,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001104659-26-052948
 NBIS,Nebius,Neocloud,depreciation,duration,2012,2012-01-01,2012-12-31,2012,82.300,82.300,us-gaap:Depreciation,0001047469-13-004131
 NBIS,Nebius,Neocloud,depreciation,duration,2013,2013-01-01,2013-12-31,2013,95.700,95.700,us-gaap:Depreciation,0001047469-14-003438
 NBIS,Nebius,Neocloud,depreciation,duration,2014,2014-01-01,2014-12-31,2014,61.900,61.900,us-gaap:Depreciation,0001047469-15-004230
@@ -2065,6 +2460,11 @@ NBIS,Nebius,Neocloud,fin_lease_principal,duration,2020,2020-01-01,2020-12-31,202
 NBIS,Nebius,Neocloud,fin_lease_principal,duration,2021,2021-01-01,2021-12-31,2021,9.900,9.900,us-gaap:FinanceLeasePrincipalPayments,0001558370-22-005654
 NBIS,Nebius,Neocloud,fin_lease_principal,duration,2022,2022-01-01,2022-12-31,2022,23.600,23.600,us-gaap:FinanceLeasePrincipalPayments,0001558370-23-006319
 NBIS,Nebius,Neocloud,fin_lease_principal,duration,2023,2023-01-01,2023-12-31,2023,36.200,36.200,us-gaap:FinanceLeasePrincipalPayments,0001558370-24-005891
+NBIS,Nebius,Neocloud,fin_lease_rou_added,duration,2019,2019-01-01,2019-12-31,2019,19.900,19.900,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001558370-20-003563
+NBIS,Nebius,Neocloud,fin_lease_rou_added,duration,2020,2020-01-01,2020-12-31,2020,48.900,48.900,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001513845-21-000014
+NBIS,Nebius,Neocloud,fin_lease_rou_added,duration,2021,2021-01-01,2021-12-31,2021,185.400,185.400,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001558370-22-005654
+NBIS,Nebius,Neocloud,fin_lease_rou_added,duration,2022,2022-01-01,2022-12-31,2022,126.500,126.500,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001558370-23-006319
+NBIS,Nebius,Neocloud,fin_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,127.800,127.800,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001558370-24-005891
 NBIS,Nebius,Neocloud,impairment,duration,2013,2013-01-01,2013-12-31,2013,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001047469-14-003438
 NBIS,Nebius,Neocloud,impairment,duration,2014,2014-01-01,2014-12-31,2014,1.300,1.300,us-gaap:GoodwillImpairmentLoss,0001047469-15-004230
 NBIS,Nebius,Neocloud,impairment,duration,2015,2015-01-01,2015-12-31,2015,7.900,7.900,us-gaap:GoodwillImpairmentLoss,0001047469-16-011404
@@ -2096,6 +2496,13 @@ NBIS,Nebius,Neocloud,ocf,duration,2023,2023-01-01,2023-12-31,2023,-222.000,-265.
 NBIS,Nebius,Neocloud,ocf,duration,2024,2024-01-01,2024-12-31,2024,-269.900,-307.700,manual:ocf|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations@20-F,0001104659-26-052948
 NBIS,Nebius,Neocloud,ocf,duration,2025,2025-01-01,2025-12-31,2025,401.900,401.900,manual:ocf|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations@20-F,0001104659-26-052948
 NBIS,Nebius,Neocloud,op_lease_liab,instant,2025,,2025-12-31,2025,845.400,,us-gaap:OperatingLeaseLiability,0001104659-26-052948
+NBIS,Nebius,Neocloud,op_lease_rou_added,duration,2019,2019-01-01,2019-12-31,2019,155.100,155.100,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001558370-20-003563
+NBIS,Nebius,Neocloud,op_lease_rou_added,duration,2020,2020-01-01,2020-12-31,2020,83.800,83.800,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001513845-21-000014
+NBIS,Nebius,Neocloud,op_lease_rou_added,duration,2021,2021-01-01,2021-12-31,2021,327.400,327.400,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001558370-22-005654
+NBIS,Nebius,Neocloud,op_lease_rou_added,duration,2022,2022-01-01,2022-12-31,2022,11.100,85.900,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001558370-25-005991
+NBIS,Nebius,Neocloud,op_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,14.300,237.900,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001104659-26-052948
+NBIS,Nebius,Neocloud,op_lease_rou_added,duration,2024,2024-01-01,2024-12-31,2024,40.500,40.500,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001104659-26-052948
+NBIS,Nebius,Neocloud,op_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,913.800,913.800,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001104659-26-052948
 NBIS,Nebius,Neocloud,operating_income,duration,2011,2011-01-01,2011-12-31,2011,218.500,218.500,manual:operating_income|us-gaap:OperatingIncomeLoss@20-F,0001047469-12-002052
 NBIS,Nebius,Neocloud,operating_income,duration,2012,2012-01-01,2012-12-31,2012,311.200,311.200,manual:operating_income|us-gaap:OperatingIncomeLoss@20-F,0001047469-13-004131
 NBIS,Nebius,Neocloud,operating_income,duration,2013,2013-01-01,2013-12-31,2013,392.200,392.200,manual:operating_income|us-gaap:OperatingIncomeLoss@20-F,0001047469-14-003438
@@ -2128,6 +2535,21 @@ NBIS,Nebius,Neocloud,revenue,duration,2023,2023-01-01,2023-12-31,2023,9.800,8921
 NBIS,Nebius,Neocloud,revenue,duration,2024,2024-01-01,2024-12-31,2024,91.500,117.500,manual:revenue|us-gaap:Revenues@20-F|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax@20-F,0001104659-26-052948
 NBIS,Nebius,Neocloud,revenue,duration,2025,2025-01-01,2025-12-31,2025,529.800,529.800,manual:revenue|us-gaap:Revenues@20-F|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax@20-F,0001104659-26-052948
 NBIS,Nebius,Neocloud,rpo,instant,2025,,2025-12-31,2025,21333.000,,us-gaap:RevenueRemainingPerformanceObligation,0001104659-26-052948
+NBIS,Nebius,Neocloud,sbc,duration,2011,2011-01-01,2011-12-31,2011,8.900,8.900,us-gaap:ShareBasedCompensation,0001047469-12-002052
+NBIS,Nebius,Neocloud,sbc,duration,2012,2012-01-01,2012-12-31,2012,12.400,12.400,us-gaap:ShareBasedCompensation,0001047469-13-004131
+NBIS,Nebius,Neocloud,sbc,duration,2013,2013-01-01,2013-12-31,2013,23.100,23.100,us-gaap:ShareBasedCompensation,0001047469-14-003438
+NBIS,Nebius,Neocloud,sbc,duration,2014,2014-01-01,2014-12-31,2014,21.500,21.500,us-gaap:ShareBasedCompensation,0001047469-15-004230
+NBIS,Nebius,Neocloud,sbc,duration,2015,2015-01-01,2015-12-31,2015,37.300,37.300,us-gaap:ShareBasedCompensation,0001047469-16-011404
+NBIS,Nebius,Neocloud,sbc,duration,2016,2016-01-01,2016-12-31,2016,56.400,56.400,us-gaap:ShareBasedCompensation,0001513845-17-000004
+NBIS,Nebius,Neocloud,sbc,duration,2017,2017-01-01,2017-12-31,2017,72.800,72.800,us-gaap:ShareBasedCompensation,0001513845-18-000013
+NBIS,Nebius,Neocloud,sbc,duration,2018,2018-01-01,2018-12-31,2018,94.400,94.400,us-gaap:ShareBasedCompensation,0001513845-19-000009
+NBIS,Nebius,Neocloud,sbc,duration,2019,2019-01-01,2019-12-31,2019,125.000,125.000,us-gaap:ShareBasedCompensation,0001558370-20-003563
+NBIS,Nebius,Neocloud,sbc,duration,2020,2020-01-01,2020-12-31,2020,212.900,212.900,us-gaap:ShareBasedCompensation,0001513845-21-000014
+NBIS,Nebius,Neocloud,sbc,duration,2021,2021-01-01,2021-12-31,2021,280.400,280.400,us-gaap:ShareBasedCompensation,0001558370-22-005654
+NBIS,Nebius,Neocloud,sbc,duration,2022,2022-01-01,2022-12-31,2022,9.600,99.500,us-gaap:ShareBasedCompensation,0001558370-25-005991
+NBIS,Nebius,Neocloud,sbc,duration,2023,2023-01-01,2023-12-31,2023,28.800,97.100,us-gaap:ShareBasedCompensation,0001104659-26-052948
+NBIS,Nebius,Neocloud,sbc,duration,2024,2024-01-01,2024-12-31,2024,54.500,56.600,us-gaap:ShareBasedCompensation,0001104659-26-052948
+NBIS,Nebius,Neocloud,sbc,duration,2025,2025-01-01,2025-12-31,2025,83.200,83.200,us-gaap:ShareBasedCompensation,0001104659-26-052948
 NVDA,Nvidia,Chips & servers,capex,duration,2010,2009-01-26,2010-01-31,2009,77.601,77.601,us-gaap:PaymentsToAcquireProductiveAssets|nvda:PurchasesOfPropertyAndEquipmentAndIntangibleAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001045810-12-000013
 NVDA,Nvidia,Chips & servers,capex,duration,2011,2010-02-01,2011-01-30,2010,97.890,97.890,us-gaap:PaymentsToAcquireProductiveAssets|nvda:PurchasesOfPropertyAndEquipmentAndIntangibleAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001045810-12-000013
 NVDA,Nvidia,Chips & servers,capex,duration,2012,2011-01-31,2012-01-29,2011,138.735,138.735,us-gaap:PaymentsToAcquireProductiveAssets|nvda:PurchasesOfPropertyAndEquipmentAndIntangibleAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001045810-12-000013
@@ -2190,6 +2612,25 @@ NVDA,Nvidia,Chips & servers,debt_issued,duration,2021,2020-01-27,2021-01-31,2020
 NVDA,Nvidia,Chips & servers,debt_issued,duration,2022,2021-02-01,2022-01-30,2021,4977.000,4977.000,us-gaap:ProceedsFromDebtNetOfIssuanceCosts,0001045810-24-000029
 NVDA,Nvidia,Chips & servers,debt_issued,duration,2023,2022-01-31,2023-01-29,2022,0.000,0.000,us-gaap:ProceedsFromDebtNetOfIssuanceCosts,0001045810-24-000029
 NVDA,Nvidia,Chips & servers,debt_issued,duration,2024,2023-01-30,2024-01-28,2023,0.000,0.000,us-gaap:ProceedsFromDebtNetOfIssuanceCosts,0001045810-24-000029
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2008,2007-01-29,2008-01-27,2007,89.516,89.516,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-10-000006
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2009,2008-01-28,2009-01-25,2008,-23.277,-23.277,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-11-000015
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2010,2009-01-26,2010-01-31,2009,-21.147,-21.147,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-12-000013
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2011,2010-02-01,2011-01-30,2010,-2.646,-2.646,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-13-000008
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2012,2011-01-31,2012-01-29,2011,19.056,19.056,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-14-000030
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2013,2012-01-30,2013-01-27,2012,31.860,31.860,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-15-000036
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2014,2013-01-28,2014-01-26,2013,15.000,15.430,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-16-000205
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2015,2014-01-27,2015-01-25,2014,83.000,82.569,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-17-000027
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2016,2015-01-26,2016-01-31,2015,134.000,134.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-18-000010
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2017,2016-02-01,2017-01-29,2016,197.000,197.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-19-000023
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2018,2017-01-30,2018-01-28,2017,-359.000,-359.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-20-000010
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2019,2018-01-29,2019-01-27,2018,-315.000,-315.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-21-000010
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2020,2019-01-28,2020-01-26,2019,18.000,18.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-22-000036
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2021,2020-01-27,2021-01-31,2020,-282.000,-282.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-23-000017
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2022,2021-02-01,2022-01-30,2021,-406.000,-406.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-24-000029
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2023,2022-01-31,2023-01-29,2022,-2164.000,-2164.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-25-000023
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2024,2023-01-30,2024-01-28,2023,-2489.000,-2489.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2025,2024-01-29,2025-01-26,2024,-4477.000,-4477.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2026,2025-01-27,2026-01-25,2025,-1424.000,-1424.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,depreciation,duration,2009,2008-01-28,2009-01-25,2008,152.400,152.400,us-gaap:Depreciation,0001045810-11-000015
 NVDA,Nvidia,Chips & servers,depreciation,duration,2010,2009-01-26,2010-01-31,2009,165.000,164.800,us-gaap:Depreciation,0001045810-12-000013
 NVDA,Nvidia,Chips & servers,depreciation,duration,2011,2010-02-01,2011-01-30,2010,157.000,157.000,us-gaap:Depreciation,0001045810-13-000008
@@ -2295,6 +2736,13 @@ NVDA,Nvidia,Chips & servers,op_lease_liab,instant,2023,,2023-01-29,2022,1078.000
 NVDA,Nvidia,Chips & servers,op_lease_liab,instant,2024,,2024-01-28,2023,1347.000,,us-gaap:OperatingLeaseLiability,0001045810-24-000029
 NVDA,Nvidia,Chips & servers,op_lease_liab,instant,2025,,2025-01-26,2024,1807.000,,us-gaap:OperatingLeaseLiability,0001045810-25-000023
 NVDA,Nvidia,Chips & servers,op_lease_liab,instant,2026,,2026-01-25,2025,2944.000,,us-gaap:OperatingLeaseLiability,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2020,2019-01-28,2020-01-26,2019,238.000,238.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-22-000036
+NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2021,2020-01-27,2021-01-31,2020,200.000,200.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-23-000017
+NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2022,2021-02-01,2022-01-30,2021,266.000,266.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-24-000029
+NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2023,2022-01-31,2023-01-29,2022,358.000,358.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-25-000023
+NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2024,2023-01-30,2024-01-28,2023,531.000,531.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2025,2024-01-29,2025-01-26,2024,877.000,877.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2026,2025-01-27,2026-01-25,2025,1439.000,1439.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,operating_income,duration,2008,2007-01-29,2008-01-27,2007,836.346,836.346,us-gaap:OperatingIncomeLoss,0001045810-10-000006
 NVDA,Nvidia,Chips & servers,operating_income,duration,2009,2008-01-28,2009-01-25,2008,-70.700,-70.700,us-gaap:OperatingIncomeLoss,0001045810-11-000015
 NVDA,Nvidia,Chips & servers,operating_income,duration,2010,2009-01-26,2010-01-31,2009,-98.945,-98.945,us-gaap:OperatingIncomeLoss,0001045810-12-000013
@@ -2366,6 +2814,25 @@ NVDA,Nvidia,Chips & servers,rpo,instant,2023,,2023-01-29,2022,652.000,,us-gaap:R
 NVDA,Nvidia,Chips & servers,rpo,instant,2024,,2024-01-28,2023,1100.000,,us-gaap:RevenueRemainingPerformanceObligation,0001045810-24-000029
 NVDA,Nvidia,Chips & servers,rpo,instant,2025,,2025-01-26,2024,1700.000,,us-gaap:RevenueRemainingPerformanceObligation,0001045810-25-000023
 NVDA,Nvidia,Chips & servers,rpo,instant,2026,,2026-01-25,2025,2300.000,,us-gaap:RevenueRemainingPerformanceObligation,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,sbc,duration,2008,2007-01-29,2008-01-27,2007,133.365,133.365,us-gaap:ShareBasedCompensation,0001045810-10-000006
+NVDA,Nvidia,Chips & servers,sbc,duration,2009,2008-01-28,2009-01-25,2008,162.706,162.706,us-gaap:ShareBasedCompensation,0001045810-11-000015
+NVDA,Nvidia,Chips & servers,sbc,duration,2010,2009-01-26,2010-01-31,2009,107.091,107.091,us-gaap:ShareBasedCompensation,0001045810-12-000013
+NVDA,Nvidia,Chips & servers,sbc,duration,2011,2010-02-01,2011-01-30,2010,100.353,100.353,us-gaap:ShareBasedCompensation,0001045810-13-000008
+NVDA,Nvidia,Chips & servers,sbc,duration,2012,2011-01-31,2012-01-29,2011,136.354,136.354,us-gaap:ShareBasedCompensation,0001045810-14-000030
+NVDA,Nvidia,Chips & servers,sbc,duration,2013,2012-01-30,2013-01-27,2012,136.662,136.662,us-gaap:ShareBasedCompensation,0001045810-15-000036
+NVDA,Nvidia,Chips & servers,sbc,duration,2014,2013-01-28,2014-01-26,2013,136.000,136.295,us-gaap:ShareBasedCompensation,0001045810-16-000205
+NVDA,Nvidia,Chips & servers,sbc,duration,2015,2014-01-27,2015-01-25,2014,158.000,157.841,us-gaap:ShareBasedCompensation,0001045810-17-000027
+NVDA,Nvidia,Chips & servers,sbc,duration,2016,2015-01-26,2016-01-31,2015,204.000,204.000,us-gaap:ShareBasedCompensation,0001045810-18-000010
+NVDA,Nvidia,Chips & servers,sbc,duration,2017,2016-02-01,2017-01-29,2016,247.000,247.000,us-gaap:ShareBasedCompensation,0001045810-19-000023
+NVDA,Nvidia,Chips & servers,sbc,duration,2018,2017-01-30,2018-01-28,2017,391.000,391.000,us-gaap:ShareBasedCompensation,0001045810-20-000010
+NVDA,Nvidia,Chips & servers,sbc,duration,2019,2018-01-29,2019-01-27,2018,557.000,557.000,us-gaap:ShareBasedCompensation,0001045810-21-000010
+NVDA,Nvidia,Chips & servers,sbc,duration,2020,2019-01-28,2020-01-26,2019,844.000,844.000,us-gaap:ShareBasedCompensation,0001045810-22-000036
+NVDA,Nvidia,Chips & servers,sbc,duration,2021,2020-01-27,2021-01-31,2020,1397.000,1397.000,us-gaap:ShareBasedCompensation,0001045810-23-000017
+NVDA,Nvidia,Chips & servers,sbc,duration,2022,2021-02-01,2022-01-30,2021,2004.000,2004.000,us-gaap:ShareBasedCompensation,0001045810-24-000029
+NVDA,Nvidia,Chips & servers,sbc,duration,2023,2022-01-31,2023-01-29,2022,2709.000,2709.000,us-gaap:ShareBasedCompensation,0001045810-25-000023
+NVDA,Nvidia,Chips & servers,sbc,duration,2024,2023-01-30,2024-01-28,2023,3549.000,3549.000,us-gaap:ShareBasedCompensation,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,sbc,duration,2025,2024-01-29,2025-01-26,2024,4737.000,4737.000,us-gaap:ShareBasedCompensation,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,sbc,duration,2026,2025-01-27,2026-01-25,2025,6386.000,6386.000,us-gaap:ShareBasedCompensation,0001045810-26-000021
 ORCL,Oracle,Hyperscaler,capex,duration,2010,2009-06-01,2010-05-31,2010,230.000,230.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-12-284007
 ORCL,Oracle,Hyperscaler,capex,duration,2011,2010-06-01,2011-05-31,2011,450.000,450.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-13-272832
 ORCL,Oracle,Hyperscaler,capex,duration,2012,2011-06-01,2012-05-31,2012,648.000,648.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-14-251351
@@ -2439,6 +2906,25 @@ ORCL,Oracle,Hyperscaler,debt_issued,duration,2023,2022-06-01,2023-05-31,2023,334
 ORCL,Oracle,Hyperscaler,debt_issued,duration,2024,2023-06-01,2024-05-31,2024,0.000,0.000,us-gaap:ProceedsFromIssuanceOfSeniorLongTermDebt,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,debt_issued,duration,2025,2024-06-01,2025-05-31,2025,19548.000,19548.000,us-gaap:ProceedsFromIssuanceOfSeniorLongTermDebt,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,debt_issued,duration,2026,2025-06-01,2026-05-31,2026,46093.000,46093.000,us-gaap:ProceedsFromIssuanceOfSeniorLongTermDebt,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2008,2007-06-01,2008-05-31,2008,-135.000,-135.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-10-151896
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2009,2008-06-01,2009-05-31,2009,395.000,-395.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-11-174819
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2010,2009-06-01,2010-05-31,2010,-511.000,-511.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-12-284007
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2011,2010-06-01,2011-05-31,2011,-253.000,253.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-13-272832
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2012,2011-06-01,2012-05-31,2012,9.000,9.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-14-251351
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2013,2012-06-01,2013-05-31,2013,-117.000,-117.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-15-235239
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2014,2013-06-01,2014-05-31,2014,-248.000,-248.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-16-628942
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2015,2014-06-01,2015-05-31,2015,-548.000,-548.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-17-214833
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2016,2015-06-01,2016-05-31,2016,-105.000,-105.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-18-201034
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2017,2016-06-01,2017-05-31,2017,-440.000,-486.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001564590-19-023119
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2018,2017-06-01,2018-05-31,2018,-847.000,-611.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001564590-20-030125
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2019,2018-06-01,2019-05-31,2019,-1191.000,-1191.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001564590-21-033616
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2020,2019-06-01,2020-05-31,2020,-851.000,-851.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001564590-22-023675
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2021,2020-06-01,2021-05-31,2021,-2425.000,-2425.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000950170-23-028914
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2022,2021-06-01,2022-05-31,2022,-1146.000,-1146.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000950170-24-075605
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2023,2022-06-01,2023-05-31,2023,-2167.000,-2167.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0000950170-25-087926
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2024,2023-06-01,2024-05-31,2024,-2139.000,-2139.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2025,2024-06-01,2025-05-31,2025,-1637.000,-1637.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2026,2025-06-01,2026-05-31,2026,-917.000,-917.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,depreciation,duration,2008,2007-06-01,2008-05-31,2008,268.000,268.000,us-gaap:Depreciation,0001193125-10-151896
 ORCL,Oracle,Hyperscaler,depreciation,duration,2009,2008-06-01,2009-05-31,2009,263.000,263.000,us-gaap:Depreciation,0001193125-11-174819
 ORCL,Oracle,Hyperscaler,depreciation,duration,2010,2009-06-01,2010-05-31,2010,298.000,298.000,us-gaap:Depreciation,0001193125-12-284007
@@ -2462,6 +2948,9 @@ ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2024,,2024-05-31,2024,0.000,,us-g
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2025,,2025-05-31,2025,2934.000,,us-gaap:FinanceLeaseLiability,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2026,,2026-05-31,2026,7701.000,,us-gaap:FinanceLeaseLiability,0001193125-26-389274
 ORCL,Oracle,Hyperscaler,fin_lease_principal,duration,2025,2024-06-01,2025-05-31,2025,27.000,27.000,us-gaap:FinanceLeasePrincipalPayments,0000950170-25-087926
+ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,2024,2023-06-01,2024-05-31,2024,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,2025,2024-06-01,2025-05-31,2025,2921.000,2900.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,2026,2025-06-01,2026-05-31,2026,4946.000,4946.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,impairment,duration,2011,2010-06-01,2011-05-31,2011,0.000,0.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001193125-13-272832
 ORCL,Oracle,Hyperscaler,impairment,duration,2012,2011-06-01,2012-05-31,2012,0.000,0.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001193125-14-251351
 ORCL,Oracle,Hyperscaler,impairment,duration,2013,2012-06-01,2013-05-31,2013,0.000,0.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001193125-14-251351
@@ -2550,6 +3039,13 @@ ORCL,Oracle,Hyperscaler,op_lease_liab,instant,2023,,2023-05-31,2023,4849.000,,us
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,2024,,2024-05-31,2024,7545.000,,us-gaap:OperatingLeaseLiability,0000950170-25-087926
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,2025,,2025-05-31,2025,13450.000,,us-gaap:OperatingLeaseLiability,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,2026,,2026-05-31,2026,30190.000,,us-gaap:OperatingLeaseLiability,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2020,2019-06-02,2020-05-31,2020,849.000,849.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-20-030125
+ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2021,2020-06-01,2021-05-31,2021,1700.000,1700.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-21-033616
+ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2022,2021-06-01,2022-05-31,2022,1900.000,1900.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-22-023675
+ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2023,2022-06-01,2023-05-31,2023,2000.000,2000.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0000950170-23-028914
+ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2024,2023-06-01,2024-05-31,2024,4246.000,4200.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2025,2024-06-01,2025-05-31,2025,6970.000,6970.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2026,2025-06-01,2026-05-31,2026,18246.000,18246.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,operating_income,duration,2008,2007-06-01,2008-05-31,2008,7844.000,7844.000,us-gaap:OperatingIncomeLoss,0001193125-10-151896
 ORCL,Oracle,Hyperscaler,operating_income,duration,2009,2008-06-01,2009-05-31,2009,8321.000,8321.000,us-gaap:OperatingIncomeLoss,0001193125-11-174819
 ORCL,Oracle,Hyperscaler,operating_income,duration,2010,2009-06-01,2010-05-31,2010,9062.000,9062.000,us-gaap:OperatingIncomeLoss,0001193125-12-284007
@@ -2628,6 +3124,25 @@ ORCL,Oracle,Hyperscaler,rpo,instant,2023,,2023-05-31,2023,67900.000,,us-gaap:Rev
 ORCL,Oracle,Hyperscaler,rpo,instant,2024,,2024-05-31,2024,97900.000,,us-gaap:RevenueRemainingPerformanceObligation,0000950170-24-075605
 ORCL,Oracle,Hyperscaler,rpo,instant,2025,,2025-05-31,2025,137800.000,,us-gaap:RevenueRemainingPerformanceObligation,0000950170-25-087926
 ORCL,Oracle,Hyperscaler,rpo,instant,2026,,2026-05-31,2026,638000.000,,us-gaap:RevenueRemainingPerformanceObligation,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,sbc,duration,2008,2007-06-01,2008-05-31,2008,369.000,369.000,us-gaap:ShareBasedCompensation,0001193125-10-151896
+ORCL,Oracle,Hyperscaler,sbc,duration,2009,2008-06-01,2009-05-31,2009,355.000,355.000,us-gaap:ShareBasedCompensation,0001193125-11-174819
+ORCL,Oracle,Hyperscaler,sbc,duration,2010,2009-06-01,2010-05-31,2010,436.000,436.000,us-gaap:ShareBasedCompensation,0001193125-12-284007
+ORCL,Oracle,Hyperscaler,sbc,duration,2011,2010-06-01,2011-05-31,2011,510.000,510.000,us-gaap:ShareBasedCompensation,0001193125-13-272832
+ORCL,Oracle,Hyperscaler,sbc,duration,2012,2011-06-01,2012-05-31,2012,659.000,659.000,us-gaap:ShareBasedCompensation,0001193125-14-251351
+ORCL,Oracle,Hyperscaler,sbc,duration,2013,2012-06-01,2013-05-31,2013,755.000,755.000,us-gaap:ShareBasedCompensation,0001193125-15-235239
+ORCL,Oracle,Hyperscaler,sbc,duration,2014,2013-06-01,2014-05-31,2014,805.000,805.000,us-gaap:ShareBasedCompensation,0001193125-16-628942
+ORCL,Oracle,Hyperscaler,sbc,duration,2015,2014-06-01,2015-05-31,2015,933.000,933.000,us-gaap:ShareBasedCompensation,0001193125-17-214833
+ORCL,Oracle,Hyperscaler,sbc,duration,2016,2015-06-01,2016-05-31,2016,1037.000,1037.000,us-gaap:ShareBasedCompensation,0001193125-18-201034
+ORCL,Oracle,Hyperscaler,sbc,duration,2017,2016-06-01,2017-05-31,2017,1350.000,1350.000,us-gaap:ShareBasedCompensation,0001564590-19-023119
+ORCL,Oracle,Hyperscaler,sbc,duration,2018,2017-06-01,2018-05-31,2018,1607.000,1607.000,us-gaap:ShareBasedCompensation,0001564590-20-030125
+ORCL,Oracle,Hyperscaler,sbc,duration,2019,2018-06-01,2019-05-31,2019,1653.000,1653.000,us-gaap:ShareBasedCompensation,0001564590-21-033616
+ORCL,Oracle,Hyperscaler,sbc,duration,2020,2019-06-01,2020-05-31,2020,1590.000,1590.000,us-gaap:ShareBasedCompensation,0001564590-22-023675
+ORCL,Oracle,Hyperscaler,sbc,duration,2021,2020-06-01,2021-05-31,2021,1837.000,1837.000,us-gaap:ShareBasedCompensation,0000950170-23-028914
+ORCL,Oracle,Hyperscaler,sbc,duration,2022,2021-06-01,2022-05-31,2022,2613.000,2613.000,us-gaap:ShareBasedCompensation,0000950170-24-075605
+ORCL,Oracle,Hyperscaler,sbc,duration,2023,2022-06-01,2023-05-31,2023,3547.000,3547.000,us-gaap:ShareBasedCompensation,0000950170-25-087926
+ORCL,Oracle,Hyperscaler,sbc,duration,2024,2023-06-01,2024-05-31,2024,3974.000,3974.000,us-gaap:ShareBasedCompensation,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,sbc,duration,2025,2024-06-01,2025-05-31,2025,4674.000,4674.000,us-gaap:ShareBasedCompensation,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,sbc,duration,2026,2025-06-01,2026-05-31,2026,4811.000,4811.000,us-gaap:ShareBasedCompensation,0001193125-26-277521
 SMCI,Super Micro,Chips & servers,capex,duration,2010,2009-07-01,2010-06-30,2010,22.223,22.223,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001445305-12-002860
 SMCI,Super Micro,Chips & servers,capex,duration,2011,2010-07-01,2011-06-30,2011,16.202,16.202,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001445305-13-002262
 SMCI,Super Micro,Chips & servers,capex,duration,2012,2011-07-01,2012-06-30,2012,24.862,24.862,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001445305-14-003958
@@ -2693,7 +3208,38 @@ SMCI,Super Micro,Chips & servers,debt_issued,duration,2023,2022-07-01,2023-06-30
 SMCI,Super Micro,Chips & servers,debt_issued,duration,2024,2023-07-01,2024-06-30,2024,2156.529,2156.529,us-gaap:ProceedsFromIssuanceOfDebt,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,debt_issued,duration,2025,2024-07-01,2025-06-30,2025,1387.991,1387.991,us-gaap:ProceedsFromIssuanceOfDebt,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,debt_issued,duration,2026,2025-07-01,2026-06-30,2026,4468.808,4468.808,us-gaap:ProceedsFromIssuanceOfDebt,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2010,2009-07-01,2010-06-30,2010,-4.407,-4.407,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001445305-12-002860
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2011,2010-07-01,2011-06-30,2011,0.491,1.539,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001445305-13-002262
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2012,2011-07-01,2012-06-30,2012,-3.735,-3.137,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001445305-14-003958
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2013,2012-07-01,2013-06-30,2013,-7.077,-7.077,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-15-008827
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2014,2013-07-01,2014-06-30,2014,-0.541,-0.541,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001628280-16-019274
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2015,2014-07-01,2015-06-30,2015,-4.003,-2.403,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001375365-19-000039
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2016,2015-07-01,2016-06-30,2016,-5.703,-7.947,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001375365-19-000039
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2017,2016-07-01,2017-06-30,2017,-6.295,-6.295,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001375365-19-000079
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2018,2017-07-01,2018-06-30,2018,13.554,13.554,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001375365-20-000064
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2019,2018-07-01,2019-06-30,2019,-16.872,-16.872,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001375365-21-000060
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2020,2019-07-01,2020-06-30,2020,-13.772,-13.772,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001375365-22-000103
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2021,2020-07-01,2021-06-30,2021,-8.390,-8.390,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001375365-23-000036
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2022,2021-07-01,2022-06-30,2022,-6.657,-6.657,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001375365-25-000004
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2023,2022-07-01,2023-06-30,2023,-92.710,-92.710,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001375365-25-000027
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2024,2023-07-01,2024-06-30,2024,-168.499,-168.499,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2025,2024-07-01,2025-06-30,2025,-214.638,-214.638,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,deferred_tax,duration,2026,2025-07-01,2026-06-30,2026,-95.274,-95.274,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,fin_lease_principal,duration,2020,2019-07-01,2020-06-30,2020,0.138,0.138,us-gaap:FinanceLeasePrincipalPayments,0001375365-20-000064
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2010,2009-07-01,2010-06-30,2010,0.042,0.042,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001445305-12-002860
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2011,2010-07-01,2011-06-30,2011,0.042,0.042,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001445305-13-002262
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2012,2011-07-01,2012-06-30,2012,0.007,0.007,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001445305-14-003958
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2013,2012-07-01,2013-06-30,2013,0.085,0.085,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001628280-15-008827
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2014,2013-07-01,2014-06-30,2014,0.283,0.283,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001628280-16-019274
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2015,2014-07-01,2015-06-30,2015,0.442,0.442,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001375365-19-000039
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2016,2015-07-01,2016-06-30,2016,0.299,0.299,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001375365-19-000039
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2017,2016-07-01,2017-06-30,2017,0.314,0.314,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001375365-19-000079
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2018,2017-07-01,2018-06-30,2018,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001375365-19-000079
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2019,2018-07-01,2019-06-30,2019,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001375365-21-000060
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2020,2019-07-01,2020-06-30,2020,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001375365-22-000103
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2021,2020-07-01,2021-06-30,2021,3.258,3.258,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001375365-23-000036
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2022,2021-07-01,2022-06-30,2022,11.151,11.151,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001375365-23-000036
+SMCI,Super Micro,Chips & servers,fin_lease_rou_added,duration,2023,2022-07-01,2023-06-30,2023,3.197,3.197,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001375365-23-000036
 SMCI,Super Micro,Chips & servers,impairment,duration,2011,2010-07-01,2011-06-30,2011,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001445305-13-002262
 SMCI,Super Micro,Chips & servers,impairment,duration,2012,2011-07-01,2012-06-30,2012,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001445305-14-003958
 SMCI,Super Micro,Chips & servers,impairment,duration,2013,2012-07-01,2013-06-30,2013,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001628280-15-008827
@@ -2766,6 +3312,13 @@ SMCI,Super Micro,Chips & servers,op_lease_liab,instant,2023,,2023-06-30,2023,19.
 SMCI,Super Micro,Chips & servers,op_lease_liab,instant,2024,,2024-06-30,2024,35.382,,us-gaap:OperatingLeaseLiability,0001375365-25-000004
 SMCI,Super Micro,Chips & servers,op_lease_liab,instant,2025,,2025-06-30,2025,301.557,,us-gaap:OperatingLeaseLiability,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,op_lease_liab,instant,2026,,2026-06-30,2026,539.600,,us-gaap:OperatingLeaseLiability,0001375365-26-000027
+SMCI,Super Micro,Chips & servers,op_lease_rou_added,duration,2020,2019-07-01,2020-06-30,2020,15.229,15.229,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001375365-21-000060
+SMCI,Super Micro,Chips & servers,op_lease_rou_added,duration,2021,2020-07-01,2021-06-30,2021,3.538,3.538,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001375365-22-000103
+SMCI,Super Micro,Chips & servers,op_lease_rou_added,duration,2022,2021-07-01,2022-06-30,2022,11.151,11.151,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001375365-25-000004
+SMCI,Super Micro,Chips & servers,op_lease_rou_added,duration,2023,2022-07-01,2023-06-30,2023,3.197,3.197,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001375365-25-000027
+SMCI,Super Micro,Chips & servers,op_lease_rou_added,duration,2024,2023-07-01,2024-06-30,2024,32.581,32.581,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,op_lease_rou_added,duration,2025,2024-07-01,2025-06-30,2025,276.170,276.170,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,op_lease_rou_added,duration,2026,2025-07-01,2026-06-30,2026,266.753,266.753,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,operating_income,duration,2010,2009-07-01,2010-06-30,2010,40.745,40.745,us-gaap:OperatingIncomeLoss,0001445305-12-002860
 SMCI,Super Micro,Chips & servers,operating_income,duration,2011,2010-07-01,2011-06-30,2011,58.693,58.693,us-gaap:OperatingIncomeLoss,0001445305-13-002262
 SMCI,Super Micro,Chips & servers,operating_income,duration,2012,2011-07-01,2012-06-30,2012,46.014,46.014,us-gaap:OperatingIncomeLoss,0001445305-14-003958
@@ -2837,3 +3390,20 @@ SMCI,Super Micro,Chips & servers,rpo,instant,2023,,2023-06-30,2023,304.400,,us-g
 SMCI,Super Micro,Chips & servers,rpo,instant,2024,,2024-06-30,2024,416.400,,us-gaap:RevenueRemainingPerformanceObligation,0001375365-25-000004
 SMCI,Super Micro,Chips & servers,rpo,instant,2025,,2025-06-30,2025,731.400,,us-gaap:RevenueRemainingPerformanceObligation,0001375365-25-000027
 SMCI,Super Micro,Chips & servers,rpo,instant,2026,,2026-06-30,2026,2612.000,,us-gaap:RevenueRemainingPerformanceObligation,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,sbc,duration,2010,2009-07-01,2010-06-30,2010,6.457,6.457,us-gaap:ShareBasedCompensation,0001445305-12-002860
+SMCI,Super Micro,Chips & servers,sbc,duration,2011,2010-07-01,2011-06-30,2011,8.056,8.056,us-gaap:ShareBasedCompensation,0001445305-13-002262
+SMCI,Super Micro,Chips & servers,sbc,duration,2012,2011-07-01,2012-06-30,2012,10.252,10.252,us-gaap:ShareBasedCompensation,0001445305-14-003958
+SMCI,Super Micro,Chips & servers,sbc,duration,2013,2012-07-01,2013-06-30,2013,11.361,11.361,us-gaap:ShareBasedCompensation,0001628280-15-008827
+SMCI,Super Micro,Chips & servers,sbc,duration,2014,2013-07-01,2014-06-30,2014,11.062,11.062,us-gaap:ShareBasedCompensation,0001628280-16-019274
+SMCI,Super Micro,Chips & servers,sbc,duration,2015,2014-07-01,2015-06-30,2015,14.436,13.699,us-gaap:ShareBasedCompensation,0001375365-19-000039
+SMCI,Super Micro,Chips & servers,sbc,duration,2016,2015-07-01,2016-06-30,2016,16.930,16.131,us-gaap:ShareBasedCompensation,0001375365-19-000039
+SMCI,Super Micro,Chips & servers,sbc,duration,2017,2016-07-01,2017-06-30,2017,19.665,19.665,us-gaap:ShareBasedCompensation,0001375365-19-000079
+SMCI,Super Micro,Chips & servers,sbc,duration,2018,2017-07-01,2018-06-30,2018,24.656,24.656,us-gaap:ShareBasedCompensation,0001375365-20-000064
+SMCI,Super Micro,Chips & servers,sbc,duration,2019,2018-07-01,2019-06-30,2019,21.184,21.184,us-gaap:ShareBasedCompensation,0001375365-21-000060
+SMCI,Super Micro,Chips & servers,sbc,duration,2020,2019-07-01,2020-06-30,2020,20.189,20.189,us-gaap:ShareBasedCompensation,0001375365-22-000103
+SMCI,Super Micro,Chips & servers,sbc,duration,2021,2020-07-01,2021-06-30,2021,28.549,28.549,us-gaap:ShareBasedCompensation,0001375365-23-000036
+SMCI,Super Micro,Chips & servers,sbc,duration,2022,2021-07-01,2022-06-30,2022,32.816,32.816,us-gaap:ShareBasedCompensation,0001375365-25-000004
+SMCI,Super Micro,Chips & servers,sbc,duration,2023,2022-07-01,2023-06-30,2023,54.433,54.433,us-gaap:ShareBasedCompensation,0001375365-25-000027
+SMCI,Super Micro,Chips & servers,sbc,duration,2024,2023-07-01,2024-06-30,2024,231.507,231.507,us-gaap:ShareBasedCompensation,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,sbc,duration,2025,2024-07-01,2025-06-30,2025,314.452,314.452,us-gaap:ShareBasedCompensation,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,sbc,duration,2026,2025-07-01,2026-06-30,2026,412.115,412.115,us-gaap:ShareBasedCompensation,0001375365-26-000022

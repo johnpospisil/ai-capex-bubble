@@ -42,11 +42,11 @@ How each figure in the [report](index.qmd) was built. The step-by-step notes for
 
 | Term | Definition |
 |---|---|
-| **Capex** (headline) | Cash purchases of property and equipment **plus finance-lease principal payments** (`capex_incl_leases`). Telecom builders bought fibre outright, while today's companies lease much of their capacity, so leases are included. Cash-only capex is shown as a sensitivity. |
-| **Operating cash flow (OCF)** | As reported. It adds back stock-based compensation; the robustness checks also show OCF less stock compensation. |
+| **Capex** (headline) | Cash purchases of property and equipment **plus assets taken on through finance leases**, counted when the company takes them on (`capex_incl_leases`). Telecom builders bought fibre outright, while today's companies lease much of their capacity, so leased assets are included. Before 2019 the lease figure is capital-lease obligations incurred. Two sensitivities: lease principal repaid instead (the P14–P22 headline), and cash capex only. |
+| **Operating cash flow (OCF)** | As reported. It adds back stock-based compensation and deferred tax; the robustness checks also show OCF less stock pay, and less both. |
 | **Free cash flow after capex** | OCF − capex. |
-| **EBITDA** | Operating income + depreciation and amortisation. Shown as reported and before impairments. |
-| **Net debt** | Borrowings (notes, loans, commercial paper; not leases) − cash and marketable securities. |
+| **EBITDA** | Operating income + depreciation and amortisation. Shown as reported and before impairments. Capex ÷ EBITDA is the second headline measure, because it is not affected by the cash-flow add-backs. |
+| **Net debt** | Borrowings (notes, loans, commercial paper; not leases) − cash and marketable securities. A lease-adjusted version adds operating and finance lease liabilities, and an estimate of the present value of leases not yet commenced (undiscounted total × 0.65, Amazon's payment schedule discounted at 5.5%). |
 | **Leases not yet commenced** | Lease payments committed in signed leases that have not started. These are undiscounted and not on the balance sheet. |
 | **RPO** | Remaining performance obligations: contracted revenue not yet recognised. |
 
@@ -55,28 +55,29 @@ How each figure in the [report](index.qmd) was built. The step-by-step notes for
 ## Hero comparison
 
 - **Aligned on years from boom start:** 2023 for AI, the first full year after ChatGPT; 1996 for telecom, the Telecommunications Act.
-- **The start-year gap was varied** from 26 to 28 years. The conclusion holds across that range ([chart](figures/p15_hero_alignment_sensitivity.html)).
-- **A falsification test was written down before the comparison.** The finding would be wrong if capex ÷ revenue and capex ÷ OCF were both under 75% of the telecom carriers' peak *and* financing were mostly internal. "Mostly internal" means OCF covers capex and net debt rose by less than half of capex.
+- **A rule based on the data gives the same gap.** Dating each boom from the start of its latest run of three or more years of capex growth above 30% gives 2024 and 1997, 27 years apart, as the event dates do. (The hyperscalers had an earlier run from 2016, the first cloud build-out.)
+- **The start-year gap was varied** from 26 to 28 years. The hyperscalers are at or below the carriers at the same stage across that range; at 28 years the two are about level (100% vs 101%) ([chart](figures/p15_hero_alignment_sensitivity.html)).
+- **A falsification test was written down when the comparison was first built (P15).** The finding would be wrong if capex ÷ revenue and capex ÷ OCF were both under 75% of the telecom carriers' peak *and* financing were mostly internal. "Mostly internal" means OCF covers capex and net debt rose by less than half of capex. The thresholds have not been changed since.
 
 ## Depreciation model
 
 - **Server additions.** Each quarter's server purchases = capex × the servers-and-network share of gross PP&E, read from each company's property note.
 - **Depreciation.** Each quarter's purchases are depreciated straight-line. Life changes are applied prospectively, as accounting rules require.
 - **Three life paths are compared:** the lives each company disclosed, the lives in force before 2020, and a 3-year life. The 3-year case is an upper bound for a GPU-like life.
-- **Check.** The model's first-year effects match the companies' own disclosed effects at a median ratio of 1.1×.
+- **Check.** The model's first-year effects match the companies' own disclosed effects at a median ratio of 1.1× (range 0.5×–3.3×).
 
 ## Required-revenue model
 
 - **AI capex.** Hyperscaler capex above each company's 2022 average quarter, multiplied by an AI share of 50%, 75% or 100%.
-- **Annual capital charge.** Each quarter's AI capex is charged a level annual amount over its life, the capital recovery factor *r* ÷ (1 − (1 + *r*)<sup>−L</sup>). This is depreciation plus cost of capital, spread evenly.
-- **Required revenue** = the charges of all purchases still within their life ÷ the margin left after running costs, measured before depreciation.
-- **Grid:**
-  - life 3–6 years;
+- **Asset mix.** Half of the AI capex is servers and network gear, charged over the server life *L*; the other half is buildings and power, charged over 20 years. Servers were 43% of the rise in gross PP&E since 2023, so a half share is if anything generous to the servers' (shorter, costlier) life.
+- **Annual capital charge.** Each quarter's AI capex is charged a level annual amount over its life, the capital recovery factor CRF = *r* ÷ (1 − (1 + *r*)<sup>−L</sup>). This is depreciation plus cost of capital, spread evenly. It is grossed up for a 21% tax rate on the return: charge = (CRF − 0.21 ÷ *L*) ÷ (1 − 0.21), because depreciation is tax-deductible.
+- **Required revenue** = the charges of all purchases still within their life ÷ the margin left after running costs, measured before depreciation. Central margin 50%.
+- **Grid (108 scenarios):**
+  - server life 3–6 years;
   - cost of capital = the 10-year Treasury yield (4.76%) + 2, 4 or 6 points;
-  - margin 25%, 35% or 45%;
+  - margin 35%, 50% or 65%;
   - AI share 50%, 75% or 100%.
-
-  The QA added margins of 55% and 65% as a sensitivity.
+- **Margin-free check.** The pre-tax capital charge (before dividing by the margin) is compared with the growth in the hyperscalers' EBITDA since 2022.
 - **Comparisons:**
   - cloud segment revenue from XBRL (Microsoft Cloud, Google Cloud, AWS, Oracle Cloud Infrastructure);
   - revenue added since 2022, including all of Meta's;
@@ -88,7 +89,8 @@ How each figure in the [report](index.qmd) was built. The step-by-step notes for
 - **The telecom panel was chosen with hindsight.** The carrier comparison holds on the survivors alone. The fibre/CLEC group's 2001–02 figures cover survivors only.
 - **The AI panel is today's largest spenders.** The neoclouds stand in for the fragile end.
 - **Dollar figures are nominal.** Comparisons across eras use ratios only.
-- **No company discloses the AI share of its capex or its margin on AI.** The revenue requirement is therefore a range, not a point.
+- **No company discloses the AI share of its capex, its margin on AI, or the split of capex between servers and buildings.** The revenue requirement is therefore a range, not a point.
+- **The report was reviewed by two AI reviewers, not by a finance professional.** Their answers and the changes they led to are in the [reviewer packet](review.qmd) and the [QA notes](methods_notes.md).
 
 ## Reproduce
 

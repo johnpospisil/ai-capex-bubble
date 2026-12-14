@@ -12,7 +12,7 @@ from acb.models.required_revenue import (
     PRESETS,
     TTM_END,
     ai_capex,
-    required_run_rate,
+    required,
     treasury_latest,
 )
 
@@ -43,7 +43,7 @@ def _python(p: dict) -> pd.Series:
     """Hyperscaler requirement from the Python model for any parameters."""
     ai = ai_capex()[list(HYPERSCALERS)].sum(axis=1)
     r = treasury_latest()[0] + p["spread"]
-    v = required_run_rate(ai.to_numpy() * p["ai_share"], p["life"], r, p["margin"])
+    v = required(ai.to_numpy() * p["ai_share"], p["life"], r, p["margin"])
     return pd.Series(v, index=ai.index.astype(str))
 
 
@@ -57,7 +57,7 @@ def test_every_preset_matches_python():
 
 
 def test_central_matches_published_grid(grid):
-    rows = run_js([dict(PRESETS["P17 central case"], neoclouds=False, leases=False)])[0]
+    rows = run_js([dict(PRESETS["Central case"], neoclouds=False, leases=False)])[0]
     g = grid[grid.is_central].set_index("quarter").required_hyperscalers_musd
     for r in rows:
         assert r["hyperscalers"] == pytest.approx(g[r["quarter"]], rel=1e-4, abs=0.1)
@@ -66,7 +66,7 @@ def test_central_matches_published_grid(grid):
 def test_neocloud_and_lease_layers_match(grid):
     latest = pd.read_csv(PROCESSED / "required_revenue_latest.csv")
     c = latest[latest.is_central].iloc[0]
-    rows = run_js([dict(PRESETS["P17 central case"], neoclouds=True, leases=True)])[0]
+    rows = run_js([dict(PRESETS["Central case"], neoclouds=True, leases=True)])[0]
     last = next(r for r in rows if r["quarter"] == TTM_END)
     assert last["neoclouds"] == pytest.approx(c.required_neoclouds_musd, rel=1e-4)
     assert last["leases"] == pytest.approx(c.required_leases_musd, rel=1e-3)
@@ -80,8 +80,8 @@ def test_bull_margin_scales_inversely():
 
 
 def test_projection_flat_and_growing():
-    flat, grow = run_js([dict(PRESETS["P17 central case"], growth=0.0, to="2028Q4"),
-                         dict(PRESETS["P17 central case"], growth=0.3, to="2028Q4")])
+    flat, grow = run_js([dict(PRESETS["Central case"], growth=0.0, to="2028Q4"),
+                         dict(PRESETS["Central case"], growth=0.3, to="2028Q4")])
     assert flat[-1]["quarter"] == "2028Q4" and flat[-1]["projected"]
     assert flat[-1]["cloud_ttm"] is None  # no revenue forecast
     i = next(k for k, r in enumerate(flat) if r["quarter"] == TTM_END)

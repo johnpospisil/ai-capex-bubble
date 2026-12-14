@@ -118,3 +118,24 @@ def test_every_company_has_recent_core_data(panels):
     recent = q[(q.cal_period >= "2026Q1") & q.concept.isin(CORE)]
     assert set(recent.ticker) == {"MSFT", "GOOGL", "AMZN", "META", "ORCL", "CRWV", "NBIS", "NVDA", "AMD", "AVGO",
                                   "SMCI", "EQIX", "DLR", "AAPL"}
+
+
+def test_lease_liabilities_have_no_quarter_on_quarter_collapse(panels):
+    """A lease total that drops by more than half in one quarter is a tagging slip (P23: MSFT tagged
+    only the current portion as FinanceLeaseLiability in its FY2026 10-K)."""
+    q, _ = panels
+    for concept in ("fin_lease_liab", "op_lease_liab"):
+        s = q[q["concept"] == concept].sort_values("end")
+        for ticker, g in s.groupby("ticker"):
+            v = g["value_musd"].to_numpy()
+            bad = [(g["cal_period"].iloc[i], v[i - 1], v[i]) for i in range(1, len(v))
+                   if v[i - 1] > 1000 and v[i] < 0.5 * v[i - 1]]
+            assert not bad, f"{ticker} {concept}: {bad}"
+
+
+def test_msft_lease_liability_matches_lease_note(panels):
+    """MSFT 10-K FY2026 lease note: finance lease liabilities $66,594M at 2026-06-30
+    (payments due $89,686M less imputed interest $23,092M)."""
+    q, _ = panels
+    r = q[(q["ticker"] == "MSFT") & (q["concept"] == "fin_lease_liab") & (q["cal_period"] == "2026Q2")]
+    assert r["value_musd"].iloc[0] == pytest.approx(66594, abs=1)

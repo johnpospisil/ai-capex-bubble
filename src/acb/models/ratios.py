@@ -1,16 +1,31 @@
 """Capex-boom ratios for the AI panel (2015 on) and the telecom panel (1995-2002), by company and by group.
 
 Company rows (data/processed/ratios_company.{csv,parquet}), one per company x period x basis:
-  capex_incl_leases   capex + finance-lease principal payments (headline, see CLAUDE.md decisions); telecom
-                      builders bought their networks outright, so for them it equals cash capex
+  capex_incl_leases   capex + right-of-use assets taken on under new finance leases in the period (headline from
+                      P23, decided 2026-12-14: the leased build counts when it arrives, as telecom's bought fibre
+                      did); telecom builders bought their networks outright, so for them it equals cash capex
+  capex_incl_principal  capex + finance-lease principal payments (the P14-P22 headline; now a sensitivity)
   capex_to_revenue    capex_incl_leases / revenue           (cash-only sensitivity: capex_cash_to_revenue)
-  capex_to_ocf        capex_incl_leases / operating cash flow, blank when OCF <= 0 (capex_cash_to_ocf)
+  capex_to_ocf        capex_incl_leases / operating cash flow, blank when OCF <= 0 (capex_cash_to_ocf,
+                      capex_principal_to_ocf)
   fcf_after_capex     operating cash flow - capex_incl_leases; fcf_margin = fcf_after_capex / revenue
   da_growth, revenue_growth  year-on-year change; da_minus_revenue_growth in percentage points
                       (positive = depreciation growing faster than revenue)
   ebitda              operating income + D&A, as reported
   ebitda_before_impairments  ebitda + impairments of goodwill, intangibles, property and leases
   net_debt_to_ebitda  (total debt - cash) / EBITDA, blank when EBITDA <= 0; both EBITDA versions
+P23 review measures:
+  ocf_less_sbc        OCF - stock-based compensation (telecom: OCF, options were not expensed then)
+  ocf_core            OCF - stock-based compensation - deferred-tax add-back (AI panel only: telecom deferred
+                      taxes were not extracted, so no telecom value)
+  capex_to_ocf_less_sbc, capex_to_ocf_core  capex_incl_leases over those
+  capex_to_ebitda     capex_incl_leases / EBITDA (as reported): the second headline (decided 2026-12-14).
+                      Unaffected by taxes, stock pay or prepayments; AI EBITDA is after stock pay, telecom's
+                      was not, which makes the AI ratio higher, not lower
+  capex_to_da         capex_incl_leases / D&A (how fast the asset base is being added to)
+  lease_liab          operating + finance lease liabilities at period end (AI panel)
+  net_debt_incl_leases_to_ebitda  (net debt + lease liabilities) / EBITDA; telecom uses net debt (capital leases
+                      were inside its reported debt; operating leases were off balance sheet then)
 AI panel: calendar years from discrete quarters (fiscal quarters mapped to calendar quarters), a year needs all
 four quarters; December year-end companies fall back to the 10-K annual figure (CoreWeave before its 2025 IPO).
 The current year is shown as trailing twelve months to the latest quarter ("2026 TTM"). Cash = cash, cash
@@ -30,7 +45,9 @@ import pandas as pd
 from acb.companies import COMPANIES
 from acb.config import PROCESSED
 
-FLOWS = ["revenue", "operating_income", "da", "impairment", "ocf", "capex", "fin_lease_principal"]
+FLOWS = ["revenue", "operating_income", "da", "impairment", "ocf", "capex", "fin_lease_principal",
+         "fin_lease_rou_added", "op_lease_rou_added", "sbc", "deferred_tax"]
+ZERO_FILL = ["impairment", "fin_lease_principal", "fin_lease_rou_added", "op_lease_rou_added", "sbc", "deferred_tax"]
 GROUPS = {  # display group per panel; telecom groups prefixed so the two eras never share a name
     "Hyperscaler": "Hyperscalers", "Neocloud": "Neoclouds", "Chips & servers": "Chip & server vendors",
     "DC landlord": "Data-centre landlords", "Control": "Control (Apple)",
@@ -44,16 +61,23 @@ RATIOS = {  # ratio -> (numerator, denominator); denominator must be > 0 where m
     "capex_cash_to_revenue": ("capex", "revenue"),
     "capex_to_ocf": ("capex_incl_leases", "ocf"),
     "capex_cash_to_ocf": ("capex", "ocf"),
+    "capex_principal_to_ocf": ("capex_incl_principal", "ocf"),
     "fcf_margin": ("fcf_after_capex", "revenue"),
     "net_debt_to_ebitda": ("net_debt", "ebitda"),
     "net_debt_to_ebitda_before_impairments": ("net_debt", "ebitda_before_impairments"),
+    "capex_to_ocf_less_sbc": ("capex_incl_leases", "ocf_less_sbc"),
+    "capex_to_ocf_core": ("capex_incl_leases", "ocf_core"),
+    "capex_to_ebitda": ("capex_incl_leases", "ebitda"),
+    "capex_to_da": ("capex_incl_leases", "da"),
+    "net_debt_incl_leases_to_ebitda": ("net_debt_incl_leases", "ebitda"),
 }
 SINCE = 2015
 # Nebius Group N.V. was Yandex N.V. until the 2024 divestiture: its earlier filings describe a search business.
 START = {"NBIS": 2022}
 LEVELS = ["revenue", "operating_income", "da", "impairment", "ebitda", "ebitda_before_impairments", "ocf", "capex",
           "fin_lease_principal", "capex_incl_leases", "fcf_after_capex", "total_debt", "cash", "net_debt",
-          "net_debt_cash_only"]
+          "net_debt_cash_only", "fin_lease_rou_added", "op_lease_rou_added", "capex_incl_principal", "sbc", "deferred_tax",
+          "ocf_less_sbc", "ocf_core", "lease_liab", "net_debt_incl_leases"]
 
 
 # ---------------------------------------------------------------- AI panel
@@ -81,7 +105,8 @@ def ai_flows() -> tuple[pd.DataFrame, str]:
     wide = base.pivot_table(index=["ticker", "cal_year", "cal_quarter"], columns="concept", values="value_musd").reset_index()
     imp = _impairment_quarters(q, a).rename(columns={"value_musd": "impairment"})
     wide = wide.merge(imp, on=["ticker", "cal_year", "cal_quarter"], how="left")
-    wide[["impairment", "fin_lease_principal"]] = wide[["impairment", "fin_lease_principal"]].fillna(0.0)
+    wide = wide.reindex(columns=[*wide.columns.drop(ZERO_FILL, errors="ignore"), *ZERO_FILL])
+    wide[ZERO_FILL] = wide[ZERO_FILL].fillna(0.0)
     wide = wide.dropna(subset=["revenue", "ocf", "capex"])
     wide["qi"] = wide.cal_year * 4 + wide.cal_quarter - 1
 
@@ -97,7 +122,7 @@ def ai_flows() -> tuple[pd.DataFrame, str]:
     aa = aa.rename(columns={"fiscal_year": "cal_year"})
     have = set(zip(full.ticker, full.cal_year, strict=True))
     aa = aa[[(t, y) not in have for t, y in zip(aa.ticker, aa.cal_year, strict=True)]].dropna(subset=["revenue", "ocf", "capex"])
-    aa[["impairment", "fin_lease_principal"]] = aa.reindex(columns=["impairment", "fin_lease_principal"]).fillna(0.0)
+    aa[ZERO_FILL] = aa.reindex(columns=ZERO_FILL).fillna(0.0)
     aa = aa.assign(period=aa.cal_year.astype(str))
 
     # Trailing twelve months to the latest quarter the hyperscalers have all reported.
@@ -132,6 +157,11 @@ def ai_balances() -> pd.DataFrame:
     cash = (q[q.concept == "cash"].sort_values("end").groupby(["ticker", "cal_year"]).tail(1)
             [["ticker", "cal_year", "value_musd"]].rename(columns={"value_musd": "cash_only"}))
     b = f[["ticker", "cal_year", "total_debt", "cash_and_securities"]].merge(cash, on=["ticker", "cal_year"], how="left")
+    ll = q[q.concept.isin(["op_lease_liab", "fin_lease_liab"])].sort_values("end")
+    ll = (ll.groupby(["ticker", "concept", "cal_year"]).tail(1)
+          .pivot_table(index=["ticker", "cal_year"], columns="concept", values="value_musd").fillna(0.0))
+    ll = ll.sum(axis=1).rename("lease_liab").reset_index()
+    b = b.merge(ll, on=["ticker", "cal_year"], how="left")
     return b.rename(columns={"cash_and_securities": "cash"})
 
 
@@ -141,16 +171,21 @@ def ai_company() -> pd.DataFrame:
     d["company"] = d.ticker.map(lambda t: COMPANIES[t][0])
     d["group"] = d.ticker.map(lambda t: GROUPS[COMPANIES[t][1]])
     d["panel"], d["basis"], d["year"] = "AI", "as_reported", d.cal_year
-    d["capex_incl_leases"] = d.capex + d.fin_lease_principal
+    d["capex_incl_leases"] = d.capex + d.fin_lease_rou_added
+    d["capex_incl_principal"] = d.capex + d.fin_lease_principal
+    d["ocf_less_sbc"] = d.ocf - d.sbc
+    d["ocf_core"] = d.ocf - d.sbc - d.deferred_tax
     d["net_debt"] = d.total_debt - d.cash
     d["net_debt_cash_only"] = d.total_debt - d.cash_only
+    d["net_debt_incl_leases"] = d.net_debt + d.lease_liab.fillna(0.0)
     # growth: calendar year vs previous calendar year; TTM vs the TTM a year earlier
     d = d.sort_values(["ticker", "is_ttm", "year"])
     d = _derive(d, by=["ticker", "is_ttm"])
     # the TTM a year earlier serves the growth rates; its balances would be from the wrong quarter-end
     prior = d.is_ttm & (d.period != label)
     bal = ["total_debt", "cash", "net_debt", "net_debt_cash_only", "net_debt_to_ebitda",
-           "net_debt_to_ebitda_before_impairments"]
+           "net_debt_to_ebitda_before_impairments", "lease_liab", "net_debt_incl_leases",
+           "net_debt_incl_leases_to_ebitda"]
     d.loc[prior, bal] = float("nan")
     return d
 
@@ -167,8 +202,12 @@ def telecom_company() -> pd.DataFrame:
     d["panel"], d["ticker"], d["period"], d["is_ttm"] = "Telecom", None, d.year.astype(str), False
     d["fin_lease_principal"] = 0.0
     d["capex_incl_leases"] = d.capex
+    d["capex_incl_principal"] = d.capex
+    d["ocf_less_sbc"] = d.ocf
+    d["ocf_core"] = float("nan")  # not comparable: see module docstring
     d["net_debt"] = d.total_debt - d.cash
     d["net_debt_cash_only"] = d.net_debt
+    d["net_debt_incl_leases"] = d.net_debt
     # Restated rows lack the balance-sheet items the restated 10-K does not show (end-2000 for WorldCom): take
     # them from the as-reported row. "restated_where_available" = every company-year, restated where it exists,
     # so group totals compare like with like.
@@ -223,7 +262,8 @@ def group_ratios(c: pd.DataFrame) -> pd.DataFrame:
                                                                                 sort=False):
         r = dict(panel=panel, group=group, period=period, year=int(g.year.iloc[0]), is_ttm=bool(g.is_ttm.iloc[0]),
                  basis=basis, n_companies=int(g.company.nunique()))
-        for lv in ("revenue", "capex_incl_leases", "capex", "ocf", "ebitda", "net_debt", "total_debt"):
+        for lv in ("revenue", "capex_incl_leases", "capex", "ocf", "ebitda", "net_debt", "total_debt", "capex_incl_principal",
+                   "ocf_less_sbc", "ocf_core", "da", "sbc", "deferred_tax", "lease_liab", "net_debt_incl_leases"):
             r[lv] = g[lv].sum(min_count=1)
         for name, (n, m) in RATIOS.items():
             ok = g[[n, m]].dropna()

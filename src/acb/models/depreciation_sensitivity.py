@@ -121,9 +121,9 @@ def server_share(ticker: str, quarters: pd.PeriodIndex) -> np.ndarray:
 
 def quarterly_inputs(ticker: str) -> pd.DataFrame:
     q = pd.read_parquet(PROCESSED / "panel_quarterly.parquet")
-    q = q[(q.ticker == ticker) & q.concept.isin(["capex", "fin_lease_principal", "operating_income", "da"])]
+    q = q[(q.ticker == ticker) & q.concept.isin(["capex", "fin_lease_rou_added", "operating_income", "da"])]
     w = q.pivot_table(index="cal_period", columns="concept", values="value_musd", aggfunc="sum").reindex(
-        columns=["capex", "fin_lease_principal", "operating_income", "da"])
+        columns=["capex", "fin_lease_rou_added", "operating_income", "da"])
     w.index = pd.PeriodIndex(w.index, freq="Q")
     w = w.sort_index()
     first = pd.Period(FIRST_QUARTER.get(ticker, "2008Q1"), "Q")
@@ -131,24 +131,24 @@ def quarterly_inputs(ticker: str) -> pd.DataFrame:
     # Years reported only annually (CoreWeave 2023 from its S-1, Nebius 2022-24 from its 20-F):
     # spread the annual figure evenly over the year's quarters.
     a = pd.read_parquet(PROCESSED / "panel_annual.parquet")
-    a = a[(a.ticker == ticker) & a.concept.isin(["capex", "fin_lease_principal"])
+    a = a[(a.ticker == ticker) & a.concept.isin(["capex", "fin_lease_rou_added"])
           & (a.start.dt.month == 1) & (a.start.dt.day == 1)]
     a = a.pivot_table(index="cal_year", columns="concept", values="value_musd").reindex(
-        columns=["capex", "fin_lease_principal"])
+        columns=["capex", "fin_lease_rou_added"])
     have = set(w.index.year)
     extra = []
     for yr, r in a.iterrows():
         if yr in have or pd.Period(f"{yr}Q4", "Q") < first or pd.isna(r.capex) or yr > w.index.max().year:
             continue
         for k in range(1, 5):
-            extra.append(pd.Series({"capex": r.capex / 4, "fin_lease_principal": r.fin_lease_principal / 4},
+            extra.append(pd.Series({"capex": r.capex / 4, "fin_lease_rou_added": r.fin_lease_rou_added / 4},
                                    name=pd.Period(f"{yr}Q{k}", "Q")))
     if extra:
         w = pd.concat([w, pd.DataFrame(extra)]).sort_index()
     w["capex_from_annual"] = w.index.isin([e.name for e in extra])
     w = w[w.index >= first]
     w = w.reindex(pd.period_range(w.index.min(), w.index.max(), freq="Q"))
-    w["capex_incl_leases"] = w.capex.fillna(0) + w.fin_lease_principal.fillna(0)
+    w["capex_incl_leases"] = w.capex.fillna(0) + w.fin_lease_rou_added.fillna(0)  # P23: leased assets when taken on
     w["server_share"] = server_share(ticker, w.index)
     w["server_additions"] = w.capex_incl_leases * w.server_share
     return w

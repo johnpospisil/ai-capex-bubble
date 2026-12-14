@@ -14,8 +14,12 @@ def frame(rows: list[dict]) -> pd.DataFrame:
     d = pd.DataFrame([{**base, **r} for r in rows])
     d["period"] = d.year.astype(str)
     d["capex_incl_leases"] = d.capex + d.fin_lease_principal
+    d["capex_incl_principal"] = d.capex
+    d["ocf_less_sbc"] = d.ocf
+    d["ocf_core"] = float("nan")
     d["net_debt"] = d.total_debt - d.cash
     d["net_debt_cash_only"] = d.net_debt
+    d["net_debt_incl_leases"] = d.net_debt
     return R._derive(d.sort_values(["company", "year"]), by=["company", "basis"])
 
 
@@ -95,3 +99,30 @@ def test_scope(tables) -> None:
     assert ai[ai.ticker == "NBIS"].year.min() >= 2022  # Yandex before 2022
     assert set(c.group) == set(R.AI_GROUPS + R.TELECOM_GROUPS)
     assert (c[c.panel == "Telecom"].capex_incl_leases == c[c.panel == "Telecom"].capex).all()
+
+
+def test_p23_ratios_on_synthetic_rows() -> None:
+    d = frame([dict(company="A", year=2000, revenue=100.0, ocf=40.0, capex=60.0)])
+    r = d.iloc[0]
+    assert r.capex_to_ebitda == pytest.approx(60 / 15)
+    assert r.capex_to_da == pytest.approx(60 / 5)
+    assert r.capex_to_ocf_less_sbc == pytest.approx(1.5)
+    assert pd.isna(r.capex_to_ocf_core)  # telecom: no core OCF
+
+
+def test_filled_quarters_share_the_annual_residual() -> None:
+    """Oracle-like gap: Q2 and Q3 untagged inside a fiscal year share the annual total less Q1 and Q4; a later
+    quarter with no annual figure yet takes a quarter of the last fiscal year."""
+    ends = pd.to_datetime(["2025-08-31", "2025-11-30", "2026-02-28", "2026-05-31", "2026-08-31"])
+    q = pd.DataFrame(dict(ticker="X", concept="capex", end=ends, cal_year=[2025, 2025, 2025, 2026, 2026],
+                          cal_quarter=[3, 4, 1, 2, 3], value_musd=1.0))
+    q.loc[2, "cal_year"] = 2026
+    tagged = pd.DataFrame(dict(ticker="X", concept="fin_lease_rou_added", end=ends[[0, 3]], value_musd=[10.0, 20.0]))
+    a = pd.DataFrame(dict(ticker="X", concept="fin_lease_rou_added", start=[pd.Timestamp("2025-06-01")],
+                          end=[pd.Timestamp("2026-05-31")], value_musd=[70.0]))
+    from acb.build.standardise_tags import filled_quarters
+    out = filled_quarters(pd.concat([q, tagged.assign(cal_year=0, cal_quarter=0)]), a, "fin_lease_rou_added")
+    v = out.set_index(["cal_year", "cal_quarter"]).value_musd
+    assert v[(2025, 3)] == 10 and v[(2026, 2)] == 20
+    assert v[(2025, 4)] == pytest.approx(20) and v[(2026, 1)] == pytest.approx(20)
+    assert v[(2026, 3)] == pytest.approx(70 / 4)

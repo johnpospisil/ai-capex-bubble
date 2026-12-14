@@ -1,31 +1,31 @@
 folder,file,column,dtype,non_null,description
-processed,panel_quarterly.csv,ticker,str,9508,Stock ticker of the company (AI-era panel).
-processed,panel_quarterly.csv,company,str,9508,Company name.
-processed,panel_quarterly.csv,group,str,9508,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
-processed,panel_quarterly.csv,concept,str,9508,Standardised financial concept (see the concept list on the Data page).
-processed,panel_quarterly.csv,kind,str,9508,"`duration` (flow over a period, e.g. capex) or `instant` (balance at a date, e.g. debt)."
-processed,panel_quarterly.csv,start,str,5803,Start date of the reporting period (YYYY-MM-DD).
-processed,panel_quarterly.csv,end,str,9508,"End date of the reporting period, or the balance-sheet date for instants."
-processed,panel_quarterly.csv,cal_year,int64,9508,Calendar year the period is assigned to (fiscal periods mapped by their midpoint).
-processed,panel_quarterly.csv,cal_quarter,int64,9508,Calendar quarter number 1-4 the period is assigned to.
-processed,panel_quarterly.csv,cal_period,str,9508,"Calendar quarter label, e.g. 2026Q3."
-processed,panel_quarterly.csv,value_musd,float64,9508,"Value, US$ millions."
-processed,panel_quarterly.csv,derived,bool,9508,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
-processed,panel_quarterly.csv,source_tag,str,9508,XBRL tag the value comes from.
-processed,panel_quarterly.csv,accn,str,9508,SEC accession number of the filing the value comes from.
-processed,panel_annual.csv,ticker,str,2838,Stock ticker of the company (AI-era panel).
-processed,panel_annual.csv,company,str,2838,Company name.
-processed,panel_annual.csv,group,str,2838,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
-processed,panel_annual.csv,concept,str,2838,Standardised financial concept (see the concept list on the Data page).
-processed,panel_annual.csv,kind,str,2838,"`duration` (flow over a period, e.g. capex) or `instant` (balance at a date, e.g. debt)."
-processed,panel_annual.csv,fiscal_year,int64,2838,Company's fiscal year.
-processed,panel_annual.csv,start,str,1839,Start date of the reporting period (YYYY-MM-DD).
-processed,panel_annual.csv,end,str,2838,"End date of the reporting period, or the balance-sheet date for instants."
-processed,panel_annual.csv,cal_year,int64,2838,Calendar year the period is assigned to (fiscal periods mapped by their midpoint).
-processed,panel_annual.csv,value_musd,float64,2838,"Value, US$ millions."
-processed,panel_annual.csv,value_first_musd,float64,1839,"Value as first reported (before any later restatement), US$ millions."
-processed,panel_annual.csv,source_tag,str,2838,XBRL tag the value comes from.
-processed,panel_annual.csv,accn,str,2838,SEC accession number of the filing the value comes from.
+processed,panel_quarterly.csv,ticker,str,11742,Stock ticker of the company (AI-era panel).
+processed,panel_quarterly.csv,company,str,11742,Company name.
+processed,panel_quarterly.csv,group,str,11742,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
+processed,panel_quarterly.csv,concept,str,11742,Standardised financial concept (see the concept list on the Data page).
+processed,panel_quarterly.csv,kind,str,11742,"`duration` (flow over a period, e.g. capex) or `instant` (balance at a date, e.g. debt)."
+processed,panel_quarterly.csv,start,str,7533,Start date of the reporting period (YYYY-MM-DD).
+processed,panel_quarterly.csv,end,str,11742,"End date of the reporting period, or the balance-sheet date for instants."
+processed,panel_quarterly.csv,cal_year,int64,11742,Calendar year the period is assigned to (fiscal periods mapped by their midpoint).
+processed,panel_quarterly.csv,cal_quarter,int64,11742,Calendar quarter number 1-4 the period is assigned to.
+processed,panel_quarterly.csv,cal_period,str,11742,"Calendar quarter label, e.g. 2026Q3."
+processed,panel_quarterly.csv,value_musd,float64,11742,"Value, US$ millions."
+processed,panel_quarterly.csv,derived,bool,11742,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
+processed,panel_quarterly.csv,source_tag,str,11742,XBRL tag the value comes from.
+processed,panel_quarterly.csv,accn,str,11238,SEC accession number of the filing the value comes from.
+processed,panel_annual.csv,ticker,str,3408,Stock ticker of the company (AI-era panel).
+processed,panel_annual.csv,company,str,3408,Company name.
+processed,panel_annual.csv,group,str,3408,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
+processed,panel_annual.csv,concept,str,3408,Standardised financial concept (see the concept list on the Data page).
+processed,panel_annual.csv,kind,str,3408,"`duration` (flow over a period, e.g. capex) or `instant` (balance at a date, e.g. debt)."
+processed,panel_annual.csv,fiscal_year,int64,3408,Company's fiscal year.
+processed,panel_annual.csv,start,str,2409,Start date of the reporting period (YYYY-MM-DD).
+processed,panel_annual.csv,end,str,3408,"End date of the reporting period, or the balance-sheet date for instants."
+processed,panel_annual.csv,cal_year,int64,3408,Calendar year the period is assigned to (fiscal periods mapped by their midpoint).
+processed,panel_annual.csv,value_musd,float64,3408,"Value, US$ millions."
+processed,panel_annual.csv,value_first_musd,float64,2409,"Value as first reported (before any later restatement), US$ millions."
+processed,panel_annual.csv,source_tag,str,3408,XBRL tag the value comes from.
+processed,panel_annual.csv,accn,str,3408,SEC accession number of the filing the value comes from.
 processed,tag_availability.csv,ticker,str,238,Stock ticker of the company (AI-era panel).
 processed,tag_availability.csv,company,str,238,Company name.
 processed,tag_availability.csv,group,str,238,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
@@ -66,9 +66,10 @@ processed,funding_annual.csv,n_quarters,int64,147,Number of quarters of data in 
 processed,funding_annual.csv,ocf,float64,147,"Operating cash flow, US$ millions."
 processed,funding_annual.csv,capex,float64,147,"Capital expenditure: cash purchases of property and equipment, US$ millions."
 processed,funding_annual.csv,fin_lease_principal,float64,147,"Principal repayments of finance leases (assets acquired under finance leases), US$ millions."
-processed,funding_annual.csv,capex_incl_leases,float64,147,"Capex including finance-lease principal payments (the report's headline capex), US$ millions."
+processed,funding_annual.csv,fin_lease_rou_added,float64,147,"Right-of-use assets taken on under new finance leases in the period, US$ millions (quarters missing in the filings share the annual total; see ratios.py)."
+processed,funding_annual.csv,capex_incl_leases,float64,147,"Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions."
 processed,funding_annual.csv,fcf_after_capex,float64,147,"Operating cash flow minus capex including leases, US$ millions."
-processed,funding_annual.csv,capex_to_ocf,float64,140,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates).
+processed,funding_annual.csv,capex_to_ocf,float64,140,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on.
 processed,funding_annual.csv,bonds_issued,float64,147,"Principal of bonds issued in the year, US$ millions."
 processed,funding_annual.csv,total_debt,float64,137,"Total debt (short- plus long-term borrowings, excluding operating leases), US$ millions."
 processed,funding_annual.csv,cash_and_securities,float64,147,"Cash, cash equivalents and marketable securities, US$ millions."
@@ -90,7 +91,7 @@ processed,telecom_annual.csv,ebitda_before_impairments,float64,104,"EBITDA with 
 processed,telecom_annual.csv,net_debt,float64,98,"Total debt minus cash and securities, US$ millions (negative = net cash)."
 processed,telecom_annual.csv,free_cash_flow,float64,104,"Operating cash flow minus capex, US$ millions."
 processed,telecom_annual.csv,capex_to_revenue,float64,104,Capex including leases ÷ revenue (fraction).
-processed,telecom_annual.csv,capex_to_ocf,float64,63,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates).
+processed,telecom_annual.csv,capex_to_ocf,float64,63,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on.
 processed,telecom_annual.csv,net_debt_to_ebitda,float64,48,Net debt ÷ EBITDA (multiple).
 processed,telecom_annual.csv,net_debt_to_ebitda_before_impairments,float64,52,Net debt ÷ EBITDA before impairments (multiple).
 processed,ratios_company.csv,panel,str,367,`AI` (2015-2026 companies) or `Telecom` (1995-2002 companies).
@@ -111,19 +112,34 @@ processed,ratios_company.csv,ebitda_before_impairments,float64,367,"EBITDA with 
 processed,ratios_company.csv,ocf,float64,367,"Operating cash flow, US$ millions."
 processed,ratios_company.csv,capex,float64,367,"Capital expenditure: cash purchases of property and equipment, US$ millions."
 processed,ratios_company.csv,fin_lease_principal,float64,367,"Principal repayments of finance leases (assets acquired under finance leases), US$ millions."
-processed,ratios_company.csv,capex_incl_leases,float64,367,"Capex including finance-lease principal payments (the report's headline capex), US$ millions."
+processed,ratios_company.csv,capex_incl_leases,float64,367,"Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions."
 processed,ratios_company.csv,fcf_after_capex,float64,367,"Operating cash flow minus capex including leases, US$ millions."
 processed,ratios_company.csv,total_debt,float64,330,"Total debt (short- plus long-term borrowings, excluding operating leases), US$ millions."
 processed,ratios_company.csv,cash,float64,346,"Cash, cash equivalents and marketable securities, US$ millions."
 processed,ratios_company.csv,net_debt,float64,330,"Total debt minus cash and securities, US$ millions (negative = net cash)."
 processed,ratios_company.csv,net_debt_cash_only,float64,330,"Total debt minus cash and equivalents only (marketable securities excluded), US$ millions."
+processed,ratios_company.csv,fin_lease_rou_added,float64,163,"Right-of-use assets taken on under new finance leases in the period, US$ millions (quarters missing in the filings share the annual total; see ratios.py)."
+processed,ratios_company.csv,op_lease_rou_added,float64,163,"Right-of-use assets taken on under new operating leases in the period, US$ millions."
+processed,ratios_company.csv,capex_incl_principal,float64,367,"Capex plus finance-lease principal repayments, US$ millions (the P14-P22 headline; now a sensitivity)."
+processed,ratios_company.csv,sbc,float64,163,"Stock-based compensation added back in operating cash flow, US$ millions."
+processed,ratios_company.csv,deferred_tax,float64,163,"Deferred income taxes added back in operating cash flow, US$ millions (positive = cash taxes below the tax expense)."
+processed,ratios_company.csv,ocf_less_sbc,float64,367,"Operating cash flow less stock pay, US$ millions (telecom: operating cash flow; options were not expensed then)."
+processed,ratios_company.csv,ocf_core,float64,163,"Operating cash flow less stock pay and the deferred-tax add-back, US$ millions (AI panel only)."
+processed,ratios_company.csv,lease_liab,float64,108,"Operating plus finance lease liabilities at the period end, US$ millions."
+processed,ratios_company.csv,net_debt_incl_leases,float64,330,"Net debt plus lease liabilities, US$ millions (telecom: net debt)."
 processed,ratios_company.csv,capex_to_revenue,float64,367,Capex including leases ÷ revenue (fraction).
 processed,ratios_company.csv,capex_cash_to_revenue,float64,367,Cash capex ÷ revenue (fraction); sensitivity to the headline.
-processed,ratios_company.csv,capex_to_ocf,float64,275,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates).
+processed,ratios_company.csv,capex_to_ocf,float64,275,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on.
 processed,ratios_company.csv,capex_cash_to_ocf,float64,275,Cash capex ÷ operating cash flow (fraction); sensitivity to the headline.
+processed,ratios_company.csv,capex_principal_to_ocf,float64,275,"Capex plus finance-lease principal ÷ operating cash flow (fraction; P14-P22 headline, now a sensitivity)."
 processed,ratios_company.csv,fcf_margin,float64,367,Free cash flow after capex ÷ revenue (fraction).
 processed,ratios_company.csv,net_debt_to_ebitda,float64,225,Net debt ÷ EBITDA (multiple).
 processed,ratios_company.csv,net_debt_to_ebitda_before_impairments,float64,235,Net debt ÷ EBITDA before impairments (multiple).
+processed,ratios_company.csv,capex_to_ocf_less_sbc,float64,271,Capex including leases ÷ operating cash flow less stock pay (fraction).
+processed,ratios_company.csv,capex_to_ocf_core,float64,149,"Capex including leases ÷ operating cash flow less stock pay and deferred tax (fraction; AI panel only, a stress case)."
+processed,ratios_company.csv,capex_to_ebitda,float64,253,Capex including leases ÷ EBITDA (fraction; second headline from P23).
+processed,ratios_company.csv,capex_to_da,float64,367,Capex including leases ÷ D&A (multiple).
+processed,ratios_company.csv,net_debt_incl_leases_to_ebitda,float64,225,Net debt plus lease liabilities ÷ EBITDA (multiple).
 processed,ratios_company.csv,revenue_growth,float64,301,Revenue growth on the previous year (fraction).
 processed,ratios_company.csv,da_growth,float64,301,D&A growth on the previous year (fraction).
 processed,ratios_company.csv,da_minus_revenue_growth,float64,301,D&A growth minus revenue growth (fraction; positive = depreciation growing faster).
@@ -135,26 +151,46 @@ processed,ratios_group.csv,is_ttm,bool,110,True if the row is the trailing twelv
 processed,ratios_group.csv,basis,str,110,"`as_reported` (figures as first filed), `restated` (later restated figures, e.g. WorldCom, Qwest) or `restated_where_available` (restated where a restatement exists, otherwise as reported)."
 processed,ratios_group.csv,n_companies,int64,110,Number of companies with data in the row.
 processed,ratios_group.csv,revenue,float64,110,"Revenue, US$ millions."
-processed,ratios_group.csv,capex_incl_leases,float64,110,"Capex including finance-lease principal payments (the report's headline capex), US$ millions."
+processed,ratios_group.csv,capex_incl_leases,float64,110,"Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions."
 processed,ratios_group.csv,capex,float64,110,"Capital expenditure: cash purchases of property and equipment, US$ millions."
 processed,ratios_group.csv,ocf,float64,110,"Operating cash flow, US$ millions."
 processed,ratios_group.csv,ebitda,float64,110,"EBITDA = operating income + D&A, US$ millions."
 processed,ratios_group.csv,net_debt,float64,103,"Total debt minus cash and securities, US$ millions (negative = net cash)."
 processed,ratios_group.csv,total_debt,float64,103,"Total debt (short- plus long-term borrowings, excluding operating leases), US$ millions."
+processed,ratios_group.csv,capex_incl_principal,float64,110,"Capex plus finance-lease principal repayments, US$ millions (the P14-P22 headline; now a sensitivity)."
+processed,ratios_group.csv,ocf_less_sbc,float64,110,"Operating cash flow less stock pay, US$ millions (telecom: operating cash flow; options were not expensed then)."
+processed,ratios_group.csv,ocf_core,float64,58,"Operating cash flow less stock pay and the deferred-tax add-back, US$ millions (AI panel only)."
+processed,ratios_group.csv,da,float64,110,"Depreciation and amortisation, US$ millions."
+processed,ratios_group.csv,sbc,float64,58,"Stock-based compensation added back in operating cash flow, US$ millions."
+processed,ratios_group.csv,deferred_tax,float64,58,"Deferred income taxes added back in operating cash flow, US$ millions (positive = cash taxes below the tax expense)."
+processed,ratios_group.csv,lease_liab,float64,40,"Operating plus finance lease liabilities at the period end, US$ millions."
+processed,ratios_group.csv,net_debt_incl_leases,float64,103,"Net debt plus lease liabilities, US$ millions (telecom: net debt)."
 processed,ratios_group.csv,capex_to_revenue,float64,110,Capex including leases ÷ revenue (fraction).
 processed,ratios_group.csv,capex_to_revenue_n,int64,110,Number of companies in `capex_to_revenue`.
 processed,ratios_group.csv,capex_cash_to_revenue,float64,110,Cash capex ÷ revenue (fraction); sensitivity to the headline.
 processed,ratios_group.csv,capex_cash_to_revenue_n,int64,110,Number of companies in `capex_cash_to_revenue`.
-processed,ratios_group.csv,capex_to_ocf,float64,89,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates).
+processed,ratios_group.csv,capex_to_ocf,float64,89,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on.
 processed,ratios_group.csv,capex_to_ocf_n,int64,110,Number of companies in `capex_to_ocf`.
 processed,ratios_group.csv,capex_cash_to_ocf,float64,89,Cash capex ÷ operating cash flow (fraction); sensitivity to the headline.
 processed,ratios_group.csv,capex_cash_to_ocf_n,int64,110,Number of companies in `capex_cash_to_ocf`.
+processed,ratios_group.csv,capex_principal_to_ocf,float64,89,"Capex plus finance-lease principal ÷ operating cash flow (fraction; P14-P22 headline, now a sensitivity)."
+processed,ratios_group.csv,capex_principal_to_ocf_n,int64,110,Number of companies in `capex_principal_to_ocf`.
 processed,ratios_group.csv,fcf_margin,float64,110,Free cash flow after capex ÷ revenue (fraction).
 processed,ratios_group.csv,fcf_margin_n,int64,110,Number of companies in `fcf_margin`.
 processed,ratios_group.csv,net_debt_to_ebitda,float64,78,Net debt ÷ EBITDA (multiple).
 processed,ratios_group.csv,net_debt_to_ebitda_n,int64,110,Number of companies in `net_debt_to_ebitda`.
 processed,ratios_group.csv,net_debt_to_ebitda_before_impairments,float64,79,Net debt ÷ EBITDA before impairments (multiple).
 processed,ratios_group.csv,net_debt_to_ebitda_before_impairments_n,int64,110,Number of companies in `net_debt_to_ebitda_before_impairments`.
+processed,ratios_group.csv,capex_to_ocf_less_sbc,float64,89,Capex including leases ÷ operating cash flow less stock pay (fraction).
+processed,ratios_group.csv,capex_to_ocf_less_sbc_n,int64,110,Number of companies in `capex_to_ocf_less_sbc`.
+processed,ratios_group.csv,capex_to_ocf_core,float64,57,"Capex including leases ÷ operating cash flow less stock pay and deferred tax (fraction; AI panel only, a stress case)."
+processed,ratios_group.csv,capex_to_ocf_core_n,int64,110,Number of companies in `capex_to_ocf_core`.
+processed,ratios_group.csv,capex_to_ebitda,float64,83,Capex including leases ÷ EBITDA (fraction; second headline from P23).
+processed,ratios_group.csv,capex_to_ebitda_n,int64,110,Number of companies in `capex_to_ebitda`.
+processed,ratios_group.csv,capex_to_da,float64,110,Capex including leases ÷ D&A (multiple).
+processed,ratios_group.csv,capex_to_da_n,int64,110,Number of companies in `capex_to_da`.
+processed,ratios_group.csv,net_debt_incl_leases_to_ebitda,float64,78,Net debt plus lease liabilities ÷ EBITDA (multiple).
+processed,ratios_group.csv,net_debt_incl_leases_to_ebitda_n,int64,110,Number of companies in `net_debt_incl_leases_to_ebitda`.
 processed,ratios_group.csv,revenue_growth,float64,92,Revenue growth on the previous year (fraction).
 processed,ratios_group.csv,da_growth,float64,92,D&A growth on the previous year (fraction).
 processed,ratios_group.csv,da_minus_revenue_growth,float64,92,D&A growth minus revenue growth (fraction; positive = depreciation growing faster).
@@ -164,13 +200,17 @@ processed,hero_aligned.csv,period,str,28,Year (e.g. 2025) or a trailing-twelve-m
 processed,hero_aligned.csv,year,int64,28,"Year (calendar year for the AI panel, fiscal year for telecom)."
 processed,hero_aligned.csv,year_from_start,int64,28,"Years from the start of the boom (0 = 2023 for hyperscalers, 1996 for carriers)."
 processed,hero_aligned.csv,n_companies,int64,28,Number of companies with data in the row.
-processed,hero_aligned.csv,capex_to_ocf,float64,28,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates).
+processed,hero_aligned.csv,capex_to_ocf,float64,28,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on.
 processed,hero_aligned.csv,capex_cash_to_ocf,float64,28,Cash capex ÷ operating cash flow (fraction); sensitivity to the headline.
+processed,hero_aligned.csv,capex_principal_to_ocf,float64,28,"Capex plus finance-lease principal ÷ operating cash flow (fraction; P14-P22 headline, now a sensitivity)."
+processed,hero_aligned.csv,capex_to_ocf_less_sbc,float64,28,Capex including leases ÷ operating cash flow less stock pay (fraction).
+processed,hero_aligned.csv,capex_to_ebitda,float64,27,Capex including leases ÷ EBITDA (fraction; second headline from P23).
 processed,hero_aligned.csv,capex_to_revenue,float64,28,Capex including leases ÷ revenue (fraction).
-processed,hero_aligned.csv,capex_incl_leases,float64,28,"Capex including finance-lease principal payments (the report's headline capex), US$ millions."
+processed,hero_aligned.csv,capex_incl_leases,float64,28,"Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions."
 processed,hero_aligned.csv,capex,float64,28,"Capital expenditure: cash purchases of property and equipment, US$ millions."
 processed,hero_aligned.csv,ocf,float64,28,"Operating cash flow, US$ millions."
 processed,hero_aligned.csv,revenue,float64,28,"Revenue, US$ millions."
+processed,hero_aligned.csv,ebitda,float64,28,"EBITDA = operating income + D&A, US$ millions."
 processed,hero_aligned.csv,net_debt,float64,28,"Total debt minus cash and securities, US$ millions (negative = net cash)."
 processed,wrong_if_test.csv,condition,str,5,Condition tested.
 processed,wrong_if_test.csv,basis,str,5,"`as_reported` (figures as first filed), `restated` (later restated figures, e.g. WorldCom, Qwest) or `restated_where_available` (restated where a restatement exists, otherwise as reported)."
@@ -184,7 +224,7 @@ processed,wrong_if_test.csv,holds,bool,5,True if the condition holds.
 processed,wrong_if_test.csv,reading,str,5,Plain-language reading of the result.
 processed,depreciation_sensitivity.csv,ticker,str,93,Stock ticker of the company (AI-era panel).
 processed,depreciation_sensitivity.csv,year,str,93,"Calendar year, or `TTM 2026Q3` for the twelve months to September 2026."
-processed,depreciation_sensitivity.csv,capex_incl_leases,float64,93,"Capex including finance-lease principal payments (the report's headline capex), US$ millions."
+processed,depreciation_sensitivity.csv,capex_incl_leases,float64,93,"Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions."
 processed,depreciation_sensitivity.csv,server_additions,float64,93,"Capex on servers and network equipment (capex incl. leases × server share), US$ millions."
 processed,depreciation_sensitivity.csv,dep_actual,float64,93,"Server depreciation under the lives actually used, US$ millions (model)."
 processed,depreciation_sensitivity.csv,dep_old,float64,93,"Server depreciation had the lives never been lengthened, US$ millions (model)."
@@ -200,11 +240,11 @@ processed,depreciation_sensitivity.csv,cut_3y_pct_oi,float64,85,cut_3y ÷ operat
 processed,depreciation_sensitivity.csv,server_dep_share_of_da,float64,89,Modelled server depreciation ÷ reported D&A (fraction).
 processed,depreciation_sensitivity_quarterly.csv,quarter,str,430,"Calendar quarter, e.g. 2026Q3."
 processed,depreciation_sensitivity_quarterly.csv,capex,float64,425,"Capital expenditure: cash purchases of property and equipment, US$ millions."
-processed,depreciation_sensitivity_quarterly.csv,fin_lease_principal,float64,148,"Principal repayments of finance leases (assets acquired under finance leases), US$ millions."
+processed,depreciation_sensitivity_quarterly.csv,fin_lease_rou_added,float64,185,"Right-of-use assets taken on under new finance leases in the period, US$ millions (quarters missing in the filings share the annual total; see ratios.py)."
 processed,depreciation_sensitivity_quarterly.csv,operating_income,float64,401,"Operating income, US$ millions."
 processed,depreciation_sensitivity_quarterly.csv,da,float64,380,"Depreciation and amortisation, US$ millions."
 processed,depreciation_sensitivity_quarterly.csv,capex_from_annual,object,425,True if the quarter's capex was spread from an annual figure (years before quarterly XBRL).
-processed,depreciation_sensitivity_quarterly.csv,capex_incl_leases,float64,430,"Capex including finance-lease principal payments (the report's headline capex), US$ millions."
+processed,depreciation_sensitivity_quarterly.csv,capex_incl_leases,float64,430,"Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions."
 processed,depreciation_sensitivity_quarterly.csv,server_share,float64,430,Share of gross PP&E that is servers and network equipment (interpolated between year-ends).
 processed,depreciation_sensitivity_quarterly.csv,server_additions,float64,430,"capex_incl_leases × server_share, US$ millions."
 processed,depreciation_sensitivity_quarterly.csv,life_actual,float64,430,"Useful life in force for new servers in the quarter, years."
@@ -228,7 +268,7 @@ processed,useful_life_model_check.csv,model_to_disclosed,float64,16,model_musd �
 processed,useful_life_model_check.csv,note,str,4,Free-text note.
 processed,useful_life_model_check.csv,source_url,str,16,Link to the filing or page the value comes from.
 processed,required_revenue_quarterly.csv,quarter,str,3348,"Calendar quarter, e.g. 2026Q3."
-processed,required_revenue_quarterly.csv,life,int64,3348,"Assumed useful life of AI equipment, years."
+processed,required_revenue_quarterly.csv,life,int64,3348,"Assumed useful life of AI servers and network gear, years (the long-lived half of capex uses 20)."
 processed,required_revenue_quarterly.csv,spread,float64,3348,Cost of capital above the 10-year Treasury yield (fraction; 0.04 = 4 points).
 processed,required_revenue_quarterly.csv,margin,float64,3348,Assumed margin on AI revenue before depreciation and the cost of capital (fraction).
 processed,required_revenue_quarterly.csv,ai_share,float64,3348,Share of capex above the 2022 level counted as AI (fraction).
@@ -237,9 +277,9 @@ processed,required_revenue_quarterly.csv,crf,float64,3348,Capital recovery facto
 processed,required_revenue_quarterly.csv,ai_capex_q_musd,float64,3348,"Hyperscalers' AI capex in the quarter (capex above the 2022 level × `ai_share`), US$ millions."
 processed,required_revenue_quarterly.csv,required_hyperscalers_musd,float64,3348,"Annual AI revenue needed to recover hyperscalers' AI capex, US$ millions."
 processed,required_revenue_quarterly.csv,required_neoclouds_musd,float64,3348,"Annual revenue needed to recover neoclouds' capex (all counted as AI), US$ millions."
-processed,required_revenue_quarterly.csv,is_central,bool,3348,"True for the central case (5 years, Treasury + 4 points, 35% margin, 75% AI share)."
+processed,required_revenue_quarterly.csv,is_central,bool,3348,"True for the central case (servers half of capex at 5 years, the rest at 20; Treasury + 4 points; 21% tax; 50% margin; 75% AI share)."
 processed,required_revenue_latest.csv,quarter,str,108,"Calendar quarter, e.g. 2026Q3."
-processed,required_revenue_latest.csv,life,int64,108,"Assumed useful life of AI equipment, years."
+processed,required_revenue_latest.csv,life,int64,108,"Assumed useful life of AI servers and network gear, years (the long-lived half of capex uses 20)."
 processed,required_revenue_latest.csv,spread,float64,108,Cost of capital above the 10-year Treasury yield (fraction; 0.04 = 4 points).
 processed,required_revenue_latest.csv,margin,float64,108,Assumed margin on AI revenue before depreciation and the cost of capital (fraction).
 processed,required_revenue_latest.csv,ai_share,float64,108,Share of capex above the 2022 level counted as AI (fraction).
@@ -248,7 +288,7 @@ processed,required_revenue_latest.csv,crf,float64,108,Capital recovery factor: t
 processed,required_revenue_latest.csv,ai_capex_q_musd,float64,108,"Hyperscalers' AI capex in the quarter (capex above the 2022 level × `ai_share`), US$ millions."
 processed,required_revenue_latest.csv,required_hyperscalers_musd,float64,108,"Annual AI revenue needed to recover hyperscalers' AI capex, US$ millions."
 processed,required_revenue_latest.csv,required_neoclouds_musd,float64,108,"Annual revenue needed to recover neoclouds' capex (all counted as AI), US$ millions."
-processed,required_revenue_latest.csv,is_central,bool,108,"True for the central case (5 years, Treasury + 4 points, 35% margin, 75% AI share)."
+processed,required_revenue_latest.csv,is_central,bool,108,"True for the central case (servers half of capex at 5 years, the rest at 20; Treasury + 4 points; 21% tax; 50% margin; 75% AI share)."
 processed,required_revenue_latest.csv,required_leases_musd,float64,108,"Extra annual revenue needed once leases signed but not yet started begin, US$ millions."
 processed,required_revenue_latest.csv,required_all_layers_musd,float64,108,"Hyperscalers + neoclouds + leases, US$ millions."
 processed,required_revenue_latest.csv,cloud_ttm_musd,float64,108,"Cloud segment revenue, twelve months to the quarter, US$ millions."
@@ -273,14 +313,14 @@ processed,cloud_revenue_quarterly.csv,revenue_musd,float64,94,"Revenue in the qu
 processed,cloud_revenue_quarterly.csv,ttm_musd,float64,82,"Revenue, twelve months to the quarter, US$ millions (blank if a quarter is missing)."
 processed,cloud_revenue_quarterly.csv,derived,bool,94,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
 processed,cloud_revenue_quarterly.csv,accn,str,94,SEC accession number of the filing the value comes from.
-processed,qa_claims.csv,prompt,str,20,Project step the claim comes from (P05-P17).
-processed,qa_claims.csv,claim,str,20,The claim as stated.
-processed,qa_claims.csv,stated,float64,20,Value stated in the report.
-processed,qa_claims.csv,recomputed,float64,20,Value recomputed independently.
-processed,qa_claims.csv,tolerance,float64,20,Largest difference accepted.
-processed,qa_claims.csv,unit,str,20,Unit of the values.
-processed,qa_claims.csv,ok,bool,20,True if recomputed is within tolerance of stated.
-processed,qa_claims.csv,doc,str,20,Note or document where the claim is made.
+processed,qa_claims.csv,prompt,str,27,Project step the claim comes from (P05-P17).
+processed,qa_claims.csv,claim,str,27,The claim as stated.
+processed,qa_claims.csv,stated,float64,27,Value stated in the report.
+processed,qa_claims.csv,recomputed,float64,27,Value recomputed independently.
+processed,qa_claims.csv,tolerance,float64,27,Largest difference accepted.
+processed,qa_claims.csv,unit,str,27,Unit of the values.
+processed,qa_claims.csv,ok,bool,27,True if recomputed is within tolerance of stated.
+processed,qa_claims.csv,doc,str,27,Note or document where the claim is made.
 processed,qa_data_quality.csv,ticker,str,70,Stock ticker of the company (AI-era panel).
 processed,qa_data_quality.csv,concept,str,70,Standardised financial concept (see the concept list on the Data page).
 processed,qa_data_quality.csv,expected,int64,70,Quarters expected.
@@ -321,16 +361,22 @@ processed,qa_margin_extension.csv,median_busd,float64,5,"Median requirement, US$
 processed,qa_margin_extension.csv,max_busd,float64,5,"Highest requirement, US$ billions."
 processed,qa_margin_extension.csv,at_or_below_added_since_2022,int64,5,Scenarios at or below revenue added since 2022.
 processed,qa_margin_extension.csv,at_or_below_cloud_revenue,int64,5,Scenarios at or below cloud revenue.
-processed,qa_robustness.csv,test,str,30,Headline being tested.
-processed,qa_robustness.csv,variant,str,30,Alternative choice.
-processed,qa_robustness.csv,value,float64,30,Result.
-processed,qa_robustness.csv,unit,str,30,Unit of `value`.
-processed,qa_robustness.csv,note,str,17,Free-text note.
+processed,qa_robustness.csv,test,str,37,Headline being tested.
+processed,qa_robustness.csv,variant,str,37,Alternative choice.
+processed,qa_robustness.csv,value,float64,37,Result.
+processed,qa_robustness.csv,unit,str,37,Unit of `value`.
+processed,qa_robustness.csv,note,str,20,Free-text note.
+processed,p23_method_changes.csv,area,str,33,Finding the measure belongs to.
+processed,p23_method_changes.csv,measure,str,33,Measure or variant.
+processed,p23_method_changes.csv,value,float64,33,Result.
+processed,p23_method_changes.csv,value2,float64,9,Second result where the row compares two (e.g. 1999 / 2000).
+processed,p23_method_changes.csv,unit,str,33,Unit of `value` (ratio = fraction; US$B; year).
+processed,p23_method_changes.csv,note,str,26,Free-text note.
 processed,qa_survivorship.csv,group,str,50,Telecom group.
 processed,qa_survivorship.csv,year,int64,50,"Year (calendar year for the AI panel, fiscal year for telecom)."
 processed,qa_survivorship.csv,n_companies,int64,50,Number of companies with data in the row.
 processed,qa_survivorship.csv,companies,str,50,"Companies present, pipe-separated."
-processed,qa_survivorship.csv,capex_to_ocf,float64,40,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates).
+processed,qa_survivorship.csv,capex_to_ocf,float64,40,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on.
 processed,qa_survivorship.csv,capex_to_revenue,float64,50,Capex including leases ÷ revenue (fraction).
 reference,telecom_financials.csv,company,str,830,Company name.
 reference,telecom_financials.csv,group,str,830,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."

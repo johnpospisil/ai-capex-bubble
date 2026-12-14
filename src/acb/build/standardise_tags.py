@@ -60,6 +60,17 @@ CONCEPTS = [
             }),
     Concept("fin_lease_principal", "Finance lease principal payments", "duration",
             (G + "FinanceLeasePrincipalPayments",)),
+    # P23 review: leased assets taken on in the period (supplemental cash-flow disclosure), stock pay and
+    # deferred-tax add-backs (OCF quality).
+    # Before ASC 842 (2019) the same item was "capital lease obligations incurred" (Amazon: $9.6B in 2017).
+    Concept("fin_lease_rou_added", "Assets taken on under new finance (capital) leases", "duration",
+            (G + "RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|" + G + "CapitalLeaseObligationsIncurred",)),
+    Concept("op_lease_rou_added", "Right-of-use assets obtained for new operating lease liabilities", "duration",
+            (G + "RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability",)),
+    Concept("sbc", "Stock-based compensation (cash-flow add-back)", "duration",
+            (G + "ShareBasedCompensation", G + "AllocatedShareBasedCompensationExpense")),
+    Concept("deferred_tax", "Deferred income taxes (cash-flow add-back)", "duration",
+            (G + "DeferredIncomeTaxExpenseBenefit|" + G + "DeferredIncomeTaxesAndTaxCredits",)),
     Concept("da", "Depreciation & amortization (cash-flow statement)", "duration",
             (G + "DepreciationDepletionAndAmortization|" + G + "DepreciationAmortizationAndAccretionNet|"
              + G + "DepreciationAndAmortization",),
@@ -314,6 +325,40 @@ def calendar_quarter(end: pd.Series) -> tuple[pd.Series, pd.Series]:
     return mid.dt.year, mid.dt.quarter
 
 
+# Lease liability = undiscounted payments due - imputed interest (the maturity table in every lease note).
+LEASE_IDENTITY = {
+    "fin_lease_liab": (G + "FinanceLeaseLiabilityPaymentsDue", G + "FinanceLeaseLiabilityUndiscountedExcessAmount"),
+    "op_lease_liab": (G + "LesseeOperatingLeaseLiabilityPaymentsDue",
+                      G + "LesseeOperatingLeaseLiabilityUndiscountedExcessAmount"),
+}
+LEASE_SHORTFALL = 0.9
+
+
+def fix_lease_totals(q: pd.DataFrame, facts: pd.DataFrame) -> pd.DataFrame:
+    """Replace a lease-liability total that is far below the maturity-table identity.
+
+    Microsoft's FY2026 10-K and Q1 FY2027 10-Q put only the current portion under the total
+    tags (FinanceLeaseLiability $4.3B vs $66.6B in the filing's own lease note). Across the panel
+    the identity matches the tagged total within 2% everywhere else, so a value below 90% of it is a
+    tagging slip; the identity is used instead and the row's source_tag says so.
+    """
+    q = q.copy()
+    for concept, (due, excess) in LEASE_IDENTITY.items():
+        d = facts[facts["key"] == due].drop_duplicates(["ticker", "end"], keep="last").set_index(["ticker", "end"])
+        x = facts[facts["key"] == excess].drop_duplicates(["ticker", "end"], keep="last").set_index(["ticker", "end"])
+        ident = (d["val"] - x["val"]).dropna()
+        accn = d["accn"]
+        for i in q.index[q["concept"] == concept]:
+            k = (q.at[i, "ticker"], q.at[i, "end"])
+            if k in ident.index and q.at[i, "val"] < LEASE_SHORTFALL * ident[k]:
+                q.at[i, "val"] = ident[k]
+                if "val_first" in q:
+                    q.at[i, "val_first"] = ident[k]
+                q.at[i, "tag"] = f"{due}-{excess.split(':')[1]}"
+                q.at[i, "accn"] = accn[k]
+    return q
+
+
 def build() -> tuple[pd.DataFrame, pd.DataFrame]:
     facts = load_facts()
     q_rows, a_rows = [], []
@@ -331,6 +376,7 @@ def build() -> tuple[pd.DataFrame, pd.DataFrame]:
                 a_rows.append(a.assign(**meta))
     q = pd.concat(q_rows, ignore_index=True)
     a = pd.concat(a_rows, ignore_index=True)
+    q = fix_lease_totals(q, facts)
 
     # Instants: keep only balances at the company's own quarter-ends (from its duration quarters).
     qends = q[q["kind"] == "duration"].groupby("ticker")["end"].apply(set).to_dict()
@@ -358,9 +404,58 @@ def build() -> tuple[pd.DataFrame, pd.DataFrame]:
               "cal_period", "value_musd", "derived", "source_tag", "accn"]
     cols_a = ["ticker", "company", "group", "concept", "kind", "fiscal_year", "start", "end", "cal_year",
               "value_musd", "value_first_musd", "source_tag", "accn"]
+    q = fill_flows(q[cols_q], a)
     q = q[cols_q].sort_values(["ticker", "concept", "end"]).reset_index(drop=True)
     a = a[cols_a].sort_values(["ticker", "concept", "end"]).reset_index(drop=True)
     return q, a
+
+
+# Flows some companies tag only annually or without a 6-month figure (P23): missing quarters are filled from the
+# annual total so twelve-month sums are complete; filled rows have derived=True and source_tag "filled:...".
+FILLED = ("fin_lease_rou_added", "op_lease_rou_added", "sbc", "deferred_tax")
+
+
+def filled_quarters(q: pd.DataFrame, a: pd.DataFrame, concept: str) -> pd.DataFrame:
+    """Quarterly values of a flow that some companies tag only annually or without a 6-month figure (P23).
+
+    Within a fiscal year, quarters without a value share the annual total less the tagged quarters equally.
+    Quarters after the last annual figure with no value take a quarter of the last fiscal year (flagged in the
+    notes: Meta tags finance-lease additions only in its 10-K). Returns ticker, cal_year, cal_quarter, value."""
+    grid = q[q.concept == "capex"][["ticker", "end", "cal_year", "cal_quarter"]]
+    have = q[q.concept == concept][["ticker", "end", "value_musd"]]
+    g = grid.merge(have, on=["ticker", "end"], how="left")
+    ann = a[(a.concept == concept)][["ticker", "start", "end", "value_musd"]]
+    for t, gg in g.groupby("ticker"):
+        at = ann[ann.ticker == t].sort_values("end")
+        if at.empty:
+            continue
+        for r in at.itertuples():
+            idx = gg.index[(gg.end > r.start) & (gg.end <= r.end + pd.Timedelta(days=7))]
+            if len(idx) != 4:
+                continue
+            miss = [i for i in idx if pd.isna(g.at[i, "value_musd"])]
+            if miss:
+                rest = r.value_musd - g.loc[idx, "value_musd"].sum()
+                g.loc[miss, "value_musd"] = rest / len(miss)
+        last = at.iloc[-1]
+        after = gg.index[(gg.end > last.end + pd.Timedelta(days=7)) & g.loc[gg.index, "value_musd"].isna()]
+        g.loc[after, "value_musd"] = last.value_musd / 4
+    return g.dropna(subset=["value_musd"])[["ticker", "end", "cal_year", "cal_quarter", "value_musd"]]
+
+
+
+def fill_flows(q: pd.DataFrame, a: pd.DataFrame) -> pd.DataFrame:
+    meta = q.drop_duplicates(["ticker"])[["ticker", "company", "group"]]
+    add = []
+    for c in FILLED:
+        f = filled_quarters(q, a, c)
+        have = set(zip(q[q.concept == c].ticker, q[q.concept == c].end, strict=True))
+        f = f[[(t, e) not in have for t, e in zip(f.ticker, f.end, strict=True)]]
+        if len(f):
+            add.append(f.merge(meta, on="ticker").assign(
+                concept=c, kind="duration", start=pd.NaT, derived=True, source_tag=f"filled:{c} (annual residual)",
+                accn=None, cal_period=lambda d: d.cal_year.astype(str) + "Q" + d.cal_quarter.astype(str)))
+    return pd.concat([q, *add], ignore_index=True) if add else q
 
 
 def write(q: pd.DataFrame, a: pd.DataFrame) -> None:

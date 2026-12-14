@@ -1,8 +1,9 @@
 """Required-revenue model: how much AI revenue the AI capital being deployed needs to earn its keep.
 
-Method (decided 2026-12-12, see docs/p17_required_revenue.md):
+Method (decided 2026-12-12, revised 2026-12-14 after the P23 review; see docs/p17_required_revenue.md and
+docs/p23_method_changes.md):
 
-1. AI capital. For each hyperscaler, quarterly capex incl. finance-lease principal (the headline capex
+1. AI capital. For each hyperscaler, quarterly capex incl. finance-lease assets taken on (the headline capex
    measure) above its 2022 average quarter is the capex attributed to the AI build-out, times an
    AI share (50%, 75% or 100%). No company reports an AI share of capex, so the share is a scenario.
    Neoclouds (CoreWeave, Nebius) are pure AI clouds: all their capex counts, in a separate layer.
@@ -13,12 +14,20 @@ Method (decided 2026-12-12, see docs/p17_required_revenue.md):
    so gives a higher figure; the levelised form is the fairer, lower number.)
    A vintage needs its charge for L years from the quarter it is bought (spending on construction in
    progress counts from the start, which makes the latest quarters a slightly high estimate).
+   Asset mix (P23): only part of capex is servers and network gear. SHORT_SHARE of each vintage is recovered
+   over the server life L, the rest (buildings, power, land) over LONG_LIFE years. Servers took at least 43%
+   of the rise in the hyperscalers' gross PP&E from 2023 (data/reference/server_assets.csv; a lower bound,
+   since retirements are mostly servers); central split 50/50.
+   Tax (P23): the cost of capital is after tax, so the charge's return part is grossed up for income tax
+   at TAX (21%): pre-tax charge = (C - TAX x straight-line depreciation) / (1 - TAX).
 3. Required revenue. The charge has to come out of what is left of AI revenue after running costs
    (power, staff, other operating costs) but before depreciation and the cost of capital:
    required revenue = sum of the live vintages' charges / margin. `margin` is that pre-depreciation
    margin.
-4. Scenario grid: useful life 3/4/5/6 years x cost of capital (10-yr Treasury at the latest quarter
-   + 2/4/6 points) x margin 25/35/45% x AI share 50/75/100%. Central case: 5 years, +4 points, 35%, 75%.
+4. Scenario grid: server life 3/4/5/6 years x cost of capital (10-yr Treasury at the latest quarter
+   + 2/4/6 points) x margin 35/50/65% x AI share 50/75/100%. Central case: 5 years, +4 points, 50%, 75%
+   (P17-P22 used 35%, no asset split and no tax: US$439B; the P23 reviewers found 35% below the margins the
+   report itself calls typical, and CoreWeave's actual EBITDA margin is 52%).
 5. Leases signed but not yet commenced (P10) add a layer once they start: annual payment taken as
    7.3% of the committed total (Amazon's own schedule: years 2-5 average $12.0B a year of $164.9B,
    see LEASE_PAYMENT_SHARE) x AI share / margin.
@@ -54,6 +63,7 @@ from acb.ingest.filing_text import html_to_text
 from acb.ingest.sec_client import SEC_CACHE
 
 HYPERSCALERS = ("MSFT", "GOOGL", "AMZN", "META", "ORCL")
+LEASE_FLOW = "fin_lease_rou_added"  # P23: leased assets count when taken on (was fin_lease_principal)
 NEOCLOUDS = ("CRWV", "NBIS")
 BASE_YEAR = 2022
 FIRST_QUARTER = "2019Q1"
@@ -61,12 +71,16 @@ TTM_END = "2026Q3"
 
 LIVES = (3, 4, 5, 6)
 SPREADS = (0.02, 0.04, 0.06)
-MARGINS = (0.25, 0.35, 0.45)
+MARGINS = (0.35, 0.50, 0.65)
 AI_SHARES = (0.50, 0.75, 1.00)
-CENTRAL = dict(life=5, spread=0.04, margin=0.35, ai_share=0.75)
-# Calculator presets (decided 2026-12-12). Capex growth is a separate control and starts at 0% in every preset.
+SHORT_SHARE = 0.50  # servers and network gear, recovered over `life`
+LONG_LIFE = 20  # buildings, power and land
+TAX = 0.21
+CENTRAL = dict(life=5, spread=0.04, margin=0.50, ai_share=0.75)
+# Calculator presets (decided 2026-12-12; central case revised 2026-12-14). Capex growth is a separate control and
+# starts at 0% in every preset.
 PRESETS = {
-    "P17 central case": CENTRAL,
+    "Central case": CENTRAL,
     "Company guidance": dict(life=6, spread=0.02, margin=0.55, ai_share=0.75),
     "Telecom-like": dict(life=4, spread=0.06, margin=0.35, ai_share=1.00),
     "Bear": dict(life=3, spread=0.06, margin=0.25, ai_share=1.00),
@@ -135,28 +149,63 @@ def required_run_rate(ai_capex_q: np.ndarray, life: float, rate: float, margin: 
     return live * crf(rate, life) / margin
 
 
+def required(ai_capex_q: np.ndarray, life: float, rate: float, margin: float) -> np.ndarray:
+    """The model's requirement: `required_mixed` with the central asset split, long life and tax."""
+    return required_mixed(ai_capex_q, rate, margin, short_share=SHORT_SHARE, short_life=life, long_life=LONG_LIFE,
+                          tax=TAX)
+
+
+def required_mixed(ai_capex_q: np.ndarray, rate: float, margin: float, short_share: float = 1.0,
+                   short_life: float = 5, long_life: float = 20, tax: float = 0.0,
+                   long_lag_q: int = 0) -> np.ndarray:
+    """Required revenue with the P23 review refinements (defaults reproduce `required_run_rate`).
+
+    short_share  part of AI capex in servers and network gear, recovered over `short_life`; the rest
+                 (buildings, power, land) over `long_life`
+    tax          income-tax rate: the levelised charge C is after tax, so pre-tax revenue must cover
+                 P = (C - tax x straight-line depreciation) / (1 - tax), i.e. the return part grossed up
+    long_lag_q   quarters before long-lived spending starts to need its charge (construction in progress)
+    """
+    k = np.asarray(ai_capex_q, dtype=float)
+
+    def part(share: float, life: float, lag: int) -> np.ndarray:
+        x = k * share
+        if lag:
+            x = np.concatenate([np.zeros(lag), x[:-lag]])
+        n = round(life * 4)
+        live = np.convolve(x, np.ones(n))[: len(x)]
+        c = crf(rate, life)
+        return live * (c - tax / life) / (1 - tax)
+
+    pre_margin = part(short_share, short_life, 0)
+    if short_share < 1:
+        pre_margin = pre_margin + part(1 - short_share, long_life, long_lag_q)
+    return pre_margin / margin
+
+
 # ---------------------------------------------------------------- inputs
 def _quarters() -> pd.PeriodIndex:
     return pd.period_range(FIRST_QUARTER, TTM_END, freq="Q")
 
 
 def capex_quarterly() -> pd.DataFrame:
-    """Capex incl. finance-lease principal per company and calendar quarter (US$M), hyperscalers and
+    """Capex incl. finance-lease assets taken on per company and calendar quarter (US$M), hyperscalers and
     neoclouds. Neocloud years with only an annual figure (CoreWeave 2023, from its S-1) are spread evenly."""
     q = pd.read_parquet(PROCESSED / "panel_quarterly.parquet")
     a = pd.read_parquet(PROCESSED / "panel_annual.parquet")
     tick = HYPERSCALERS + NEOCLOUDS
-    q = q[q.ticker.isin(tick) & q.concept.isin(["capex", "fin_lease_principal"])]
-    w = q.pivot_table(index=["ticker", "cal_period"], columns="concept", values="value_musd").fillna(0.0)
-    w = (w.capex + w.fin_lease_principal).rename("capex_incl_leases").reset_index()
+    q = q[q.ticker.isin(tick) & q.concept.isin(["capex", LEASE_FLOW])]
+    w = q.pivot_table(index=["ticker", "cal_period"], columns="concept", values="value_musd")
+    w = w.reindex(columns=["capex", LEASE_FLOW]).fillna(0.0)
+    w = (w.capex + w[LEASE_FLOW]).rename("capex_incl_leases").reset_index()
     rows = []
     for t in NEOCLOUDS:
         have = set(w[w.ticker == t].cal_period.str[:4].astype(int))
-        aa = a[(a.ticker == t) & a.concept.isin(["capex", "fin_lease_principal"]) & (a.fiscal_year >= 2023)]
+        aa = a[(a.ticker == t) & a.concept.isin(["capex", LEASE_FLOW]) & (a.fiscal_year >= 2023)]
         aa = aa.pivot_table(index="fiscal_year", columns="concept", values="value_musd").fillna(0.0)
         for y, r in aa.iterrows():
             if y not in have:
-                total = r.get("capex", 0.0) + r.get("fin_lease_principal", 0.0)
+                total = r.get("capex", 0.0) + r.get(LEASE_FLOW, 0.0)
                 rows += [dict(ticker=t, cal_period=f"{y}Q{k}", capex_incl_leases=total / 4) for k in range(1, 5)]
     w = pd.concat([w, pd.DataFrame(rows)], ignore_index=True)
     w["quarter"] = pd.PeriodIndex(w.cal_period, freq="Q")
@@ -164,7 +213,7 @@ def capex_quarterly() -> pd.DataFrame:
 
 
 def _capex_wide() -> pd.DataFrame:
-    """Capex incl. finance-lease principal per quarter (US$M), hyperscalers and neoclouds; missing = 0."""
+    """Capex incl. finance-lease assets taken on per quarter (US$M), hyperscalers and neoclouds; missing = 0."""
     w = capex_quarterly().pivot_table(index="quarter", columns="ticker", values="capex_incl_leases")
     return w.reindex(_quarters()).fillna(0.0)[list(HYPERSCALERS + NEOCLOUDS)]
 
@@ -314,8 +363,8 @@ def scenarios(ai: pd.DataFrame | None = None, treasury: float | None = None) -> 
         rows.append(pd.DataFrame(dict(
             quarter=ai.index.astype(str), **g, cost_of_capital=r, crf=crf(r, g["life"]),
             ai_capex_q_musd=hyp * g["ai_share"],
-            required_hyperscalers_musd=required_run_rate(hyp * g["ai_share"], g["life"], r, g["margin"]),
-            required_neoclouds_musd=required_run_rate(neo, g["life"], r, g["margin"]),
+            required_hyperscalers_musd=required(hyp * g["ai_share"], g["life"], r, g["margin"]),
+            required_neoclouds_musd=required(neo, g["life"], r, g["margin"]),
         )))
     out = pd.concat(rows, ignore_index=True)
     out["is_central"] = np.logical_and.reduce([out[k] == v for k, v in CENTRAL.items()])
@@ -351,8 +400,10 @@ def calculator_inputs(s: pd.DataFrame, comp: pd.DataFrame, treasury: float, tq: 
     lease = leases_layer()
     return {
         "note": "Inputs for the P20 scenario calculator. US$ millions. See docs/p17_required_revenue.md.",
-        "formula": "required = sum over vintages bought in the last L years of (AI capex x CRF(r, L)) / margin;"
+        "formula": "required = [short_share x live charges over the server life L + (1 - short_share) x live"
+                   " charges over long_life] / margin; each charge = capex x (CRF(r, life) - tax/life) / (1 - tax);"
                    " CRF(r, L) = r / (1 - (1 + r)^-L); r = treasury_10y + spread",
+        "short_share": SHORT_SHARE, "long_life": LONG_LIFE, "tax": TAX,
         "treasury_10y": round(treasury, 5), "treasury_quarter": tq, "ttm_end": TTM_END, "base_year": BASE_YEAR,
         "grid": {"life": list(LIVES), "spread": list(SPREADS), "margin": list(MARGINS), "ai_share": list(AI_SHARES)},
         "central": CENTRAL,

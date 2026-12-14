@@ -1,15 +1,21 @@
 test,variant,value,unit,note
-"Hyperscaler capex ÷ OCF, 12 months to Sep 2026","Headline: five hyperscalers, capex incl. leases",0.9719,ratio,
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Headline: five hyperscalers,1.0028,ratio,
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026","Lease principal, not assets (P14-P22)",0.9719,ratio,
 "Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Cash capex only,0.9548,ratio,
-"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Microsoft,1.0685,ratio,leave-one-out
-"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Alphabet,0.9924,ratio,leave-one-out
-"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Amazon,0.876,ratio,leave-one-out
-"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Meta,1.0081,ratio,leave-one-out
-"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Oracle,0.9272,ratio,leave-one-out
-"Hyperscaler capex ÷ OCF, 12 months to Sep 2026","Plus neoclouds (CoreWeave, Nebius)",1.0171,ratio,
-"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",OCF less stock compensation,1.118,ratio,"stock compensation US$94.6B; telecom-era options were not expensed, so no add-back then"
-"Hyperscaler capex ÷ OCF, 12 months to Sep 2026","Largest restatement effect, fiscal 2015: as first reported",0.2797,ratio,"first-reported vs latest, fiscal 2015-2025"
-"Hyperscaler capex ÷ OCF, 12 months to Sep 2026","Largest restatement effect, fiscal 2015: latest-filed",0.2704,ratio,"first-reported vs latest, fiscal 2015-2025"
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Microsoft,1.0783,ratio,leave-one-out
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Alphabet,1.0334,ratio,leave-one-out
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Amazon,0.9111,ratio,leave-one-out
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Meta,1.0509,ratio,leave-one-out
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Without Oracle,0.9526,ratio,leave-one-out
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026","Plus neoclouds (CoreWeave, Nebius)",1.0484,ratio,
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",OCF less stock pay,1.1536,ratio,"stock compensation US$94.6B; telecom-era options were not expensed, so no add-back then"
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",OCF less stock pay & deferred tax (stress),1.3469,ratio,deferred-tax add-back US$90.3B after the 2025 tax law; AI side only
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026",Latest quarter alone (2026Q3),1.2128,ratio,exit rate; no telecom quarters
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026","Largest restatement effect, fiscal 2015: as first reported",0.3321,ratio,"first-reported vs latest, fiscal 2015-2025"
+"Hyperscaler capex ÷ OCF, 12 months to Sep 2026","Largest restatement effect, fiscal 2015: latest-filed",0.321,ratio,"first-reported vs latest, fiscal 2015-2025"
+"Telecom carriers' capex ÷ OCF at the same stage, 1999","Four carriers, as reported",1.264,ratio,"year 2 on data-dated starts, year 3 on events"
+"Telecom carriers' capex ÷ OCF at the same stage, 1999","Constant three (AT&T, Sprint, WorldCom)",1.1848,ratio,Qwest enters the panel in 1997
+"Telecom carriers' capex ÷ OCF at the same stage, 1999","Survivors only (AT&T, Sprint)",1.5029,ratio,survivorship
 "Telecom carriers' capex ÷ OCF, peak year 2000","Headline: four carriers, as reported",1.4069,ratio,
 "Telecom carriers' capex ÷ OCF, peak year 2000",WorldCom & Qwest restated,1.6196,ratio,
 "Telecom carriers' capex ÷ OCF, peak year 2000",Without WorldCom,1.3741,ratio,leave-one-out
@@ -17,15 +23,16 @@ test,variant,value,unit,note
 "Telecom carriers' capex ÷ OCF, peak year 2000",Without AT&T,1.6111,ratio,leave-one-out
 "Telecom carriers' capex ÷ OCF, peak year 2000",Without Sprint,1.3631,ratio,leave-one-out
 "Telecom carriers' capex ÷ OCF, peak year 2000","Survivors only (AT&T, Sprint)",1.2868,ratio,survivorship
-"Required AI revenue, central case, US$B a year (Sep 2026)","Central: 5 yrs, +4%, 35% margin, 75% AI",439.2965,US$B,
-"Required AI revenue, central case, US$B a year (Sep 2026)",Margin 45% (top of grid),341.675,US$B,
-"Required AI revenue, central case, US$B a year (Sep 2026)",Margin 55% (mature cloud),279.5523,US$B,extension asked 2026-12-12
-"Required AI revenue, central case, US$B a year (Sep 2026)",Margin 65% (mature cloud),236.5443,US$B,extension asked 2026-12-12
-"Required AI revenue, central case, US$B a year (Sep 2026)","Simple formula, capital × (1/L + r)",494.479,US$B,spec form
-"Required AI revenue, central case, US$B a year (Sep 2026)",Baseline 2021 instead of 2022,495.5769,US$B,
-"Required AI revenue, central case, US$B a year (Sep 2026)",Baseline 2023 instead of 2022,455.4163,US$B,
-"Required AI revenue, central case, US$B a year (Sep 2026)",6-year life (most companies' guidance),380.8977,US$B,
-"Required AI revenue, central case, US$B a year (Sep 2026)",3-year life (GPU-like),661.0939,US$B,
-"Required AI revenue, central case, US$B a year (Sep 2026)",AI share 50%,292.8643,US$B,
-"Required AI revenue, central case, US$B a year (Sep 2026)",AI share 100%,585.7286,US$B,
-"Required AI revenue, central case, US$B a year (Sep 2026)","Most favourable: 6 yrs, +2%, 65%, 50% AI",128.6492,US$B,extension asked 2026-12-12
+"Required AI revenue, central case, US$B a year (Sep 2026)","Central: servers 5 yrs (half of capex), +4%, 50% margin, 75% AI, 21% tax",259.1719,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",Margin 35% (P17-P22 central),370.2456,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",Margin 65% (mature cloud),199.363,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",No asset split (all capex over the server life),355.8248,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",No tax gross-up,239.3392,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)","Simple formula on all capex, capital × (1/L + r), no tax",378.669,US$B,spec form
+"Required AI revenue, central case, US$B a year (Sep 2026)",Baseline 2021 instead of 2022,285.9087,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",Baseline 2023 instead of 2022,262.1224,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",6-year life (most companies' guidance),237.0973,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",3-year life (GPU-like),344.0891,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",AI share 50%,172.7813,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)",AI share 100%,345.5626,US$B,
+"Required AI revenue, central case, US$B a year (Sep 2026)","Most favourable: 6 yrs, +2%, 65%, 50% AI",109.5255,US$B,extension asked 2026-12-12

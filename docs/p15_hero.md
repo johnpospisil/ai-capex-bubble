@@ -1,5 +1,7 @@
 # P15 — Hero chart: capex as a share of operating cash flow
 
+> **Revised 2026-12-14 (P23 review).** Under the adopted capex definition the hyperscalers are at 100% of OCF at year 3 (was 97%) and 102% of EBITDA; the chart now has a capex ÷ EBITDA panel. The pre-set test's thresholds are unchanged, but two of its three conditions now fail (capex ÷ revenue 38% vs 28%; cash flow covers 99.7% of capex). Its thresholds were set here, in P15, not "before the data was in". A data-dated rule gives starts of 2024/1997, the same 27-year gap. See [p23_method_changes.md](p23_method_changes.md). The figures below are as first built.
+
 Code: `src/acb/models/hero.py` (`make models`); charts in `src/acb/viz/figures.py` (`hero_capex_to_ocf`, `hero_alignment_sensitivity`). Tests: `tests/test_hero.py`.
 
 ## What is compared

@@ -90,7 +90,8 @@ COMMON: dict[str, str] = {
     "operating_cash_flow": "Operating cash flow, US$ millions.",
     "capex": "Capital expenditure: cash purchases of property and equipment, US$ millions.",
     "fin_lease_principal": "Principal repayments of finance leases (assets acquired under finance leases), US$ millions.",
-    "capex_incl_leases": "Capex including finance-lease principal payments (the report's headline capex), US$ millions.",
+    "capex_incl_leases": "Capex including finance-lease assets taken on in the period (the report's headline capex "
+                         "from P23; telecom = cash capex), US$ millions.",
     "fcf_after_capex": "Operating cash flow minus capex including leases, US$ millions.",
     "free_cash_flow": "Operating cash flow minus capex, US$ millions.",
     "total_debt": "Total debt (short- plus long-term borrowings, excluding operating leases), US$ millions.",
@@ -102,7 +103,7 @@ COMMON: dict[str, str] = {
     "capex_to_revenue": "Capex including leases ÷ revenue (fraction).",
     "capex_cash_to_revenue": "Cash capex ÷ revenue (fraction); sensitivity to the headline.",
     "capex_to_ocf": "Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash "
-                    "the business generates).",
+                    "the business generates). From P23 capex includes finance-lease assets when taken on.",
     "capex_cash_to_ocf": "Cash capex ÷ operating cash flow (fraction); sensitivity to the headline.",
     "fcf_margin": "Free cash flow after capex ÷ revenue (fraction).",
     "net_debt_to_ebitda": "Net debt ÷ EBITDA (multiple).",
@@ -110,8 +111,30 @@ COMMON: dict[str, str] = {
     "revenue_growth": "Revenue growth on the previous year (fraction).",
     "da_growth": "D&A growth on the previous year (fraction).",
     "da_minus_revenue_growth": "D&A growth minus revenue growth (fraction; positive = depreciation growing faster).",
+    # P23 review measures
+    "fin_lease_rou_added": "Right-of-use assets taken on under new finance leases in the period, US$ millions "
+                           "(quarters missing in the filings share the annual total; see ratios.py).",
+    "op_lease_rou_added": "Right-of-use assets taken on under new operating leases in the period, US$ millions.",
+    "capex_incl_principal": "Capex plus finance-lease principal repayments, US$ millions (the P14-P22 headline; "
+                            "now a sensitivity).",
+    "sbc": "Stock-based compensation added back in operating cash flow, US$ millions.",
+    "deferred_tax": "Deferred income taxes added back in operating cash flow, US$ millions (positive = cash taxes "
+                    "below the tax expense).",
+    "ocf_core": "Operating cash flow less stock pay and the deferred-tax add-back, US$ millions (AI panel only).",
+    "lease_liab": "Operating plus finance lease liabilities at the period end, US$ millions.",
+    "net_debt_incl_leases": "Net debt plus lease liabilities, US$ millions (telecom: net debt).",
+    "capex_principal_to_ocf": "Capex plus finance-lease principal ÷ operating cash flow (fraction; P14-P22 "
+                              "headline, now a sensitivity).",
+    "ocf_less_sbc": "Operating cash flow less stock pay, US$ millions (telecom: operating cash flow; options were not "
+                    "expensed then).",
+    "capex_to_ocf_less_sbc": "Capex including leases ÷ operating cash flow less stock pay (fraction).",
+    "capex_to_ocf_core": "Capex including leases ÷ operating cash flow less stock pay and deferred tax (fraction; "
+                         "AI panel only, a stress case).",
+    "capex_to_ebitda": "Capex including leases ÷ EBITDA (fraction; second headline from P23).",
+    "capex_to_da": "Capex including leases ÷ D&A (multiple).",
+    "net_debt_incl_leases_to_ebitda": "Net debt plus lease liabilities ÷ EBITDA (multiple).",
     # required-revenue model
-    "life": "Assumed useful life of AI equipment, years.",
+    "life": "Assumed useful life of AI servers and network gear, years (the long-lived half of capex uses 20).",
     "spread": "Cost of capital above the 10-year Treasury yield (fraction; 0.04 = 4 points).",
     "margin": "Assumed margin on AI revenue before depreciation and the cost of capital (fraction).",
     "ai_share": "Share of capex above the 2022 level counted as AI (fraction).",
@@ -120,7 +143,8 @@ COMMON: dict[str, str] = {
     "ai_capex_q_musd": "Hyperscalers' AI capex in the quarter (capex above the 2022 level × `ai_share`), US$ millions.",
     "required_hyperscalers_musd": "Annual AI revenue needed to recover hyperscalers' AI capex, US$ millions.",
     "required_neoclouds_musd": "Annual revenue needed to recover neoclouds' capex (all counted as AI), US$ millions.",
-    "is_central": "True for the central case (5 years, Treasury + 4 points, 35% margin, 75% AI share).",
+    "is_central": "True for the central case (servers half of capex at 5 years, the rest at 20; Treasury + 4 points; "
+                  "21% tax; 50% margin; 75% AI share).",
 }
 
 MACRO: dict[str, str] = {
@@ -347,6 +371,15 @@ FILES: dict[str, FileDoc] = {
         "cash flow less stock pay, cash capex only, other margins).", "All processed tables.", "QA",
         {"test": "Headline being tested.", "variant": "Alternative choice.", "value": "Result.",
          "unit": "Unit of `value`."}),
+    "p23_method_changes.csv": FileDoc(
+        "Review (P23): method changes beside the published numbers", "area × measure",
+        "Each method change the two reviewers asked for (capex counting leased assets when taken on, OCF quality, "
+        "capex ÷ EBITDA, alignment, lease-adjusted leverage, required-revenue asset mix, tax and margin), with the "
+        "published figure for comparison.", "ratios_group.csv, ratios_company.csv, panel_quarterly.csv, "
+        "server_assets.csv, commitments_latest.csv, the required-revenue model.", "P23",
+        {"area": "Finding the measure belongs to.", "measure": "Measure or variant.", "value": "Result.",
+         "value2": "Second result where the row compares two (e.g. 1999 / 2000).",
+         "unit": "Unit of `value` (ratio = fraction; US$B; year)."}),
     "qa_survivorship.csv": FileDoc(
         "QA: telecom survivorship", "telecom group × fiscal year",
         "How many telecom companies report each year, and the ratios on the companies present.",
@@ -457,7 +490,7 @@ FILES: dict[str, FileDoc] = {
         "Share offering filings by the panel companies (used to separate equity from debt funding).", "SEC filings.",
         "6. Debt", {"issued": "Filing date."}),
     "noncash_ppe.csv": FileDoc(
-        "Non-cash and vendor-financed PP&E additions (cited)", "company × fiscal year-end",
+        "Non-cash PP&E additions, incl. vendor-financed (cited)", "company × fiscal year-end",
         "Property and equipment added without cash in the year (e.g. CoreWeave's OEM-financed equipment), beside "
         "cash capex.", "Supplemental cash-flow disclosures in 10-Ks.", "6. Debt",
         {"fiscal_year_end": "Fiscal year-end date.", "noncash_ppe_additions": "Non-cash PP&E additions, US$ millions.",
@@ -479,6 +512,8 @@ CONCEPTS = {
     "lt_debt": "Total debt", "debt_issued": "Debt issued in the period", "cash": "Cash and equivalents",
     "marketable_securities": "Marketable securities", "rpo": "Remaining performance obligations",
     "purchase_commitments": "Purchase commitments",
+    "fin_lease_rou_added": "Finance-lease assets taken on", "op_lease_rou_added": "Operating-lease assets taken on",
+    "sbc": "Stock-based compensation", "deferred_tax": "Deferred income taxes (cash-flow add-back)",
 }
 
 
@@ -535,8 +570,8 @@ CONVENTIONS = """\
   `treasury_10y_pct` is a percentage.
 - **Ratios are fractions**: 0.97 means 97%. Capex ÷ operating cash flow above 1 means a company spends more on
   capex than its operations bring in.
-- **Headline capex** (`capex_incl_leases`) = cash capex + finance-lease principal payments; cash-only capex is kept
-  as a sensitivity (`capex`, `capex_cash_*`).
+- **Headline capex** (`capex_incl_leases`) = cash capex + finance-lease assets taken on (`fin_lease_rou_added`);
+  lease principal repaid (`capex_incl_principal`) and cash-only capex (`capex`, `capex_cash_*`) are kept as sensitivities.
 - **Quarters** are calendar quarters (`2026Q3`). Fiscal quarters are mapped to the calendar quarter holding most of
   them (Microsoft's year ends in June, Oracle's in May, Nvidia's in late January).
 - **Every value read from a filing** in `data/reference/` has a `source_url` and a `source_note` (or the filing's

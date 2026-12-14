@@ -18,7 +18,7 @@ website:
   repo-actions: [source, issue]
   favicon: favicon.svg
   image: figures/social_card.png
-  description: "Hyperscalers now spend 97% of their operating cash flow on capex. How the AI build-out compares with the 1996-2002 telecom boom, read from SEC filings."
+  description: "Hyperscalers now spend about all of their operating cash flow on capex. How the AI build-out compares with the 1996-2002 telecom boom, read from SEC filings."
   open-graph:
     image: figures/social_card.png
     image-width: 1200

@@ -8,7 +8,7 @@ Using SEC filings, this project tracks the capital spending, depreciation, lease
 
 ## Headline
 
-In the twelve months to September 2026, the five hyperscalers spent **97% of their operating cash flow on capex**, up from 43% in 2023. That is still below the telecom carriers' 2000 peak of 141% (162% using restated figures). Capex relative to revenue (36%) is already above the carriers' peak (28%). Details, caveats and robustness checks are in the report and the [QA page](https://johnpospisil.github.io/ai-capex-bubble/methods_notes.html).
+In the twelve months to September 2026, the five hyperscalers spent **100% of their operating cash flow on capex** (capex including assets taken on through finance leases), up from 43% in 2023, and 102% of their EBITDA. On reported cash flow that is below the telecom carriers at the same stage (126% in 1999) and at their 2000 peak (141%, or 162% using restated figures). Taking stock pay and deferred-tax add-backs out of cash flow raises it to 135%, within the carriers' range. Capex relative to revenue (38%) is already above the carriers' peak (28%). The report was checked by an AI-assisted review, not by a finance professional. Details, caveats and robustness checks are in the report and the [QA page](https://johnpospisil.github.io/ai-capex-bubble/methods_notes.html).
 
 ## Companies
 

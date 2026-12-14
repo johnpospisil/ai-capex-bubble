@@ -23,11 +23,12 @@ build:  ## Standardise tags, build panels and reference tables
 	uv run python -m acb.build.telecom
 	uv run python -m acb.build.server_assets
 
-models:  ## Ratios (P14), hero (P15), depreciation sensitivity (P16), required revenue (P17)
+models:  ## Ratios (P14), hero (P15), depreciation sensitivity (P16), required revenue (P17), review changes (P23)
 	uv run python -m acb.models.ratios
 	uv run python -m acb.models.hero
 	uv run python -m acb.models.depreciation_sensitivity
 	uv run python -m acb.models.required_revenue
+	uv run python -m acb.models.p23_review
 
 qa:  ## Analysis QA (P18): recompute every headline claim, double counting, survivorship, robustness
 	uv run python -m acb.models.qa

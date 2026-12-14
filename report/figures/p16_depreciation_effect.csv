@@ -1,9 +1,9 @@
 company,period,"Operating income, reported (US$B)","Server depreciation, modelled at actual lives (US$B)",Income raised by longer lives vs pre-2020 lives (US$B),…as % of operating income,Income lowered under a 3-year life (US$B),…as % of operating income ,Operating income under a 3-year life (US$B)
-Microsoft,2026 TTM,163.19,19.49,9.69,0.0594,9.69,0.0594,153.5
-Alphabet,2026 TTM,156.98,16.06,7.72,0.0492,7.72,0.0492,149.25
-Amazon,2026 TTM,104.37,23.21,6.39,0.0612,6.39,0.0612,97.98
-Meta,2026 TTM,79.38,13.84,5.95,0.075,5.95,0.075,73.43
-Oracle,2026 TTM,23.06,6.59,2.82,0.1224,4.44,0.1927,18.61
-CoreWeave,2026 TTM,-0.08,2.96,0.59,,2.83,,-2.91
+Microsoft,2026 TTM,163.19,23.41,12.51,0.0767,12.51,0.0767,150.68
+Alphabet,2026 TTM,156.98,16.12,7.7,0.049,7.7,0.049,149.28
+Amazon,2026 TTM,104.37,22.63,6.74,0.0646,6.74,0.0646,97.62
+Meta,2026 TTM,79.38,13.44,5.75,0.0724,5.75,0.0724,73.63
+Oracle,2026 TTM,23.06,7.07,3.06,0.1328,4.92,0.2136,18.13
+CoreWeave,2026 TTM,-0.08,3.01,0.6,,2.88,,-2.95
 Nvidia,2026 TTM,197.58,1.85,0.53,0.0027,0.53,0.0027,197.05
-Nebius,2026 TTM,-0.5,0.83,0.2,,0.53,,-1.03
+Nebius,2026 TTM,-0.5,0.87,0.21,,0.54,,-1.04

@@ -33,6 +33,7 @@ HYP = ("MSFT", "GOOGL", "AMZN", "META", "ORCL")
 NEO = ("CRWV", "NBIS")
 TTM = ("2025Q4", "2026Q1", "2026Q2", "2026Q3")
 CARRIERS = ("AT&T", "Qwest", "Sprint", "WorldCom")
+LEASE = "fin_lease_rou_added"  # P23: capex counts finance-lease assets when taken on (was fin_lease_principal)
 CRWV_10K = "0001769628-26-000104"  # CoreWeave 10-K for 2025
 CRWV_MSFT_QUOTE = ("We recognized an aggregate of approximately 67% of our revenue from our top customer, Microsoft,"
                    " for the year ended December 31, 2025")
@@ -66,20 +67,21 @@ def _carriers_ratio(year, companies=CARRIERS, basis="as_reported", num="capex", 
 
 # ---------------------------------------------------------------- 1. claims register
 def _recompute_required_central() -> float:
-    """P17 central case by a plain loop over quarters (not the model's convolution)."""
+    """Required-revenue central case (P23 method) by a plain loop over quarters (not the model's convolution):
+    half of each vintage recovered over 5 years, half over 20, charges grossed up for 21% tax, 50% margin."""
     q = _pq()
-    c = q[q.ticker.isin(HYP) & q.concept.isin(["capex", "fin_lease_principal"])]
-    w = c.pivot_table(index="cal_period", columns="ticker", values="value_musd", aggfunc="sum")
+    c = q[q.ticker.isin(HYP) & q.concept.isin(["capex", LEASE])]
     total = c.groupby(["cal_period", "ticker"]).value_musd.sum().unstack()
     base = total.loc[total.index.str.startswith("2022")].mean()
     above = (total - base).clip(lower=0).fillna(0).sum(axis=1)
     m = pd.read_csv(PROCESSED / "macro_quarterly.csv").set_index("quarter")
     r = m.loc["2026Q3", "treasury_10y_pct"] / 100 + 0.04
-    life = 5
-    charge = r / (1 - (1 + r) ** -life)
-    periods = [p for p in sorted(w.index) if p <= "2026Q3"][-life * 4:]
-    live = sum(0.75 * above[p] for p in periods)
-    return live * charge / 0.35
+    tax, need = 0.21, 0.0
+    periods = [p for p in sorted(total.index) if p <= "2026Q3"]
+    for life, part in ((5, 0.5), (20, 0.5)):
+        charge = (r / (1 - (1 + r) ** -life) - tax / life) / (1 - tax)
+        need += sum(0.75 * part * above[p] for p in periods[-life * 4:]) * charge
+    return need / 0.50
 
 
 def claims() -> pd.DataFrame:
@@ -89,13 +91,27 @@ def claims() -> pd.DataFrame:
         rows.append(dict(prompt=prompt, claim=claim, stated=stated, recomputed=round(float(value), 4), tolerance=tol,
                          unit=unit, ok=abs(float(value) - stated) <= tol, doc=doc))
 
-    t = _ttm(HYP, ["capex", "fin_lease_principal", "ocf", "revenue"])
-    capex = t.capex + t.fin_lease_principal
-    add("P12/P14", "Hyperscaler capex incl. finance-lease principal ÷ operating cash flow, 12 months to Sep 2026",
-        0.97, capex / t.ocf, 0.005, "ratio", "docs/p14_ratios.md")
+    t = _ttm(HYP, ["capex", LEASE, "fin_lease_principal", "ocf", "revenue", "operating_income", "da", "sbc"])
+    capex = t.capex + t[LEASE]
+    add("P23", "Hyperscaler capex incl. finance-lease assets taken on ÷ operating cash flow, 12 months to Sep 2026",
+        1.00, capex / t.ocf, 0.005, "ratio", "docs/p23_method_changes.md")
+    add("P14", "…with finance-lease principal instead (P14-P22 headline)", 0.97,
+        (t.capex + t.fin_lease_principal) / t.ocf, 0.005, "ratio", "docs/p14_ratios.md")
+    add("P23", "…with operating cash flow less stock pay", 1.15, capex / (t.ocf - t.sbc), 0.005, "ratio",
+        "docs/p23_method_changes.md")
+    add("P23", "Hyperscaler capex ÷ EBITDA, 12 months to Sep 2026", 1.02, capex / (t.operating_income + t.da), 0.005,
+        "ratio", "docs/p23_method_changes.md")
+    tel = _telecom()
+    tel = tel[tel.company.isin(CARRIERS)].groupby("fiscal_year")[["capex", "operating_income", "d_and_a"]].sum()
+    add("P23", "Telecom carriers' capex ÷ EBITDA, 1999 (same stage)", 0.90,
+        tel.loc[1999, "capex"] / (tel.loc[1999, "operating_income"] + tel.loc[1999, "d_and_a"]), 0.005, "ratio",
+        "docs/p23_method_changes.md")
+    add("P23", "Telecom carriers' capex ÷ EBITDA, 2000", 1.09,
+        tel.loc[2000, "capex"] / (tel.loc[2000, "operating_income"] + tel.loc[2000, "d_and_a"]), 0.005, "ratio",
+        "docs/p23_method_changes.md")
     add("P14", "Hyperscaler free cash flow after capex ÷ revenue, 12 months to Sep 2026",
-        0.01, (t.ocf - capex) / t.revenue, 0.005, "ratio", "docs/p14_ratios.md")
-    add("P15", "Hyperscaler capex ÷ revenue, 12 months to Sep 2026", 0.36, capex / t.revenue, 0.005, "ratio",
+        0.00, (t.ocf - capex) / t.revenue, 0.005, "ratio", "docs/p14_ratios.md")
+    add("P15", "Hyperscaler capex ÷ revenue, 12 months to Sep 2026", 0.38, capex / t.revenue, 0.005, "ratio",
         "docs/p15_hero.md")
     add("P13/P15", "Telecom carriers' capex ÷ operating cash flow, 2000, as reported", 1.41, _carriers_ratio(2000),
         0.005, "ratio", "docs/p13_telecom.md")
@@ -128,7 +144,7 @@ def claims() -> pd.DataFrame:
 
     q = pd.read_csv(PROCESSED / "depreciation_sensitivity_quarterly.csv")
     boost = q[q.ticker.isin(HYP) & q.quarter.isin(TTM)].eval("dep_old - dep_actual").sum()
-    add("P16", "Longer server lives raised hyperscaler operating income, 12 months to Sep 2026 (US$B)", 32.6,
+    add("P16/P23", "Longer server lives raised hyperscaler operating income, 12 months to Sep 2026 (US$B)", 35.8,
         boost / 1e3, 0.05, "US$B", "docs/p16_depreciation.md")
 
     m = pd.read_csv(PROCESSED / "macro_quarterly.csv").set_index("quarter")
@@ -136,8 +152,13 @@ def claims() -> pd.DataFrame:
         m.loc["2026Q3", "computers_and_peripherals"] / m.loc["2026Q3", "gdp"], 0.00005, "ratio", "CLAUDE.md P07")
     add("P07", "Communication equipment investment ÷ GDP, 2000Q4 (telecom peak)", 0.0124,
         m.loc["2000Q4", "communication_equipment"] / m.loc["2000Q4", "gdp"], 0.00005, "ratio", "CLAUDE.md P07")
+    cc = m["computers_and_peripherals"] + m["communication_equipment"]
+    add("P23", "Computers + communication equipment ÷ GDP, 2026Q3 (like-for-like)", 0.0222,
+        cc["2026Q3"] / m.loc["2026Q3", "gdp"], 0.00005, "ratio", "docs/p23_feedback.csv")
+    add("P23", "Computers + communication equipment ÷ GDP, 2000Q4 (like-for-like)", 0.0224,
+        cc["2000Q4"] / m.loc["2000Q4", "gdp"], 0.00005, "ratio", "docs/p23_feedback.csv")
 
-    add("P17", "Required AI revenue, central case, 12 months to Sep 2026 (US$B)", 439,
+    add("P17/P23", "Required AI revenue, central case, 12 months to Sep 2026 (US$B)", 259,
         _recompute_required_central() / 1e3, 0.5, "US$B", "docs/p17_required_revenue.md")
     k = pd.read_csv(PROCESSED / "cloud_revenue_quarterly.csv")
     cloud = k[k.quarter.isin(TTM)].revenue_musd.sum() / 1e3
@@ -162,7 +183,7 @@ def double_counting() -> pd.DataFrame:
     # 1. Nvidia data-centre revenue vs its customers' capex
     dc, window = nvidia_data_center_ttm()
     nv_q = ("2025Q3", "2025Q4", "2026Q1", "2026Q2")  # Nvidia's last four quarters map to these calendar quarters
-    t = _ttm(HYP + NEO, ["capex", "fin_lease_principal"], nv_q)
+    t = _ttm(HYP + NEO, ["capex", LEASE], nv_q)
     cap = t.sum()
     rows.append(dict(
         check="Nvidia data-centre revenue vs hyperscaler + neocloud capex",
@@ -211,17 +232,18 @@ def double_counting() -> pd.DataFrame:
         ratio=(cen.required_neoclouds_musd + cen.required_leases_musd) / cen.required_hyperscalers_musd,
         handling="Headline uses the hyperscaler layer only. Neocloud capacity is rented by hyperscalers and labs, and"
                  " leases not yet started may include neocloud capacity, so the three-layer total is an upper reading."
-                 " When leases start, finance-lease principal enters capex_incl_leases: the quarterly refresh must"
-                 " drop them from the lease layer to avoid counting them twice.",
+                 " When leases start, finance-lease assets enter capex_incl_leases as they are taken on: the quarterly"
+                 " refresh must drop them from the lease layer to avoid counting them twice.",
         status="headline excludes overlap"))
     # 5. Finance-lease principal: capex incl. leases vs leases also counted as debt
     rows.append(dict(
         check="Finance leases in both capex (headline) and debt",
-        a_label="Hyperscaler finance-lease principal paid, 12 months to Sep 2026",
-        a_musd=_ttm(HYP, ["fin_lease_principal"]).sum(), b_label="Hyperscaler cash capex, same period",
-        b_musd=_ttm(HYP, ["capex"]).sum(), ratio=_ttm(HYP, ["fin_lease_principal"]).sum() / _ttm(HYP, ["capex"]).sum(),
-        handling="Different measures, not added: capex_incl_leases counts the principal when paid (a flow); net debt"
-                 " excludes lease liabilities (lt_debt is borrowings only). No ratio counts a lease twice.",
+        a_label="Hyperscaler finance-lease assets taken on, 12 months to Sep 2026",
+        a_musd=_ttm(HYP, [LEASE]).sum(), b_label="Hyperscaler cash capex, same period",
+        b_musd=_ttm(HYP, ["capex"]).sum(), ratio=_ttm(HYP, [LEASE]).sum() / _ttm(HYP, ["capex"]).sum(),
+        handling="Different measures, not added: capex_incl_leases counts leased assets when taken on (a flow); the"
+                 " lease-adjusted leverage (P23) adds the lease liability (a stock) to net debt. The headline net debt"
+                 " excludes lease liabilities. No ratio adds a lease's flow to its stock.",
         status="no double count"))
     return pd.DataFrame(rows)
 
@@ -290,22 +312,23 @@ def stock_comp_ttm(tickers=HYP, quarters=TTM) -> float:
     return total
 
 
-def _hyp_ratio(tickers=HYP, cash_only=False) -> float:
-    t = _ttm(tickers, ["capex", "fin_lease_principal", "ocf"])
-    return (t.capex + (0 if cash_only else t.fin_lease_principal)) / t.ocf
+def _hyp_ratio(tickers=HYP, lease=LEASE, quarters=TTM) -> float:
+    """Capex (+ the lease measure, None = cash only) ÷ OCF."""
+    t = _ttm(tickers, ["capex", "ocf", *([lease] if lease else [])], quarters)
+    return (t.capex + (t[lease] if lease else 0)) / t.ocf
 
 
 def first_vs_latest() -> pd.DataFrame:
     """Hyperscaler capex ÷ OCF and capex ÷ revenue by fiscal year, from latest-filed vs first-reported values."""
     a = pd.read_parquet(PROCESSED / "panel_annual.parquet")
     a = a[a.ticker.isin(HYP) & a.fiscal_year.between(2015, 2025)
-          & a.concept.isin(["capex", "fin_lease_principal", "ocf", "revenue"])]
+          & a.concept.isin(["capex", LEASE, "ocf", "revenue"])]
     rows = []
     for y, g in a.groupby("fiscal_year"):
         lat = g.groupby("concept").value_musd.sum()
         fst = g.groupby("concept").value_first_musd.sum()
-        cap_l = lat.capex + lat.get("fin_lease_principal", 0)
-        cap_f = fst.capex + fst.get("fin_lease_principal", 0)
+        cap_l = lat.capex + lat.get(LEASE, 0)
+        cap_f = fst.capex + fst.get(LEASE, 0)
         rows.append(dict(fiscal_year=y, capex_to_ocf_latest=cap_l / lat.ocf, capex_to_ocf_first=cap_f / fst.ocf,
                          capex_to_revenue_latest=cap_l / lat.revenue, capex_to_revenue_first=cap_f / fst.revenue))
     d = pd.DataFrame(rows)
@@ -314,11 +337,15 @@ def first_vs_latest() -> pd.DataFrame:
     return d
 
 
-def _required(life=5, spread=0.04, margin=0.35, share=0.75, base_year=2022, simple=False) -> float:
+def _required(life=5, spread=0.04, margin=0.50, share=0.75, base_year=2022, simple=False, short_share=None,
+              tax=None) -> float:
     from acb.models.required_revenue import (
         HYPERSCALERS,
+        LONG_LIFE,
+        SHORT_SHARE,
+        TAX,
         capex_quarterly,
-        required_run_rate,
+        required_mixed,
         treasury_latest,
     )
     cq = capex_quarterly()
@@ -327,10 +354,12 @@ def _required(life=5, spread=0.04, margin=0.35, share=0.75, base_year=2022, simp
     above = sum((wide[t] - wide.loc[wide.index.year == base_year, t].mean()).clip(lower=0).fillna(0)
                 for t in HYPERSCALERS)
     r = treasury_latest()[0] + spread
-    if simple:
+    if simple:  # the spec's form on all capex: capital x (1/L + r), no split, no tax
         n = life * 4
         return float(above.iloc[-n:].sum() * share * (1 / life + r) / margin)
-    return float(required_run_rate(above.to_numpy() * share, life, r, margin)[-1])
+    s = SHORT_SHARE if short_share is None else short_share
+    return float(required_mixed(above.to_numpy() * share, r, margin, short_share=s, short_life=life,
+                                long_life=LONG_LIFE, tax=TAX if tax is None else tax)[-1])
 
 
 def robustness() -> pd.DataFrame:
@@ -340,21 +369,31 @@ def robustness() -> pd.DataFrame:
         rows.append(dict(test=test, variant=variant, value=round(float(value), 4), unit=unit, note=note))
 
     T = "Hyperscaler capex ÷ OCF, 12 months to Sep 2026"
-    add(T, "Headline: five hyperscalers, capex incl. leases", _hyp_ratio(), "ratio")
-    add(T, "Cash capex only", _hyp_ratio(cash_only=True), "ratio")
+    add(T, "Headline: five hyperscalers", _hyp_ratio(), "ratio")
+    add(T, "Lease principal, not assets (P14-P22)", _hyp_ratio(lease="fin_lease_principal"), "ratio")
+    add(T, "Cash capex only", _hyp_ratio(lease=None), "ratio")
     for t in HYP:
         add(T, f"Without {COMPANIES[t][0]}", _hyp_ratio(tuple(x for x in HYP if x != t)), "ratio", "leave-one-out")
     add(T, "Plus neoclouds (CoreWeave, Nebius)", _hyp_ratio(HYP + NEO), "ratio")
-    t = _ttm(HYP, ["capex", "fin_lease_principal", "ocf"])
+    t = _ttm(HYP, ["capex", LEASE, "ocf", "deferred_tax"])
     sbc = stock_comp_ttm()
-    add(T, "OCF less stock compensation", (t.capex + t.fin_lease_principal) / (t.ocf - sbc), "ratio",
+    add(T, "OCF less stock pay", (t.capex + t[LEASE]) / (t.ocf - sbc), "ratio",
         f"stock compensation US${sbc / 1e3:.1f}B; telecom-era options were not expensed, so no add-back then")
+    add(T, "OCF less stock pay & deferred tax (stress)", (t.capex + t[LEASE]) / (t.ocf - sbc - t.deferred_tax),
+        "ratio", f"deferred-tax add-back US${t.deferred_tax / 1e3:.1f}B after the 2025 tax law; AI side only")
+    add(T, "Latest quarter alone (2026Q3)", _hyp_ratio(quarters=("2026Q3",)), "ratio", "exit rate; no telecom quarters")
     fl = first_vs_latest()
     worst = fl.loc[fl.ocf_ratio_change_pts.abs().idxmax()]
     add(T, f"Largest restatement effect, fiscal {int(worst.fiscal_year)}: as first reported",
         worst.capex_to_ocf_first, "ratio", "first-reported vs latest, fiscal 2015-2025")
     add(T, f"Largest restatement effect, fiscal {int(worst.fiscal_year)}: latest-filed",
         worst.capex_to_ocf_latest, "ratio", "first-reported vs latest, fiscal 2015-2025")
+
+    S = "Telecom carriers' capex ÷ OCF at the same stage, 1999"
+    add(S, "Four carriers, as reported", _carriers_ratio(1999), "ratio", "year 2 on data-dated starts, year 3 on events")
+    add(S, "Constant three (AT&T, Sprint, WorldCom)", _carriers_ratio(1999, ("AT&T", "Sprint", "WorldCom")), "ratio",
+        "Qwest enters the panel in 1997")
+    add(S, "Survivors only (AT&T, Sprint)", _carriers_ratio(1999, ("AT&T", "Sprint")), "ratio", "survivorship")
 
     C = "Telecom carriers' capex ÷ OCF, peak year 2000"
     add(C, "Headline: four carriers, as reported", _carriers_ratio(2000), "ratio")
@@ -367,11 +406,13 @@ def robustness() -> pd.DataFrame:
     add(C, "Survivors only (AT&T, Sprint)", _carriers_ratio(2000, ("AT&T", "Sprint")), "ratio", "survivorship")
 
     R = "Required AI revenue, central case, US$B a year (Sep 2026)"
-    add(R, "Central: 5 yrs, +4%, 35% margin, 75% AI", _required() / 1e3, "US$B")
-    add(R, "Margin 45% (top of grid)", _required(margin=0.45) / 1e3, "US$B")
-    add(R, "Margin 55% (mature cloud)", _required(margin=0.55) / 1e3, "US$B", "extension asked 2026-12-12")
-    add(R, "Margin 65% (mature cloud)", _required(margin=0.65) / 1e3, "US$B", "extension asked 2026-12-12")
-    add(R, "Simple formula, capital × (1/L + r)", _required(simple=True) / 1e3, "US$B", "spec form")
+    add(R, "Central: servers 5 yrs (half of capex), +4%, 50% margin, 75% AI, 21% tax", _required() / 1e3, "US$B")
+    add(R, "Margin 35% (P17-P22 central)", _required(margin=0.35) / 1e3, "US$B")
+    add(R, "Margin 65% (mature cloud)", _required(margin=0.65) / 1e3, "US$B")
+    add(R, "No asset split (all capex over the server life)", _required(short_share=1.0) / 1e3, "US$B")
+    add(R, "No tax gross-up", _required(tax=0.0) / 1e3, "US$B")
+    add(R, "Simple formula on all capex, capital × (1/L + r), no tax", _required(simple=True) / 1e3, "US$B",
+        "spec form")
     add(R, "Baseline 2021 instead of 2022", _required(base_year=2021) / 1e3, "US$B")
     add(R, "Baseline 2023 instead of 2022", _required(base_year=2023) / 1e3, "US$B")
     add(R, "6-year life (most companies' guidance)", _required(life=6) / 1e3, "US$B")
@@ -389,7 +430,7 @@ def margin_grid_extension() -> pd.DataFrame:
     latest = pd.read_csv(PROCESSED / "required_revenue_latest.csv").iloc[0]
     added, cloud = latest.added_since_2022_musd, latest.cloud_ttm_musd
     rows = []
-    for m in (0.25, 0.35, 0.45, 0.55, 0.65):
+    for m in (0.35, 0.45, 0.50, 0.55, 0.65):
         vals = [_required(L, s, m, a) for L in LIVES for s in SPREADS for a in AI_SHARES]
         rows.append(dict(margin=m, n=len(vals), min_busd=min(vals) / 1e3, median_busd=float(np.median(vals)) / 1e3,
                          max_busd=max(vals) / 1e3, at_or_below_added_since_2022=sum(v <= added for v in vals),

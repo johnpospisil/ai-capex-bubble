@@ -19,8 +19,8 @@ CC BY 4.0 licence. The code that builds them is in the [repository](https://gith
   `treasury_10y_pct` is a percentage.
 - **Ratios are fractions**: 0.97 means 97%. Capex ÷ operating cash flow above 1 means a company spends more on
   capex than its operations bring in.
-- **Headline capex** (`capex_incl_leases`) = cash capex + finance-lease principal payments; cash-only capex is kept
-  as a sensitivity (`capex`, `capex_cash_*`).
+- **Headline capex** (`capex_incl_leases`) = cash capex + finance-lease assets taken on (`fin_lease_rou_added`);
+  lease principal repaid (`capex_incl_principal`) and cash-only capex (`capex`, `capex_cash_*`) are kept as sensitivities.
 - **Quarters** are calendar quarters (`2026Q3`). Fiscal quarters are mapped to the calendar quarter holding most of
   them (Microsoft's year ends in June, Oracle's in May, Nvidia's in late January).
 - **Every value read from a filing** in `data/reference/` has a `source_url` and a `source_note` (or the filing's
@@ -33,8 +33,8 @@ CC BY 4.0 licence. The code that builds them is in the [repository](https://gith
 
 | File | What one row is | Rows | Contents |
 |---|---|---:|---|
-| **Company panel, quarterly**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_quarterly.csv"><code class="wrap">panel_<wbr>quarterly.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_quarterly.parquet) | company × concept × calendar quarter (long format) | 9,508 | Standardised financials for the 14 AI-era companies, 2015 to Q3 2026: capex, D&A, operating cash flow, revenue, leases, debt, cash, RPO and more. Discrete quarters derived from year-to-date filings; fiscal quarters mapped to calendar quarters. |
-| **Company panel, annual**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_annual.csv"><code class="wrap">panel_<wbr>annual.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_annual.parquet) | company × concept × fiscal year (long format) | 2,838 | The same concepts as the quarterly panel, by fiscal year, with the value as first reported beside the latest value. |
+| **Company panel, quarterly**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_quarterly.csv"><code class="wrap">panel_<wbr>quarterly.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_quarterly.parquet) | company × concept × calendar quarter (long format) | 11,742 | Standardised financials for the 14 AI-era companies, 2015 to Q3 2026: capex, D&A, operating cash flow, revenue, leases, debt, cash, RPO and more. Discrete quarters derived from year-to-date filings; fiscal quarters mapped to calendar quarters. |
+| **Company panel, annual**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_annual.csv"><code class="wrap">panel_<wbr>annual.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_annual.parquet) | company × concept × fiscal year (long format) | 3,408 | The same concepts as the quarterly panel, by fiscal year, with the value as first reported beside the latest value. |
 | **XBRL tag availability**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/tag_availability.csv"><code class="wrap">tag_<wbr>availability.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/tag_availability.parquet) | company × concept | 238 | Which XBRL tags each company uses for each concept, from when, and at what frequency. |
 | **Macro context, quarterly**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_quarterly.csv"><code class="wrap">macro_<wbr>quarterly.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_quarterly.parquet) | calendar quarter | 127 | US investment in equipment, computers, software and communication equipment, GDP, the 10-year Treasury yield and private data-centre construction, 1995 to 2026. |
 | **Macro context, annual**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_annual.csv"><code class="wrap">macro_<wbr>annual.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_annual.parquet) | calendar year | 31 | Annual version of the macro series. |
@@ -51,13 +51,14 @@ CC BY 4.0 licence. The code that builds them is in the [repository](https://gith
 | **Required AI revenue, latest quarter**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_latest.csv"><code class="wrap">required_<wbr>revenue_<wbr>latest.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_latest.parquet) | scenario | 108 | Every scenario at Q3 2026, with the lease layer and the comparison with cloud revenue. |
 | **Revenue comparators**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_comparators.csv"><code class="wrap">required_<wbr>revenue_<wbr>comparators.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_comparators.parquet) | calendar quarter | 31 | Cloud revenue and revenue added since 2022, the yardsticks for the required revenue. |
 | **Cloud segment revenue**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/cloud_revenue_quarterly.csv"><code class="wrap">cloud_<wbr>revenue_<wbr>quarterly.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/cloud_revenue_quarterly.parquet) | company × calendar quarter | 94 | Microsoft Cloud, Google Cloud, AWS and Oracle Cloud Infrastructure revenue from dimensional XBRL facts. |
-| **QA: headline claims recomputed**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.csv"><code class="wrap">qa_<wbr>claims.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.parquet) | claim | 20 | Every headline number in the report, recomputed independently and compared with the stated value. |
+| **QA: headline claims recomputed**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.csv"><code class="wrap">qa_<wbr>claims.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.parquet) | claim | 27 | Every headline number in the report, recomputed independently and compared with the stated value. |
 | **QA: data completeness**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_data_quality.csv"><code class="wrap">qa_<wbr>data_<wbr>quality.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_data_quality.parquet) | company × concept | 70 | Expected vs present quarters for each core concept, and negative values where none should be. |
 | **QA: double-counting checks**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_double_counting.csv"><code class="wrap">qa_<wbr>double_<wbr>counting.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_double_counting.parquet) | check | 5 | Places where the same dollars could be counted twice (e.g. Nvidia revenue is hyperscaler capex) and how the report handles each. |
 | **QA: first-reported vs latest values**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_first_vs_latest.csv"><code class="wrap">qa_<wbr>first_<wbr>vs_<wbr>latest.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_first_vs_latest.parquet) | fiscal year | 11 | Hyperscaler ratios using values as first reported vs after later restatements. |
 | **QA: fiscal-to-calendar alignment**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_fiscal_alignment.csv"><code class="wrap">qa_<wbr>fiscal_<wbr>alignment.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_fiscal_alignment.parquet) | company | 14 | How each company's fiscal quarters map to calendar quarters, and checks for duplicates or gaps. |
 | **QA: required revenue at higher margins**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_margin_extension.csv"><code class="wrap">qa_<wbr>margin_<wbr>extension.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_margin_extension.parquet) | margin | 5 | Required-revenue grid extended to 55% and 65% margins. |
-| **QA: robustness of the headline findings**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_robustness.csv"><code class="wrap">qa_<wbr>robustness.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_robustness.parquet) | test × variant | 30 | The headline ratios recomputed under alternative choices (leave one company out, survivors only, operating cash flow less stock pay, cash capex only, other margins). |
+| **QA: robustness of the headline findings**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_robustness.csv"><code class="wrap">qa_<wbr>robustness.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_robustness.parquet) | test × variant | 37 | The headline ratios recomputed under alternative choices (leave one company out, survivors only, operating cash flow less stock pay, cash capex only, other margins). |
+| **Review (P23): method changes beside the published numbers**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/p23_method_changes.csv"><code class="wrap">p23_<wbr>method_<wbr>changes.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/p23_method_changes.parquet) | area × measure | 33 | Each method change the two reviewers asked for (capex counting leased assets when taken on, OCF quality, capex ÷ EBITDA, alignment, lease-adjusted leverage, required-revenue asset mix, tax and margin), with the published figure for comparison. |
 | **QA: telecom survivorship**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_survivorship.csv"><code class="wrap">qa_<wbr>survivorship.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_survivorship.parquet) | telecom group × fiscal year | 50 | How many telecom companies report each year, and the ratios on the companies present. |
 
 ## Hand-curated, every value cited (`data/reference/`)
@@ -75,7 +76,7 @@ CC BY 4.0 licence. The code that builds them is in the [repository](https://gith
 | **AI revenue run rates disclosed by hyperscalers (cited)**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/ai_revenue_disclosed.csv"><code class="wrap">ai_<wbr>revenue_<wbr>disclosed.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/ai_revenue_disclosed.parquet) | disclosure | 3 | AI revenue run rates Microsoft and Amazon disclosed in earnings releases filed as 8-K exhibits. |
 | **Bond issues (cited)**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/bond_issues.csv"><code class="wrap">bond_<wbr>issues.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/bond_issues.parquet) | bond issue | 154 | Large bond issues by the panel companies, from 424B prospectus covers, 8-K Item 2.03 and Nebius 6-Ks; non-dollar issues converted at ECB reference rates. |
 | **Equity offerings**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/equity_offerings.csv"><code class="wrap">equity_<wbr>offerings.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/equity_offerings.parquet) | offering filing | 55 | Share offering filings by the panel companies (used to separate equity from debt funding). |
-| **Non-cash and vendor-financed PP&E additions (cited)**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/noncash_ppe.csv"><code class="wrap">noncash_<wbr>ppe.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/noncash_ppe.parquet) | company × fiscal year-end | 65 | Property and equipment added without cash in the year (e.g. CoreWeave's OEM-financed equipment), beside cash capex. |
+| **Non-cash PP&E additions, incl. vendor-financed (cited)**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/noncash_ppe.csv"><code class="wrap">noncash_<wbr>ppe.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/noncash_ppe.parquet) | company × fiscal year-end | 65 | Property and equipment added without cash in the year (e.g. CoreWeave's OEM-financed equipment), beside cash capex. |
 | **Nebius quarterly figures (cited)**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/nebius_quarterly.csv"><code class="wrap">nebius_<wbr>quarterly.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/nebius_quarterly.parquet) | concept × quarter | 41 | Nebius files annual XBRL only (20-F), so its quarters come from the 6-K earnings releases. |
 
 ## Concepts in the company panel
@@ -100,6 +101,10 @@ CC BY 4.0 licence. The code that builds them is in the [repository](https://gith
 | `marketable_securities` | Marketable securities |
 | `rpo` | Remaining performance obligations |
 | `purchase_commitments` | Purchase commitments |
+| `fin_lease_rou_added` | Finance-lease assets taken on |
+| `op_lease_rou_added` | Operating-lease assets taken on |
+| `sbc` | Stock-based compensation |
+| `deferred_tax` | Deferred income taxes (cash-flow add-back) |
 
 ## Sources
 
@@ -277,9 +282,10 @@ Operating cash flow, capex, bonds issued, debt and cash by company and year: the
 | `ocf` | float64 | Operating cash flow, US$ millions. |
 | `capex` | float64 | Capital expenditure: cash purchases of property and equipment, US$ millions. |
 | `fin_lease_principal` | float64 | Principal repayments of finance leases (assets acquired under finance leases), US$ millions. |
-| `capex_incl_leases` | float64 | Capex including finance-lease principal payments (the report's headline capex), US$ millions. |
+| `fin_lease_rou_added` | float64 | Right-of-use assets taken on under new finance leases in the period, US$ millions (quarters missing in the filings share the annual total; see ratios.py). |
+| `capex_incl_leases` | float64 | Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions. |
 | `fcf_after_capex` | float64 | Operating cash flow minus capex including leases, US$ millions. |
-| `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). |
+| `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on. |
 | `bonds_issued` | float64 | Principal of bonds issued in the year, US$ millions. |
 | `total_debt` | float64 | Total debt (short- plus long-term borrowings, excluding operating leases), US$ millions. |
 | `cash_and_securities` | float64 | Cash, cash equivalents and marketable securities, US$ millions. |
@@ -310,7 +316,7 @@ The 18 telecom-era companies, 1995-2002, wide format with ratios, built from dat
 | `net_debt` | float64 | Total debt minus cash and securities, US$ millions (negative = net cash). |
 | `free_cash_flow` | float64 | Operating cash flow minus capex, US$ millions. |
 | `capex_to_revenue` | float64 | Capex including leases ÷ revenue (fraction). |
-| `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). |
+| `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on. |
 | `net_debt_to_ebitda` | float64 | Net debt ÷ EBITDA (multiple). |
 | `net_debt_to_ebitda_before_impairments` | float64 | Net debt ÷ EBITDA before impairments (multiple). |
 
@@ -340,19 +346,34 @@ Capex ÷ revenue, capex ÷ operating cash flow, free cash flow margin, net debt 
 | `ocf` | float64 | Operating cash flow, US$ millions. |
 | `capex` | float64 | Capital expenditure: cash purchases of property and equipment, US$ millions. |
 | `fin_lease_principal` | float64 | Principal repayments of finance leases (assets acquired under finance leases), US$ millions. |
-| `capex_incl_leases` | float64 | Capex including finance-lease principal payments (the report's headline capex), US$ millions. |
+| `capex_incl_leases` | float64 | Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions. |
 | `fcf_after_capex` | float64 | Operating cash flow minus capex including leases, US$ millions. |
 | `total_debt` | float64 | Total debt (short- plus long-term borrowings, excluding operating leases), US$ millions. |
 | `cash` | float64 | Cash, cash equivalents and marketable securities, US$ millions. |
 | `net_debt` | float64 | Total debt minus cash and securities, US$ millions (negative = net cash). |
 | `net_debt_cash_only` | float64 | Total debt minus cash and equivalents only (marketable securities excluded), US$ millions. |
+| `fin_lease_rou_added` | float64 | Right-of-use assets taken on under new finance leases in the period, US$ millions (quarters missing in the filings share the annual total; see ratios.py). |
+| `op_lease_rou_added` | float64 | Right-of-use assets taken on under new operating leases in the period, US$ millions. |
+| `capex_incl_principal` | float64 | Capex plus finance-lease principal repayments, US$ millions (the P14-P22 headline; now a sensitivity). |
+| `sbc` | float64 | Stock-based compensation added back in operating cash flow, US$ millions. |
+| `deferred_tax` | float64 | Deferred income taxes added back in operating cash flow, US$ millions (positive = cash taxes below the tax expense). |
+| `ocf_less_sbc` | float64 | Operating cash flow less stock pay, US$ millions (telecom: operating cash flow; options were not expensed then). |
+| `ocf_core` | float64 | Operating cash flow less stock pay and the deferred-tax add-back, US$ millions (AI panel only). |
+| `lease_liab` | float64 | Operating plus finance lease liabilities at the period end, US$ millions. |
+| `net_debt_incl_leases` | float64 | Net debt plus lease liabilities, US$ millions (telecom: net debt). |
 | `capex_to_revenue` | float64 | Capex including leases ÷ revenue (fraction). |
 | `capex_cash_to_revenue` | float64 | Cash capex ÷ revenue (fraction); sensitivity to the headline. |
-| `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). |
+| `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on. |
 | `capex_cash_to_ocf` | float64 | Cash capex ÷ operating cash flow (fraction); sensitivity to the headline. |
+| `capex_principal_to_ocf` | float64 | Capex plus finance-lease principal ÷ operating cash flow (fraction; P14-P22 headline, now a sensitivity). |
 | `fcf_margin` | float64 | Free cash flow after capex ÷ revenue (fraction). |
 | `net_debt_to_ebitda` | float64 | Net debt ÷ EBITDA (multiple). |
 | `net_debt_to_ebitda_before_impairments` | float64 | Net debt ÷ EBITDA before impairments (multiple). |
+| `capex_to_ocf_less_sbc` | float64 | Capex including leases ÷ operating cash flow less stock pay (fraction). |
+| `capex_to_ocf_core` | float64 | Capex including leases ÷ operating cash flow less stock pay and deferred tax (fraction; AI panel only, a stress case). |
+| `capex_to_ebitda` | float64 | Capex including leases ÷ EBITDA (fraction; second headline from P23). |
+| `capex_to_da` | float64 | Capex including leases ÷ D&A (multiple). |
+| `net_debt_incl_leases_to_ebitda` | float64 | Net debt plus lease liabilities ÷ EBITDA (multiple). |
 | `revenue_growth` | float64 | Revenue growth on the previous year (fraction). |
 | `da_growth` | float64 | D&A growth on the previous year (fraction). |
 | `da_minus_revenue_growth` | float64 | D&A growth minus revenue growth (fraction; positive = depreciation growing faster). |
@@ -373,26 +394,46 @@ The same ratios summed over each group (sum of numerators ÷ sum of denominators
 | `basis` | str | `as_reported` (figures as first filed), `restated` (later restated figures, e.g. WorldCom, Qwest) or `restated_where_available` (restated where a restatement exists, otherwise as reported). |
 | `n_companies` | int64 | Number of companies with data in the row. |
 | `revenue` | float64 | Revenue, US$ millions. |
-| `capex_incl_leases` | float64 | Capex including finance-lease principal payments (the report's headline capex), US$ millions. |
+| `capex_incl_leases` | float64 | Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions. |
 | `capex` | float64 | Capital expenditure: cash purchases of property and equipment, US$ millions. |
 | `ocf` | float64 | Operating cash flow, US$ millions. |
 | `ebitda` | float64 | EBITDA = operating income + D&A, US$ millions. |
 | `net_debt` | float64 | Total debt minus cash and securities, US$ millions (negative = net cash). |
 | `total_debt` | float64 | Total debt (short- plus long-term borrowings, excluding operating leases), US$ millions. |
+| `capex_incl_principal` | float64 | Capex plus finance-lease principal repayments, US$ millions (the P14-P22 headline; now a sensitivity). |
+| `ocf_less_sbc` | float64 | Operating cash flow less stock pay, US$ millions (telecom: operating cash flow; options were not expensed then). |
+| `ocf_core` | float64 | Operating cash flow less stock pay and the deferred-tax add-back, US$ millions (AI panel only). |
+| `da` | float64 | Depreciation and amortisation, US$ millions. |
+| `sbc` | float64 | Stock-based compensation added back in operating cash flow, US$ millions. |
+| `deferred_tax` | float64 | Deferred income taxes added back in operating cash flow, US$ millions (positive = cash taxes below the tax expense). |
+| `lease_liab` | float64 | Operating plus finance lease liabilities at the period end, US$ millions. |
+| `net_debt_incl_leases` | float64 | Net debt plus lease liabilities, US$ millions (telecom: net debt). |
 | `capex_to_revenue` | float64 | Capex including leases ÷ revenue (fraction). |
 | `capex_to_revenue_n` | int64 | Number of companies in `capex_to_revenue`. |
 | `capex_cash_to_revenue` | float64 | Cash capex ÷ revenue (fraction); sensitivity to the headline. |
 | `capex_cash_to_revenue_n` | int64 | Number of companies in `capex_cash_to_revenue`. |
-| `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). |
+| `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on. |
 | `capex_to_ocf_n` | int64 | Number of companies in `capex_to_ocf`. |
 | `capex_cash_to_ocf` | float64 | Cash capex ÷ operating cash flow (fraction); sensitivity to the headline. |
 | `capex_cash_to_ocf_n` | int64 | Number of companies in `capex_cash_to_ocf`. |
+| `capex_principal_to_ocf` | float64 | Capex plus finance-lease principal ÷ operating cash flow (fraction; P14-P22 headline, now a sensitivity). |
+| `capex_principal_to_ocf_n` | int64 | Number of companies in `capex_principal_to_ocf`. |
 | `fcf_margin` | float64 | Free cash flow after capex ÷ revenue (fraction). |
 | `fcf_margin_n` | int64 | Number of companies in `fcf_margin`. |
 | `net_debt_to_ebitda` | float64 | Net debt ÷ EBITDA (multiple). |
 | `net_debt_to_ebitda_n` | int64 | Number of companies in `net_debt_to_ebitda`. |
 | `net_debt_to_ebitda_before_impairments` | float64 | Net debt ÷ EBITDA before impairments (multiple). |
 | `net_debt_to_ebitda_before_impairments_n` | int64 | Number of companies in `net_debt_to_ebitda_before_impairments`. |
+| `capex_to_ocf_less_sbc` | float64 | Capex including leases ÷ operating cash flow less stock pay (fraction). |
+| `capex_to_ocf_less_sbc_n` | int64 | Number of companies in `capex_to_ocf_less_sbc`. |
+| `capex_to_ocf_core` | float64 | Capex including leases ÷ operating cash flow less stock pay and deferred tax (fraction; AI panel only, a stress case). |
+| `capex_to_ocf_core_n` | int64 | Number of companies in `capex_to_ocf_core`. |
+| `capex_to_ebitda` | float64 | Capex including leases ÷ EBITDA (fraction; second headline from P23). |
+| `capex_to_ebitda_n` | int64 | Number of companies in `capex_to_ebitda`. |
+| `capex_to_da` | float64 | Capex including leases ÷ D&A (multiple). |
+| `capex_to_da_n` | int64 | Number of companies in `capex_to_da`. |
+| `net_debt_incl_leases_to_ebitda` | float64 | Net debt plus lease liabilities ÷ EBITDA (multiple). |
+| `net_debt_incl_leases_to_ebitda_n` | int64 | Number of companies in `net_debt_incl_leases_to_ebitda`. |
 | `revenue_growth` | float64 | Revenue growth on the previous year (fraction). |
 | `da_growth` | float64 | D&A growth on the previous year (fraction). |
 | `da_minus_revenue_growth` | float64 | D&A growth minus revenue growth (fraction; positive = depreciation growing faster). |
@@ -411,13 +452,17 @@ Hyperscalers and telecom carriers aligned on years from the start of each boom (
 | `year` | int64 | Year (calendar year for the AI panel, fiscal year for telecom). |
 | `year_from_start` | int64 | Years from the start of the boom (0 = 2023 for hyperscalers, 1996 for carriers). |
 | `n_companies` | int64 | Number of companies with data in the row. |
-| `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). |
+| `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on. |
 | `capex_cash_to_ocf` | float64 | Cash capex ÷ operating cash flow (fraction); sensitivity to the headline. |
+| `capex_principal_to_ocf` | float64 | Capex plus finance-lease principal ÷ operating cash flow (fraction; P14-P22 headline, now a sensitivity). |
+| `capex_to_ocf_less_sbc` | float64 | Capex including leases ÷ operating cash flow less stock pay (fraction). |
+| `capex_to_ebitda` | float64 | Capex including leases ÷ EBITDA (fraction; second headline from P23). |
 | `capex_to_revenue` | float64 | Capex including leases ÷ revenue (fraction). |
-| `capex_incl_leases` | float64 | Capex including finance-lease principal payments (the report's headline capex), US$ millions. |
+| `capex_incl_leases` | float64 | Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions. |
 | `capex` | float64 | Capital expenditure: cash purchases of property and equipment, US$ millions. |
 | `ocf` | float64 | Operating cash flow, US$ millions. |
 | `revenue` | float64 | Revenue, US$ millions. |
+| `ebitda` | float64 | EBITDA = operating income + D&A, US$ millions. |
 | `net_debt` | float64 | Total debt minus cash and securities, US$ millions (negative = net cash). |
 
 ### `wrong_if_test.csv` — 'Finding would be wrong if' test
@@ -449,7 +494,7 @@ Server depreciation and operating income under the actual useful lives, the live
 |---|---|---|
 | `ticker` | str | Stock ticker of the company (AI-era panel). |
 | `year` | str | Calendar year, or `TTM 2026Q3` for the twelve months to September 2026. |
-| `capex_incl_leases` | float64 | Capex including finance-lease principal payments (the report's headline capex), US$ millions. |
+| `capex_incl_leases` | float64 | Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions. |
 | `server_additions` | float64 | Capex on servers and network equipment (capex incl. leases × server share), US$ millions. |
 | `dep_actual` | float64 | Server depreciation under the lives actually used, US$ millions (model). |
 | `dep_old` | float64 | Server depreciation had the lives never been lengthened, US$ millions (model). |
@@ -474,11 +519,11 @@ The quarterly vintage model behind the annual table.
 |---|---|---|
 | `quarter` | str | Calendar quarter, e.g. 2026Q3. |
 | `capex` | float64 | Capital expenditure: cash purchases of property and equipment, US$ millions. |
-| `fin_lease_principal` | float64 | Principal repayments of finance leases (assets acquired under finance leases), US$ millions. |
+| `fin_lease_rou_added` | float64 | Right-of-use assets taken on under new finance leases in the period, US$ millions (quarters missing in the filings share the annual total; see ratios.py). |
 | `operating_income` | float64 | Operating income, US$ millions. |
 | `da` | float64 | Depreciation and amortisation, US$ millions. |
 | `capex_from_annual` | object | True if the quarter's capex was spread from an annual figure (years before quarterly XBRL). |
-| `capex_incl_leases` | float64 | Capex including finance-lease principal payments (the report's headline capex), US$ millions. |
+| `capex_incl_leases` | float64 | Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions. |
 | `server_share` | float64 | Share of gross PP&E that is servers and network equipment (interpolated between year-ends). |
 | `server_additions` | float64 | capex_incl_leases × server_share, US$ millions. |
 | `life_actual` | float64 | Useful life in force for new servers in the quarter, years. |
@@ -520,7 +565,7 @@ Annual revenue needed to recover AI capex: capex in service × capital recovery 
 | Column | Type | Description |
 |---|---|---|
 | `quarter` | str | Calendar quarter, e.g. 2026Q3. |
-| `life` | int64 | Assumed useful life of AI equipment, years. |
+| `life` | int64 | Assumed useful life of AI servers and network gear, years (the long-lived half of capex uses 20). |
 | `spread` | float64 | Cost of capital above the 10-year Treasury yield (fraction; 0.04 = 4 points). |
 | `margin` | float64 | Assumed margin on AI revenue before depreciation and the cost of capital (fraction). |
 | `ai_share` | float64 | Share of capex above the 2022 level counted as AI (fraction). |
@@ -529,7 +574,7 @@ Annual revenue needed to recover AI capex: capex in service × capital recovery 
 | `ai_capex_q_musd` | float64 | Hyperscalers' AI capex in the quarter (capex above the 2022 level × `ai_share`), US$ millions. |
 | `required_hyperscalers_musd` | float64 | Annual AI revenue needed to recover hyperscalers' AI capex, US$ millions. |
 | `required_neoclouds_musd` | float64 | Annual revenue needed to recover neoclouds' capex (all counted as AI), US$ millions. |
-| `is_central` | bool | True for the central case (5 years, Treasury + 4 points, 35% margin, 75% AI share). |
+| `is_central` | bool | True for the central case (servers half of capex at 5 years, the rest at 20; Treasury + 4 points; 21% tax; 50% margin; 75% AI share). |
 
 ### `required_revenue_latest.csv` — Required AI revenue, latest quarter
 
@@ -540,7 +585,7 @@ Every scenario at Q3 2026, with the lease layer and the comparison with cloud re
 | Column | Type | Description |
 |---|---|---|
 | `quarter` | str | Calendar quarter, e.g. 2026Q3. |
-| `life` | int64 | Assumed useful life of AI equipment, years. |
+| `life` | int64 | Assumed useful life of AI servers and network gear, years (the long-lived half of capex uses 20). |
 | `spread` | float64 | Cost of capital above the 10-year Treasury yield (fraction; 0.04 = 4 points). |
 | `margin` | float64 | Assumed margin on AI revenue before depreciation and the cost of capital (fraction). |
 | `ai_share` | float64 | Share of capex above the 2022 level counted as AI (fraction). |
@@ -549,7 +594,7 @@ Every scenario at Q3 2026, with the lease layer and the comparison with cloud re
 | `ai_capex_q_musd` | float64 | Hyperscalers' AI capex in the quarter (capex above the 2022 level × `ai_share`), US$ millions. |
 | `required_hyperscalers_musd` | float64 | Annual AI revenue needed to recover hyperscalers' AI capex, US$ millions. |
 | `required_neoclouds_musd` | float64 | Annual revenue needed to recover neoclouds' capex (all counted as AI), US$ millions. |
-| `is_central` | bool | True for the central case (5 years, Treasury + 4 points, 35% margin, 75% AI share). |
+| `is_central` | bool | True for the central case (servers half of capex at 5 years, the rest at 20; Treasury + 4 points; 21% tax; 50% margin; 75% AI share). |
 | `required_leases_musd` | float64 | Extra annual revenue needed once leases signed but not yet started begin, US$ millions. |
 | `required_all_layers_musd` | float64 | Hyperscalers + neoclouds + leases, US$ millions. |
 | `cloud_ttm_musd` | float64 | Cloud segment revenue, twelve months to the quarter, US$ millions. |
@@ -709,6 +754,21 @@ The headline ratios recomputed under alternative choices (leave one company out,
 | `unit` | str | Unit of `value`. |
 | `note` | str | Free-text note. |
 
+### `p23_method_changes.csv` — Review (P23): method changes beside the published numbers
+
+Each method change the two reviewers asked for (capex counting leased assets when taken on, OCF quality, capex ÷ EBITDA, alignment, lease-adjusted leverage, required-revenue asset mix, tax and margin), with the published figure for comparison.
+
+*One row:* area × measure. *Source:* ratios_group.csv, ratios_company.csv, panel_quarterly.csv, server_assets.csv, commitments_latest.csv, the required-revenue model. *Used in:* P23.
+
+| Column | Type | Description |
+|---|---|---|
+| `area` | str | Finding the measure belongs to. |
+| `measure` | str | Measure or variant. |
+| `value` | float64 | Result. |
+| `value2` | float64 | Second result where the row compares two (e.g. 1999 / 2000). |
+| `unit` | str | Unit of `value` (ratio = fraction; US$B; year). |
+| `note` | str | Free-text note. |
+
 ### `qa_survivorship.csv` — QA: telecom survivorship
 
 How many telecom companies report each year, and the ratios on the companies present.
@@ -721,7 +781,7 @@ How many telecom companies report each year, and the ratios on the companies pre
 | `year` | int64 | Year (calendar year for the AI panel, fiscal year for telecom). |
 | `n_companies` | int64 | Number of companies with data in the row. |
 | `companies` | str | Companies present, pipe-separated. |
-| `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). |
+| `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on. |
 | `capex_to_revenue` | float64 | Capex including leases ÷ revenue (fraction). |
 
 ### `telecom_financials.csv` — Telecom financials, 1995-2002 (cited)
@@ -974,7 +1034,7 @@ Share offering filings by the panel companies (used to separate equity from debt
 | `source_url` | str | Link to the filing or page the value comes from. |
 | `year` | int64 | Year (calendar year for the AI panel, fiscal year for telecom). |
 
-### `noncash_ppe.csv` — Non-cash and vendor-financed PP&E additions (cited)
+### `noncash_ppe.csv` — Non-cash PP&E additions, incl. vendor-financed (cited)
 
 Property and equipment added without cash in the year (e.g. CoreWeave's OEM-financed equipment), beside cash capex.
 

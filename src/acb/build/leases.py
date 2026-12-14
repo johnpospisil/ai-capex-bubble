@@ -186,15 +186,16 @@ def xbrl_items() -> pd.DataFrame:
 
 
 def ttm_capex() -> pd.DataFrame:
-    """Trailing-four-quarter cash capex and capex incl. finance-lease principal, by ticker and quarter end."""
+    """Trailing-four-quarter cash capex and capex incl. finance-lease assets taken on (the P23 headline), by ticker
+    and quarter end."""
     q = pd.read_parquet(PROCESSED / "panel_quarterly.parquet")
-    w = q[q.concept.isin(["capex", "fin_lease_principal"])].pivot_table(
+    w = q[q.concept.isin(["capex", "fin_lease_rou_added"])].pivot_table(
         index=["ticker", "end"], columns="concept", values="value_musd").reset_index().sort_values(["ticker", "end"])
-    w["fin_lease_principal"] = w["fin_lease_principal"].fillna(0)
+    w = w.reindex(columns=[*w.columns.drop("fin_lease_rou_added", errors="ignore"), "fin_lease_rou_added"])
+    w["fin_lease_rou_added"] = w["fin_lease_rou_added"].fillna(0)
     g = w.groupby("ticker")
     w["capex_ttm"] = g["capex"].transform(lambda s: s.rolling(4).sum())
-    w["capex_incl_leases_ttm"] = g["capex"].transform(lambda s: s.rolling(4).sum()) + g[
-        "fin_lease_principal"].transform(lambda s: s.rolling(4).sum())
+    w["capex_incl_leases_ttm"] = w["capex_ttm"] + g["fin_lease_rou_added"].transform(lambda s: s.rolling(4).sum())
     return w[["ticker", "end", "capex_ttm", "capex_incl_leases_ttm"]]
 
 

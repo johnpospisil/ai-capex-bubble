@@ -1,5 +1,7 @@
 # P12 — Debt, bond issuance and how capex is funded
 
+> **Revised 2026-12-14 (P23 review).** Headline capex now counts finance-lease assets when taken on, not principal repaid, so hyperscaler capex ÷ OCF for the 12 months to Sep 2026 rises from 97% to 100%, and cash flow covers 99.7% of capex rather than 103%. Microsoft's 2026 Q2–Q3 lease liabilities were corrected (Q3 total $10.8B → $98.5B). Lease-adjusted net debt ÷ EBITDA is 0.42×, and 1.6× counting the present value of leases not yet started. See [p23_method_changes.md](p23_method_changes.md). The figures below are as first built.
+
 Built 2026-12-10 by `src/acb/build/bonds.py` and `src/acb/build/debt.py` (both run by `make build`).
 
 ## Outputs
@@ -46,7 +48,7 @@ Built 2026-12-10 by `src/acb/build/bonds.py` and `src/acb/build/debt.py` (both r
   - CoreWeave's capex was 4.2× its operating cash flow in January–September 2026, and its debt rose from $21B to $47B in nine months.
   - Nebius's capex was 3.6× its operating cash flow; it raised $14.3B in convertibles in 2025–26.
 - **Vendor-financed equipment (lead from P06).**
-  - CoreWeave's PP&E added in 2025 but not paid in cash was $11.15B, which CoreWeave describes as "liabilities related to property and equipment additions, including OEM financed additions". That is 1.08× its $10.3B cash capex, so cash capex understates its build by about half.
+  - CoreWeave's PP&E added in 2025 but not paid in cash was $11.15B, which CoreWeave describes as "liabilities related to property and equipment additions, including OEM financed additions". That is 1.08× its $10.3B cash capex, so cash capex understates its build by about half. The line mixes vendor (OEM) financing with ordinary unpaid invoices and CoreWeave does not split them, so not all of it is vendor financing (P23 review).
   - For the hyperscalers the same tag is 13–21% of cash capex. There it is mostly unpaid invoices at year-end, not vendor financing.
 - **Equity was raised as well as debt in 2026:**
   - Alphabet: up-to-$40B at-the-market programmes and mandatory convertible preferred

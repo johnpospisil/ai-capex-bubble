@@ -7,11 +7,15 @@ telecom starts of 1995/1997.
 
 The spec's falsification test (31-ai-capex-bubble.md section 1): "A finding that would be wrong if capex/revenue and
 capex/operating cash flow ratios stay well below telecom-era peaks, and financing remains mostly internal cash flow."
-Its terms are fixed here before looking at the answer:
+Its terms were fixed in P15, before the hero comparison was drawn (P14 had already published the group ratios,
+so "before the data was in" would overstate it; P23 review). The P23 review kept the thresholds unchanged:
   well below      under 75% of the telecom carriers' peak (as reported; restated shown too)
   mostly internal operating cash flow covers at least the whole of capex, and the rise in net debt over the same
                   twelve months is under half of capex
-The finding would be wrong only if all three conditions hold.
+The finding would be wrong only if all three conditions hold. Note (P23): capex/revenue = capex/OCF x the OCF
+margin, so the first two conditions are not independent: the hyperscalers' cash margin (about 37%) is about
+twice the carriers' (about 20%), which is why capex/revenue fails while capex/OCF holds. Capex counts finance-lease
+assets when taken on (P23), which moves operating-cash-flow cover of capex to just under 100%.
 
 Outputs: data/processed/hero_aligned.csv, data/processed/wrong_if_test.csv
 """
@@ -38,7 +42,8 @@ def aligned() -> pd.DataFrame:
     d = pd.concat([h, c], ignore_index=True)
     d["year_from_start"] = d.year - d.series.map({"Hyperscalers": AI_START, "Telecom carriers": TELECOM_START})
     cols = ["series", "basis", "period", "year", "year_from_start", "n_companies", "capex_to_ocf", "capex_cash_to_ocf",
-            "capex_to_revenue", "capex_incl_leases", "capex", "ocf", "revenue", "net_debt"]
+            "capex_principal_to_ocf", "capex_to_ocf_less_sbc", "capex_to_ebitda", "capex_to_revenue",
+            "capex_incl_leases", "capex", "ocf", "revenue", "ebitda", "net_debt"]
     return d[cols].sort_values(["series", "basis", "year"]).reset_index(drop=True)
 
 
@@ -89,7 +94,7 @@ def wrong_if_test() -> pd.DataFrame:
         condition="Financing remains mostly internal cash flow", basis="as_reported",
         hyperscalers=round(cover, 4), hyperscalers_period=f["window"], telecom=None, telecom_period=None,
         share_of_peak=None, threshold="operating cash flow >= capex and net-debt rise < 50% of capex", holds=bool(holds),
-        reading=(f"operating cash flow covers {cover:.0%} of capex (${f['ocf'] / 1e3:,.0f}B vs ${f['capex'] / 1e3:,.0f}B);"
+        reading=(f"operating cash flow covers {cover:.1%} of capex (${f['ocf'] / 1e3:,.0f}B vs ${f['capex'] / 1e3:,.0f}B);"
                  f" net debt rose ${nd_rise / 1e3:,.0f}B ({nd_rise / f['capex']:.0%} of capex), gross debt rose "
                  f"${(f['debt_end'] - f['debt_start']) / 1e3:,.0f}B and bonds issued were ${f['bonds_issued'] / 1e3:,.0f}B "
                  f"({f['bonds_issued'] / f['capex']:.0%} of capex)")))

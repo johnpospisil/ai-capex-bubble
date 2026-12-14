@@ -174,6 +174,15 @@ def macro_context() -> list[Path]:
                       row=1, col=1)
         fig.add_annotation(x=m["date"].iloc[-1], y=pct.iloc[-1], text=label, xanchor="left", xshift=6,
                            showarrow=False, font=dict(size=11, color=LIGHT["ink2"]), row=1, col=1)
+    # Like-for-like total (P23 review): computers + communication equipment, the comparison the text makes.
+    tot = (m["computers_and_peripherals"] + m["communication_equipment"]) / m["gdp"] * 100
+    fig.add_trace(go.Scatter(x=m["date"], y=tot, name="Computers + communication", mode="lines",
+                             line=dict(color=LIGHT["ink"], width=2.5, dash="dot"),
+                             hovertemplate="<b>Computers + communication</b><br>%{x|%Y Q%q}: %{y:.2f}% of GDP"
+                                           "<extra></extra>"),
+                  row=1, col=1)
+    fig.add_annotation(x=m["date"].iloc[-1], y=tot.iloc[-1], text="Computers + communication", xanchor="left",
+                       xshift=6, showarrow=False, font=dict(size=11, color=LIGHT["ink"]), row=1, col=1)
     dc = m.dropna(subset=["data_center_construction"])
     fig.add_trace(go.Scatter(x=dc["date"], y=dc["data_center_construction"], name="Data-centre construction",
                              mode="lines", line=dict(color=CATEGORICAL[6], width=2), fill="tozeroy",
@@ -192,16 +201,17 @@ def macro_context() -> list[Path]:
     fig.update_yaxes(ticksuffix="%", rangemode="tozero", row=1, col=1)
     fig.update_yaxes(rangemode="tozero", row=2, col=1)
     fig.update_layout(
-        title=dict(text="Computer investment is now a larger share of GDP than telecom gear was at the 2000 peak"
-                        "<br><sup>Quarterly, seasonally adjusted annual rates. Data-centre construction is reported from 2014.</sup>"),
+        title=dict(text="Computers and communication gear together are back to about their 2000 share of GDP"
+                        "<br><sup>2.22% in Q3 2026 vs 2.24% in Q4 2000, now led by computers rather than communication equipment."
+                        "<br>Quarterly, seasonally adjusted annual rates. Data-centre construction is reported from 2014.</sup>"),
         showlegend=False,  # every series is direct-labelled; panel B's single series is named by its title
-        margin=dict(l=70, r=170, t=120, b=80), height=760,
+        margin=dict(l=70, r=200, t=150, b=80), height=790,
     )
     fig.add_annotation(text="Sources: BEA NIPA (Table 5.3.5 and underlying detail), U.S. Census Bureau C30 construction "
                             "spending. Pulled from the agencies directly.",
                        xref="paper", yref="paper", x=0, y=-0.08, yanchor="top", showarrow=False, xanchor="left",
                        font=dict(size=10, color=LIGHT["ink2"]))
-    return save(fig, "p07_macro_context", width=1200, height=760)
+    return save(fig, "p07_macro_context", width=1200, height=790)
 
 BUILDERS = ["MSFT", "GOOGL", "AMZN", "META", "ORCL", "CRWV", "EQIX", "DLR"]  # firms whose commitments are own build-out
 COMMIT_TYPES = [  # stacked in this order; one hue, dark -> light (the types are parts of one total)
@@ -245,7 +255,7 @@ def commitments_vs_capex() -> list[Path]:
         title=dict(text="Commitments signed but not yet on the balance sheet: about 1× a year of capex at the landlords,"
                         " 7–8× at Alphabet and Meta"
                         "<br><sup>Latest filing (Sep 2026 for most; Oracle Aug 2026). US&#36; billions, undiscounted."
-                        " Tick = capex in the last 12 months incl. finance-lease principal.</sup>"),
+                        " Tick = capex in the last 12 months incl. finance-lease assets taken on.</sup>"),
         xaxis=dict(rangemode="tozero", range=[0, w.off_balance_commitments.max() / 1e3 * 1.32], tickprefix="&#36;",
                    ticksuffix="B"),
         yaxis=dict(showgrid=False),
@@ -530,7 +540,7 @@ def funding_gap(since: int = 2015) -> list[Path]:
     g["bonds"] = b.groupby("year")["principal_musd"].sum().reindex(g.index).fillna(0) / 1e3
     # The current year is partial: show the trailing twelve months to the latest quarter instead.
     q = pd.read_parquet(PROCESSED / "panel_quarterly.parquet")
-    q = q[q["ticker"].isin(HYPERSCALERS) & q["concept"].isin(["ocf", "capex", "fin_lease_principal"])]
+    q = q[q["ticker"].isin(HYPERSCALERS) & q["concept"].isin(["ocf", "capex", "fin_lease_rou_added"])]
     q["qi"] = q["cal_year"] * 4 + q["cal_quarter"] - 1
     end_qi = last * 4 + int(nq[last]) - 1
     t = q[q["qi"].between(end_qi - 3, end_qi)].groupby("concept")["value_musd"].sum() / 1e3
@@ -538,7 +548,7 @@ def funding_gap(since: int = 2015) -> list[Path]:
     start = end - pd.DateOffset(years=1)
     bt = b[(pd.to_datetime(b["issued"]) > start) & (pd.to_datetime(b["issued"]) <= end)]["principal_musd"].sum() / 1e3
     ttm_label = f"12 months to {end:%b %Y}"
-    g.loc[ttm_label] = [t["ocf"], t["capex"] + t.get("fin_lease_principal", 0), bt]
+    g.loc[ttm_label] = [t["ocf"], t["capex"] + t.get("fin_lease_rou_added", 0), bt]
     g["capex_to_ocf"] = g["capex_incl_leases"] / g["ocf"]
     g.round(3).rename(columns=lambda c: c + ("" if c == "capex_to_ocf" else "_usd_bn")).to_csv(
         FIGURES / "p12_funding_gap.csv", index_label="period")
@@ -574,7 +584,7 @@ def funding_gap(since: int = 2015) -> list[Path]:
         margin=dict(l=70, r=150, t=130, b=90),
     )
     fig.add_annotation(
-        text="Sources: operating cash flow, capex and finance-lease principal payments from 10-K/10-Q XBRL (panel_quarterly);"
+        text="Sources: operating cash flow, capex and finance-lease assets taken on from 10-K/10-Q XBRL (panel_quarterly);"
              " bonds from prospectus supplements and 8-Ks (bond_issues.csv).<br>Fiscal quarters mapped to calendar quarters"
              " (Microsoft FY ends June, Oracle May).",
         xref="paper", yref="paper", x=0, y=-0.12, yanchor="top", xanchor="left", align="left", showarrow=False,
@@ -752,7 +762,7 @@ def ratio_small_multiples() -> list[Path]:
         margin=dict(l=70, r=30, t=210, b=110), hovermode="closest",
     )
     fig.add_annotation(
-        text="Capex includes finance-lease principal payments (telecom builders bought networks outright). Ratios blank where"
+        text="Capex includes finance-lease assets taken on (telecom builders bought networks outright). Ratios blank where"
              " the group denominator is zero or negative (fibre builders' operating cash flow and EBITDA were negative)."
              "<br>Net debt ÷ EBITDA: solid = EBITDA as reported, dotted = before impairments; negative = more cash than"
              " debt. Sources: ratios_group.csv (XBRL panel, P05/P12; telecom 10-Ks, P13).",
@@ -761,17 +771,19 @@ def ratio_small_multiples() -> list[Path]:
     return save(fig, "p14_ratio_small_multiples", width=1300, height=1600)
 
 
-def _hero_line(fig, x, y, text, name, color, dash="solid", width=3, show=True, row=None, col=None, size=9):
+def _hero_line(fig, x, y, text, name, color, dash="solid", width=3, show=True, row=None, col=None, size=9,
+               what="operating cash flow"):
     kw = dict(row=row, col=col) if row else {}
     fig.add_trace(go.Scatter(
         x=x, y=y, text=text, name=name, mode="lines+markers", showlegend=show,
         line=dict(color=color, width=width, dash=dash),
         marker=dict(size=size if dash == "solid" else 6, color=color, line=dict(width=2, color=LIGHT["surface"])),
-        hovertemplate=f"<b>{name}</b>, %{{text}}<br>capex = %{{y:.0%}} of operating cash flow<extra></extra>"), **kw)
+        hovertemplate=f"<b>{name}</b>, %{{text}}<br>capex = %{{y:.0%}} of {what}<extra></extra>"), **kw)
 
 
 def hero_capex_to_ocf() -> list[Path]:
-    """Hero: capex as % of operating cash flow, hyperscalers vs telecom carriers, years from boom start."""
+    """Hero: capex ÷ operating cash flow and capex ÷ EBITDA (second headline, P23), hyperscalers vs telecom
+    carriers, on years from boom start."""
     from acb.models.hero import AI_START, TELECOM_START, aligned, verdict, wrong_if_test
     a, t = aligned(), wrong_if_test()
     a.to_csv(FIGURES / "p15_hero_capex_to_ocf.csv", index=False)
@@ -781,59 +793,86 @@ def hero_capex_to_ocf() -> list[Path]:
     blue, purple = GROUP_COLORS["Hyperscalers"], GROUP_COLORS["Telecom carriers"]
     hl = [f"{p} (year {y:+d})" for p, y in zip(h.period, h.year_from_start, strict=True)]
     cl = [f"{p} (year {y:+d})" for p, y in zip(c.period, c.year_from_start, strict=True)]
-
-    fig = go.Figure()
-    fig.add_hline(y=1, line=dict(color=LIGHT["axis"], width=1.5, dash="dash"))
-    fig.add_annotation(x=h.year_from_start.min(), y=1, text="capex = operating cash flow", xanchor="left",
-                       yanchor="bottom", showarrow=False, font=dict(size=11, color=LIGHT["ink2"]))
-    fig.add_vline(x=0, line=dict(color=LIGHT["axis"], width=1))
-    fig.add_annotation(x=0, y=1.72, text=f"year 0: {AI_START} (AI) · {TELECOM_START} (telecom)", xanchor="left",
-                       xshift=4, showarrow=False, font=dict(size=11, color=LIGHT["ink2"]))
-    _hero_line(fig, cr.year_from_start, cr.capex_to_ocf, [f"{p} restated" for p in cr.period],
-               "Telecom carriers, WorldCom & Qwest restated", purple, dash="dot", width=2)
-    _hero_line(fig, h.year_from_start, h.capex_cash_to_ocf, hl, "Hyperscalers, cash capex only", blue, dash="dot",
-               width=2)
-    _hero_line(fig, c.year_from_start, c.capex_to_ocf, cl, "Telecom carriers (WorldCom, Qwest, AT&T, Sprint)", purple)
-    _hero_line(fig, h.year_from_start, h.capex_to_ocf, hl, "Hyperscalers (Microsoft, Alphabet, Amazon, Meta, Oracle)",
-               blue)
-    # direct labels at the line ends
-    hz, cz = h.iloc[-1], c.loc[c.capex_to_ocf.idxmax()]
-    fig.add_annotation(x=hz.year_from_start, y=hz.capex_to_ocf, text=f"<b>Hyperscalers</b><br>{hz.capex_to_ocf:.0%}"
-                       f" ({hz.period})", xanchor="left", yanchor="top", xshift=12, yshift=-8, showarrow=False,
-                       align="left",
-                       font=dict(size=12, color=LIGHT["ink"]))
-    fig.add_annotation(x=cz.year_from_start, y=cz.capex_to_ocf, text=f"<b>Telecom carriers</b><br>{cz.capex_to_ocf:.0%}"
-                       f" ({int(cz.year)})", xanchor="right", align="right", showarrow=True, arrowhead=0, arrowwidth=1,
-                       arrowcolor=LIGHT["ink2"], ax=-130, ay=-6,
-                       font=dict(size=12, color=LIGHT["ink"]))
-    rz = cr.loc[cr.capex_to_ocf.idxmax()]
-    fig.add_annotation(x=rz.year_from_start, y=rz.capex_to_ocf, text=f"WorldCom & Qwest restated: {rz.capex_to_ocf:.0%}",
-                       yanchor="bottom", yshift=8, showarrow=False, font=dict(size=11, color=LIGHT["ink2"]))
+    hz = h.iloc[-1]
     same = c[c.year_from_start == hz.year_from_start].iloc[0]
+    cz = c.loc[c.capex_to_ocf.idxmax()]
+    # EBITDA panel: telecom 2002 is off the scale (write-downs wiped out EBITDA), shown as a note
+    ce = c[c.year <= 2001]
+
+    fig = make_subplots(rows=1, cols=2, shared_xaxes=False, horizontal_spacing=0.08, subplot_titles=(
+        (f"<b>Capex ÷ operating cash flow</b><br><sup>hyperscalers {hz.capex_to_ocf:.0%} · carriers"
+        f" {same.capex_to_ocf:.0%} at the same stage, {cz.capex_to_ocf:.0%} at the peak</sup>"),
+        (f"<b>Capex ÷ EBITDA</b> (not affected by taxes, stock pay or prepayments)<br><sup>hyperscalers"
+        f" {hz.capex_to_ebitda:.0%} · carriers {same.capex_to_ebitda:.0%} at the same stage,"
+        f" {c.set_index('year').loc[2000, 'capex_to_ebitda']:.0%} in 2000</sup>")))
+    xr = [h.year_from_start.min() - 0.4, max(h.year_from_start.max(), c.year_from_start.max()) + 0.6]
+    for col in (1, 2):
+        fig.add_hline(y=1, line=dict(color=LIGHT["axis"], width=1.5, dash="dash"), row=1, col=col)
+        fig.add_vline(x=0, line=dict(color=LIGHT["axis"], width=1), row=1, col=col)
+        fig.update_xaxes(title="Years from boom start", dtick=1, zeroline=False, showgrid=False, range=xr,
+                         row=1, col=col)
+        fig.update_yaxes(tickformat=".0%", range=[0, 1.8], row=1, col=col)
+    fig.update_yaxes(title="Share of the year's cash flow or earnings", row=1, col=1)
+    fig.add_annotation(x=h.year_from_start.min(), y=1, text="capex = OCF", xanchor="left", yanchor="bottom",
+                       showarrow=False, font=dict(size=11, color=LIGHT["ink2"]), row=1, col=1)
+    fig.add_annotation(x=0, y=0.05, text=f"year 0: {AI_START} (AI) · {TELECOM_START} (telecom)", xanchor="left",
+                       xshift=4, showarrow=False, font=dict(size=11, color=LIGHT["ink2"]), row=1, col=1)
+    # left: capex ÷ OCF
+    _hero_line(fig, cr.year_from_start, cr.capex_to_ocf, [f"{p} restated" for p in cr.period],
+               "Telecom carriers, WorldCom & Qwest restated", purple, dash="dot", width=2, row=1, col=1)
+    _hero_line(fig, h.year_from_start, h.capex_to_ocf_less_sbc, hl, "Hyperscalers, OCF less stock pay", blue,
+               dash="dot", width=2, row=1, col=1)
+    _hero_line(fig, c.year_from_start, c.capex_to_ocf, cl, "Telecom carriers (WorldCom, Qwest, AT&T, Sprint)", purple,
+               row=1, col=1)
+    _hero_line(fig, h.year_from_start, h.capex_to_ocf, hl, "Hyperscalers (Microsoft, Alphabet, Amazon, Meta, Oracle)",
+               blue, row=1, col=1)
+    # right: capex ÷ EBITDA
+    _hero_line(fig, ce.year_from_start, ce.capex_to_ebitda, [f"{p} (year {y:+d})" for p, y in
+                                                             zip(ce.period, ce.year_from_start, strict=True)],
+               "Telecom carriers", purple, show=False, row=1, col=2, what="EBITDA")
+    _hero_line(fig, h.year_from_start, h.capex_to_ebitda, hl, "Hyperscalers", blue, show=False, row=1, col=2,
+               what="EBITDA")
+    fig.add_annotation(x=hz.year_from_start, y=hz.capex_to_ocf, text=f"<b>{hz.capex_to_ocf:.0%}</b>", xanchor="left",
+                       xshift=8, yanchor="top", yshift=-6, showarrow=False, font=dict(size=12, color=blue), row=1, col=1)
+    # EBITDA panel: the telecom line crosses the point, so the label sits below-right with a leader line.
+    fig.add_annotation(x=hz.year_from_start, y=hz.capex_to_ebitda, text=f"<b>{hz.capex_to_ebitda:.0%}</b>",
+                       showarrow=True, arrowhead=0, arrowwidth=1, arrowcolor=blue, ax=55, ay=70, xanchor="left",
+                       font=dict(size=12, color=blue), row=1, col=2)
+    fig.add_annotation(x=cz.year_from_start, y=cz.capex_to_ocf, text=f"<b>{cz.capex_to_ocf:.0%}</b><br>({int(cz.year)})",
+                       xanchor="center", yanchor="top", yshift=-24, showarrow=False,
+                       font=dict(size=12, color=purple), row=1, col=1)
+    rz = cr.loc[cr.capex_to_ocf.idxmax()]
+    fig.add_annotation(x=rz.year_from_start, y=rz.capex_to_ocf, text=f"restated {rz.capex_to_ocf:.0%}",
+                       yanchor="bottom", yshift=8, showarrow=False, font=dict(size=11, color=LIGHT["ink2"]), row=1, col=1)
+    m98 = c.set_index("year").loc[1998]
+    fig.add_annotation(x=m98.year_from_start, y=m98.capex_to_ebitda, text="1998: merger charges<br>cut EBITDA",
+                       yanchor="bottom", yshift=8, showarrow=False, font=dict(size=10, color=LIGHT["ink2"]),
+                       row=1, col=2)
     lines = [f"{'✓' if r.holds else '✗'} {r.condition}: {'holds' if r.holds else 'does not hold'} — "
              f"{r.reading.replace('$', '&#36;')}" for r in t[t.basis == "as_reported"].itertuples()]
     fig.update_layout(
-        title=dict(text=f"Three years into the AI build-out, hyperscaler capex has risen to {hz.capex_to_ocf:.0%} of"
-                        f" operating cash flow;<br>telecom carriers were at {same.capex_to_ocf:.0%} three years in"
-                        f" ({int(same.year)}) and peaked at {cz.capex_to_ocf:.0%} ({int(cz.year)})"
-                        "<br><sup>Capex (incl. finance-lease principal) ÷ operating cash flow, group totals as reported."
-                        f"<br>Years from boom start: AI year 0 = {AI_START}, telecom year 0 = {TELECOM_START}."
-                        f" Last hyperscaler point = twelve months to Q3 {hz.year} (calendar years before it).</sup>",
+        title=dict(text=f"{['Zero', 'One', 'Two', 'Three', 'Four', 'Five'][int(hz.year_from_start)]} years into the AI"
+                        " build-out, hyperscaler capex has risen to about all"
+                        " of its operating cash flow and EBITDA;<br>telecom carriers at the same stage spent more than"
+                        " their cash flow but less than their EBITDA"
+                        "<br><sup>Capex incl. finance-lease assets taken on; group totals, as reported."
+                        f" Years from boom start: AI year 0 = {AI_START}, telecom year 0 = {TELECOM_START}"
+                        " (a data-dated start, 2024 and 1997, gives the same pairing).<br>"
+                        f"Last hyperscaler point = twelve months to Q3 {hz.year}. Telecom 2002 EBITDA is off the"
+                        " scale (write-downs).</sup>",
                    yref="container", y=0.98, yanchor="top"),
-        xaxis=dict(title="Years from boom start", dtick=1, zeroline=False, showgrid=False,
-                   range=[h.year_from_start.min() - 0.4, max(h.year_from_start.max(), c.year_from_start.max()) + 0.6]),
-        yaxis=dict(title="Capex ÷ operating cash flow", tickformat=".0%", range=[0, 1.8]),
-        legend=dict(orientation="h", x=0, y=-0.17, yanchor="top", font=dict(size=11)),
-        margin=dict(l=80, r=40, t=160, b=250), hovermode="closest",
+        legend=dict(orientation="h", x=0, y=-0.15, yanchor="top", font=dict(size=11)),
+        margin=dict(l=80, r=40, t=200, b=260), hovermode="closest",
     )
     fig.add_annotation(
-        text="<b>Would the finding be wrong?</b> The spec's test: it is wrong if capex/revenue and capex/OCF stay well"
-             " below (under 75% of) telecom-era peaks <i>and</i> financing stays mostly internal."
-             "<br><b>Result: " + verdict(t) + ".</b><br>" + "<br>".join(lines) +
-             "<br>Sources: hero_aligned.csv, wrong_if_test.csv (XBRL panel P05/P12; telecom 10-Ks P13; ratios P14).",
-        xref="paper", yref="paper", x=0, y=-0.3, yanchor="top", xanchor="left", align="left", showarrow=False,
+        text="<b>Would the finding be wrong?</b> The spec's test (thresholds set in P15, unchanged): it is wrong if"
+             " capex/revenue and capex/OCF stay well below (under 75% of) telecom-era peaks <i>and</i> financing stays"
+             " mostly internal.<br><b>Result: " + verdict(t) + ".</b><br>" + "<br>".join(lines) +
+             "<br>Note: capex/revenue = capex/OCF × the cash margin, so the first two conditions are linked."
+             "<br>Sources: hero_aligned.csv, wrong_if_test.csv (XBRL panel P05/P12; telecom 10-Ks P13; ratios P14, P23).",
+        xref="paper", yref="paper", x=0, y=-0.27, yanchor="top", xanchor="left", align="left", showarrow=False,
         font=dict(size=10, color=LIGHT["ink2"]))
-    return save(fig, "p15_hero_capex_to_ocf", width=1300, height=900)
+    return save(fig, "p15_hero_capex_to_ocf", width=1400, height=960)
 
 
 def hero_alignment_sensitivity() -> list[Path]:
@@ -865,8 +904,8 @@ def hero_alignment_sensitivity() -> list[Path]:
     fig.update_yaxes(tickformat=".0%", range=[0, 1.6], row=1, col=1, title="Capex ÷ operating cash flow")
     fig.update_annotations(font=dict(size=12))
     fig.update_layout(
-        title=dict(text="Whichever start years are used, hyperscaler capex/OCF is below the carriers' level at the"
-                        " same stage<br><sup>Only the gap between the two start years matters: telecom carriers"
+        title=dict(text="Whichever start years are used, hyperscaler capex/OCF is at or below the carriers' level at"
+                        " the same stage<br><sup>Capex incl. finance-lease assets taken on. Only the gap between the two start years matters: telecom carriers"
                         " shifted forward by 26, 27 or 28 years onto the AI calendar. As reported.</sup>",
                    yref="container", y=0.97, yanchor="top"),
         legend=dict(orientation="h", x=0, y=-0.2, yanchor="top"), margin=dict(l=80, r=30, t=150, b=110),
@@ -942,7 +981,7 @@ def depreciation_effect(year: str = "2026 TTM") -> list[Path]:
         margin=dict(l=110, r=40, t=150, b=150),
     )
     fig.add_annotation(
-        text="Quarterly vintage model: server additions = capex incl. finance-lease principal × servers' share of gross"
+        text="Quarterly vintage model: server additions = capex incl. finance-lease assets taken on × servers' share of gross"
              " PP&amp;E (each company's PP&amp;E note, data/reference/server_assets.csv); straight-line, life changes"
              "<br>applied prospectively. The 3-year case applies to all servers and network gear, so it is an upper"
              " bound for a GPU-like life. Model vs disclosed first-year effects: median 1.1×"
@@ -1000,7 +1039,15 @@ def _q_end(q) -> pd.Timestamp:
 
 def required_revenue_fan(since: str = "2022Q1") -> list[Path]:
     """Chart 5: revenue the AI capex needs (scenario fan) vs reported cloud and AI revenue (P17)."""
-    from acb.models.required_revenue import CENTRAL, DISCLOSED, LEASE_PAYMENT_SHARE, TTM_END
+    from acb.models.required_revenue import (
+        CENTRAL,
+        DISCLOSED,
+        LEASE_PAYMENT_SHARE,
+        LONG_LIFE,
+        SHORT_SHARE,
+        TAX,
+        TTM_END,
+    )
     s = pd.read_csv(PROCESSED / "required_revenue_quarterly.csv")
     s = s[s.quarter >= since]
     comp = pd.read_csv(PROCESSED / "required_revenue_comparators.csv")
@@ -1110,7 +1157,8 @@ def required_revenue_fan(since: str = "2022Q1") -> list[Path]:
     fig.add_annotation(x=total, y=rows[0], text=f"<b>&#36;{total:,.0f}B</b>", xanchor="left", xshift=6, showarrow=False,
                        row=2, col=1, font=dict(size=11, color=LIGHT["ink"]))
     fig.update_yaxes(autorange="reversed", showgrid=False, row=2, col=1, tickfont=dict(size=11, color=LIGHT["ink"]))
-    fig.update_xaxes(tickprefix="&#36;", ticksuffix="B", row=2, col=1, range=[0, total * 1.12])
+    fig.update_xaxes(tickprefix="&#36;", ticksuffix="B", row=2, col=1,
+                     range=[0, max(total, c.cloud_ttm_musd / 1e3) * 1.12])
     fig.update_yaxes(tickprefix="&#36;", ticksuffix="B", row=1, col=1, range=[0, ymax],
                      title=dict(text="Revenue a year (last 12 months or run rate)", font=dict(size=12)))
     fig.update_xaxes(showgrid=False, row=1, col=1, range=[x[0] - pd.Timedelta(days=30), x[-1] + pd.Timedelta(days=170)],
@@ -1120,23 +1168,25 @@ def required_revenue_fan(since: str = "2022Q1") -> list[Path]:
 
     r = c.cost_of_capital
     fig.update_layout(
-        title=dict(text=f"The AI capex bought so far needs about &#36;{cen.iloc[-1]:,.0f}B a year of revenue in the"
+        title=dict(text=f"The AI capex bought so far would need about &#36;{cen.iloc[-1]:,.0f}B a year of revenue in the"
                         f" central case;<br>cloud revenue is &#36;{c.cloud_ttm_musd / 1e3:,.0f}B, of which"
                         f" &#36;{(comp.cloud_added_since_2022.iloc[-1]) / 1e3:,.0f}B was added since 2022"
                         "<br><sup>Revenue needed to recover the hyperscalers' AI capex (capex above each company's 2022"
                         " level) plus a cost of capital, out of the margin left after running costs.<br>Central case:"
-                        f" {CENTRAL['ai_share']:.0%} of the extra capex is AI, {CENTRAL['life']}-year life,"
-                        f" cost of capital {r:.1%} (10-yr Treasury + {CENTRAL['spread']:.0%}),"
-                        f" {CENTRAL['margin']:.0%} margin before depreciation."
-                        " Band: lives 3–6 years, +2–6% spread, 25–45% margin, 50–100% AI share.</sup>",
+                        f" {CENTRAL['ai_share']:.0%} of the extra capex is AI; {SHORT_SHARE:.0%} servers over"
+                        f" {CENTRAL['life']} years, the rest over {LONG_LIFE}; cost of capital {r:.1%}"
+                        f" (10-yr Treasury + {CENTRAL['spread']:.0%}) grossed up for {TAX:.0%} tax;"
+                        f" {CENTRAL['margin']:.0%} margin before depreciation.<br>Band: server lives 3–6 years,"
+                        " +2–6% spread, 35–65% margin, 50–100% AI share.</sup>",
                    yref="container", y=0.985, yanchor="top"),
         legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", font=dict(size=11), traceorder="normal"),
-        margin=dict(l=90, r=190, t=235, b=150), hovermode="closest",
+        margin=dict(l=90, r=190, t=235, b=170), hovermode="closest",
     )
     fig.update_yaxes(automargin=True, row=2, col=1)
     fig.add_annotation(
-        text="Required = sum, over capex bought in the last L years, of capex × r ÷ (1 − (1+r)<sup>−L</sup>) ÷ margin."
-             " Capex incl. finance-lease principal; capital counts from the quarter it is spent."
+        text="Required = [servers' share × capex bought in the last L years × charge(L) + the rest × capex bought in the"
+             " last 20 years × charge(20)] ÷ margin; charge(L) = (r ÷ (1 − (1+r)<sup>−L</sup>) − tax ÷ L) ÷ (1 − tax)."
+             "<br>Capex incl. finance-lease assets taken on; capital counts from the quarter it is spent."
              f"<br>Leases signed but not yet started (P10) enter at {LEASE_PAYMENT_SHARE:.1%} a year of the committed"
              " total (Amazon's own payment schedule). Layers overlap: neoclouds rent much of their"
              "<br>capacity to the hyperscalers and AI labs, and the labs' revenue is largely spent on these clouds."
@@ -1157,34 +1207,36 @@ def robustness() -> list[Path]:
     cloud, added = latest.cloud_ttm_musd / 1e3, latest.added_since_2022_musd / 1e3
     r.to_csv(FIGURES / "p18_robustness.csv", index=False)
     hyp = r[r.test.str.startswith("Hyperscaler")]
-    tel = r[r.test.str.startswith("Telecom")]
+    same = r[r.test.str.contains("same stage")]
+    tel = r[r.test.str.startswith("Telecom") & ~r.test.str.contains("same stage")]
     req = r[r.test.str.startswith("Required")].iloc[::-1]
     blue, purple = GROUP_COLORS["Hyperscalers"], GROUP_COLORS["Telecom carriers"]
 
     fig = make_subplots(rows=1, cols=2, horizontal_spacing=0.27, column_widths=[0.5, 0.5],
                         subplot_titles=["Capex ÷ operating cash flow", "Required AI revenue, US&#36; billions a year"])
-    rows_l = list(tel.variant.iloc[::-1]) + list(hyp.variant.iloc[::-1])
-    for d, col, name in ((tel, purple, "Telecom carriers, 2000 (peak)"), (hyp, blue, "Hyperscalers, 12 months to Sep 2026")):
-        head = d.variant.str.startswith("Headline")
+    # distinct labels per group (the same variant name can appear in two telecom groups)
+    tel = tel.assign(variant="2000: " + tel.variant)
+    same = same.assign(variant="1999: " + same.variant)
+    rows_l = list(tel.variant.iloc[::-1]) + list(same.variant.iloc[::-1]) + list(hyp.variant.iloc[::-1])
+    for d, col, name, open_ in ((tel, purple, "Telecom carriers, 2000 (peak)", False),
+                                (same, purple, "Telecom carriers, 1999 (same stage)", True),
+                                (hyp, blue, "Hyperscalers, 12 months to Sep 2026", False)):
+        head = d.variant.str.contains("Headline|Four carriers")
         fig.add_trace(go.Scatter(
             x=d.value, y=d.variant, mode="markers+text", name=name,
-            marker=dict(size=[13 if h else 9 for h in head], color=col, symbol=["diamond" if h else "circle" for h in head],
-                        line=dict(width=2, color=LIGHT["surface"])),
+            marker=dict(size=[13 if h else 9 for h in head], color=LIGHT["surface"] if open_ else col,
+                        symbol=["diamond" if h else "circle" for h in head],
+                        line=dict(width=2, color=col if open_ else LIGHT["surface"])),
             text=[f"{v:.0%}" for v in d.value], textposition="middle right", textfont=dict(size=10, color=LIGHT["ink"]),
             hovertemplate="%{y}: %{x:.1%}<extra></extra>"), row=1, col=1)
     fig.add_vline(x=1, line=dict(color=LIGHT["axis"], dash="dash", width=1.5), row=1, col=1)
-    lo_tel = tel.value.min()
-    fig.add_vrect(x0=hyp.value.max(), x1=lo_tel, fillcolor=NEUTRAL, opacity=0.6, line_width=0, layer="below", row=1, col=1)
-    fig.add_annotation(x=(hyp.value.max() + lo_tel) / 2, y=0.42, yref="y domain", xref="x",
-                       text="gap in<br>every<br>variant", showarrow=False, font=dict(size=10, color=LIGHT["ink2"]))
     fig.update_yaxes(categoryorder="array", categoryarray=rows_l, row=1, col=1, showgrid=False)
     fig.update_xaxes(tickformat=".0%", range=[0.6, 1.8], row=1, col=1)
 
     head = req.variant.str.startswith("Central")
-    ext = req.note.fillna("").str.startswith("extension")
     fig.add_trace(go.Scatter(
         x=req.value, y=req.variant, mode="markers+text", name="Required AI revenue (hyperscalers), Sep 2026",
-        marker=dict(size=[13 if h else 9 for h in head], color=[blue if not e else LIGHT["surface"] for e in ext],
+        marker=dict(size=[13 if h else 9 for h in head], color=blue,
                     symbol=["diamond" if h else "circle" for h in head], line=dict(width=2, color=blue)),
         text=[f"&#36;{v:,.0f}B" for v in req.value], textposition="middle right",
         textfont=dict(size=10, color=LIGHT["ink"]), hovertemplate="%{y}: &#36;%{x:,.0f}B<extra></extra>"), row=1, col=2)
@@ -1195,24 +1247,25 @@ def robustness() -> list[Path]:
                            xanchor="left" if x == cloud else "right", xshift=4 if x == cloud else -4,
                            bgcolor=LIGHT["surface"], font=dict(size=10, color=LIGHT["ink2"]))
     fig.update_yaxes(categoryorder="array", categoryarray=list(req.variant), row=1, col=2, showgrid=False)
-    fig.update_xaxes(tickprefix="&#36;", ticksuffix="B", range=[0, 780], row=1, col=2)
+    fig.update_xaxes(tickprefix="&#36;", ticksuffix="B", range=[0, max(620, cloud * 1.2)], row=1, col=2)
     fig.update_layout(
-        title=dict(text="The headline comparisons survive every alternative tested, except that the revenue requirement"
-                        "<br>swings with the margin, life and AI-share assumptions"
-                        "<br><sup>Left: hyperscaler capex ÷ operating cash flow stays below the telecom carriers' 2000 peak"
-                        " whichever company is dropped, whether leases are counted, and with only the carriers that"
-                        " survived.<br>Right: the P17 central case and one-at-a-time changes; open circles are margins of"
-                        " 55–65% (mature-cloud economics), outside the original grid.</sup>",
+        title=dict(text="Hyperscaler capex ÷ OCF is below the telecom carriers' in the headline and most variants,"
+                        " but reaches their range<br>once stock pay and deferred tax come out of cash flow; the revenue"
+                        " requirement swings with its assumptions"
+                        "<br><sup>Left: capex incl. finance-lease assets taken on. Hyperscaler variants (blue) against"
+                        " the telecom carriers at the same stage (1999, open circles) and at the peak (2000).<br>Right:"
+                        " the central case (half of capex servers at 5 years, half long-lived at 20; 50% margin; 21% tax)"
+                        " and one-at-a-time changes.</sup>",
                    yref="container", y=0.97, yanchor="top"),
         legend=dict(orientation="h", x=0, y=-0.1, yanchor="top", font=dict(size=11)),
-        margin=dict(l=300, r=60, t=150, b=130), hovermode="closest",
+        margin=dict(l=360, r=60, t=150, b=130), hovermode="closest",
     )
     fig.add_annotation(
         text="Diamonds = headline values. Leave-one-out drops one company from the group total. Sources: qa_robustness.csv"
              " (P18), ratios from the XBRL panel (P05/P14) and telecom 10-Ks (P13), required revenue from P17.",
         xref="paper", yref="paper", x=-0.25, y=-0.2, yanchor="top", xanchor="left", showarrow=False, align="left",
         font=dict(size=10, color=LIGHT["ink2"]))
-    return save(fig, "p18_robustness", width=1400, height=820)
+    return save(fig, "p18_robustness", width=1400, height=960)
 
 
 def fragile_end() -> list[Path]:
@@ -1264,7 +1317,7 @@ def fragile_end() -> list[Path]:
                        font=dict(size=12, color=LIGHT["ink"]))
     fig.update_layout(
         title=dict(text="At the fragile end, today's neoclouds spend more on capex relative to revenue than the fibre"
-                        " builders did at their peak<br><sup>Capex (incl. finance-lease principal) ÷ revenue, group"
+                        " builders did at their peak<br><sup>Capex (incl. finance-lease assets taken on) ÷ revenue, group"
                         f" totals. Years from boom start: AI year 0 = {AI_START}, telecom year 0 = {TELECOM_START}."
                         "<br>The fibre builders' operating cash flow was negative every year; the neoclouds' is positive,"
                         " helped by customer prepayments, and 98% of CoreWeave's revenue is under committed contracts.</sup>",

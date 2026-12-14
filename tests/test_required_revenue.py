@@ -81,5 +81,29 @@ def test_outputs_consistent():
     base = last.set_index(["life", "spread", "margin", "ai_share"]).required_hyperscalers_musd
     assert base[(3, 0.04, 0.35, 0.75)] > base[(5, 0.04, 0.35, 0.75)] > base[(6, 0.04, 0.35, 0.75)]
     assert base[(5, 0.06, 0.35, 0.75)] > base[(5, 0.02, 0.35, 0.75)]
-    assert base[(5, 0.04, 0.25, 0.75)] > base[(5, 0.04, 0.45, 0.75)]
+    assert base[(5, 0.04, 0.35, 0.75)] > base[(5, 0.04, 0.65, 0.75)]
     assert base[(5, 0.04, 0.35, 1.0)] == pytest.approx(base[(5, 0.04, 0.35, 0.5)] * 2)
+
+
+def test_required_mixed_defaults_match_the_published_formula() -> None:
+    import numpy as np
+
+    from acb.models.required_revenue import required_mixed, required_run_rate
+    k = np.array([0, 10, 20, 40, 80, 80, 90, 100.0] * 3)
+    assert np.allclose(required_mixed(k, 0.09, 0.35), required_run_rate(k, 5, 0.09, 0.35))
+
+
+def test_required_mixed_tax_grosses_up_only_the_return() -> None:
+    import numpy as np
+
+    from acb.models.required_revenue import crf, required_mixed
+    k = np.zeros(40)
+    k[0] = 100.0
+    r, life, t = 0.09, 5, 0.21
+    got = required_mixed(k, r, 1.0, short_life=life, tax=t)[1]
+    c = crf(r, life)
+    assert got == pytest.approx(100 * (c + t / (1 - t) * (c - 1 / life)))
+    # zero rate: the charge is pure depreciation, so tax adds nothing
+    assert required_mixed(k, 0.0, 1.0, short_life=life, tax=t)[1] == pytest.approx(100 / life)
+    # a 50/50 split with a 20-year long life needs less than all at 5 years
+    assert required_mixed(k, r, 1.0, short_share=0.5)[1] < required_mixed(k, r, 1.0)[1]

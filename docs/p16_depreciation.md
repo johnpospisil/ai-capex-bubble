@@ -1,5 +1,7 @@
 # P16 — Depreciation sensitivity (2026-12-11)
 
+> **Revised 2026-12-14 (P23 review).** With finance-lease assets taken on in capex, longer server lives raised hyperscaler operating income by $35.8B (7%) in the 12 months to Sep 2026 (was $32.6B), up from $4.3B in 2020; a 3-year life would lower it by $37.6B (7%), Oracle's by 21%, and CoreWeave's loss would deepen to about $3.0B. Model check: median 1.11× with or without the calibration row (range 0.49×–3.26×). See [p23_method_changes.md](p23_method_changes.md). The figures below are as first built.
+
 Code:
 - [src/acb/build/server_assets.py](../src/acb/build/server_assets.py) (asset base)
 - [src/acb/models/depreciation_sensitivity.py](../src/acb/models/depreciation_sensitivity.py) (model)
@@ -91,7 +93,7 @@ The model's first-year effect of each change was compared with the figure the co
 | Nvidia FY2024 | 2.44× | The class includes equipment on other lives |
 | Nebius 9M 2026 | 1.54× | — |
 
-**Median: 1.11×.**
+**Median: 1.11×** across the 15 changes not used for calibration (range 0.50×–3.33×); 1.095× across all 16 including the calibrated Amazon 2025 row.
 
 ## Findings (twelve months to Sep 2026; Nvidia to Jul 2026)
 

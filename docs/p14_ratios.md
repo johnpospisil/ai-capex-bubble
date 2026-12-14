@@ -1,5 +1,7 @@
 # P14 — Ratios for both booms
 
+> **Revised 2026-12-14 (P23 review).** Headline capex now counts finance-lease assets when taken on (`fin_lease_rou_added`), not principal repaid. Hyperscaler capex ÷ OCF, 12 months to Sep 2026: 100% (was 97%); capex ÷ revenue 38% (was 36%); FCF margin about 0% (was 1%). New ratios: capex ÷ EBITDA (102%), capex ÷ D&A (392%), capex ÷ OCF less stock pay (115%) and less deferred tax too (135%), lease-adjusted net debt ÷ EBITDA (0.42×). See [p23_method_changes.md](p23_method_changes.md). The figures below are as first built.
+
 Code: `src/acb/models/ratios.py` (`make models`). Tests: `tests/test_ratios.py`.
 Chart: `report/figures/p14_ratio_small_multiples.{png,html,csv}`.
 

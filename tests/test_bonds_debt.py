@@ -93,7 +93,7 @@ def test_year_end_debt(funding, ticker, year, debt):
 
 def test_funding_identities(funding):
     f = funding.dropna(subset=["ocf", "capex"])
-    assert (f.capex_incl_leases - f.capex - f.fin_lease_principal).abs().max() < 0.2
+    assert (f.capex_incl_leases - f.capex - f.fin_lease_rou_added).abs().max() < 0.2
     assert (f.fcf_after_capex - (f.ocf - f.capex_incl_leases)).abs().max() < 0.2
     d = funding.dropna(subset=["total_debt", "cash_and_securities"])
     assert (d.net_debt - (d.total_debt - d.cash_and_securities)).abs().max() < 0.2

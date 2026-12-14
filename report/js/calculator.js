@@ -1,7 +1,10 @@
 // Scenario calculator for the required-revenue model (P17/P20).
 // Same formula as src/acb/models/required_revenue.py; tests/test_calculator_js.py checks the two agree.
 //
-// required(q) = sum over AI capex bought in the last L years of capex x CRF(r, L), / margin
+// required(q) = [s x (AI capex bought in the last L years) x charge(L)
+//               + (1 - s) x (AI capex bought in the last LL years) x charge(LL)] / margin
+//   s = servers' share of capex (short_share), L = server life, LL = long life (buildings, power)
+// charge(L)   = (CRF(r, L) - tax / L) / (1 - tax)   the after-tax cost of capital grossed up for tax
 // CRF(r, L)   = r / (1 - (1 + r)^-L)      r = 10-yr Treasury + spread
 // AI capex    = max(capex - 2022 average quarter, 0) x AI share   (hyperscalers)
 //             = all capex                                         (neoclouds, optional layer)
@@ -56,20 +59,25 @@ function windowSum(xs, n) {
 export function required(inputs, p) {
   const { life, spread, margin, ai_share: share } = p;
   const g = p.growth ?? 0;
+  const s = p.short_share ?? inputs.short_share ?? 1;
+  const LL = p.long_life ?? inputs.long_life ?? life;
+  const tax = p.tax ?? inputs.tax ?? 0;
   const r = inputs.treasury_10y + spread;
-  const k = crf(r, life) / margin;
-  const n = Math.round(life * 4);
+  const charge = (L) => (crf(r, L) - tax / L) / (1 - tax);
+  const ks = (s * charge(life)) / margin, kl = ((1 - s) * charge(LL)) / margin;
+  const n = Math.round(life * 4), nl = Math.round(LL * 4);
   const { quarters, nHist, path } = capexPath(inputs, g, p.to);
   const hypAI = quarters.map((_, i) =>
     HYPERSCALERS.reduce((s, t) => s + Math.max(path[t][i] - inputs.base_q[t], 0), 0) * share);
   const neo = quarters.map((_, i) => NEOCLOUDS.reduce((s, t) => s + path[t][i], 0));
-  const hypLive = windowSum(hypAI, n), neoLive = windowSum(neo, n);
+  const hypS = windowSum(hypAI, n), neoS = windowSum(neo, n);
+  const hypL = windowSum(hypAI, nl), neoL = windowSum(neo, nl);
   const L = inputs.leases_not_commenced, pay = inputs.lease_payment_share;
   const hypLease = HYPERSCALERS.reduce((s, t) => s + (L[t] ?? 0), 0) * pay * share;
   const neoLease = NEOCLOUDS.reduce((s, t) => s + (L[t] ?? 0), 0) * pay;
   return quarters.map((q, i) => {
-    const hyp = hypLive[i] * k;
-    const neoc = p.neoclouds ? neoLive[i] * k : 0;
+    const hyp = hypS[i] * ks + hypL[i] * kl;
+    const neoc = p.neoclouds ? neoS[i] * ks + neoL[i] * kl : 0;
     const lease = p.leases && i >= nHist - 1 ? (hypLease + (p.neoclouds ? neoLease : 0)) / margin : 0;
     return {
       quarter: q, projected: i >= nHist, ai_capex_q: hypAI[i],

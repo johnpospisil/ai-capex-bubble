@@ -1,7 +1,7 @@
 ---
 title: "Reviewer packet: Is the AI Capex Boom a Bubble?"
 subtitle: "Key claims, methods, weak points and a feedback checklist"
-date: 2026-12-13
+date: 2026-12-14
 date-format: "D MMMM YYYY"
 format:
   html:
@@ -21,6 +21,36 @@ format-links: [typst]
 ::: {.callout-note appearance="simple"}
 **For the reviewer.** Thank you for reading. This packet takes about **10 minutes to read** and **45–60 minutes to review**. Please work through the [feedback checklist](#checklist) in section 6. Mark each item agree, disagree or unsure, and add a comment where you can. The full report is at <https://johnpospisil.github.io/ai-capex-bubble/>, and every number traces to a file on the [Data page](https://johnpospisil.github.io/ai-capex-bubble/data.html). This is a draft (v0.9): data runs to the twelve months ending September 2026 (filings to November 2026).
 :::
+
+::: {.callout-important appearance="simple"}
+**Review outcome (14 December 2026).** No human reviewer was available, so this packet was reviewed by **two independent AI reviewers**, briefed as a credit analyst and as an academic economist. This is an **AI-assisted review, not a review by a finance professional**. Their answers are in [`docs/p23_feedback.csv`](https://github.com/johnpospisil/ai-capex-bubble/blob/main/docs/p23_feedback.csv). Everything below the "Review outcome" section is the packet **as it was reviewed** (v0.9 figures).
+:::
+
+# Review outcome
+
+**Errors found and fixed:**
+
+- Microsoft's lease liabilities for 2026 Q2–Q3 were read from a tag that holds only the current portion. They are now taken from the lease note's own totals, which raises them from $10.8B to $98.5B (Q3).
+- The national-accounts comparison set computers alone against communication equipment alone. It now compares the two together in both years: 2.22% of GDP (2026Q3) vs 2.24% (2000Q4).
+- The $130B "most favourable" requirement was shown as the bottom of the grid, but it lies outside it. The median model-check figure did not say that it left out the calibration row.
+- CoreWeave's $11.2B of unpaid equipment was called vendor-financed. Its filing does not split vendor financing from ordinary unpaid invoices, and the text now says so.
+
+**Method changes adopted** (each before → after; the [method-change table](https://github.com/johnpospisil/ai-capex-bubble/blob/main/data/processed/p23_method_changes.csv) has the steps in between):
+
+| Change | Why | Headline before → after |
+|---|---|---|
+| Capex counts finance-lease **assets when taken on**, not principal repaid | Telecom builders' capex counted fibre when built; repayments lag the asset by years | Capex ÷ OCF 97% → **100%** |
+| Add **capex ÷ EBITDA** as a second headline | Not affected by stock-pay add-backs or the 2025 tax law's deferred taxes | **102%** vs carriers' 90% (1999) and 109% (2000) |
+| Show OCF less stock pay, and less deferred tax as a stress case | Cash-flow quality differs between the eras | 112% → **115%**; stress **135%** |
+| Revenue requirement: **50% margin**, half of capex over 20 years (buildings, power), **21% tax** | Mixed asset lives and tax were missing; 35% was below cloud margins | $439B → **$259B**; grid $110B–$703B |
+| Lease-adjusted leverage | Leases are debt-like | Net debt ÷ EBITDA −0.02× → 0.42× (lease liabilities) → **1.6×** (plus leases not yet started, discounted) |
+| Data-dated boom start (latest run of 3+ years of capex growth above 30%) | The event dates were a judgement | 2024 / 1997, the **same 27-year gap** |
+
+**The pre-set test was kept as set.** Its thresholds were fixed when the comparison was first built (P15), not before any data was seen; the packet's wording "before the data was in" overstated that. Under the adopted capex definition, cash flow covers 99.7% of capex rather than 103%, so the financing condition now fails narrowly. Capex ÷ revenue (38%) still fails, and capex ÷ OCF (71% of the peak) still holds. The reading is **not ruled out**.
+
+**Wording changed:** "needs" → "would need" for the revenue requirement; "a shift from cash-flow funding to debt" → more borrowing while net debt rose by only 13% of capex; the neocloud cash-flow strength now notes customer prepayments; "never seen in corporate history" and "looks more like 2000" were softened.
+
+**Not yet done (suggested by the reviewers):** valuation measures (market values, implied growth, equity issuance); realised returns on the capital deployed; interest coverage and debt maturities, especially at Oracle and CoreWeave; how much of the suppliers' backlog depends on OpenAI; and market signals such as credit spreads.
 
 # What the report asks and answers
 
@@ -62,18 +92,18 @@ All figures are for the five hyperscalers combined, over the twelve months to Se
 | 5 | Free cash flow after capex | **1% of revenue**, down from 17% (2023) | (OCF − capex) ÷ revenue |
 | 6 | Bonds issued by the hyperscalers | **$286B** in 2026 to November, up from $108B (2025) and $14–43B a year (2015–24) | 154 issues read from 424B prospectuses, 8-K Item 2.03 and 6-Ks |
 | 7 | Leases signed but not yet started | **$1.35T** (Microsoft, Alphabet, Amazon, Meta, Oracle, CoreWeave); the first four rose from $191B to $1,016B in two years | Lease notes in 10-Ks and 10-Qs, quoted |
-| 8 | Longer server lives raise reported profit | **+$32.6B (6%)** of operating income; a 3-year life would lower it by $34.2B | Vintage depreciation model on each company's server PP&E; matches disclosed effects at median 1.11× |
-| 9 | Revenue the AI capex needs (central case) | **$439B a year**; plausible range about $130B–$1.3T | Capital recovery factor on capex above the 2022 level × AI share ÷ margin |
+| 8 | Longer server lives raise reported profit | **+$32.6B (6%)** of operating income; a 3-year life would lower it by $34.2B | Vintage depreciation model on each company's server PP&E; matches disclosed effects at median 1.11× across the 15 changes not used for calibration (range 0.50×–3.33×) |
+| 9 | Revenue the AI capex needs (central case) | **$439B a year**; 108-scenario grid about $190B–$1.3T (most favourable combination tested about $130B) | Capital recovery factor on capex above the 2022 level × AI share ÷ margin |
 | 10 | Yardsticks for claim 9 | Cloud revenue **$506B**; revenue added since 2022 **$416B**; disclosed AI revenue **$62B** | Segment XBRL; Microsoft and Amazon 8-K run rates |
 | 11 | OpenAI's compute commitments | **$710B ≈ 35×** its end-2025 revenue run rate ($20B) | $410B disclosed in suppliers' filings; $300B (Oracle) reported in the press |
 | 12 | The fragile end: neoclouds | Capex **3.7× revenue** vs fibre and CLEC builders' peak 2.0× (2000) | Same ratio, group totals |
-| 13 | Scale | Computers and peripherals investment **1.55% of GDP** (2026Q3) vs communication equipment **1.24%** at the telecom peak (2000Q4) | BEA national accounts |
+| 13 | Scale | Computers + communication equipment investment **2.22% of GDP** (2026Q3) vs **2.24%** at the telecom peak (2000Q4): about level, slightly lower today | BEA national accounts |
 
 : Headline claims, each recomputed by the QA step {tbl-colwidths="[5,27,36,32]"}
 
 ![Hyperscaler capex as a share of operating cash flow, aligned on years from boom start (AI 2023 = telecom 1996 = year 0), against the telecom carriers.](figures/p15_hero_capex_to_ocf.png){fig-alt="Line chart. Hyperscaler capex rises from 43% of operating cash flow in 2023 (year 0) to 97% in the twelve months to September 2026 (year 3). Telecom carriers rise from 79% in 1996 to 126% in 1999 and peak at 141% in 2000 (162% restated)." width="85%"}
 
-**The pre-set test.** Before the data was in, the project wrote down when the finding would be wrong. That happens if capex ÷ OCF *and* capex ÷ revenue both stay well below (under 75% of) the telecom peaks *and* financing stays mostly internal.
+**The pre-set test.** When the comparison was first built (P15), the project wrote down when the finding would be wrong. That happens if capex ÷ OCF *and* capex ÷ revenue both stay well below (under 75% of) the telecom peaks *and* financing stays mostly internal.
 
 - Capex ÷ OCF: holds (97% is 69% of the 141% peak).
 - Financing internal: holds, just. OCF covers 103% of capex and net debt rose by only 14% of capex, though bonds issued equalled 40% of capex.
@@ -95,12 +125,12 @@ So the comparison is **not ruled out**. The report calls the result mixed: cash-
 
 # Known weak points
 
-1. **The two largest inputs to the revenue requirement are not disclosed:** the AI share of capex and the margin on AI revenue. Hence the wide range ($130B–$1.3T). Margins of 55% or 65% lower the central case to $280B or $237B.
+1. **The two largest inputs to the revenue requirement are not disclosed:** the AI share of capex and the margin on AI revenue. Hence the wide range (about $190B–$1.3T across the grid). Margins of 55% or 65% lower the central case to $280B or $237B.
 2. **The cloud yardstick is broad.** Microsoft Cloud and Google Cloud include productivity software (Microsoft 365, Workspace), so "cloud revenue" overstates infrastructure revenue. Microsoft changed its segments in September 2026, leaving no narrower series that runs continuously.
 3. **Survivorship in the telecom panel.** Bankrupt companies stop filing, so late years are thin: the fibre group falls from 10 companies to 4. On survivors only (AT&T, Sprint), the carriers' peak is 129%.
 4. **Leases not yet started are undiscounted totals.** They also include non-AI facilities and run over 15+ years. Comparing them with one year of capex shows scale, not a debt-like liability.
 5. **Neocloud history is short.** CoreWeave's XBRL starts at its 2025 IPO (earlier years come from the S-1). Nebius files annual XBRL only, so its quarters come from 6-K releases.
-6. **The depreciation model is an estimate.** It splits capex by each company's server share of gross PP&E and runs a vintage schedule. It matches the companies' disclosed first-year effects within a median 1.11×. The 3-year life is an upper bound, not a forecast.
+6. **The depreciation model is an estimate.** It splits capex by each company's server share of gross PP&E and runs a vintage schedule. It matches the companies' disclosed first-year effects within a median 1.11× across the 15 changes not used to calibrate it (range 0.50×–3.33×; 1.095× if the calibrated Amazon 2025 change is included). The 3-year life is an upper bound, not a forecast.
 7. **Some figures are reported rather than filed:** AI labs' revenue, Oracle's $300B OpenAI contract, the $500B Stargate plan. They are labelled wherever they appear, and Stargate is left out of the $710B to avoid counting it twice.
 8. **No corporate bond yield series.** The cost of capital is the Treasury yield plus a chosen spread (2, 4 or 6 points), not a market-implied rate.
 
