@@ -13,7 +13,21 @@ website:
   title: "Building Ahead of Demand"
   site-url: https://johnpospisil.github.io/ai-capex-bubble/
   repo-url: https://github.com/johnpospisil/ai-capex-bubble
+  repo-subdir: report
+  repo-branch: main
   repo-actions: [source, issue]
+  favicon: favicon.svg
+  image: figures/social_card.png
+  description: "Hyperscalers now spend 97% of their operating cash flow on capex. How the AI build-out compares with the 1996-2002 telecom boom, read from SEC filings."
+  open-graph:
+    image: figures/social_card.png
+    image-width: 1200
+    image-height: 630
+  twitter-card:
+    card-style: summary_large_image
+    image: figures/social_card.png
+    image-width: 1200
+    image-height: 630
   navbar:
     left:
       - href: index.qmd
@@ -32,8 +46,6 @@ website:
 
 format:
   html:
-    theme:
-      light: flatly
-      dark: darkly
+    theme: [flatly, styles.scss]
     toc: true
     smooth-scroll: true

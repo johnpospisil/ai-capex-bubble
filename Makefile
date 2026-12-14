@@ -1,4 +1,4 @@
-.PHONY: help setup ingest build models qa docs figures report preview verify test lint all offline clean
+.PHONY: help setup ingest build models qa docs figures report preview verify links test lint all offline clean
 
 help:  ## Show targets
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -46,6 +46,9 @@ preview:  ## Live-preview the report
 
 verify:  ## Check pinned panel values against the filings' printed statements (network)
 	uv run python -m acb.build.verify_filed
+
+links:  ## Check every site link and citation URL resolves (P22; network, SEC at 5 req/s) -> docs/p22_link_check.csv
+	uv run python -m acb.build.check_links
 
 test:  ## Run tests
 	uv run pytest -q

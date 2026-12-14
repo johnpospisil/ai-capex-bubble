@@ -1284,8 +1284,55 @@ def fragile_end() -> list[Path]:
     return save(fig, "p19_fragile_end", width=1200, height=720)
 
 
+def social_card() -> list[Path]:
+    """Social card (1200 x 630, Open Graph / X): the headline number beside a compact hero chart."""
+    from acb.models.hero import AI_START, TELECOM_START, aligned
+    a = aligned()
+    h = a[a.series == "Hyperscalers"].sort_values("year")
+    c = a[(a.series == "Telecom carriers") & (a.basis == "as_reported")].sort_values("year")
+    blue, purple = GROUP_COLORS["Hyperscalers"], GROUP_COLORS["Telecom carriers"]
+    hz, cz = h.iloc[-1], c.loc[c.capex_to_ocf.idxmax()]
+    ink, ink2 = LIGHT["ink"], LIGHT["ink2"]
+
+    fig = go.Figure()
+    fig.add_hline(y=1, line=dict(color=LIGHT["axis"], width=1.5, dash="dash"))
+    for d, color, name in ((c, purple, "Telecom carriers"), (h, blue, "Hyperscalers")):
+        fig.add_trace(go.Scatter(x=d.year_from_start, y=d.capex_to_ocf, mode="lines+markers", name=name,
+                                 line=dict(color=color, width=4),
+                                 marker=dict(size=10, color=color, line=dict(width=2, color=LIGHT["surface"]))))
+    fig.add_annotation(x=hz.year_from_start, y=hz.capex_to_ocf, text=f"<b>Hyperscalers</b><br>{hz.capex_to_ocf:.0%}",
+                       xanchor="left", yanchor="top", xshift=10, yshift=-6, showarrow=False, align="left",
+                       font=dict(size=17, color=ink))
+    fig.add_annotation(x=cz.year_from_start, y=cz.capex_to_ocf, text=f"<b>Telecom carriers</b> {cz.capex_to_ocf:.0%}"
+                       f" ({int(cz.year)})", xanchor="center", yanchor="bottom", yshift=10, showarrow=False,
+                       font=dict(size=17, color=ink))
+    fig.add_annotation(x=h.year_from_start.min(), y=1, text="capex = operating cash flow", xanchor="left",
+                       yanchor="bottom", showarrow=False, font=dict(size=14, color=ink2))
+    left = dict(xref="paper", yref="paper", x=-(560 - 64) / (1200 - 560 - 110), xanchor="left", showarrow=False, align="left")
+    fig.add_annotation(**left, y=1.0, yanchor="top", text="<b>Building Ahead of Demand</b>",
+                       font=dict(size=30, color=ink))
+    fig.add_annotation(**left, y=0.83, yanchor="top", text="Is the AI capex boom a bubble?", font=dict(size=22, color=ink2))
+    fig.add_annotation(**left, y=0.62, yanchor="top", text=f"<b>{hz.capex_to_ocf:.0%}</b>", font=dict(size=110, color=blue))
+    fig.add_annotation(**left, y=0.24, yanchor="top",
+                       text=f"of operating cash flow spent on capex<br>by Microsoft, Alphabet, Amazon, Meta<br>"
+                            f"and Oracle in the 12 months to Sep {hz.year}.<br>Telecom carriers peaked at {cz.capex_to_ocf:.0%} in "
+                            f"{int(cz.year)}.", font=dict(size=19, color=ink))
+    fig.add_annotation(**left, y=-0.2, yanchor="bottom", text="johnpospisil.github.io/ai-capex-bubble · "
+                       "data from SEC filings", font=dict(size=15, color=ink2))
+    fig.update_layout(
+        showlegend=False, width=1200, height=630, margin=dict(l=560, r=110, t=70, b=110),
+        xaxis=dict(title=dict(text=f"Years from boom start (AI {AI_START} · telecom {TELECOM_START} = 0)",
+                              font=dict(size=15)), dtick=2, showgrid=False, tickfont=dict(size=14), zeroline=False,
+                   range=[h.year_from_start.min() - 0.5, c.year_from_start.max() + 0.6]),
+        yaxis=dict(tickformat=".0%", range=[0, 1.65], dtick=0.5, tickfont=dict(size=14)),
+    )
+    png = FIGURES / "social_card.png"
+    fig.write_image(png, width=1200, height=630, scale=1)
+    return [png]
+
+
 if __name__ == "__main__":
-    for fn in (tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
+    for fn in (social_card, tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
                bonds_and_leases, funding_gap, telecom_capex, ratio_small_multiples,
                hero_capex_to_ocf, hero_alignment_sensitivity, depreciation_effect, model_check,
                required_revenue_fan, robustness, fragile_end):

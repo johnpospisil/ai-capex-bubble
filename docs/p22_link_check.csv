@@ -1,0 +1,923 @@
+url,where,status,result
+https://www.bloomberg.com/news/articles/2025-08-22/meta-signs-10-billion-google-cloud-computing-deal-amid-ai-race,data/reference/deals.csv,403,blocked (site refuses automated requests; check by hand)
+https://www.bloomberg.com/news/articles/2025-09-15/coreweave-says-nvidia-cloud-contract-valued-at-6-3-billion,data/reference/deals.csv,403,blocked (site refuses automated requests; check by hand)
+https://www.bloomberg.com/news/articles/2026-03-03/anthropic-nears-20-billion-revenue-run-rate-amid-pentagon-feud,data/reference/ai_lab_revenue.csv,403,blocked (site refuses automated requests; check by hand)
+https://apps.bea.gov/iTable/,index.html,200,ok
+https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/,data/reference/deals.csv,200,ok
+https://data.ecb.europa.eu/,index.html,200,ok
+https://docs.astral.sh/uv/,data.html,200,ok
+https://finance.yahoo.com/news/microsoft-signs-9-7-billion-110844856.html,data/reference/deals.csv,200,ok
+https://github.com/johnpospisil/ai-capex-bubble,data.html; index.html; methods.html; methods_notes.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/archive/refs/heads/main.zip,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/CITATION.cff,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/LICENSE,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/data/LICENSE,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/data/reference/ai_lab_revenue.csv,index.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/report/data.qmd,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/report/index.qmd,index.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/report/methods.qmd,methods.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/report/methods_notes.md,methods_notes.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/src/acb/models/qa.py,methods_notes.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/issues/new,data.html; index.html; methods.html; methods_notes.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/dictionary.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/cloud_revenue_quarterly.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/cloud_revenue_quarterly.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/depreciation_sensitivity.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/depreciation_sensitivity.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/depreciation_sensitivity_quarterly.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/depreciation_sensitivity_quarterly.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/funding_annual.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/funding_annual.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/hero_aligned.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/hero_aligned.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_annual.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_annual.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_quarterly.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_quarterly.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_annual.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_annual.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_quarterly.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_quarterly.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_data_quality.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_data_quality.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_double_counting.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_double_counting.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_first_vs_latest.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_first_vs_latest.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_fiscal_alignment.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_fiscal_alignment.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_margin_extension.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_margin_extension.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_robustness.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_robustness.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_survivorship.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_survivorship.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/ratios_company.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/ratios_company.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/ratios_group.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/ratios_group.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_comparators.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_comparators.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_latest.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_latest.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_quarterly.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_quarterly.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/tag_availability.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/tag_availability.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/telecom_annual.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/telecom_annual.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/useful_life_model_check.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/useful_life_model_check.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/wrong_if_test.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/wrong_if_test.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/ai_lab_revenue.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/ai_lab_revenue.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/ai_revenue_disclosed.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/ai_revenue_disclosed.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/bond_issues.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/bond_issues.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/commitments.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/commitments.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/commitments_latest.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/commitments_latest.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/deals.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/deals.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/equity_offerings.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/equity_offerings.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/nebius_quarterly.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/nebius_quarterly.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/noncash_ppe.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/noncash_ppe.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/server_assets.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/server_assets.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/telecom_discrepancies.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/telecom_discrepancies.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/telecom_financials.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/telecom_financials.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/useful_life_changes.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/useful_life_changes.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/tree/main/docs,methods.html,200,ok
+https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_par_yield_curve,index.html,200,ok
+https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership-to-deploy-10gw-of-nvidia-systems,data/reference/deals.csv,200,ok
+https://openai.com/blog/a-business-that-scales-with-the-value-of-intelligence,data/reference/ai_lab_revenue.csv,200,ok
+https://openai.com/index/announcing-the-stargate-project/,data/reference/deals.csv,200,ok
+https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/,data/reference/deals.csv,200,ok
+https://quarto.org/,data.html,200,ok
+https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services,data/reference/deals.csv,200,ok
+https://www.census.gov/construction/c30/c30index.html,index.html,200,ok
+https://www.cnbc.com/2026/02/27/open-ai-funding-round-amazon.html,data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1006240/000095011701501896/0000950117-01-501896-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1006240/000095011702003045/0000950117-02-003045-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1006240/000095012300011855/0000950123-00-011855-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1006240/000095012397010554/0000950123-97-010554-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1006240/000095012398010816/0000950123-98-010816-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1006240/000095012399011082/0000950123-99-011082-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1013740/000101287001001433/0001012870-01-001433-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1013740/000101287099000598/0001012870-99-000598-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1013740/000101374000000009/0001013740-00-000009-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1015126/000095013300001269/0000950133-00-001269-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1015126/000104746999012070/0001047469-99-012070-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/101830/000010183096000009/0000101830-96-000009-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/101830/000010183097000004/0000101830-97-000004-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/101830/000010183098000015/0000101830-98-000015-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/101830/000095013100001968/0000950131-00-001968-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/101830/000095013101001515/0000950131-01-001515-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/101830/000095013102000741/0000950131-02-000741-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/101830/000095013103001201/0000950131-03-001201-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/101830/000095013199001360/0000950131-99-001360-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872415000006/amzn-20141231x10k.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872416000172/amzn-20151231x10k.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872417000011/amzn-20161231x10k.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872418000005/amzn-20171231x10k.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872418000072/amzn-20180331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872418000108/amzn-20180630x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872418000159/amzn-20180930x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872419000004/amzn-20181231x10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872419000043/amzn-2019331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872419000071/amzn-2019630x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872419000089/amzn-2019930x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872420000004/amzn-20191231x10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872420000010/amzn-20200331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872420000021/amzn-20200630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872420000030/amzn-20200930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872421000004/amzn-20201231.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872421000010/amzn-20210331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872421000020/amzn-20210630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872421000028/amzn-20210930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872422000005/amzn-20211231.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872422000013/amzn-20220331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872422000019/amzn-20220630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872422000023/amzn-20220930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872423000008/amzn-20230331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872423000012/amzn-20230630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872423000018/amzn-20230930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872424000083/amzn-20240331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872424000130/amzn-20240630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872424000161/amzn-20240930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm,data/reference/commitments.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872425000036/amzn-20250331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872425000086/amzn-20250630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872425000123/amzn-20250930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872426000014/amzn-20260331.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm,data/reference/ai_revenue_disclosed.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000110465925114098/tm2530638-4_424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000110465926027125/tm266670-4_424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000110465926027669/tm266670-6_424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000110465926072332/tm2613616-2_424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000110465926081786/tm2619352-2_424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000110465926107122/tm2624614-3_424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000119312517264654/d274242d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000119312520158910/d898756d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000119312521157863/d123111d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000119312522103074/d318345d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1018724/000119312522295511/d423388d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1037949/000092735600000463/0000927356-00-000463-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1037949/000092735698000349/0000927356-98-000349-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1037949/000092735699000382/0000927356-99-000382-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1037949/000103570401000204/0001035704-01-000204-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1037949/000103570402000198/0001035704-02-000198-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1037949/000104746903033514/0001047469-03-033514-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1043533/000091205700012227/0000912057-00-012227-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1043533/000091205701505707/0000912057-01-505707-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1043533/000104746999010068/0001047469-99-010068-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1044583/000095013400002469/0000950134-00-002469-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1044583/000095013401002061/0000950134-01-002061-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1044583/000095013402003048/0000950134-02-003048-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581015000036/nvda-2015x10k.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581016000205/nvda-2016x10k.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581017000027/nvda-2017x10k.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581018000010/nvda-2018x10k.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581019000023/nvda-2019x10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581019000079/nvda2020q110q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581019000144/nvda2020q210q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581019000170/nvda2020q310q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581020000010/nvda-2020x10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581020000065/nvda-20200426.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581020000147/nvda-20200726.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581020000189/nvda-20201025.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581021000010/nvda-20210131.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581021000064/nvda-20210502.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581021000131/nvda-20210801.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581021000163/nvda-20211031.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581022000036/0001045810-22-000036-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581022000036/nvda-20220130.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581022000079/nvda-20220501.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581022000147/nvda-20220731.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581022000166/nvda-20221030.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/0001045810-23-000017-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581023000093/nvda-20230430.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/nvda-20230730.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/nvda-20231029.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/0001045810-24-000029-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/nvda-20240428.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/nvda-20240728.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/nvda-20241027.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/0001045810-25-000023-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/nvda-20250427.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/nvda-20250727.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000119312516709712/d146287d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000119312520088971/d895732d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000119312521191303/d187484d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1045810/000119312526273139/d118718d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1047021/000095013000001448/0000950130-00-001448-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1047021/000095013301500354/0000950133-01-500354-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1047021/000104702199000002/0001047021-99-000002-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1061322/000095013000001357/0000950130-00-001357-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1061322/000095013001001603/0000950130-01-001603-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1061322/000095013099001869/0000950130-99-001869-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1061322/000119312503090817/0001193125-03-090817-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000104746919006159/a2240028z424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000104746920005362/a2242589z424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110123925000029/eqix-20250630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110123925000062/eqix-20250930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110123926000032/eqix-20251231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110123926000091/eqix-20260331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110123926000147/eqix-20260630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465920108308/tm2030063-5_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465921029361/tm217437-3_424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465921061711/tm219019-5_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465922025268/tm226890-1_424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465922041709/tm2210278-2_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465922114997/tm2229668-1_424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465923112209/tm2328470-3_424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465924064712/tm248732-8_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465924095020/tm2422480-2_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465924104997/tm2424083-1_424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465924119011/tm2428009-2_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465925047840/tm2514407-2_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465925107867/tm2529982-3_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465925113739/tm2530576-4_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465926018224/tm265546-5_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465926018226/tm265546-10_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465926054230/tm2613041-2_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465926089246/tm2621537-2_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000110465926122752/tm2628000-4_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312515382171/d43001d424b2.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312515383790/d103372d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312517077016/d321765d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312517077019/d321764d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312517248772/d431196d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312517279267/d448603d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312517335000/d485192d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312517362917/d496661d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312518067267/d544093d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312518353413/d653858d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312519057361/d712600d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312520140515/d927502d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000119312520164715/d933584d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828018005926/eqix-33118x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828018010818/eqix-63018x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828018013437/eqix-93018x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828019001771/eqix_20181231x10kupgrade.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828019005806/eqix-33119x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828019009846/eqix-63019x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828019013074/eqix-93019x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828020001947/eqix2019123110k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828020006896/eqix-33120x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828020011187/eqix-63020x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828020015158/eqix-20200930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828021002563/eqix-20201231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828021008434/eqix-20210331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828021015030/eqix-20210630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828021021707/eqix-20210930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828022003171/eqix-20211231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828022011503/eqix-20220331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828022019818/eqix-20220630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828022028466/eqix-20220930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828023004039/eqix-20221231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828023016073/eqix-20230331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828023027511/eqix-20230630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828023035406/eqix-20230930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828024005350/eqix-20231231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828024021647/eqix-20240331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828024035638/eqix-20240630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828024044355/eqix-20240930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828025005126/eqix-20241231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1101239/000162828025021086/eqix-20250331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1110794/000091205702013090/0000912057-02-013090-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1110794/000092701601001591/0000927016-01-001591-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1111634/000095013301500362/0000950133-01-500362-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1111634/000095013302001269/0000950133-02-001269-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1111634/000095013303000857/0000950133-03-000857-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000110465925104945/dlr-20250930x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000110465926054255/dlr-20260331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000110465926089296/dlr-20260630x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312515139217/d911312d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312515228986/d943186d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312515254265/d95722d424b2.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312515292074/d51645d424b2.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312515335656/d13464d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312516591099/d191916d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312516594510/d191916d424b2.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312517247848/d426666d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312517247854/d411494d424b2.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312518194776/d583591d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312518282760/d596983d424b2.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312518302051/d635287d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312519001877/d653623d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312519010596/d667184d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312519064088/d699255d424b2.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312519067276/d698501d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312519171263/d728078d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312519261658/d793324d424b2.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312519265150/d810248d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312520010051/d849609d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312520075603/d895167d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312520139279/d921536d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312520180970/d947968d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312520252362/d34521d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312521007307/d62559d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312521216455/d180872d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312521270014/d515160d424b2.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312522011222/d241759d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312522090035/d330765d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312522093897/d298469d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312522251252/d364991d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312522295672/d426942d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312523072055/d268140d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312523204022/d518898d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312524044656/d778686d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312524135411/d831817d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312524218873/d855313d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312524255912/d883775d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312524284281/d881919d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312525006135/d880266d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312525147007/d96129d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312525290086/d30418d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312526053152/d107653d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312526202555/d70446d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000119312526419168/d368817d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799615000010/dlr12311410k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799615000042/dlr331201510-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799615000073/dlr630201510-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799615000092/dlr930201510-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799616000124/dlr12311510k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799616000160/dlr-x2016eurobondoffering_.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799616000172/dlr331201610-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799616000218/dlr630201610-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799616000268/dlr930201610-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799617000020/dlr12311610k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799617000057/dlr331201710-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799617000093/dlr-xjuly2017gbpxclosing8xk.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799617000101/dlr630201710-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799617000155/dlr930201710-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799618000026/dlr12311710k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799618000075/dlr331201810-q1.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799618000130/dlr630201810-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799618000144/dlr930201810-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799619000032/dlrq412311810kss.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799619000074/dlrq1331201910-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799619000112/dlrq2630201910-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000129799619000151/dlrq3930201910-q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837020001906/dlr-20191231x10kabe894.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837020006279/dlr-20200511x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837020009992/dlr-20200630x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837020013155/dlr-20200930x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837021002191/dlr-20201231x10k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837021006512/dlr-20210331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837021010824/dlr-20210630x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837021014831/dlr-20210930x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837022002195/dlr-20211231x10k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837022007648/dlr-20220331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837022012450/dlr-20220630x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837022016456/dlr-20220930x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837023002087/dlr-20221231x10k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837023008142/dlr-20230331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837023013321/dlr-20230630x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837023018593/dlr-20230930x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837024001575/dlr-20231231x10k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837024006671/dlr-20240331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837024010734/dlr-20240630x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837024014149/dlr-20240930x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837025001424/dlr-20241231x10k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837025006125/dlr-20250331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1297996/000155837025009991/dlr-20250630x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000095010322013830/dp178427_8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000119312523132617/d495777d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000119312524197096/d874457d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000119312525261217/d762778d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000119312526201738/d109954d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000119312526436405/d133631d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000119312526436410/d94886d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000119312526448015/d135326d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000119312526450754/d44678d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680115000006/fb-12312014x10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680116000043/fb-12312015x10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680117000007/fb-12312016x10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680118000009/0001326801-18-000009-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680118000009/fb-12312017x10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680118000032/fb-03312018x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680118000057/fb-06302018x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680118000067/fb-09302018x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680119000009/fb-12312018x10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680119000037/fb-03312019x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680119000055/fb-06302019x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680119000069/fb-09302019x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680120000013/0001326801-20-000013-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680120000013/fb-12312019x10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680120000048/fb-03312020x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680120000076/fb-06302020x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680120000084/fb-09302020x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680121000014/0001326801-21-000014-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680121000014/fb-20201231.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680121000033/fb-20210331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680121000049/fb-20210630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680121000065/fb-20210930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680122000018/0001326801-22-000018-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680122000018/fb-20211231.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680122000057/meta-20220331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680122000082/meta-20220630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680122000108/meta-20220930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680123000013/0001326801-23-000013-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680123000013/meta-20221231.htm,data/reference/commitments.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680123000067/meta-20230331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680123000093/meta-20230630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680123000103/meta-20230930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680124000012/0001326801-24-000012-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680124000012/meta-20231231.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680124000049/meta-20240331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680124000069/meta-20240630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680124000081/meta-20240930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/0001326801-25-000017-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000132680125000054/meta-20250331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000162828025036791/meta-20250630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000162828025047240/meta-20250930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/0001628280-26-003942-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000162828026028526/meta-20260331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000162828026050705/meta-20260630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000095017023028914/orcl-20230531.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000095017023047713/orcl-20230831.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000095017023069682/orcl-20231130.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000095017024029904/orcl-20240229.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/0000950170-24-075605-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/orcl-20240531.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000095017024104905/orcl-20240831.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000095017024134973/orcl-20241130.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000095017025037143/orcl-20250228.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/0000950170-25-087926-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312515156374/d915734d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312515235239/d920711d10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312516628942/d203801d10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312516638473/d192703d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312517214833/d385998d10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312517337388/d471763d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312518201034/d568983d10k.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312520092802/d846726d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312521091259/d131374d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312522280294/d376101d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312523024315/d769683d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312524227049/d861128d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312525018491/d890482d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312525200095/orcl-20250831.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312525217490/d37885d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312525315925/orcl-20251130.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312526032756/d77737d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312526035603/d33906d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312526035662/d201622d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312526037818/d60756d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312526101045/orcl-20260228.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312526278585/d120346d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312526445846/d181336d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000119312526445847/d181425d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459018023315/orcl-10q_20180831.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459018031113/orcl-10q_20181130.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459019008273/orcl-10q_20190228.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459019023119/orcl-10k_20190531.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459019034717/orcl-10q_20190831.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459019045966/orcl-10q_20191130.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459020010833/orcl-10q_20200229.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459020030125/orcl-10k_20200531.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459020043448/orcl-10q_20200831.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459020056896/orcl-10q_20201130.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459021012539/orcl-10q_20210228.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459021033616/orcl-10k_20210531.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459021047772/orcl-10q_20210831.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459021060022/orcl-10q_20211130.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459022009859/orcl-10q_20220228.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459022023675/orcl-10k_20220531.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459022031545/orcl-10q_20220831.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459022039278/orcl-10q_20221130.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1341439/000156459023003413/orcl-10q_20230228.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000119312523288459/d587977d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000119312524072854/d778068d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000119312526267973/d41737d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000119312526268058/d38067d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000119312526268520/d44171d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536519000033/,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536519000035/,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536519000037/,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536519000039/0001375365-19-000039-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536519000039/smci-2017630x10kxa.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536519000076/smci-20180930x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536519000077/smci-20181231x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536519000078/smci-20190331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536519000079/0001375365-19-000079-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536519000079/smci-2019630x10k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536519000084/smci-20190930x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536520000011/smci-20191231x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536520000033/smci-20200331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536520000064/0001375365-20-000064-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536520000064/smci-2020630x10k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536520000074/smci-20200930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536521000011/smci-20201231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536521000034/smci-20210331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536521000060/0001375365-21-000060-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536521000060/smci-20210630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536521000083/smci-20210930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536522000013/smci-20211231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536522000058/smci-20220331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536522000103/0001375365-22-000103-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536522000103/smci-20220630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536522000119/smci-20220930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536523000012/smci-20221231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536523000028/smci-20230331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536523000036/0001375365-23-000036-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536523000036/smci-20230630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536523000041/smci-20230930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536524000011/smci-20231231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536524000017/smci-20240222.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536524000022/smci-20240331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536525000003/smci-20250220.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/0001375365-25-000004-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536525000005/smci-20240930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536525000006/smci-20241231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536525000014/smci-20250331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536525000020/smci-20250623.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536525000027/0001375365-25-000027-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536525000027/smci-20250630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536525000030/smci-20250930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536526000007/smci-20251231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536526000014/smci-20260331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/0001375365-26-000022-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000162828015003900/smci-20150331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000162828015008828/smci-2015930x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000162828016010768/smci-20151231x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000162828016015755/smci-20160331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000162828016019274/smci-2016630x10k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1375365/000162828017005370/smci-20170331x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000104746920003860/a2241972z424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000110465925056817/tm2517269d1_6k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000110465925110025/tm2530771-1_424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/0001104659-26-052948-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm,data/reference/commitments.csv; data/reference/deals.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000110465926064092/nbis-20260331xex99d2.htm,data/reference/deals.csv; data/reference/nebius_quarterly.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm,data/reference/nebius_quarterly.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-20261112x6k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm,data/reference/nebius_quarterly.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000141057825002147/tm2525503-7_424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000151384521000014/0001513845-21-000014-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000155837022005654/0001558370-22-005654-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000155837025005991/0001558370-25-005991-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1513845/000155837025005991/nbis-20241231x20f.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312516670237/d164314d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312520209443/d51270d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312525107005/d910841d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312525110061/d926856d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312525267232/d65573d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312525267244/d64361d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526046846/d108033d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526048730/d108423d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526212210/d152073d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526212222/d325417d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526228923/d137872d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526252439/d150348d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526256375/d152107d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526257690/d159942d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526257702/d152175d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526336853/d140593d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526340264/d32286d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526447343/d125079d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000119312526470750/d115240d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204416000012/goog10-k2015.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204417000008/goog10-kq42016.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204418000007/goog10-kq42017.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204419000004/goog10-kq42018.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204419000015/goog10-qq12019.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204419000023/goog10-qq22019.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204419000032/goog10-qq32019.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204420000008/goog10-k2019.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204420000021/goog-20200331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204420000032/goog-20200630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204420000050/goog-20200930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204421000010/goog-20201231.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204421000020/goog-20210331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204421000047/goog-20210630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204421000057/goog-20210930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204422000019/goog-20211231.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204422000029/goog-20220331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204422000071/goog-20220630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204422000090/goog-20220930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/goog-20221231.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204423000045/goog-20230331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204423000070/goog-20230630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204423000094/goog-20230930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204424000053/goog-20240331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204424000079/goog-20240630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204424000118/goog-20240930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204425000043/goog-20250331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204425000062/goog-20250630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204425000091/goog-20250930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204426000048/goog-20260331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000114036124032854/ny20032136x5_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000119312519099260/d719856d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000119312520102580/d823740d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000119312520137528/d921783d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000119312521011422/d161188d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000119312524229025/d860719d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000119312525003543/d883806d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000119312525157099/d915436d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000119312525215412/d42170d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000119312526007683/d917883d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016818000019/avgo-05062018x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016818000039/avgo-08052018x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016818000084/0001730168-18-000084-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016818000084/avgo-11042018x10k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016819000036/avgo-02032019x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016819000101/avgo-05052019x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016819000118/avgo-08042019x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016820000045/avgo-02022020x10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016820000109/avgo-20200503.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016820000126/,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016820000126/0001730168-20-000126-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016820000164/avgo-20200802.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016820000226/0001730168-20-000226-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016820000226/avgo-20201101.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016821000045/avgo-20210131.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016821000116/avgo-20210502.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016821000123/avgo-20210801.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016821000153/avgo-20211031.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016822000029/avgo-20220130.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016822000081/avgo-20220501.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016822000094/avgo-20220731.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016822000118/avgo-20221030.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016823000008/avgo-20230129.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016823000064/avgo-20230430.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016823000077/avgo-20230730.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016823000096/avgo-20231029.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016824000023/avgo-20240204.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016824000080/avgo-20240505.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016824000099/avgo-20240804.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016824000139/avgo-20241103.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016825000021/avgo-20250202.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016825000064/avgo-20250504.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016825000098/avgo-20250803.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016826000016/avgo-20260201.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016826000054/avgo-20260503.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000119312525165924/d73657d8k.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000162828026062362/coreweave-424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000176962825000014/crwv-20250331.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000176962825000025/crwv-20250527.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000176962825000041/crwv-20250630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000176962825000062/crwv-20250930.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/0001769628-26-000104-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm,data/reference/commitments.csv; data/reference/deals.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000176962826000164/crwv-20260409.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000176962826000183/crwv-20260416.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000176962826000222/crwv-20260331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000176962826000291/crwv-20260618.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248818000042/0000002488-18-000042-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248818000068/amd0331201810q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248818000128/amd0630201810q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248818000189/amd0929201810q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248819000011/0000002488-19-000011-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248819000011/amd-12292018x10k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248819000045/amd0330201910q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248819000104/amd0629201910q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248819000159/amd0928201910q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248820000008/0000002488-20-000008-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248820000008/amdform10-kfy2019.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248820000051/amdq1fy2010q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248820000103/amd-20200627.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248820000164/amd-20200926.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248821000056/amd-20210327.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248821000116/amd-20210626.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248821000178/amd-20210925.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248822000016/0000002488-22-000016-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248822000016/amd-20211225.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248822000078/amd-20220326.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248822000123/amd-20220625.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248822000170/amd-20220924.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248823000047/0000002488-23-000047-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248823000047/amd-20221231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248823000076/amd-20230401.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248823000139/amd-20230701.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248823000195/amd-20230930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248824000012/0000002488-24-000012-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248824000012/amd-20231230.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248824000056/amd-20240330.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248824000123/amd-20240629.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248824000163/amd-20240928.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/0000002488-25-000012-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248825000047/amd-20250329.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248825000108/amd-20250628.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248825000166/amd-20250927.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/0000002488-26-000018-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248826000076/amd-20260328.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000119312516707564/d249458d424b5.htm,data/reference/equity_offerings.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000119312516707569/d249714d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000119312522170196/d307717d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000119312525052170/d896271d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000119312526352628/d173126d424b5.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000162828021001185/0001628280-21-001185-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/2488/000162828021001185/amd-20201226.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019317000070/a10-k20179302017.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019318000007/a10-qq1201812302017.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019318000070/a10-qq220183312018.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019318000100/a10-qq320186302018.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019318000145/0000320193-18-000145-index.htm,data/reference/noncash_ppe.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019318000145/a10-k20189292018.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019319000010/a10-qq1201912292018.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019319000066/a10-qq220193302019.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019319000076/a10-qq320196292019.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019319000119/a10-k20199282019.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019320000010/a10-qq1202012282019.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019320000052/a10-qq220203282020.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019320000062/aapl-20200627.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019320000096/aapl-20200926.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019321000010/aapl-20201226.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019321000056/aapl-20210327.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019321000065/aapl-20210626.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019321000105/aapl-20210925.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019322000108/aapl-20220924.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019323000006/aapl-20221231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019323000064/aapl-20230401.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019323000077/aapl-20230701.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000114036123023700/ny20007635x3_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000114036125017543/ny20048442x3_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000114036126042505/ny20084621x2_424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312515031599/d861669d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312515153166/d892246d10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312515177428/d889792d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312515213423/d933467d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312515259935/d927922d10q.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312515264078/d12679d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312515318535/d13049d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312515356351/d17062d10k.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312516467194/d60003d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312516510499/d160217d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312516616649/d170613d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312516664603/d219391d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312517030832/d293866d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312517044564/d338508d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312517160948/d352568d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312517175330/d394059d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312517203548/d412075d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312517258933/d433785d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312517277897/d453793d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312517335805/d475365d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312519238922/d751814d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312519288412/d804226d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312520133777/d926392d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312520220410/d23503d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312521025910/d66851d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312521231584/d175814d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/320193/000119312522210056/d358144d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/5907/000000590701000002/0000005907-01-000002-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/5907/000000590701000012/0000005907-01-000012-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/5907/000000590796000010/0000005907-96-000010-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/5907/000000590797000020/0000005907-97-000020-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/5907/000000590798000013/0000005907-98-000013-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/5907/000000590799000024/0000005907-99-000024-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/5907/000095012302003272/0000950123-02-003272-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/5907/000095012303003510/0000950123-03-003510-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/723527/000091205701505916/0000912057-01-505916-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/723527/000093176300000735/0000931763-00-000735-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/723527/000095013496001093/0000950134-96-001093-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/723527/000095013497001879/0000950134-97-001879-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/723527/000095013498002566/0000950134-98-002566-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/723527/000095013499002242/0000950134-99-002242-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/723527/000100547702001226/0001005477-02-001226-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/723527/000119312504039709/0001193125-04-039709-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/72911/000090956703000343/0000909567-03-000343-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/72911/000095014401003499/0000950144-01-003499-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/72911/000113031902000168/0001130319-02-000168-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000095017023014423/msft-20230331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000095017023054855/msft-20230930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000095017024008814/msft-20231231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000095017024048288/msft-20240331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000095017024118967/msft-20240930.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000095017024132722/,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000095017025010484/msft-ex99_1.htm,data/reference/ai_revenue_disclosed.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000095017025010491/msft-20241231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000095017025061046/msft-20250331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312515042711/d868361d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312515272806/d918813d10k.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312515360659/d44941d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312516662209/d187868d10k.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312516668371/d200218d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312517025714/d338146d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/msft-20250930.htm,data/reference/commitments.csv; data/reference/deals.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/msft-20251231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312526191457/msft-ex99_1.htm,data/reference/ai_revenue_disclosed.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/msft-20260331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000119312526442618/d150456d424b2.htm,data/reference/bond_issues.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459017014900/msft-10k_20170630.htm,data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459017020171/msft-10q_20170930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459018001129/msft-10q_20171231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459018009307/msft-10q_20180331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459018019062/msft-10k_20180630.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459018024893/msft-10q_20180930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459019001392/msft-10q_20181231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459019012709/msft-10q_20190331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459019027952/msft-10k_20190630.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459019037549/msft-10q_20190930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459020002450/msft-10q_20191231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459020019706/msft-10q_20200331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459020034944/msft-10k_20200630.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459020047996/msft-10q_20200930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459021002316/msft-10q_20201231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459021020891/msft-10q_20210331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459021039151/msft-10k_20210630.htm,data/reference/commitments.csv; data/reference/server_assets.csv; data/reference/useful_life_changes.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459021051992/msft-10q_20210930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459022002324/msft-10q_20211231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459022015675/msft-10q_20220331.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459022026876/msft-10k_20220630.htm,data/reference/commitments.csv; data/reference/server_assets.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459022035087/msft-10q_20220930.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/789019/000156459023000733/msft-10q_20221231.htm,data/reference/commitments.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/794323/000079432302000015/0000794323-02-000015-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/794323/000079432399000018/0000794323-99-000018-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/794323/000094018000000164/0000940180-00-000164-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/794323/000095013001001198/0000950130-01-001198-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/794323/000104746903010185/0001047469-03-010185-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/858877/000089161802004345/0000891618-02-004345-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/858877/000089161897004205/0000891618-97-004205-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/858877/000089161898004310/0000891618-98-004310-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/858877/000089161899004365/0000891618-99-004365-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/858877/000095014996001640/0000950149-96-001640-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/858877/000109581100003692/0001095811-00-003692-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/858877/000109581101505065/0001095811-01-505065-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/868797/000088981200001155/0000889812-00-001155-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/868797/000088981298000830/0000889812-98-000830-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/868797/000088981299001046/0000889812-99-001046-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/868797/000091205797011219/0000912057-97-011219-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/919943/000091205702014917/0000912057-02-014917-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/919943/000092838500000983/0000928385-00-000983-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/919943/000092838501000952/0000928385-01-000952-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/919943/000092838597000576/0000928385-97-000576-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/919943/000092838598000413/0000928385-98-000413-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/919943/000092838599000907/0000928385-99-000907-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/919943/000104746903011275/0001047469-03-011275-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/940716/000091205701509042/0000912057-01-509042-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/940716/000091205797011333/0000912057-97-011333-index.htm,data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/940716/000094018098000308/0000940180-98-000308-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/940716/000095013000001445/0000950130-00-001445-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/940716/000095013099001864/0000950130-99-001864-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/edgar/search/,index.html,200,ok
+https://www.thestar.com.my/tech/tech-news/2026/08/18/anthropic-revenue-run-rate-tops-65-billion-source-says,data/reference/ai_lab_revenue.csv,200,ok
+https://www.tomshardware.com/pc-components/gpus/nvidia-backs-20-billion-xai-chip-deal,data/reference/deals.csv,200,ok
+https://www.tomshardware.com/tech-industry/openai-signs-contract-to-buy-usd300-billion-worth-of-oracle-computing-power-over-the-next-five-years-company-needs-4-5-gigawatts-of-power-enough-to-power-four-million-homes,data/reference/deals.csv,200,ok

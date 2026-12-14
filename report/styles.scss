@@ -1,0 +1,45 @@
+/*-- scss:defaults --*/
+// Flatly's link green (#18bc9c) is 2.4:1 on white, below WCAG AA (4.5:1). A darker step of the
+// same green is 5.3:1.
+$link-color: #117a65;
+$link-hover-color: #0b5345;
+
+/*-- scss:rules --*/
+// Wide tables scroll inside their own box instead of widening the page on phones.
+@media (max-width: 767.98px) {
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  main pre {
+    white-space: pre;
+    overflow-x: auto;
+  }
+}
+
+// File and column names in tables may break at underscores (see <wbr> on the Data page), never mid-word.
+main td code {
+  white-space: nowrap;
+}
+main td code.wrap {
+  white-space: normal;
+}
+
+// Charts: never wider than the column; keep a visible focus ring on links and controls.
+main img {
+  max-width: 100%;
+  height: auto;
+}
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #257de0;
+  outline-offset: 2px;
+}
+
+// Calculator stat tiles: secondary text at AA contrast.
+.calc-muted {
+  color: #595959;
+  font-size: 0.85rem;
+}

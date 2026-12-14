@@ -84,7 +84,7 @@ def noncash_ppe() -> pd.DataFrame:
                                        "capex incurred but not yet paid (company tag CapitalExpendituresIncurredButNotYetPaid)")
     out["source_note"] = ("XBRL us-gaap:" + NONCASH_TAG + ", supplemental cash-flow disclosure, fiscal year; accession "
                           + f["accn"].values)
-    out["source_url"] = [f"https://www.sec.gov/Archives/edgar/data/{int(c)}/{a.replace('-', '')}/"
+    out["source_url"] = [f"https://www.sec.gov/Archives/edgar/data/{int(c)}/{a.replace('-', '')}/{a}-index.htm"
                          for c, a in zip(f["cik"], f["accn"], strict=True)]
     out = out[out["capex_cash"].notna()]  # drops Amazon's trailing-12-month (non-fiscal-year) disclosures
     return out[out["fiscal_year_end"] >= "2015"].sort_values(["ticker", "fiscal_year_end"]).reset_index(drop=True)

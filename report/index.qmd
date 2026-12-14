@@ -310,23 +310,23 @@ disclosed = {
 }
 html`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:0.75rem;margin:1rem 0">
   <div style="border:1px solid #e7e7e7;border-radius:8px;padding:0.75rem">
-    <div style="font-size:0.85rem;color:#666">Required now (12 months to Sep 2026)</div>
+    <div class="calc-muted">Required now (12 months to Sep 2026)</div>
     <div style="font-size:1.9rem;font-weight:600">${fmtB(now.total)}<span style="font-size:1rem;font-weight:400"> a year</span></div>
-    <div style="font-size:0.85rem;color:#666">${pct(now.total / now.cloud_ttm)} of cloud revenue</div></div>
+    <div class="calc-muted">${pct(now.total / now.cloud_ttm)} of cloud revenue</div></div>
   <div style="border:1px solid #e7e7e7;border-radius:8px;padding:0.75rem">
-    <div style="font-size:0.85rem;color:#666">Revenue added since 2022 (cloud + Meta)</div>
+    <div class="calc-muted">Revenue added since 2022 (cloud + Meta)</div>
     <div style="font-size:1.9rem;font-weight:600">${fmtB(now.added_since_2022)}</div>
-    <div style="font-size:0.85rem;color:#666">${now.total > now.added_since_2022 ? "requirement is higher by " + fmtB(now.total - now.added_since_2022) : "requirement is lower by " + fmtB(now.added_since_2022 - now.total)}</div></div>
+    <div class="calc-muted">${now.total > now.added_since_2022 ? "requirement is higher by " + fmtB(now.total - now.added_since_2022) : "requirement is lower by " + fmtB(now.added_since_2022 - now.total)}</div></div>
   <div style="border:1px solid #e7e7e7;border-radius:8px;padding:0.75rem">
-    <div style="font-size:0.85rem;color:#666">AI revenue disclosed (Microsoft + AWS)</div>
+    <div class="calc-muted">AI revenue disclosed (Microsoft + AWS)</div>
     <div style="font-size:1.9rem;font-weight:600">${fmtB(disclosed)}</div>
-    <div style="font-size:0.85rem;color:#666">${pct(disclosed / now.total)} of the requirement</div></div>
+    <div class="calc-muted">${pct(disclosed / now.total)} of the requirement</div></div>
   <div style="border:1px solid #e7e7e7;border-radius:8px;padding:0.75rem">
-    <div style="font-size:0.85rem;color:#666">Required by end-2028, capex ${growth >= 0 ? "growing" : "falling"} ${pct(Math.abs(growth))} a year</div>
+    <div class="calc-muted">Required by end-2028, capex ${growth >= 0 ? "growing" : "falling"} ${pct(Math.abs(growth))} a year</div>
     <div style="font-size:1.9rem;font-weight:600">${fmtB(end.total)}<span style="font-size:1rem;font-weight:400"> a year</span></div>
-    <div style="font-size:0.85rem;color:#666">${end.total >= now.total ? "up" : "down"} ${pct(Math.abs(end.total / now.total - 1))} from now</div></div>
+    <div class="calc-muted">${end.total >= now.total ? "up" : "down"} ${pct(Math.abs(end.total / now.total - 1))} from now</div></div>
 </div>
-<p style="font-size:0.9rem;color:#666">Cost of capital ${(rate * 100).toFixed(1)}% (10-yr Treasury ${(inputs.treasury_10y * 100).toFixed(2)}% + ${(spread * 100).toFixed(1)} points) · ${life}-year life · ${pct(margin)} margin · ${pct(share)} of the extra capex counted as AI.</p>`
+<p class="calc-muted" style="font-size:0.9rem">Cost of capital ${(rate * 100).toFixed(1)}% (10-yr Treasury ${(inputs.treasury_10y * 100).toFixed(2)}% + ${(spread * 100).toFixed(1)} points) · ${life}-year life · ${pct(margin)} margin · ${pct(share)} of the extra capex counted as AI.</p>`
 ```
 
 ```{ojs}
@@ -340,30 +340,41 @@ series = [
 ]
 lastOf = d3.rollups(series, v => v[v.length - 1], d => d.series).map(([, v]) => v)
 points = inputs.ai_revenue_disclosed.map(d => ({date: quarterEnd(d.quarter), value: d.run_rate / 1000,
-  label: (d.ticker === "MSFT" ? "Microsoft" : "AWS") + " AI $" + (d.run_rate / 1000) + "B",
-  dy: d.ticker === "MSFT" && d.quarter >= "2026" ? -30 : -12}))
-Plot.plot({
-  width: 900, height: 420, marginLeft: 60, marginRight: 190,
-  y: {label: "US$ billions a year", grid: true, nice: true},
-  x: {label: null},
-  color: {domain: ["Required (reported capex)", "Required (projected capex, dashed)", "Cloud revenue", "Revenue added since 2022"],
-          range: ["#257de0", "#257de0", "#f47230", "#00b894"], legend: true},
-  marks: [
-    Plot.ruleY([0]),
-    Plot.lineY(series.filter(d => d.series !== "Required (projected capex, dashed)"), {x: "date", y: "value", stroke: "series",
-      strokeWidth: d => d.series.startsWith("Required") ? 3 : 2}),
-    Plot.lineY(series.filter(d => d.series === "Required (projected capex, dashed)"), {x: "date", y: "value", stroke: "series",
-      strokeWidth: 3, strokeDasharray: "6,4"}),
-    Plot.dot(points, {x: "date", y: "value", symbol: "diamond", fill: "#191919", r: 5}),
-    Plot.text(points.filter(d => d.dy === -12), {x: "date", y: "value", text: "label", dy: -12, fontSize: 10}),
-    Plot.text(points.filter(d => d.dy === -30), {x: "date", y: "value", text: "label", dy: -30, fontSize: 10}),
-    Plot.text(lastOf.filter(d => d.series !== "Required (reported capex)"), {x: "date", y: "value",
-      text: d => d.series.replace(" (projected capex, dashed)", ", end-2028") + " $" + Math.round(d.value).toLocaleString("en-US") + "B",
-      dx: 8, textAnchor: "start", fontSize: 11}),
-    Plot.tip(series, Plot.pointerX({x: "date", y: "value",
-      title: d => `${d.series}\n${d.date.toISOString().slice(0, 7)}: $${Math.round(d.value).toLocaleString("en-US")}B a year`}))
-  ]
-})
+  label: `${d.ticker === "MSFT" ? "Microsoft" : "AWS"} AI revenue run rate, ${d.quarter}: $${d.run_rate / 1000}B a year (8-K)`}))
+chart = {
+  const narrow = width < 640;
+  const H = narrow ? 340 : 420, mt = 20, mb = 30;
+  const yMax = d3.scaleLinear().domain([0, d3.max(series, d => d.value)]).nice().domain()[1];
+  // End labels (wide screens only): pushed at least 15px apart so they never overlap.
+  const gap = 15 * yMax / (H - mt - mb);
+  const ends = lastOf.filter(d => d.series !== "Required (reported capex)")
+    .map(d => ({...d, ly: d.value, text: d.series.replace(" (projected capex, dashed)", ", end-2028") + " $" +
+      Math.round(d.value).toLocaleString("en-US") + "B"}))
+    .sort((a, b) => b.value - a.value);
+  for (let i = 1; i < ends.length; i++) ends[i].ly = Math.min(ends[i].ly, ends[i - 1].ly - gap);
+  return Plot.plot({
+    width, height: H, marginTop: mt, marginBottom: mb, marginLeft: 50, marginRight: narrow ? 14 : 185,
+    style: {fontSize: "12px"},
+    y: {label: "US$ billions a year", grid: true, domain: [0, yMax]},
+    x: {label: null, ticks: narrow ? 4 : undefined},
+    color: {domain: ["Required (reported capex)", "Required (projected capex, dashed)", "Cloud revenue", "Revenue added since 2022"],
+            range: ["#257de0", "#257de0", "#f47230", "#00b894"], legend: true},
+    marks: [
+      Plot.ruleY([0]),
+      Plot.lineY(series.filter(d => d.series !== "Required (projected capex, dashed)"), {x: "date", y: "value", stroke: "series",
+        strokeWidth: d => d.series.startsWith("Required") ? 3 : 2}),
+      Plot.lineY(series.filter(d => d.series === "Required (projected capex, dashed)"), {x: "date", y: "value", stroke: "series",
+        strokeWidth: 3, strokeDasharray: "6,4"}),
+      Plot.dot(points, {x: "date", y: "value", symbol: "diamond", fill: "#191919", r: 5, title: "label"}),
+      narrow ? null : Plot.text(ends, {x: "date", y: "ly", text: "text", dx: 8, textAnchor: "start", fontSize: 11}),
+      Plot.tip(series, Plot.pointerX({x: "date", y: "value",
+        title: d => `${d.series}\n${d.date.toISOString().slice(0, 7)}: $${Math.round(d.value).toLocaleString("en-US")}B a year`}))
+    ]
+  });
+}
+html`<p class="calc-muted">◆ AI revenue the hyperscalers have disclosed, as an annual run rate:
+${inputs.ai_revenue_disclosed.map(d => `${d.ticker === "MSFT" ? "Microsoft" : "AWS"} $${d.run_rate / 1000}B (${d.quarter})`).join(" · ")}.
+Source: 8-K earnings releases.</p>`
 ```
 
 <details><summary>Table view</summary>
@@ -408,7 +419,7 @@ Full details are on the [Methods](methods.qmd) page. Every dataset is on the [Da
 
 - [SEC EDGAR](https://www.sec.gov/edgar/search/): 10-K, 10-Q, 20-F, 6-K, 8-K and 424B filings, and XBRL company facts
 - [BEA National Income and Product Accounts](https://apps.bea.gov/iTable/): fixed investment and GDP
-- [US Treasury](https://home.treasury.gov/resource-center/data-chart-center/interest-rates): 10-year yield
+- [US Treasury](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_par_yield_curve): 10-year yield
 - [US Census Bureau](https://www.census.gov/construction/c30/c30index.html): construction spending
 - [ECB](https://data.ecb.europa.eu/): exchange rates for non-dollar bonds
 - AI labs' revenue: company statements and press reports, as cited in [`ai_lab_revenue.csv`](https://github.com/johnpospisil/ai-capex-bubble/blob/main/data/reference/ai_lab_revenue.csv)

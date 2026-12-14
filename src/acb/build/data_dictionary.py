@@ -556,8 +556,9 @@ def _file_table(folder: str, link: bool) -> str:
         n = len(pd.read_csv(p, low_memory=False))
         stem = p.stem
         if link:
-            name = (f"**{doc.title}**<br>[`{p.name}`]({RAW_URL}/{folder}/{p.name}) · "
-                    f"[Parquet]({RAW_URL}/{folder}/{stem}.parquet)")
+            breakable = p.name.replace("_", "_<wbr>")  # break at underscores, not mid-word
+            name = (f'**{doc.title}**<br><a href="{RAW_URL}/{folder}/{p.name}"><code class="wrap">{breakable}</code></a>'
+                    f" · [Parquet]({RAW_URL}/{folder}/{stem}.parquet)")
         else:
             name = f"**{doc.title}**<br>[`{p.name}`](data/{folder}/{p.name}) · [Parquet](data/{folder}/{stem}.parquet)"
         lines.append(f"| {name} | {doc.grain} | {n:,} | {doc.about} |")
