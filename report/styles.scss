@@ -16,6 +16,22 @@ $link-hover-color: #0b5345;
     white-space: pre;
     overflow-x: auto;
   }
+  // Long file names in headings and prose wrap instead of widening the page.
+  :not(pre) > code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  // Keep the search button on screen: the site title gives way (ellipsis) instead.
+  .navbar-brand-container {
+    min-width: 0;
+    max-width: calc(100% - 110px);
+  }
+  .navbar-title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 // File and column names in tables may break at underscores (see <wbr> on the Data page), never mid-word.
