@@ -215,7 +215,7 @@ On those assumptions, **the capex bought so far needs about $439B a year of reve
   - the neoclouds' capex, about $48B;
   - the leases not yet started, about $211B a year once they begin.
 
-The [scenario calculator](#calculator) lets you set the assumptions yourself.
+The [scenario calculator](#calculator) below lets you set the assumptions yourself.
 
 ## 8. The fragile end
 
@@ -262,7 +262,132 @@ Every headline number was recomputed by a second, independent route. All 20 matc
 
 ## The scenario calculator {#calculator}
 
-*Coming in the next version:* set the useful life, margin, cost of capital, AI share and future capex growth, and see the revenue requirement against reported revenue, with presets for company guidance, telecom-like, bear and bull cases.
+Set the assumptions yourself. The calculator uses the same formula and data as the chart in section 7. Its numbers match the Python model to within 0.01%.
+
+- **Margin** is the share of AI revenue left after running costs (power, staff, other operating costs), before depreciation and the cost of capital.
+- **Capex growth** projects each company's latest quarter forward to the end of 2028. Revenue is shown as reported only; it is not forecast.
+
+```{ojs}
+//| echo: false
+import { required, quarterEnd } from "./js/calculator.js"
+Plot = import("https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/+esm")
+inputs = FileAttachment("data/required_revenue_inputs.json").json()
+fmtB = v => v == null ? "–" : "$" + Math.round(v / 1000).toLocaleString("en-US") + "B"
+pct = v => (v * 100).toFixed(0) + "%"
+```
+
+```{ojs}
+//| echo: false
+viewof preset = Inputs.radio(Object.keys(inputs.presets), {label: "Preset", value: "P17 central case"})
+```
+
+```{ojs}
+//| echo: false
+P = inputs.presets[preset]
+viewof margin = Inputs.range([0.15, 0.75], {label: "Margin before depreciation", step: 0.01, value: P.margin, format: pct})
+viewof life = Inputs.range([2, 8], {label: "Useful life (years)", step: 0.5, value: P.life})
+viewof share = Inputs.range([0.25, 1], {label: "AI share of capex above 2022", step: 0.05, value: P.ai_share, format: pct})
+viewof spread = Inputs.range([0, 0.1], {label: "Cost of capital over 10-yr Treasury", step: 0.005, value: P.spread, format: v => "+" + (v * 100).toFixed(1) + " pts"})
+viewof growth = Inputs.range([-0.5, 1], {label: "Capex growth a year, from Q3 2026", step: 0.05, value: 0, format: v => (v >= 0 ? "+" : "") + pct(v)})
+viewof layers = Inputs.checkbox(["Neoclouds (CoreWeave, Nebius)", "Leases signed, not yet started"], {label: "Add layers"})
+```
+
+```{ojs}
+//| echo: false
+rows = required(inputs, {life, spread, margin, ai_share: share, growth, to: inputs.project_to,
+  neoclouds: layers.includes("Neoclouds (CoreWeave, Nebius)"), leases: layers.includes("Leases signed, not yet started")})
+now = rows.find(r => r.quarter === inputs.ttm_end)
+end = rows[rows.length - 1]
+rate = inputs.treasury_10y + spread
+disclosed = {
+  const latest = {};
+  for (const d of inputs.ai_revenue_disclosed) if (!latest[d.ticker] || d.quarter > latest[d.ticker].quarter) latest[d.ticker] = d;
+  return Object.values(latest).reduce((s, d) => s + d.run_rate, 0);
+}
+html`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:0.75rem;margin:1rem 0">
+  <div style="border:1px solid #e7e7e7;border-radius:8px;padding:0.75rem">
+    <div style="font-size:0.85rem;color:#666">Required now (12 months to Sep 2026)</div>
+    <div style="font-size:1.9rem;font-weight:600">${fmtB(now.total)}<span style="font-size:1rem;font-weight:400"> a year</span></div>
+    <div style="font-size:0.85rem;color:#666">${pct(now.total / now.cloud_ttm)} of cloud revenue</div></div>
+  <div style="border:1px solid #e7e7e7;border-radius:8px;padding:0.75rem">
+    <div style="font-size:0.85rem;color:#666">Revenue added since 2022 (cloud + Meta)</div>
+    <div style="font-size:1.9rem;font-weight:600">${fmtB(now.added_since_2022)}</div>
+    <div style="font-size:0.85rem;color:#666">${now.total > now.added_since_2022 ? "requirement is higher by " + fmtB(now.total - now.added_since_2022) : "requirement is lower by " + fmtB(now.added_since_2022 - now.total)}</div></div>
+  <div style="border:1px solid #e7e7e7;border-radius:8px;padding:0.75rem">
+    <div style="font-size:0.85rem;color:#666">AI revenue disclosed (Microsoft + AWS)</div>
+    <div style="font-size:1.9rem;font-weight:600">${fmtB(disclosed)}</div>
+    <div style="font-size:0.85rem;color:#666">${pct(disclosed / now.total)} of the requirement</div></div>
+  <div style="border:1px solid #e7e7e7;border-radius:8px;padding:0.75rem">
+    <div style="font-size:0.85rem;color:#666">Required by end-2028, capex ${growth >= 0 ? "growing" : "falling"} ${pct(Math.abs(growth))} a year</div>
+    <div style="font-size:1.9rem;font-weight:600">${fmtB(end.total)}<span style="font-size:1rem;font-weight:400"> a year</span></div>
+    <div style="font-size:0.85rem;color:#666">${end.total >= now.total ? "up" : "down"} ${pct(Math.abs(end.total / now.total - 1))} from now</div></div>
+</div>
+<p style="font-size:0.9rem;color:#666">Cost of capital ${(rate * 100).toFixed(1)}% (10-yr Treasury ${(inputs.treasury_10y * 100).toFixed(2)}% + ${(spread * 100).toFixed(1)} points) · ${life}-year life · ${pct(margin)} margin · ${pct(share)} of the extra capex counted as AI.</p>`
+```
+
+```{ojs}
+//| echo: false
+chartRows = rows.filter(r => r.quarter >= "2022Q1").map(r => ({...r, date: quarterEnd(r.quarter)}))
+series = [
+  ...chartRows.filter(r => !r.projected).map(r => ({date: r.date, value: r.total / 1000, series: "Required (reported capex)"})),
+  ...chartRows.filter(r => r.projected || r.quarter === inputs.ttm_end).map(r => ({date: r.date, value: r.total / 1000, series: "Required (projected capex)"})),
+  ...chartRows.filter(r => r.cloud_ttm != null).map(r => ({date: r.date, value: r.cloud_ttm / 1000, series: "Cloud revenue"})),
+  ...chartRows.filter(r => r.added_since_2022 != null).map(r => ({date: r.date, value: r.added_since_2022 / 1000, series: "Revenue added since 2022"}))
+]
+lastOf = d3.rollups(series, v => v[v.length - 1], d => d.series).map(([, v]) => v)
+points = inputs.ai_revenue_disclosed.map(d => ({date: quarterEnd(d.quarter), value: d.run_rate / 1000,
+  label: (d.ticker === "MSFT" ? "Microsoft" : "AWS") + " AI $" + (d.run_rate / 1000) + "B"}))
+Plot.plot({
+  width: 900, height: 420, marginLeft: 60, marginRight: 190,
+  y: {label: "US$ billions a year", grid: true, nice: true},
+  x: {label: null},
+  color: {domain: ["Required (reported capex)", "Required (projected capex)", "Cloud revenue", "Revenue added since 2022"],
+          range: ["#257de0", "#257de0", "#f47230", "#00b894"], legend: true},
+  marks: [
+    Plot.ruleY([0]),
+    Plot.lineY(series.filter(d => d.series !== "Required (projected capex)"), {x: "date", y: "value", stroke: "series",
+      strokeWidth: d => d.series.startsWith("Required") ? 3 : 2}),
+    Plot.lineY(series.filter(d => d.series === "Required (projected capex)"), {x: "date", y: "value", stroke: "series",
+      strokeWidth: 3, strokeDasharray: "6,4"}),
+    Plot.dot(points, {x: "date", y: "value", symbol: "diamond", fill: "#191919", r: 5}),
+    Plot.text(points, {x: "date", y: "value", text: "label", dy: -12, fontSize: 10}),
+    Plot.text(lastOf.filter(d => d.series !== "Required (reported capex)"), {x: "date", y: "value",
+      text: d => d.series.replace(" (projected capex)", ", end-2028") + " $" + Math.round(d.value) + "B",
+      dx: 8, textAnchor: "start", fontSize: 11}),
+    Plot.tip(series, Plot.pointerX({x: "date", y: "value",
+      title: d => `${d.series}\n${d.date.toISOString().slice(0, 7)}: $${Math.round(d.value)}B a year`}))
+  ]
+})
+```
+
+<details><summary>Table view</summary>
+
+```{ojs}
+//| echo: false
+Inputs.table(rows.filter(r => r.quarter >= "2022Q1").map(r => ({
+  Quarter: r.quarter + (r.projected ? " (projected)" : ""),
+  "Required, US$B": Math.round(r.total / 1000),
+  "of which hyperscalers": Math.round(r.hyperscalers / 1000),
+  "neoclouds": Math.round(r.neoclouds / 1000),
+  "leases": Math.round(r.leases / 1000),
+  "Cloud revenue, US$B": r.cloud_ttm == null ? null : Math.round(r.cloud_ttm / 1000),
+  "Added since 2022, US$B": r.added_since_2022 == null ? null : Math.round(r.added_since_2022 / 1000)
+})), {rows: 12})
+```
+
+</details>
+
+**About the presets.** Capex growth stays at whatever you set when you switch preset.
+
+| Preset | Life | Cost of capital | Margin | AI share |
+|---|---|---|---|---|
+| P17 central case | 5 years | +4 pts | 35% | 75% |
+| Company guidance | 6 years, the lives most hyperscalers use | +2 pts | 55%, a mature cloud | 75% |
+| Telecom-like | 4 years | +6 pts | 35% | 100% |
+| Bear | 3 years, a GPU-like life | +6 pts | 25% | 100% |
+| Bull | 6 years | +2 pts | 65% | 50% |
+
+Even a flat capex level keeps raising the requirement for a few years, because each new quarter adds equipment that still has to be paid for. The requirement stops rising only when old equipment reaches the end of its life as fast as new equipment is bought.
 
 ## Methods and sources
 

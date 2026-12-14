@@ -4,6 +4,7 @@ project:
   resources:
     - figures/
     - data/
+    - js/
 
 execute:
   freeze: auto

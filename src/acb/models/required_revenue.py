@@ -64,6 +64,15 @@ SPREADS = (0.02, 0.04, 0.06)
 MARGINS = (0.25, 0.35, 0.45)
 AI_SHARES = (0.50, 0.75, 1.00)
 CENTRAL = dict(life=5, spread=0.04, margin=0.35, ai_share=0.75)
+# Calculator presets (decided 2026-12-12). Capex growth is a separate control and starts at 0% in every preset.
+PRESETS = {
+    "P17 central case": CENTRAL,
+    "Company guidance": dict(life=6, spread=0.02, margin=0.55, ai_share=0.75),
+    "Telecom-like": dict(life=4, spread=0.06, margin=0.35, ai_share=1.00),
+    "Bear": dict(life=3, spread=0.06, margin=0.25, ai_share=1.00),
+    "Bull": dict(life=6, spread=0.02, margin=0.65, ai_share=0.50),
+}
+PROJECT_TO = "2028Q4"
 
 # Amazon 10-Q (Sep 2026) contractual-obligations table: leases not yet commenced $2,590M (rest of 2026),
 # $12,448M, $11,477M, $12,193M, $11,385M (2027-2030), $114,829M thereafter, $164,922M in total.
@@ -152,6 +161,18 @@ def capex_quarterly() -> pd.DataFrame:
     w = pd.concat([w, pd.DataFrame(rows)], ignore_index=True)
     w["quarter"] = pd.PeriodIndex(w.cal_period, freq="Q")
     return w[w.quarter.between(pd.Period(FIRST_QUARTER, "Q"), pd.Period(TTM_END, "Q"))].drop(columns="cal_period")
+
+
+def _capex_wide() -> pd.DataFrame:
+    """Capex incl. finance-lease principal per quarter (US$M), hyperscalers and neoclouds; missing = 0."""
+    w = capex_quarterly().pivot_table(index="quarter", columns="ticker", values="capex_incl_leases")
+    return w.reindex(_quarters()).fillna(0.0)[list(HYPERSCALERS + NEOCLOUDS)]
+
+
+def _bases() -> pd.Series:
+    """Each hyperscaler's average quarterly capex in the base year (US$M)."""
+    w = _capex_wide()
+    return w.loc[w.index.year == BASE_YEAR, list(HYPERSCALERS)].mean()
 
 
 def ai_capex(capex: pd.DataFrame | None = None) -> pd.DataFrame:
@@ -335,7 +356,10 @@ def calculator_inputs(s: pd.DataFrame, comp: pd.DataFrame, treasury: float, tq: 
         "treasury_10y": round(treasury, 5), "treasury_quarter": tq, "ttm_end": TTM_END, "base_year": BASE_YEAR,
         "grid": {"life": list(LIVES), "spread": list(SPREADS), "margin": list(MARGINS), "ai_share": list(AI_SHARES)},
         "central": CENTRAL,
+        "presets": PRESETS, "project_to": PROJECT_TO,
         "quarters": [str(q) for q in ai.index],
+        "capex_q": {t: v.round(1).tolist() for t, v in _capex_wide().items()},
+        "base_q": {t: round(float(v), 1) for t, v in _bases().items()},
         "ai_capex_above_base_q": {t: ai[t].round(1).tolist() for t in HYPERSCALERS},
         "neocloud_capex_q": {t: ai[t].round(1).tolist() for t in NEOCLOUDS},
         "leases_not_commenced": {r.ticker: float(r.leases_not_commenced) for r in lease.itertuples()},
