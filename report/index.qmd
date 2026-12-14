@@ -284,16 +284,20 @@ viewof preset = Inputs.radio(Object.keys(inputs.presets), {label: "Preset", valu
 ```{ojs}
 //| echo: false
 P = inputs.presets[preset]
-viewof margin = Inputs.range([0.15, 0.75], {label: "Margin before depreciation", step: 0.01, value: P.margin, format: pct})
+viewof marginPct = Inputs.range([15, 75], {label: "Margin before depreciation (%)", step: 1, value: Math.round(P.margin * 100)})
 viewof life = Inputs.range([2, 8], {label: "Useful life (years)", step: 0.5, value: P.life})
-viewof share = Inputs.range([0.25, 1], {label: "AI share of capex above 2022", step: 0.05, value: P.ai_share, format: pct})
-viewof spread = Inputs.range([0, 0.1], {label: "Cost of capital over 10-yr Treasury", step: 0.005, value: P.spread, format: v => "+" + (v * 100).toFixed(1) + " pts"})
-viewof growth = Inputs.range([-0.5, 1], {label: "Capex growth a year, from Q3 2026", step: 0.05, value: 0, format: v => (v >= 0 ? "+" : "") + pct(v)})
+viewof sharePct = Inputs.range([25, 100], {label: "AI share of capex above 2022 (%)", step: 5, value: Math.round(P.ai_share * 100)})
+viewof spreadPts = Inputs.range([0, 10], {label: "Cost of capital over 10-yr Treasury (points)", step: 0.5, value: Math.round(P.spread * 1000) / 10})
+viewof growthPct = Inputs.range([-50, 100], {label: "Capex growth a year from Q3 2026 (%)", step: 5, value: 0})
 viewof layers = Inputs.checkbox(["Neoclouds (CoreWeave, Nebius)", "Leases signed, not yet started"], {label: "Add layers"})
 ```
 
 ```{ojs}
 //| echo: false
+margin = marginPct / 100
+share = sharePct / 100
+spread = spreadPts / 100
+growth = growthPct / 100
 rows = required(inputs, {life, spread, margin, ai_share: share, growth, to: inputs.project_to,
   neoclouds: layers.includes("Neoclouds (CoreWeave, Nebius)"), leases: layers.includes("Leases signed, not yet started")})
 now = rows.find(r => r.quarter === inputs.ttm_end)
@@ -330,32 +334,34 @@ html`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem
 chartRows = rows.filter(r => r.quarter >= "2022Q1").map(r => ({...r, date: quarterEnd(r.quarter)}))
 series = [
   ...chartRows.filter(r => !r.projected).map(r => ({date: r.date, value: r.total / 1000, series: "Required (reported capex)"})),
-  ...chartRows.filter(r => r.projected || r.quarter === inputs.ttm_end).map(r => ({date: r.date, value: r.total / 1000, series: "Required (projected capex)"})),
+  ...chartRows.filter(r => r.projected || r.quarter === inputs.ttm_end).map(r => ({date: r.date, value: r.total / 1000, series: "Required (projected capex, dashed)"})),
   ...chartRows.filter(r => r.cloud_ttm != null).map(r => ({date: r.date, value: r.cloud_ttm / 1000, series: "Cloud revenue"})),
   ...chartRows.filter(r => r.added_since_2022 != null).map(r => ({date: r.date, value: r.added_since_2022 / 1000, series: "Revenue added since 2022"}))
 ]
 lastOf = d3.rollups(series, v => v[v.length - 1], d => d.series).map(([, v]) => v)
 points = inputs.ai_revenue_disclosed.map(d => ({date: quarterEnd(d.quarter), value: d.run_rate / 1000,
-  label: (d.ticker === "MSFT" ? "Microsoft" : "AWS") + " AI $" + (d.run_rate / 1000) + "B"}))
+  label: (d.ticker === "MSFT" ? "Microsoft" : "AWS") + " AI $" + (d.run_rate / 1000) + "B",
+  dy: d.ticker === "MSFT" && d.quarter >= "2026" ? -30 : -12}))
 Plot.plot({
   width: 900, height: 420, marginLeft: 60, marginRight: 190,
   y: {label: "US$ billions a year", grid: true, nice: true},
   x: {label: null},
-  color: {domain: ["Required (reported capex)", "Required (projected capex)", "Cloud revenue", "Revenue added since 2022"],
+  color: {domain: ["Required (reported capex)", "Required (projected capex, dashed)", "Cloud revenue", "Revenue added since 2022"],
           range: ["#257de0", "#257de0", "#f47230", "#00b894"], legend: true},
   marks: [
     Plot.ruleY([0]),
-    Plot.lineY(series.filter(d => d.series !== "Required (projected capex)"), {x: "date", y: "value", stroke: "series",
+    Plot.lineY(series.filter(d => d.series !== "Required (projected capex, dashed)"), {x: "date", y: "value", stroke: "series",
       strokeWidth: d => d.series.startsWith("Required") ? 3 : 2}),
-    Plot.lineY(series.filter(d => d.series === "Required (projected capex)"), {x: "date", y: "value", stroke: "series",
+    Plot.lineY(series.filter(d => d.series === "Required (projected capex, dashed)"), {x: "date", y: "value", stroke: "series",
       strokeWidth: 3, strokeDasharray: "6,4"}),
     Plot.dot(points, {x: "date", y: "value", symbol: "diamond", fill: "#191919", r: 5}),
-    Plot.text(points, {x: "date", y: "value", text: "label", dy: -12, fontSize: 10}),
+    Plot.text(points.filter(d => d.dy === -12), {x: "date", y: "value", text: "label", dy: -12, fontSize: 10}),
+    Plot.text(points.filter(d => d.dy === -30), {x: "date", y: "value", text: "label", dy: -30, fontSize: 10}),
     Plot.text(lastOf.filter(d => d.series !== "Required (reported capex)"), {x: "date", y: "value",
-      text: d => d.series.replace(" (projected capex)", ", end-2028") + " $" + Math.round(d.value) + "B",
+      text: d => d.series.replace(" (projected capex, dashed)", ", end-2028") + " $" + Math.round(d.value).toLocaleString("en-US") + "B",
       dx: 8, textAnchor: "start", fontSize: 11}),
     Plot.tip(series, Plot.pointerX({x: "date", y: "value",
-      title: d => `${d.series}\n${d.date.toISOString().slice(0, 7)}: $${Math.round(d.value)}B a year`}))
+      title: d => `${d.series}\n${d.date.toISOString().slice(0, 7)}: $${Math.round(d.value).toLocaleString("en-US")}B a year`}))
   ]
 })
 ```
