@@ -1,4 +1,4 @@
-.PHONY: help setup ingest build models qa figures report preview verify test lint all clean
+.PHONY: help setup ingest build models qa docs figures report preview verify test lint all offline clean
 
 help:  ## Show targets
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -32,6 +32,9 @@ models:  ## Ratios (P14), hero (P15), depreciation sensitivity (P16), required r
 qa:  ## Analysis QA (P18): recompute every headline claim, double counting, survivorship, robustness
 	uv run python -m acb.models.qa
 
+docs:  ## Data dictionary (P21): DATA.md, report/data.qmd, data/dictionary.csv, Parquet copy of every CSV
+	uv run python -m acb.build.data_dictionary
+
 figures:  ## Render all charts to report/figures
 	uv run python -m acb.viz.figures
 
@@ -50,7 +53,9 @@ test:  ## Run tests
 lint:  ## Lint
 	uv run ruff check src tests
 
-all: ingest build models qa figures test report  ## Full pipeline
+all: ingest build models qa docs figures test report  ## Full pipeline from the SEC filings (needs SEC_USER_AGENT in .env)
+
+offline: figures test report  ## Rebuild charts, tests and report from the published data only (no downloads)
 
 clean:  ## Remove rendered site and interim data
 	rm -rf report/_site data/interim/*.parquet

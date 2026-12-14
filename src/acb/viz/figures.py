@@ -9,7 +9,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 from acb.companies import COMPANIES, GROUP_ORDER
-from acb.config import FIGURES, INTERIM, PROCESSED
+from acb.config import FIGURES, PROCESSED, REFERENCE
 from acb.viz.theme import CATEGORICAL, GROUP_COLORS, LIGHT, NEUTRAL, SEQ_BLUE
 
 
@@ -29,7 +29,7 @@ STATUS_STYLE = {  # ordinal: none < annual < quarterly
 
 
 def tag_availability_heatmap(stale_before: str = "2026-06-01") -> list[Path]:
-    df = pd.read_csv(INTERIM / "tag_availability.csv", parse_dates=["first_end", "last_end"])
+    df = pd.read_csv(PROCESSED / "tag_availability.csv", parse_dates=["first_end", "last_end"])
     tickers = sorted(COMPANIES, key=lambda t: (GROUP_ORDER.index(COMPANIES[t][1]), list(COMPANIES).index(t)))
     concepts = list(dict.fromkeys(df["concept"]))
     df = df.set_index(["concept", "ticker"])
@@ -1006,7 +1006,7 @@ def required_revenue_fan(since: str = "2022Q1") -> list[Path]:
     comp = pd.read_csv(PROCESSED / "required_revenue_comparators.csv")
     comp = comp[comp.quarter >= since]
     latest = pd.read_csv(PROCESSED / "required_revenue_latest.csv")
-    labs = pd.read_csv(INTERIM.parent / "reference" / "ai_lab_revenue.csv")
+    labs = pd.read_csv(REFERENCE / "ai_lab_revenue.csv")
     band = s.groupby("quarter").required_hyperscalers_musd.agg(["min", "max"]) / 1e3
     cen = s[s.is_central].set_index("quarter").required_hyperscalers_musd / 1e3
     x = [_q_end(q) for q in band.index]

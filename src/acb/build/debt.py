@@ -69,7 +69,7 @@ def funding_annual(since: int = 2015) -> pd.DataFrame:
 
 def noncash_ppe() -> pd.DataFrame:
     f = pd.read_parquet(INTERIM / "facts_long.parquet",
-                        columns=["ticker", "tag", "dims", "unit", "start", "end", "val", "form", "accn"])
+                        columns=["ticker", "cik", "tag", "dims", "unit", "start", "end", "val", "form", "accn"])
     f = f[(f["tag"] == NONCASH_TAG) & (f["dims"] == "") & (f["unit"] == "USD") & f["start"].notna()]
     f = f[(f["end"] - f["start"]).dt.days.between(350, 380)].drop_duplicates(["ticker", "end"], keep="last")
     a = pd.read_parquet(PROCESSED / "panel_annual.parquet")
@@ -84,6 +84,8 @@ def noncash_ppe() -> pd.DataFrame:
                                        "capex incurred but not yet paid (company tag CapitalExpendituresIncurredButNotYetPaid)")
     out["source_note"] = ("XBRL us-gaap:" + NONCASH_TAG + ", supplemental cash-flow disclosure, fiscal year; accession "
                           + f["accn"].values)
+    out["source_url"] = [f"https://www.sec.gov/Archives/edgar/data/{int(c)}/{a.replace('-', '')}/"
+                         for c, a in zip(f["cik"], f["accn"], strict=True)]
     out = out[out["capex_cash"].notna()]  # drops Amazon's trailing-12-month (non-fiscal-year) disclosures
     return out[out["fiscal_year_end"] >= "2015"].sort_values(["ticker", "fiscal_year_end"]).reset_index(drop=True)
 

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this data or code, please cite it as below."
+title: "Building Ahead of Demand: Is the AI Capex Boom a Bubble?"
+abstract: >-
+  Capital spending, depreciation, lease commitments, debt and cloud revenue of 14 AI-era companies
+  (2015-2026, from SEC XBRL filings), compared with 18 companies of the 1995-2002 telecom boom
+  (hand-extracted from 10-K filings, every value cited). Includes ratio panels, a depreciation
+  sensitivity model, a required-revenue scenario model and the report's figures.
+type: dataset
+authors:
+  - family-names: Pospisil
+    given-names: John
+version: 0.9.0
+date-released: 2026-12-13
+license: CC-BY-4.0
+repository-code: "https://github.com/johnpospisil/ai-capex-bubble"
+url: "https://johnpospisil.github.io/ai-capex-bubble/"
+keywords:
+  - artificial intelligence
+  - capital expenditure
+  - hyperscalers
+  - telecom bubble
+  - SEC XBRL
+  - financial data
+references:
+  - type: software
+    title: "ai-capex-bubble analysis code"
+    license: MIT
+    repository-code: "https://github.com/johnpospisil/ai-capex-bubble"

@@ -1,10 +1,14 @@
 # Building Ahead of Demand: Is the AI Capex Boom a Bubble?
 
-Using SEC XBRL filings, this project tracks the largest AI spenders' capital expenditure, depreciation, lease commitments, debt and cloud revenue quarter by quarter, and compares the ratios with the 1996–2001 telecom fibre boom.
+Using SEC filings, this project tracks the capital spending, depreciation, lease commitments, debt and cloud revenue of the largest AI spenders quarter by quarter. It then compares their ratios with those of the 1995–2002 telecom boom.
 
-**Report:** https://johnpospisil.github.io/ai-capex-bubble/ (work in progress)
+**Report:** https://johnpospisil.github.io/ai-capex-bubble/ · **Data:** [DATA.md](DATA.md) and the [Data page](https://johnpospisil.github.io/ai-capex-bubble/data.html) · **Scenario calculator:** [in the report](https://johnpospisil.github.io/ai-capex-bubble/#calculator)
 
-> Not investment advice. The report presents disclosed figures, ratios, scenarios and historical comparisons; it does not predict a crash.
+> Not investment advice. The report presents disclosed figures, ratios, scenarios and historical comparisons. It does not predict a crash.
+
+## Headline
+
+In the twelve months to September 2026, the five hyperscalers spent **97% of their operating cash flow on capex**, up from 43% in 2023. That is still below the telecom carriers' 2000 peak of 141% (162% using restated figures). Capex relative to revenue (36%) is already above the carriers' peak (28%). Details, caveats and robustness checks are in the report and the [QA page](https://johnpospisil.github.io/ai-capex-bubble/methods_notes.html).
 
 ## Companies
 
@@ -15,30 +19,55 @@ Using SEC XBRL filings, this project tracks the largest AI spenders' capital exp
 | Chips & servers | Nvidia, AMD, Broadcom, Super Micro |
 | Data-centre landlords | Equinix, Digital Realty |
 | Control | Apple |
-| Telecom era (1995–2002) | 12–15 carriers, fibre builders and equipment vendors |
+| Telecom era (1995–2002) | WorldCom, Qwest, AT&T, Sprint · Level 3, Global Crossing, Williams Communications, XO/Nextlink, McLeodUSA, Metromedia Fiber, Genuity, PSINet, Winstar, Teligent · Exodus · Lucent, Nortel, Cisco |
+
+## Data
+
+All published data is in [`data/processed/`](data/processed) (built by the code) and [`data/reference/`](data/reference) (hand-curated, every value cited). Each file is available as CSV and Parquet. [DATA.md](DATA.md) describes every file and column, and [`data/dictionary.csv`](data/dictionary.csv) has the same information in machine-readable form.
 
 ## Reproduce
 
+Requirements: [uv](https://docs.astral.sh/uv/), [Quarto](https://quarto.org/), and Node.js (for the calculator tests; those tests are skipped without Node).
+
+**1. From the published data (no downloads, a few minutes).** This route rebuilds every chart and the report, and runs the tests. Tests that re-read the SEC filings are skipped, with a reason given.
+
 ```bash
-cp .env.example .env   # then put your contact email in SEC_USER_AGENT (SEC requirement)
+git clone https://github.com/johnpospisil/ai-capex-bubble.git
+cd ai-capex-bubble
 make setup
-make all               # ingest -> build -> models -> figures -> test -> report
+make offline          # figures -> test -> report (site in report/_site)
 ```
 
-Requires [uv](https://docs.astral.sh/uv/) and [Quarto](https://quarto.org/).
+**2. From the SEC filings (full rebuild).** This route downloads about 1–2 GB, cached in `data/raw/` and never fetched twice. The SEC asks every automated client to identify itself, so first put your own contact details in `.env`. The client keeps to the SEC's limit of 10 requests a second.
+
+```bash
+cp .env.example .env  # set SEC_USER_AGENT="Your Name your@email.example"
+make setup
+make all              # ingest -> build -> models -> qa -> docs -> figures -> test -> report
+```
+
+Useful single steps: `make models` (ratios and scenario models), `make qa` (recompute every headline claim), `make docs` (regenerate DATA.md, the Data page and the Parquet copies), `make verify` (check pinned values against the filings' printed statements), `make help` (all targets).
 
 ## Layout
 
 ```
-src/acb/ingest   SEC XBRL, filing text, FRED downloads (cached in data/raw, not committed)
-src/acb/build    tag standardisation, useful lives, leases, deals, telecom data
-src/acb/models   ratios, depreciation sensitivity, required-revenue model
+src/acb/ingest   SEC XBRL, filing text, BEA/Treasury/Census downloads (cached in data/raw, not published)
+src/acb/build    tag standardisation, useful lives, leases, deals, bonds, debt, telecom data, data dictionary
+src/acb/models   ratios, hero chart, depreciation sensitivity, required-revenue model, QA
 src/acb/viz      chart theme and figures
-data/processed   published panels (CSV + Parquet)
-data/reference   hand-curated, cited tables
-report/          Quarto website (GitHub Pages)
+data/processed   published panels and model outputs (CSV + Parquet)
+data/reference   hand-curated, cited tables (CSV + Parquet)
+docs/            working notes for each step (p02 ... p17)
+report/          Quarto website (GitHub Pages), incl. the scenario calculator (report/js/calculator.js)
+tests/           pytest suite, incl. JS-vs-Python parity tests for the calculator
 ```
+
+## How to cite
+
+See [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button uses it). A Zenodo DOI will be added with the v1.0 release.
+
+> Pospisil, J. (2026). *Building Ahead of Demand: Is the AI Capex Boom a Bubble?* Data and code, version 0.9.0. https://github.com/johnpospisil/ai-capex-bubble
 
 ## Licence
 
-Code: MIT ([LICENSE](LICENSE)). Data in `data/processed` and `data/reference`: CC BY 4.0 ([data/LICENSE](data/LICENSE)). Underlying SEC filings are public records.
+Code: MIT ([LICENSE](LICENSE)). Data in `data/processed/` and `data/reference/`: CC BY 4.0 ([data/LICENSE](data/LICENSE)). SEC filings are public records; BEA, Census and Treasury data are public domain.

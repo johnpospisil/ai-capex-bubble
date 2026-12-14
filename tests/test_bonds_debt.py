@@ -59,6 +59,7 @@ def test_non_dollar_converted(bonds):
     assert crwv.currency == "EUR+USD" and crwv.principal_local_m == 3250 and 3_400 < crwv.principal_musd < 3_700
 
 
+@pytest.mark.sources
 def test_every_row_cited_and_quoted(bonds):
     assert bonds.source_url.str.startswith("https://www.sec.gov/Archives/").all()
     assert bonds.source_note.str.len().gt(20).all()
@@ -69,6 +70,7 @@ def test_every_row_cited_and_quoted(bonds):
         assert _norm(first) in text, (r.ticker, r.issued)
 
 
+@pytest.mark.sources
 def test_hand_quotes():
     verify_hand()
 

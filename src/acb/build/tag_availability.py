@@ -4,7 +4,7 @@ from __future__ import annotations
 import pandas as pd
 
 from acb.companies import COMPANIES
-from acb.config import INTERIM
+from acb.config import PROCESSED
 from acb.ingest import sec_client
 
 # Candidate us-gaap tags per canonical concept, in rough priority order.
@@ -91,8 +91,8 @@ def availability() -> pd.DataFrame:
 
 def main() -> pd.DataFrame:
     df = availability()
-    INTERIM.mkdir(parents=True, exist_ok=True)
-    df.to_csv(INTERIM / "tag_availability.csv", index=False)
+    PROCESSED.mkdir(parents=True, exist_ok=True)
+    df.to_csv(PROCESSED / "tag_availability.csv", index=False)
     return df
 
 

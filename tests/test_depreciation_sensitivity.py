@@ -58,6 +58,7 @@ def test_server_assets_cited_and_plausible():
     assert (r.server_gross_musd, r.total_gross_musd) == (215874, 431767)
 
 
+@pytest.mark.sources
 def test_text_totals_match_xbrl():
     """Text-read totals (column order guessed per company) must equal the XBRL no-dimension total."""
     t = text_rows()

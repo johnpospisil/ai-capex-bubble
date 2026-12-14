@@ -50,6 +50,7 @@ def test_ai_capex_above_2022_floor_zero():
     assert a.loc[pd.Period(TTM_END, "Q"), list(HYPERSCALERS)].sum() > 100_000  # 2026Q3: >$100B above 2022 level
 
 
+@pytest.mark.sources
 def test_cloud_revenue_pins():
     """Segment revenue for the quarter to Sep 2026 as printed in the 10-Qs / earnings releases."""
     c = cloud_revenue().set_index(["ticker", "quarter"]).revenue_musd
@@ -64,6 +65,7 @@ def test_lease_payment_share():
     assert LEASE_PAYMENT_SHARE == pytest.approx(0.072, abs=0.001)
 
 
+@pytest.mark.sources
 def test_disclosed_quotes_in_filings():
     assert len(DISCLOSED) == 3
     assert verify_disclosed() == []

@@ -85,6 +85,7 @@ def test_missing_values_explained(long: pd.DataFrame) -> None:
     assert miss.rule_note.fillna("").str.len().gt(0).all(), miss[["company", "fiscal_year", "metric"]]
 
 
+@pytest.mark.sources
 def test_quotes_in_filing_text(long: pd.DataFrame) -> None:
     """Every quoted line is in the cached filing (skipped where the text cache is absent, e.g. CI)."""
     fl = T.filings()

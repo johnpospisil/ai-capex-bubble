@@ -1,0 +1,239 @@
+ticker,company,group,concept,status,tags,n_facts,first_end,last_end,forms
+MSFT,Microsoft,Hyperscaler,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment,232,2008-06-30,2026-09-30,10-K|10-Q|10-Q/A|8-K
+MSFT,Microsoft,Hyperscaler,D&A,Quarterly,Depreciation,72,2008-06-30,2026-09-30,10-K|10-Q|8-K
+MSFT,Microsoft,Hyperscaler,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities|NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,234,2008-06-30,2026-09-30,10-K|10-Q|10-Q/A|8-K
+MSFT,Microsoft,Hyperscaler,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax|SalesRevenueNet,340,2007-09-30,2026-09-30,10-K|10-Q|10-Q/A|8-K
+MSFT,Microsoft,Hyperscaler,Operating income,Quarterly,OperatingIncomeLoss,280,2008-06-30,2026-09-30,10-K|10-Q|10-Q/A|8-K
+MSFT,Microsoft,Hyperscaler,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,144,2009-06-30,2026-09-30,10-K|10-Q|10-Q/A|8-K
+MSFT,Microsoft,Hyperscaler,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,153,2016-06-30,2026-09-30,10-K|10-Q|8-K
+MSFT,Microsoft,Hyperscaler,Finance lease liability,Quarterly,FinanceLeaseLiability,75,2017-06-30,2026-09-30,10-K|10-Q|8-K
+MSFT,Microsoft,Hyperscaler,Finance lease principal paid,Quarterly,FinanceLeasePrincipalPayments,122,2016-06-30,2026-09-30,10-K|10-Q|8-K
+MSFT,Microsoft,Hyperscaler,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent,276,2009-06-30,2026-09-30,10-K|10-Q|10-Q/A|8-K
+MSFT,Microsoft,Hyperscaler,Debt issued,Quarterly,ProceedsFromDebtMaturingInMoreThanThreeMonths,137,2010-06-30,2026-06-30,10-K|10-Q|8-K
+MSFT,Microsoft,Hyperscaler,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,268,2007-06-30,2026-09-30,10-K|10-Q|10-Q/A|8-K
+MSFT,Microsoft,Hyperscaler,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,38,2017-09-30,2026-09-30,10-K|10-Q|8-K
+MSFT,Microsoft,Hyperscaler,Purchase commitments,Not in XBRL,,0,,,
+MSFT,Microsoft,Hyperscaler,Leases not yet commenced,Not in XBRL,,0,,,
+MSFT,Microsoft,Hyperscaler,Server useful life,Not in XBRL,,0,,,
+MSFT,Microsoft,Hyperscaler,Segment revenue,Not in XBRL,,0,,,
+GOOGL,Alphabet,Hyperscaler,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment,124,2013-12-31,2026-09-30,10-K|10-Q|8-K
+GOOGL,Alphabet,Hyperscaler,D&A,Quarterly,Depreciation,27,2021-12-31,2026-09-30,10-K|10-Q
+GOOGL,Alphabet,Hyperscaler,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities,104,2013-12-31,2026-09-30,10-K|10-Q|8-K
+GOOGL,Alphabet,Hyperscaler,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax,168,2013-12-31,2026-09-30,10-K|10-Q|8-K
+GOOGL,Alphabet,Hyperscaler,Operating income,Quarterly,OperatingIncomeLoss,150,2013-12-31,2026-09-30,10-K|10-Q|8-K
+GOOGL,Alphabet,Hyperscaler,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet|PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization,91,2014-12-31,2026-09-30,10-K|10-Q|8-K
+GOOGL,Alphabet,Hyperscaler,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,88,2018-12-31,2026-09-30,10-K|10-Q
+GOOGL,Alphabet,Hyperscaler,Finance lease liability,Quarterly,FinanceLeaseLiability|FinanceLeaseLiabilityNoncurrent,74,2019-03-31,2026-09-30,10-K|10-Q
+GOOGL,Alphabet,Hyperscaler,Finance lease principal paid,Quarterly,FinanceLeasePrincipalPayments,26,2022-12-31,2026-09-30,10-K|10-Q
+GOOGL,Alphabet,Hyperscaler,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent|LongTermDebtAndCapitalLeaseObligations,149,2014-12-31,2026-09-30,10-K|10-Q|8-K
+GOOGL,Alphabet,Hyperscaler,Debt issued,Quarterly,ProceedsFromDebtNetOfIssuanceCosts,104,2013-12-31,2026-09-30,10-K|10-Q|8-K
+GOOGL,Alphabet,Hyperscaler,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,123,2012-12-31,2026-09-30,10-K|10-Q|8-K
+GOOGL,Alphabet,Hyperscaler,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,28,2019-12-31,2026-09-30,10-K|10-Q
+GOOGL,Alphabet,Hyperscaler,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount|PurchaseObligation,22,2015-12-31,2026-03-31,10-K|10-Q|8-K
+GOOGL,Alphabet,Hyperscaler,Leases not yet commenced,Not in XBRL,,0,,,
+GOOGL,Alphabet,Hyperscaler,Server useful life,Not in XBRL,,0,,,
+GOOGL,Alphabet,Hyperscaler,Segment revenue,Not in XBRL,,0,,,
+AMZN,Amazon,Hyperscaler,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment|PaymentsToAcquireProductiveAssets|PaymentsForProceedsFromProductiveAssets,335,2007-12-31,2026-09-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,D&A,Quarterly,DepreciationDepletionAndAmortization|DepreciationAndAmortization|Depreciation,406,2007-12-31,2026-09-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities,335,2007-12-31,2026-09-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,Revenue,Quarterly,RevenueFromContractWithCustomerExcludingAssessedTax|SalesRevenueNet,317,2007-12-31,2026-09-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,Operating income,Quarterly,OperatingIncomeLoss,293,2007-12-31,2026-09-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet|PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization,153,2008-12-31,2026-09-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,114,2019-03-31,2026-09-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,Finance lease liability,Quarterly,FinanceLeaseLiability|FinanceLeaseLiabilityNoncurrent,114,2019-03-31,2026-09-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,Finance lease principal paid,Quarterly,FinanceLeasePrincipalPayments,149,2017-12-31,2026-09-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent,241,2008-12-31,2026-09-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt,196,2014-12-31,2026-09-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,272,2006-12-31,2026-09-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,10,2018-03-31,2020-06-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,43,2013-09-30,2024-06-30,10-K|10-Q
+AMZN,Amazon,Hyperscaler,Leases not yet commenced,Not in XBRL,,0,,,
+AMZN,Amazon,Hyperscaler,Server useful life,Not in XBRL,,0,,,
+AMZN,Amazon,Hyperscaler,Segment revenue,Not in XBRL,,0,,,
+META,Meta,Hyperscaler,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment,130,2010-12-31,2026-09-30,10-K|10-Q
+META,Meta,Hyperscaler,D&A,Quarterly,DepreciationDepletionAndAmortization|Depreciation,242,2010-12-31,2026-09-30,10-K|10-Q
+META,Meta,Hyperscaler,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities,133,2010-12-31,2026-09-30,10-K|10-Q
+META,Meta,Hyperscaler,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax,200,2010-12-31,2026-09-30,10-K|10-Q
+META,Meta,Hyperscaler,Operating income,Quarterly,OperatingIncomeLoss,190,2010-12-31,2026-09-30,10-K|10-Q
+META,Meta,Hyperscaler,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet|PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization,115,2011-12-31,2026-09-30,10-K|10-Q
+META,Meta,Hyperscaler,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,82,2018-12-31,2026-09-30,10-K|10-Q
+META,Meta,Hyperscaler,Finance lease liability,Quarterly,FinanceLeaseLiability|FinanceLeaseLiabilityNoncurrent,41,2018-12-31,2025-12-31,10-K|10-Q
+META,Meta,Hyperscaler,Finance lease principal paid,Quarterly,FinanceLeasePrincipalPayments,69,2017-12-31,2026-09-30,10-K|10-Q
+META,Meta,Hyperscaler,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent,60,2011-12-31,2026-09-30,10-K|10-Q
+META,Meta,Hyperscaler,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt|ProceedsFromDebtNetOfIssuanceCosts,37,2010-12-31,2026-09-30,10-K|10-Q
+META,Meta,Hyperscaler,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,197,2009-12-31,2026-09-30,10-K|10-Q
+META,Meta,Hyperscaler,RPO (backlog),Not in XBRL,,0,,,
+META,Meta,Hyperscaler,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,9,2024-12-31,2026-09-30,10-K|10-Q
+META,Meta,Hyperscaler,Leases not yet commenced,Not in XBRL,,0,,,
+META,Meta,Hyperscaler,Server useful life,Not in XBRL,,0,,,
+META,Meta,Hyperscaler,Segment revenue,Not in XBRL,,0,,,
+ORCL,Oracle,Hyperscaler,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment|PaymentsForProceedsFromProductiveAssets,155,2008-05-31,2026-08-31,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,D&A,Quarterly,Depreciation,155,2008-05-31,2026-08-31,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities|NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,155,2008-05-31,2026-08-31,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax|SalesRevenueNet,266,2008-05-31,2026-08-31,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,Operating income,Quarterly,OperatingIncomeLoss,223,2008-05-31,2026-08-31,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,138,2009-05-31,2026-08-31,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,42,2019-08-31,2026-08-31,10-K|10-Q
+ORCL,Oracle,Hyperscaler,Finance lease liability,Quarterly,FinanceLeaseLiability|FinanceLeaseLiabilityNoncurrent,25,2024-05-31,2026-08-31,10-K|10-Q
+ORCL,Oracle,Hyperscaler,Finance lease principal paid,Quarterly,FinanceLeasePrincipalPayments,7,2024-08-31,2026-02-28,10-K|10-Q
+ORCL,Oracle,Hyperscaler,Long-term debt,Quarterly,LongTermDebt|LongTermNotesAndLoans,81,2016-05-31,2026-08-31,10-K|10-Q
+ORCL,Oracle,Hyperscaler,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt|ProceedsFromIssuanceOfDebt|ProceedsFromIssuanceOfSeniorLongTermDebt|ProceedsFromDebtNetOfIssuanceCosts,122,2008-05-31,2026-05-31,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,213,2007-05-31,2026-08-31,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,33,2018-08-31,2026-08-31,10-K|10-Q
+ORCL,Oracle,Hyperscaler,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,17,2013-05-31,2026-08-31,10-K|10-Q
+ORCL,Oracle,Hyperscaler,Leases not yet commenced,Not in XBRL,,0,,,
+ORCL,Oracle,Hyperscaler,Server useful life,Annual only,PropertyPlantAndEquipmentUsefulLifeMaximum,1,2012-05-31,2012-05-31,10-K
+ORCL,Oracle,Hyperscaler,Segment revenue,Not in XBRL,,0,,,
+CRWV,CoreWeave,Neocloud,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment,15,2023-12-31,2026-09-30,10-K|10-Q
+CRWV,CoreWeave,Neocloud,D&A,Quarterly,DepreciationDepletionAndAmortization|Depreciation,38,2023-12-31,2026-09-30,10-K|10-Q
+CRWV,CoreWeave,Neocloud,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities,15,2023-12-31,2026-09-30,10-K|10-Q
+CRWV,CoreWeave,Neocloud,Revenue,Quarterly,RevenueFromContractWithCustomerExcludingAssessedTax,23,2023-12-31,2026-09-30,10-K|10-Q
+CRWV,CoreWeave,Neocloud,Operating income,Quarterly,OperatingIncomeLoss,23,2023-12-31,2026-09-30,10-K|10-Q
+CRWV,CoreWeave,Neocloud,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet|PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization,28,2024-12-31,2026-09-30,10-K|10-Q
+CRWV,CoreWeave,Neocloud,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,25,2024-12-31,2026-09-30,10-K|10-Q
+CRWV,CoreWeave,Neocloud,Finance lease liability,Quarterly,FinanceLeaseLiability|FinanceLeaseLiabilityNoncurrent,22,2024-12-31,2026-09-30,10-K|10-Q
+CRWV,CoreWeave,Neocloud,Finance lease principal paid,Quarterly,FinanceLeasePrincipalPayments,9,2023-12-31,2026-09-30,10-K|10-Q
+CRWV,CoreWeave,Neocloud,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent,20,2024-12-31,2026-03-31,10-K|10-Q
+CRWV,CoreWeave,Neocloud,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt,15,2023-12-31,2026-09-30,10-K|10-Q
+CRWV,CoreWeave,Neocloud,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,21,2023-12-31,2026-09-30,10-K|10-Q
+CRWV,CoreWeave,Neocloud,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,7,2025-03-31,2026-09-30,10-K|10-Q
+CRWV,CoreWeave,Neocloud,Purchase commitments,Not in XBRL,,0,,,
+CRWV,CoreWeave,Neocloud,Leases not yet commenced,Not in XBRL,,0,,,
+CRWV,CoreWeave,Neocloud,Server useful life,Not in XBRL,,0,,,
+CRWV,CoreWeave,Neocloud,Segment revenue,Not in XBRL,,0,,,
+NBIS,Nebius,Neocloud,Capex,Annual only,PaymentsToAcquirePropertyPlantAndEquipment,58,2009-12-31,2025-12-31,20-F|20-F/A
+NBIS,Nebius,Neocloud,D&A,Annual only,DepreciationDepletionAndAmortization|DepreciationAndAmortization|Depreciation,128,2009-12-31,2025-12-31,20-F|20-F/A
+NBIS,Nebius,Neocloud,Operating cash flow,Annual only,NetCashProvidedByUsedInOperatingActivities|NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,64,2009-12-31,2025-12-31,20-F|20-F/A
+NBIS,Nebius,Neocloud,Revenue,Annual only,Revenues|RevenueFromContractWithCustomerIncludingAssessedTax,78,2009-12-31,2025-12-31,20-F|20-F/A
+NBIS,Nebius,Neocloud,Operating income,Annual only,OperatingIncomeLoss,58,2009-12-31,2025-12-31,20-F|20-F/A
+NBIS,Nebius,Neocloud,Net PP&E,Annual only,PropertyPlantAndEquipmentNet|PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization,44,2010-12-31,2025-12-31,20-F|20-F/A
+NBIS,Nebius,Neocloud,Operating lease liability,Annual only,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,38,2018-12-31,2025-12-31,20-F|20-F/A
+NBIS,Nebius,Neocloud,Finance lease liability,Annual only,FinanceLeaseLiability|FinanceLeaseLiabilityNoncurrent,20,2019-12-31,2023-12-31,20-F|20-F/A
+NBIS,Nebius,Neocloud,Finance lease principal paid,Annual only,FinanceLeasePrincipalPayments,19,2018-12-31,2023-12-31,20-F|20-F/A
+NBIS,Nebius,Neocloud,Long-term debt,Annual only,LongTermDebt|LongTermDebtNoncurrent,14,2021-12-31,2025-12-31,20-F
+NBIS,Nebius,Neocloud,Debt issued,Annual only,ProceedsFromIssuanceOfLongTermDebt|ProceedsFromIssuanceOfDebt,7,2020-12-31,2025-12-31,20-F
+NBIS,Nebius,Neocloud,Cash & equivalents,Annual only,CashAndCashEquivalentsAtCarryingValue,84,2008-12-31,2025-12-31,20-F|20-F/A
+NBIS,Nebius,Neocloud,RPO (backlog),Annual only,RevenueRemainingPerformanceObligation,1,2025-12-31,2025-12-31,20-F
+NBIS,Nebius,Neocloud,Purchase commitments,Not in XBRL,,0,,,
+NBIS,Nebius,Neocloud,Leases not yet commenced,Not in XBRL,,0,,,
+NBIS,Nebius,Neocloud,Server useful life,Not in XBRL,,0,,,
+NBIS,Nebius,Neocloud,Segment revenue,Not in XBRL,,0,,,
+NVDA,Nvidia,Chips & servers,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment|PaymentsToAcquireProductiveAssets,90,2010-01-31,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,D&A,Quarterly,DepreciationDepletionAndAmortization|DepreciationAndAmortization|Depreciation,243,2008-01-27,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities,161,2008-01-27,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax,308,2008-01-27,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Operating income,Quarterly,OperatingIncomeLoss,225,2008-01-27,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,138,2009-01-25,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,94,2019-01-27,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Finance lease liability,Not in XBRL,,0,,,
+NVDA,Nvidia,Chips & servers,Finance lease principal paid,Not in XBRL,,0,,,
+NVDA,Nvidia,Chips & servers,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent,146,2013-01-27,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt|ProceedsFromIssuanceOfDebt|ProceedsFromDebtNetOfIssuanceCosts,49,2015-10-25,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,219,2007-01-28,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,31,2019-01-27,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount|PurchaseObligation,20,2020-01-26,2026-01-25,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Leases not yet commenced,Not in XBRL,,0,,,
+NVDA,Nvidia,Chips & servers,Server useful life,Annual only,PropertyPlantAndEquipmentUsefulLifeMaximum,1,2011-01-30,2011-01-30,10-K
+NVDA,Nvidia,Chips & servers,Segment revenue,Not in XBRL,,0,,,
+AMD,AMD,Chips & servers,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment|PaymentsForProceedsFromProductiveAssets,151,2008-12-27,2026-09-26,10-K|10-Q
+AMD,AMD,Chips & servers,D&A,Quarterly,DepreciationDepletionAndAmortization|DepreciationAndAmortization|Depreciation,139,2008-12-27,2025-12-27,10-K|10-Q
+AMD,AMD,Chips & servers,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities|NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,159,2008-12-27,2026-09-26,10-K|10-Q
+AMD,AMD,Chips & servers,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax|SalesRevenueNet,218,2010-12-25,2026-09-26,10-K|10-Q
+AMD,AMD,Chips & servers,Operating income,Quarterly,OperatingIncomeLoss,296,2008-12-27,2026-09-26,10-K|10-Q
+AMD,AMD,Chips & servers,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,132,2009-12-26,2026-09-26,10-K|10-Q
+AMD,AMD,Chips & servers,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,73,2018-12-29,2026-09-26,10-K|10-Q
+AMD,AMD,Chips & servers,Finance lease liability,Not in XBRL,,0,,,
+AMD,AMD,Chips & servers,Finance lease principal paid,Not in XBRL,,0,,,
+AMD,AMD,Chips & servers,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent|LongTermDebtAndCapitalLeaseObligations,171,2009-12-26,2026-09-26,10-K|10-Q
+AMD,AMD,Chips & servers,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt|ProceedsFromIssuanceOfUnsecuredDebt,55,2010-12-25,2026-09-26,10-K|10-Q
+AMD,AMD,Chips & servers,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,210,2007-12-29,2026-09-26,10-K|10-Q
+AMD,AMD,Chips & servers,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,35,2018-03-31,2026-09-26,10-K|10-Q
+AMD,AMD,Chips & servers,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount|PurchaseObligation,17,2012-12-29,2026-09-26,10-K|10-Q
+AMD,AMD,Chips & servers,Leases not yet commenced,Not in XBRL,,0,,,
+AMD,AMD,Chips & servers,Server useful life,Not in XBRL,,0,,,
+AMD,AMD,Chips & servers,Segment revenue,Not in XBRL,,0,,,
+AVGO,Broadcom,Chips & servers,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment,79,2016-10-30,2026-08-02,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,D&A,Quarterly,DepreciationDepletionAndAmortization|Depreciation,79,2016-10-30,2026-08-02,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities,79,2016-10-30,2026-08-02,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax|SalesRevenueNet,151,2016-10-30,2026-08-02,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Operating income,Quarterly,OperatingIncomeLoss,147,2016-10-30,2026-08-02,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,70,2017-10-29,2026-08-02,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,26,2019-11-04,2025-11-02,10-K|10-Q
+AVGO,Broadcom,Chips & servers,Finance lease liability,Quarterly,FinanceLeaseLiability|FinanceLeaseLiabilityNoncurrent,50,2020-02-02,2025-08-03,10-K|10-Q
+AVGO,Broadcom,Chips & servers,Finance lease principal paid,Not in XBRL,,0,,,
+AVGO,Broadcom,Chips & servers,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent|LongTermDebtAndCapitalLeaseObligations,118,2017-10-29,2026-08-02,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt,77,2016-10-30,2026-08-02,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,108,2015-11-01,2026-08-02,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,22,2021-05-02,2026-08-02,10-K|10-Q
+AVGO,Broadcom,Chips & servers,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,35,2018-05-06,2026-08-02,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Leases not yet commenced,Not in XBRL,,0,,,
+AVGO,Broadcom,Chips & servers,Server useful life,Not in XBRL,,0,,,
+AVGO,Broadcom,Chips & servers,Segment revenue,Not in XBRL,,0,,,
+SMCI,Super Micro,Chips & servers,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment,137,2010-06-30,2026-09-30,10-K|10-K/A|10-Q|10-Q/A
+SMCI,Super Micro,Chips & servers,D&A,Quarterly,DepreciationDepletionAndAmortization|Depreciation,147,2010-06-30,2026-09-30,10-K|10-K/A|10-Q|10-Q/A
+SMCI,Super Micro,Chips & servers,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities,137,2010-06-30,2026-09-30,10-K|10-K/A|10-Q|10-Q/A
+SMCI,Super Micro,Chips & servers,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax|SalesRevenueNet,269,2010-06-30,2026-09-30,10-K|10-K/A|10-Q|10-Q/A
+SMCI,Super Micro,Chips & servers,Operating income,Quarterly,OperatingIncomeLoss,197,2010-06-30,2026-09-30,10-K|10-K/A|10-Q|10-Q/A
+SMCI,Super Micro,Chips & servers,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,126,2011-06-30,2026-09-30,10-K|10-K/A|10-Q|10-Q/A
+SMCI,Super Micro,Chips & servers,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,80,2019-06-30,2026-09-30,10-K|10-Q
+SMCI,Super Micro,Chips & servers,Finance lease liability,Not in XBRL,,0,,,
+SMCI,Super Micro,Chips & servers,Finance lease principal paid,Quarterly,FinanceLeasePrincipalPayments,13,2019-09-30,2022-03-31,10-K|10-Q
+SMCI,Super Micro,Chips & servers,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent|LongTermDebtAndCapitalLeaseObligations,121,2011-06-30,2024-03-31,10-K|10-K/A|10-Q|10-Q/A
+SMCI,Super Micro,Chips & servers,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt|ProceedsFromIssuanceOfDebt,109,2010-09-30,2026-09-30,10-K|10-K/A|10-Q|10-Q/A
+SMCI,Super Micro,Chips & servers,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,182,2009-06-30,2026-09-30,10-K|10-K/A|10-Q|10-Q/A
+SMCI,Super Micro,Chips & servers,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,33,2018-09-30,2026-09-30,10-K|10-Q
+SMCI,Super Micro,Chips & servers,Purchase commitments,Quarterly,PurchaseObligation,63,2013-06-30,2026-09-30,10-K|10-K/A|10-Q|10-Q/A
+SMCI,Super Micro,Chips & servers,Leases not yet commenced,Not in XBRL,,0,,,
+SMCI,Super Micro,Chips & servers,Server useful life,Not in XBRL,,0,,,
+SMCI,Super Micro,Chips & servers,Segment revenue,Not in XBRL,,0,,,
+EQIX,Equinix,DC landlord,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment|PaymentsToAcquireProductiveAssets|PaymentsToAcquireRealEstate|PaymentsToAcquireOtherPropertyPlantAndEquipment,440,2008-12-31,2026-09-30,10-K|10-Q|8-K
+EQIX,Equinix,DC landlord,D&A,Quarterly,DepreciationDepletionAndAmortization|DepreciationAmortizationAndAccretionNet|Depreciation,530,2008-12-31,2026-09-30,10-K|10-Q|8-K
+EQIX,Equinix,DC landlord,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities|NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,153,2008-12-31,2026-09-30,10-K|10-Q|8-K
+EQIX,Equinix,DC landlord,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax|SalesRevenueNet,309,2008-12-31,2026-09-30,10-K|10-Q|8-K
+EQIX,Equinix,DC landlord,Operating income,Quarterly,OperatingIncomeLoss,222,2008-12-31,2026-09-30,10-K|10-Q|8-K
+EQIX,Equinix,DC landlord,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet|PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization,140,2009-12-31,2026-09-30,10-K|10-Q|8-K
+EQIX,Equinix,DC landlord,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,96,2018-12-31,2026-09-30,10-K|10-Q
+EQIX,Equinix,DC landlord,Finance lease liability,Quarterly,FinanceLeaseLiability|FinanceLeaseLiabilityNoncurrent,96,2018-12-31,2026-09-30,10-K|10-Q
+EQIX,Equinix,DC landlord,Finance lease principal paid,Quarterly,FinanceLeasePrincipalPayments,63,2019-03-31,2026-09-30,10-K|10-Q
+EQIX,Equinix,DC landlord,Long-term debt,Quarterly,LongTermDebt|LongTermNotesAndLoans,78,2011-06-30,2026-09-30,10-K|10-Q|8-K
+EQIX,Equinix,DC landlord,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt|ProceedsFromIssuanceOfSeniorLongTermDebt|ProceedsFromIssuanceOfUnsecuredDebt|ProceedsFromIssuanceOfSecuredDebt,223,2008-12-31,2026-09-30,10-K|10-Q|8-K
+EQIX,Equinix,DC landlord,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,231,2007-12-31,2026-09-30,10-K|10-Q|8-K
+EQIX,Equinix,DC landlord,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,35,2018-03-31,2026-09-30,10-K|10-Q
+EQIX,Equinix,DC landlord,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount|PurchaseObligation,14,2024-06-30,2026-09-30,10-K|10-Q
+EQIX,Equinix,DC landlord,Leases not yet commenced,Not in XBRL,,0,,,
+EQIX,Equinix,DC landlord,Server useful life,Not in XBRL,,0,,,
+EQIX,Equinix,DC landlord,Segment revenue,Not in XBRL,,0,,,
+DLR,Digital Realty,DC landlord,Capex,Quarterly,PaymentsToAcquireRealEstate|PaymentsToDevelopRealEstateAssets,228,2009-06-30,2026-03-31,10-K|10-Q|10-Q/A
+DLR,Digital Realty,DC landlord,D&A,Quarterly,DepreciationAndAmortization,202,2009-06-30,2026-03-31,10-K|10-Q|10-Q/A
+DLR,Digital Realty,DC landlord,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities|NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,140,2009-06-30,2026-03-31,10-K|10-Q|10-Q/A
+DLR,Digital Realty,DC landlord,Revenue,Quarterly,Revenues,282,2009-06-30,2026-03-31,10-K|10-Q|10-Q/A
+DLR,Digital Realty,DC landlord,Operating income,Quarterly,OperatingIncomeLoss,202,2009-06-30,2026-03-31,10-K|10-Q|10-Q/A
+DLR,Digital Realty,DC landlord,Net PP&E,Quarterly,RealEstateInvestmentPropertyNet,126,2009-12-31,2026-03-31,10-K|10-K/A|10-Q|10-Q/A
+DLR,Digital Realty,DC landlord,Operating lease liability,Quarterly,OperatingLeaseLiability,56,2018-12-31,2026-03-31,10-K|10-Q
+DLR,Digital Realty,DC landlord,Finance lease liability,Quarterly,FinanceLeaseLiability,11,2019-03-31,2025-12-31,10-K|10-Q
+DLR,Digital Realty,DC landlord,Finance lease principal paid,Not in XBRL,,0,,,
+DLR,Digital Realty,DC landlord,Long-term debt,Quarterly,LongTermDebt,12,2009-12-31,2012-03-31,10-K|10-K/A|10-Q
+DLR,Digital Realty,DC landlord,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt|ProceedsFromIssuanceOfSeniorLongTermDebt|ProceedsFromIssuanceOfUnsecuredDebt|ProceedsFromIssuanceOfSecuredDebt,129,2009-06-30,2026-03-31,10-K|10-Q|10-Q/A
+DLR,Digital Realty,DC landlord,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,180,2008-12-31,2026-03-31,10-K|10-Q|10-Q/A
+DLR,Digital Realty,DC landlord,RPO (backlog),Not in XBRL,,0,,,
+DLR,Digital Realty,DC landlord,Purchase commitments,Not in XBRL,,0,,,
+DLR,Digital Realty,DC landlord,Leases not yet commenced,Not in XBRL,,0,,,
+DLR,Digital Realty,DC landlord,Server useful life,Annual only,PropertyPlantAndEquipmentUsefulLifeMaximum,2,2010-12-31,2011-12-31,10-K|10-K/A
+DLR,Digital Realty,DC landlord,Segment revenue,Not in XBRL,,0,,,
+AAPL,Apple,Control,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment|PaymentsToAcquireProductiveAssets,167,2007-09-29,2026-09-26,10-K|10-K/A|10-Q|8-K
+AAPL,Apple,Control,D&A,Quarterly,DepreciationDepletionAndAmortization|DepreciationAndAmortization|DepreciationAmortizationAndAccretionNet|Depreciation,221,2007-09-29,2026-09-26,10-K|10-K/A|10-Q|8-K
+AAPL,Apple,Control,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities|NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,167,2007-09-29,2026-09-26,10-K|10-K/A|10-Q|8-K
+AAPL,Apple,Control,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax|SalesRevenueNet,341,2007-09-29,2026-09-26,10-K|10-K/A|10-Q|8-K
+AAPL,Apple,Control,Operating income,Quarterly,OperatingIncomeLoss,237,2007-09-29,2026-09-26,10-K|10-K/A|10-Q|8-K
+AAPL,Apple,Control,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,122,2011-09-24,2026-09-26,10-K|10-Q|8-K
+AAPL,Apple,Control,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,23,2019-12-28,2026-09-26,10-K|10-Q
+AAPL,Apple,Control,Finance lease liability,Quarterly,FinanceLeaseLiability|FinanceLeaseLiabilityNoncurrent,23,2019-12-28,2026-09-26,10-K|10-Q
+AAPL,Apple,Control,Finance lease principal paid,Not in XBRL,,0,,,
+AAPL,Apple,Control,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent,148,2012-09-29,2026-09-26,10-K|10-Q|8-K
+AAPL,Apple,Control,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt,101,2011-09-24,2026-09-26,10-K|10-Q|8-K
+AAPL,Apple,Control,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,230,2006-09-30,2026-09-26,10-K|10-K/A|10-Q|8-K
+AAPL,Apple,Control,RPO (backlog),Not in XBRL,,0,,,
+AAPL,Apple,Control,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,50,2010-12-25,2026-09-26,10-K|10-Q|8-K
+AAPL,Apple,Control,Leases not yet commenced,Not in XBRL,,0,,,
+AAPL,Apple,Control,Server useful life,Not in XBRL,,0,,,
+AAPL,Apple,Control,Segment revenue,Not in XBRL,,0,,,

@@ -44,6 +44,7 @@ def test_fiscal_alignment_no_duplicates_or_gaps():
     assert hyp.days_before_calendar_quarter_end.abs().max() <= 31  # Oracle's quarter ends a month early
 
 
+@pytest.mark.sources
 def test_double_counting_checks():
     d = qa.double_counting()
     assert not d.status.str.contains("failed").any()

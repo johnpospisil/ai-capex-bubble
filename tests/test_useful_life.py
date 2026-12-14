@@ -34,6 +34,7 @@ def test_quote_contains_the_number():
         assert any(f in e.quote.replace("$", "") for f in forms), e
 
 
+@pytest.mark.sources
 def test_income_effect_column_matches_sign():
     df = ul.build()
     assert set(df.income_effect) == {"raises income", "lowers income"}
