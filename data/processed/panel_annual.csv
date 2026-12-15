@@ -117,6 +117,19 @@ AAPL,Apple,Control,impairment,duration,2014,2013-09-29,2014-09-27,2014,0.000,0.0
 AAPL,Apple,Control,impairment,duration,2015,2014-09-28,2015-09-26,2015,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000320193-17-000070
 AAPL,Apple,Control,impairment,duration,2016,2015-09-27,2016-09-24,2016,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000320193-17-000070
 AAPL,Apple,Control,impairment,duration,2017,2016-09-25,2017-09-30,2017,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000320193-17-000070
+AAPL,Apple,Control,interest_expense,duration,2011,2010-09-26,2011-09-24,2011,0.000,0.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-13-416534
+AAPL,Apple,Control,interest_expense,duration,2012,2011-09-25,2012-09-29,2012,0.000,0.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-15-023732
+AAPL,Apple,Control,interest_expense,duration,2013,2012-09-30,2013-09-28,2013,136.000,136.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-15-356351
+AAPL,Apple,Control,interest_expense,duration,2014,2013-09-29,2014-09-27,2014,384.000,384.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-16-020309
+AAPL,Apple,Control,interest_expense,duration,2015,2014-09-28,2015-09-26,2015,733.000,733.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000320193-17-000070
+AAPL,Apple,Control,interest_expense,duration,2016,2015-09-27,2016-09-24,2016,1456.000,1456.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000320193-18-000145
+AAPL,Apple,Control,interest_expense,duration,2017,2016-09-25,2017-09-30,2017,2323.000,2323.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000320193-19-000119
+AAPL,Apple,Control,interest_expense,duration,2018,2017-10-01,2018-09-29,2018,3240.000,3240.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000320193-20-000096
+AAPL,Apple,Control,interest_expense,duration,2019,2018-09-30,2019-09-28,2019,3576.000,3576.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000320193-21-000105
+AAPL,Apple,Control,interest_expense,duration,2020,2019-09-29,2020-09-26,2020,2873.000,2873.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000320193-22-000108
+AAPL,Apple,Control,interest_expense,duration,2021,2020-09-27,2021-09-25,2021,2645.000,2645.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000320193-23-000106
+AAPL,Apple,Control,interest_expense,duration,2022,2021-09-26,2022-09-24,2022,2931.000,2931.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000320193-23-000106
+AAPL,Apple,Control,interest_expense,duration,2023,2022-09-25,2023-09-30,2023,3933.000,3933.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000320193-23-000106
 AAPL,Apple,Control,lt_debt,instant,2012,,2012-09-29,2012,0.000,,us-gaap:LongTermDebt,0001193125-13-416534
 AAPL,Apple,Control,lt_debt,instant,2013,,2013-09-28,2013,16960.000,,us-gaap:LongTermDebt+us-gaap:CommercialPaper,0001193125-15-023732
 AAPL,Apple,Control,lt_debt,instant,2014,,2014-09-27,2014,35295.000,,us-gaap:LongTermDebt+us-gaap:CommercialPaper,0001193125-15-153166
@@ -391,6 +404,24 @@ AMD,AMD,Chips & servers,impairment,duration,2018,2017-12-31,2018-12-29,2018,45.0
 AMD,AMD,Chips & servers,impairment,duration,2019,2018-12-30,2019-12-28,2019,0.000,0.000,us-gaap:AssetImpairmentCharges,0001628280-21-001185
 AMD,AMD,Chips & servers,impairment,duration,2020,2019-12-29,2020-12-26,2020,0.000,0.000,us-gaap:AssetImpairmentCharges,0001628280-21-001185
 AMD,AMD,Chips & servers,impairment,duration,2021,2020-12-27,2021-12-25,2021,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000002488-22-000016
+AMD,AMD,Chips & servers,interest_expense,duration,2008,2007-12-30,2008-12-27,2008,391.000,391.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-11-040392
+AMD,AMD,Chips & servers,interest_expense,duration,2009,2008-12-28,2009-12-26,2009,438.000,438.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-12-075837
+AMD,AMD,Chips & servers,interest_expense,duration,2010,2009-12-27,2010-12-25,2010,199.000,199.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-13-069422
+AMD,AMD,Chips & servers,interest_expense,duration,2011,2010-12-26,2011-12-31,2011,180.000,180.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-14-057240
+AMD,AMD,Chips & servers,interest_expense,duration,2012,2012-01-01,2012-12-29,2012,175.000,175.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-15-054362
+AMD,AMD,Chips & servers,interest_expense,duration,2013,2012-12-30,2013-12-28,2013,177.000,177.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000002488-16-000111
+AMD,AMD,Chips & servers,interest_expense,duration,2014,2013-12-29,2014-12-27,2014,177.000,177.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000002488-17-000043
+AMD,AMD,Chips & servers,interest_expense,duration,2015,2014-12-28,2015-12-26,2015,160.000,160.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000002488-18-000042
+AMD,AMD,Chips & servers,interest_expense,duration,2016,2015-12-27,2016-12-31,2016,156.000,156.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000002488-19-000011
+AMD,AMD,Chips & servers,interest_expense,duration,2017,2017-01-01,2017-12-30,2017,126.000,126.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000002488-20-000008
+AMD,AMD,Chips & servers,interest_expense,duration,2018,2017-12-31,2018-12-29,2018,121.000,121.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-21-001185
+AMD,AMD,Chips & servers,interest_expense,duration,2019,2018-12-30,2019-12-28,2019,94.000,94.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000002488-22-000016
+AMD,AMD,Chips & servers,interest_expense,duration,2020,2019-12-29,2020-12-26,2020,47.000,47.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000002488-23-000047
+AMD,AMD,Chips & servers,interest_expense,duration,2021,2020-12-27,2021-12-25,2021,34.000,34.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000002488-24-000012
+AMD,AMD,Chips & servers,interest_expense,duration,2022,2021-12-26,2022-12-31,2022,88.000,88.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000002488-25-000012
+AMD,AMD,Chips & servers,interest_expense,duration,2023,2023-01-01,2023-12-30,2023,106.000,106.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000002488-26-000018
+AMD,AMD,Chips & servers,interest_expense,duration,2024,2023-12-31,2024-12-28,2024,92.000,92.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000002488-26-000018
+AMD,AMD,Chips & servers,interest_expense,duration,2025,2024-12-29,2025-12-27,2025,131.000,131.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000002488-26-000018
 AMD,AMD,Chips & servers,lt_debt,instant,2011,,2011-12-31,2011,2065.000,,us-gaap:LongTermDebt,0001193125-12-075837
 AMD,AMD,Chips & servers,lt_debt,instant,2012,,2012-12-29,2012,2080.000,,us-gaap:DebtInstrumentCarryingAmount,0001193125-13-069422
 AMD,AMD,Chips & servers,lt_debt,instant,2013,,2013-12-28,2013,2030.000,,us-gaap:DebtInstrumentCarryingAmount,0001193125-14-057240
@@ -688,6 +719,25 @@ AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2024,2024-01-01,2024-12-31,
 AMZN,Amazon,Hyperscaler,fin_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,2911.000,2911.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,impairment,duration,2022,2022-01-01,2022-12-31,2022,1100.000,1100.000,us-gaap:AssetImpairmentCharges,0001018724-25-000004
 AMZN,Amazon,Hyperscaler,impairment,duration,2025,2025-01-01,2025-12-31,2025,1300.000,1300.000,us-gaap:AssetImpairmentCharges,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2007,2007-01-01,2007-12-31,2007,77.000,77.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-10-016098
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2008,2008-01-01,2008-12-31,2008,71.000,71.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-11-016253
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2009,2009-01-01,2009-12-31,2009,34.000,34.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-12-032846
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2010,2010-01-01,2010-12-31,2010,39.000,39.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-13-028520
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2011,2011-01-01,2011-12-31,2011,65.000,65.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-14-000006
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2012,2012-01-01,2012-12-31,2012,92.000,92.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-15-000006
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2013,2013-01-01,2013-12-31,2013,141.000,141.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-16-000172
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2014,2014-01-01,2014-12-31,2014,210.000,210.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-17-000011
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2015,2015-01-01,2015-12-31,2015,459.000,459.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-18-000005
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2016,2016-01-01,2016-12-31,2016,484.000,484.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-19-000004
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2017,2017-01-01,2017-12-31,2017,848.000,848.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-20-000004
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2018,2018-01-01,2018-12-31,2018,1417.000,1417.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-21-000004
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2019,2019-01-01,2019-12-31,2019,1600.000,1600.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-22-000005
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2020,2020-01-01,2020-12-31,2020,1647.000,1647.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-23-000004
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2021,2021-01-01,2021-12-31,2021,1809.000,1809.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-24-000008
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2022,2022-01-01,2022-12-31,2022,2367.000,2367.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-25-000004
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2023,2023-01-01,2023-12-31,2023,3182.000,3182.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2024,2024-01-01,2024-12-31,2024,2406.000,2406.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-26-000004
+AMZN,Amazon,Hyperscaler,interest_expense,duration,2025,2025-01-01,2025-12-31,2025,2274.000,2274.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001018724-26-000004
 AMZN,Amazon,Hyperscaler,lt_debt,instant,2008,,2008-12-31,2008,409.000,,us-gaap:LongTermDebtNoncurrent,0001193125-10-016098
 AMZN,Amazon,Hyperscaler,lt_debt,instant,2009,,2009-12-31,2009,109.000,,us-gaap:LongTermDebtNoncurrent,0001193125-11-016253
 AMZN,Amazon,Hyperscaler,lt_debt,instant,2010,,2010-12-31,2010,184.000,,us-gaap:LongTermDebtNoncurrent,0001193125-12-032846
@@ -946,6 +996,16 @@ AVGO,Broadcom,Chips & servers,impairment,duration,2020,2019-11-04,2020-11-01,202
 AVGO,Broadcom,Chips & servers,impairment,duration,2021,2020-11-02,2021-10-31,2021,16.000,16.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,impairment,duration,2022,2021-11-01,2022-10-30,2022,7.000,7.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,impairment,duration,2023,2022-10-31,2023-10-29,2023,8.000,8.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-23-000096
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2016,2015-11-02,2016-10-30,2016,585.000,585.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-18-000084
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2017,2016-10-31,2017-10-29,2017,454.000,454.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-20-000126
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2018,2017-10-30,2018-11-04,2018,628.000,628.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-20-000226
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2019,2018-11-05,2019-11-03,2019,1444.000,1444.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-21-000153
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2020,2019-11-04,2020-11-01,2020,1777.000,1777.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-22-000118
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2021,2020-11-02,2021-10-31,2021,1885.000,1885.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-23-000096
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2022,2021-11-01,2022-10-30,2022,1737.000,1737.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-24-000139
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2023,2022-10-31,2023-10-29,2023,1622.000,1622.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2024,2023-10-30,2024-11-03,2024,3953.000,3953.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2025,2024-11-04,2025-11-02,2025,3210.000,3210.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-25-000121
 AVGO,Broadcom,Chips & servers,lt_debt,instant,2017,,2017-10-29,2017,17548.000,,us-gaap:LongTermDebt,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,lt_debt,instant,2018,,2018-11-04,2018,17493.000,,us-gaap:LongTermDebt,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,lt_debt,instant,2019,,2019-11-03,2019,32798.000,,us-gaap:LongTermDebt,0001730168-20-000164
@@ -1065,6 +1125,9 @@ CRWV,CoreWeave,Neocloud,fin_lease_principal,duration,2025,2025-01-01,2025-12-31,
 CRWV,CoreWeave,Neocloud,fin_lease_rou_added,duration,2023,2023-01-01,2023-12-31,2023,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,fin_lease_rou_added,duration,2024,2024-01-01,2024-12-31,2024,142.000,142.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,fin_lease_rou_added,duration,2025,2025-01-01,2025-12-31,2025,343.000,343.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,interest_expense,duration,2023,2023-01-01,2023-12-31,2023,27.000,27.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,interest_expense,duration,2024,2024-01-01,2024-12-31,2024,349.000,349.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001769628-26-000104
+CRWV,CoreWeave,Neocloud,interest_expense,duration,2025,2025-01-01,2025-12-31,2025,1148.000,1148.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,lt_debt,instant,2024,,2024-12-31,2024,7926.000,,us-gaap:LongTermDebtNoncurrent+us-gaap:LongTermDebtCurrent,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,lt_debt,instant,2025,,2025-12-31,2025,21373.000,,crwv:RecourseDebtCurrent+crwv:RecourseDebtNonCurrent+crwv:NonRecourseDebtCurrent+crwv:NonRecourseDebtNonCurrent,0001769628-26-000465
 CRWV,CoreWeave,Neocloud,marketable_securities,instant,2024,,2024-12-31,2024,0.000,,us-gaap:MarketableSecuritiesCurrent,0001769628-26-000104
@@ -1185,6 +1248,23 @@ DLR,Digital Realty,DC landlord,impairment,duration,2022,2022-01-01,2022-12-31,20
 DLR,Digital Realty,DC landlord,impairment,duration,2023,2023-01-01,2023-12-31,2023,118.363,118.363,us-gaap:AssetImpairmentCharges,0001104659-26-015365
 DLR,Digital Realty,DC landlord,impairment,duration,2024,2024-01-01,2024-12-31,2024,191.184,191.184,us-gaap:AssetImpairmentCharges,0001104659-26-015365
 DLR,Digital Realty,DC landlord,impairment,duration,2025,2025-01-01,2025-12-31,2025,78.553,78.553,us-gaap:AssetImpairmentCharges,0001104659-26-015365
+DLR,Digital Realty,DC landlord,interest_expense,duration,2009,2009-01-01,2009-12-31,2009,88.442,88.442,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-12-082659
+DLR,Digital Realty,DC landlord,interest_expense,duration,2010,2010-01-01,2010-12-31,2010,137.384,137.384,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-13-084894
+DLR,Digital Realty,DC landlord,interest_expense,duration,2011,2011-01-01,2011-12-31,2011,149.350,149.350,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-14-078397
+DLR,Digital Realty,DC landlord,interest_expense,duration,2012,2012-01-01,2012-12-31,2012,157.108,157.108,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001297996-15-000010
+DLR,Digital Realty,DC landlord,interest_expense,duration,2013,2013-01-01,2013-12-31,2013,189.399,189.399,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001297996-16-000260
+DLR,Digital Realty,DC landlord,interest_expense,duration,2014,2014-01-01,2014-12-31,2014,191.085,191.085,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001297996-17-000020
+DLR,Digital Realty,DC landlord,interest_expense,duration,2015,2015-01-01,2015-12-31,2015,201.435,201.435,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001297996-18-000026
+DLR,Digital Realty,DC landlord,interest_expense,duration,2016,2016-01-01,2016-12-31,2016,236.480,236.480,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001297996-19-000032
+DLR,Digital Realty,DC landlord,interest_expense,duration,2017,2017-01-01,2017-12-31,2017,258.642,258.642,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001558370-20-001906
+DLR,Digital Realty,DC landlord,interest_expense,duration,2018,2018-01-01,2018-12-31,2018,321.529,321.529,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001558370-21-002191
+DLR,Digital Realty,DC landlord,interest_expense,duration,2019,2019-01-01,2019-12-31,2019,353.057,353.057,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001558370-22-002195
+DLR,Digital Realty,DC landlord,interest_expense,duration,2020,2020-01-01,2020-12-31,2020,333.021,333.021,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001558370-23-002087
+DLR,Digital Realty,DC landlord,interest_expense,duration,2021,2021-01-01,2021-12-31,2021,293.846,293.846,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001558370-24-001575
+DLR,Digital Realty,DC landlord,interest_expense,duration,2022,2022-01-01,2022-12-31,2022,299.132,299.132,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001558370-25-001424
+DLR,Digital Realty,DC landlord,interest_expense,duration,2023,2023-01-01,2023-12-31,2023,437.741,437.741,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001104659-26-015365
+DLR,Digital Realty,DC landlord,interest_expense,duration,2024,2024-01-01,2024-12-31,2024,452.836,452.836,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001104659-26-015365
+DLR,Digital Realty,DC landlord,interest_expense,duration,2025,2025-01-01,2025-12-31,2025,437.947,437.947,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001104659-26-015365
 DLR,Digital Realty,DC landlord,lt_debt,instant,2021,,2021-12-31,2021,13448.210,,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:LineOfCredit,0001558370-23-002087
 DLR,Digital Realty,DC landlord,lt_debt,instant,2022,,2022-12-31,2022,16596.803,,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:UnsecuredDebt+us-gaap:LineOfCredit,0001558370-24-001575
 DLR,Digital Realty,DC landlord,lt_debt,instant,2023,,2023-12-31,2023,17425.907,,us-gaap:SeniorNotes+us-gaap:SecuredDebt+us-gaap:UnsecuredDebt+us-gaap:LineOfCredit,0001558370-25-001424
@@ -1424,6 +1504,24 @@ EQIX,Equinix,DC landlord,impairment,duration,2022,2022-01-01,2022-12-31,2022,0.0
 EQIX,Equinix,DC landlord,impairment,duration,2023,2023-01-01,2023-12-31,2023,0.000,0.000,us-gaap:AssetImpairmentCharges,0001101239-26-000032
 EQIX,Equinix,DC landlord,impairment,duration,2024,2024-01-01,2024-12-31,2024,233.000,233.000,us-gaap:AssetImpairmentCharges,0001101239-26-000032
 EQIX,Equinix,DC landlord,impairment,duration,2025,2025-01-01,2025-12-31,2025,68.000,68.000,us-gaap:AssetImpairmentCharges,0001101239-26-000032
+EQIX,Equinix,DC landlord,interest_expense,duration,2008,2008-01-01,2008-12-31,2008,61.677,61.677,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-11-047157
+EQIX,Equinix,DC landlord,interest_expense,duration,2009,2009-01-01,2009-12-31,2009,74.232,74.232,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-12-077943
+EQIX,Equinix,DC landlord,interest_expense,duration,2010,2010-01-01,2010-12-31,2010,140.475,140.475,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-13-076572
+EQIX,Equinix,DC landlord,interest_expense,duration,2011,2011-01-01,2011-12-31,2011,181.303,181.303,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-14-076710
+EQIX,Equinix,DC landlord,interest_expense,duration,2012,2012-01-01,2012-12-31,2012,200.328,200.328,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-15-073042
+EQIX,Equinix,DC landlord,interest_expense,duration,2013,2013-01-01,2013-12-31,2013,248.792,248.792,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-16-011802
+EQIX,Equinix,DC landlord,interest_expense,duration,2014,2014-01-01,2014-12-31,2014,270.553,270.553,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-17-008031
+EQIX,Equinix,DC landlord,interest_expense,duration,2015,2015-01-01,2015-12-31,2015,299.055,299.055,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-18-002212
+EQIX,Equinix,DC landlord,interest_expense,duration,2016,2016-01-01,2016-12-31,2016,392.156,392.156,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-19-001771
+EQIX,Equinix,DC landlord,interest_expense,duration,2017,2017-01-01,2017-12-31,2017,478.698,478.698,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-20-001947
+EQIX,Equinix,DC landlord,interest_expense,duration,2018,2018-01-01,2018-12-31,2018,521.494,521.494,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-21-002563
+EQIX,Equinix,DC landlord,interest_expense,duration,2019,2019-01-01,2019-12-31,2019,479.684,479.684,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-22-003171
+EQIX,Equinix,DC landlord,interest_expense,duration,2020,2020-01-01,2020-12-31,2020,406.466,406.466,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-23-004039
+EQIX,Equinix,DC landlord,interest_expense,duration,2021,2021-01-01,2021-12-31,2021,336.082,336.082,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-24-005350
+EQIX,Equinix,DC landlord,interest_expense,duration,2022,2022-01-01,2022-12-31,2022,356.000,356.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-25-005126
+EQIX,Equinix,DC landlord,interest_expense,duration,2023,2023-01-01,2023-12-31,2023,402.000,402.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001101239-26-000032
+EQIX,Equinix,DC landlord,interest_expense,duration,2024,2024-01-01,2024-12-31,2024,457.000,457.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001101239-26-000032
+EQIX,Equinix,DC landlord,interest_expense,duration,2025,2025-01-01,2025-12-31,2025,527.000,527.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001101239-26-000032
 EQIX,Equinix,DC landlord,lt_debt,instant,2011,,2011-12-31,2011,2697.319,,us-gaap:LongTermDebt,0001193125-12-077943
 EQIX,Equinix,DC landlord,lt_debt,instant,2012,,2012-12-31,2012,2449.688,,us-gaap:LongTermDebt,0001193125-13-076572
 EQIX,Equinix,DC landlord,lt_debt,instant,2013,,2013-12-31,2013,3272.918,,us-gaap:LongTermDebt,0001193125-14-076710
@@ -1684,6 +1782,19 @@ GOOGL,Alphabet,Hyperscaler,impairment,duration,2022,2022-01-01,2022-12-31,2022,0
 GOOGL,Alphabet,Hyperscaler,impairment,duration,2023,2023-01-01,2023-12-31,2023,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,impairment,duration,2024,2024-01-01,2024-12-31,2024,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,impairment,duration,2025,2025-01-01,2025-12-31,2025,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2013,2013-01-01,2013-12-31,2013,81.000,81.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-16-000022
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2014,2014-01-01,2014-12-31,2014,101.000,101.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-17-000008
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2015,2015-01-01,2015-12-31,2015,104.000,104.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-18-000007
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2016,2016-01-01,2016-12-31,2016,124.000,124.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-19-000004
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2017,2017-01-01,2017-12-31,2017,109.000,109.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-20-000008
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2018,2018-01-01,2018-12-31,2018,114.000,114.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-21-000010
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2019,2019-01-01,2019-12-31,2019,100.000,100.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-22-000019
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2020,2020-01-01,2020-12-31,2020,135.000,135.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-23-000016
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2021,2021-01-01,2021-12-31,2021,346.000,346.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-24-000022
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2022,2022-01-01,2022-12-31,2022,357.000,357.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-25-000014
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2023,2023-01-01,2023-12-31,2023,308.000,308.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2024,2024-01-01,2024-12-31,2024,268.000,268.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-26-000018
+GOOGL,Alphabet,Hyperscaler,interest_expense,duration,2025,2025-01-01,2025-12-31,2025,736.000,736.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001652044-26-000018
 GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2014,,2014-12-31,2014,2992.000,,us-gaap:LongTermDebtNoncurrent,0001652044-16-000022
 GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2015,,2015-12-31,2015,3225.000,,us-gaap:LongTermDebt,0001652044-16-000022
 GOOGL,Alphabet,Hyperscaler,lt_debt,instant,2016,,2016-12-31,2016,4000.000,,us-gaap:LongTermDebt,0001652044-17-000008
@@ -1939,6 +2050,21 @@ META,Meta,Hyperscaler,impairment,duration,2022,2022-01-01,2022-12-31,2022,2218.0
 META,Meta,Hyperscaler,impairment,duration,2023,2023-01-01,2023-12-31,2023,2432.000,2432.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001628280-26-003942
 META,Meta,Hyperscaler,impairment,duration,2024,2024-01-01,2024-12-31,2024,383.000,383.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001628280-26-003942
 META,Meta,Hyperscaler,impairment,duration,2025,2025-01-01,2025-12-31,2025,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001628280-26-003942
+META,Meta,Hyperscaler,interest_expense,duration,2010,2010-01-01,2010-12-31,2010,22.000,22.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001326801-13-000003
+META,Meta,Hyperscaler,interest_expense,duration,2011,2011-01-01,2011-12-31,2011,42.000,42.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001326801-14-000007
+META,Meta,Hyperscaler,interest_expense,duration,2012,2012-01-01,2012-12-31,2012,51.000,51.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001326801-15-000006
+META,Meta,Hyperscaler,interest_expense,duration,2013,2013-01-01,2013-12-31,2013,56.000,56.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001326801-16-000043
+META,Meta,Hyperscaler,interest_expense,duration,2014,2014-01-01,2014-12-31,2014,23.000,23.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001326801-17-000007
+META,Meta,Hyperscaler,interest_expense,duration,2015,2015-01-01,2015-12-31,2015,23.000,23.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001326801-18-000009
+META,Meta,Hyperscaler,interest_expense,duration,2016,2016-01-01,2016-12-31,2016,10.000,10.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001326801-19-000009
+META,Meta,Hyperscaler,interest_expense,duration,2017,2017-01-01,2017-12-31,2017,6.000,6.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001326801-20-000013
+META,Meta,Hyperscaler,interest_expense,duration,2018,2018-01-01,2018-12-31,2018,9.000,9.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001326801-20-000013
+META,Meta,Hyperscaler,interest_expense,duration,2019,2019-01-01,2019-12-31,2019,20.000,20.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001326801-20-000013
+META,Meta,Hyperscaler,interest_expense,duration,2021,2021-01-01,2021-12-31,2021,23.000,23.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001326801-24-000012
+META,Meta,Hyperscaler,interest_expense,duration,2022,2022-01-01,2022-12-31,2022,185.000,185.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001326801-25-000017
+META,Meta,Hyperscaler,interest_expense,duration,2023,2023-01-01,2023-12-31,2023,446.000,446.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-26-003942
+META,Meta,Hyperscaler,interest_expense,duration,2024,2024-01-01,2024-12-31,2024,715.000,715.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-26-003942
+META,Meta,Hyperscaler,interest_expense,duration,2025,2025-01-01,2025-12-31,2025,1165.000,1165.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-26-003942
 META,Meta,Hyperscaler,lt_debt,instant,2011,,2011-12-31,2011,0.000,,us-gaap:LongTermDebtNoncurrent,0001326801-13-000003
 META,Meta,Hyperscaler,lt_debt,instant,2012,,2012-12-31,2012,1500.000,,us-gaap:LongTermDebtNoncurrent,0001326801-14-000007
 META,Meta,Hyperscaler,lt_debt,instant,2013,,2013-12-31,2013,0.000,,us-gaap:LongTermDebtNoncurrent,0001326801-14-000007
@@ -2223,6 +2349,25 @@ MSFT,Microsoft,Hyperscaler,impairment,duration,2017,2016-07-01,2017-06-30,2017,0
 MSFT,Microsoft,Hyperscaler,impairment,duration,2018,2017-07-01,2018-06-30,2018,0.000,0.000,us-gaap:AssetImpairmentCharges,0001564590-18-019062
 MSFT,Microsoft,Hyperscaler,impairment,duration,2020,2019-07-01,2020-06-30,2020,161.000,161.000,us-gaap:OperatingLeaseImpairmentLoss,0001564590-21-039151
 MSFT,Microsoft,Hyperscaler,impairment,duration,2025,2024-07-01,2025-06-30,2025,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0000950170-25-100235
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2008,2007-07-01,2008-06-30,2008,106.000,106.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-10-171791
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2009,2008-07-01,2009-06-30,2009,38.000,38.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-11-200680
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2010,2009-07-01,2010-06-30,2010,151.000,151.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-12-316848
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2011,2010-07-01,2011-06-30,2011,295.000,295.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-13-455144
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2012,2011-07-01,2012-06-30,2012,380.000,380.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-14-289961
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2013,2012-07-01,2013-06-30,2013,429.000,429.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-15-353706
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2014,2013-07-01,2014-06-30,2014,597.000,597.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-16-662209
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2015,2014-07-01,2015-06-30,2015,781.000,781.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001564590-17-014900
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2016,2015-07-01,2016-06-30,2016,1243.000,1243.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001564590-18-019062
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2017,2016-07-01,2017-06-30,2017,2222.000,2222.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001564590-19-027952
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2018,2017-07-01,2018-06-30,2018,2733.000,2733.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001564590-20-034944
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2019,2018-07-01,2019-06-30,2019,2686.000,2686.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001564590-21-039151
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2020,2019-07-01,2020-06-30,2020,2591.000,2591.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001564590-22-026876
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2021,2020-07-01,2021-06-30,2021,2346.000,2346.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000950170-23-035122
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2022,2021-07-01,2022-06-30,2022,2063.000,2063.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000950170-24-132722
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2023,2022-07-01,2023-06-30,2023,1968.000,1968.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000950170-25-100235
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2024,2023-07-01,2024-06-30,2024,2935.000,2935.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2025,2024-07-01,2025-06-30,2025,2385.000,2385.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-323660
+MSFT,Microsoft,Hyperscaler,interest_expense,duration,2026,2025-07-01,2026-06-30,2026,3051.000,3051.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-323660
 MSFT,Microsoft,Hyperscaler,lt_debt,instant,2009,,2009-06-30,2009,3746.000,,us-gaap:LongTermDebtNoncurrent,0001193125-10-171791
 MSFT,Microsoft,Hyperscaler,lt_debt,instant,2010,,2010-06-30,2010,4900.000,,us-gaap:LongTermDebt,0001193125-11-200680
 MSFT,Microsoft,Hyperscaler,lt_debt,instant,2011,,2011-06-30,2011,11900.000,,us-gaap:LongTermDebt,0001193125-12-316848
@@ -2473,6 +2618,16 @@ NBIS,Nebius,Neocloud,impairment,duration,2022,2022-01-01,2022-12-31,2022,39.000,
 NBIS,Nebius,Neocloud,impairment,duration,2023,2023-01-01,2023-12-31,2023,84.000,84.000,us-gaap:GoodwillAndIntangibleAssetImpairment,0001558370-24-005891
 NBIS,Nebius,Neocloud,impairment,duration,2024,2024-01-01,2024-12-31,2024,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001104659-26-052948
 NBIS,Nebius,Neocloud,impairment,duration,2025,2025-01-01,2025-12-31,2025,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001104659-26-052948
+NBIS,Nebius,Neocloud,interest_expense,duration,2016,2016-01-01,2016-12-31,2016,19.900,19.900,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001513845-17-000004
+NBIS,Nebius,Neocloud,interest_expense,duration,2017,2017-01-01,2017-12-31,2017,15.600,15.600,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001513845-18-000013
+NBIS,Nebius,Neocloud,interest_expense,duration,2018,2018-01-01,2018-12-31,2018,13.600,13.600,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001513845-19-000009
+NBIS,Nebius,Neocloud,interest_expense,duration,2019,2019-01-01,2019-12-31,2019,0.900,0.900,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001558370-20-003563
+NBIS,Nebius,Neocloud,interest_expense,duration,2020,2020-01-01,2020-12-31,2020,32.100,32.100,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001513845-21-000014
+NBIS,Nebius,Neocloud,interest_expense,duration,2021,2021-01-01,2021-12-31,2021,50.000,50.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001558370-22-005654
+NBIS,Nebius,Neocloud,interest_expense,duration,2022,2022-01-01,2022-12-31,2022,48.300,48.300,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001558370-23-006319
+NBIS,Nebius,Neocloud,interest_expense,duration,2023,2023-01-01,2023-12-31,2023,0.000,0.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001104659-26-052948
+NBIS,Nebius,Neocloud,interest_expense,duration,2024,2024-01-01,2024-12-31,2024,0.000,0.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001104659-26-052948
+NBIS,Nebius,Neocloud,interest_expense,duration,2025,2025-01-01,2025-12-31,2025,61.500,61.500,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001104659-26-052948
 NBIS,Nebius,Neocloud,lt_debt,instant,2025,,2025-12-31,2025,4127.700,,manual:total_debt,0001104659-26-126238
 NBIS,Nebius,Neocloud,net_income,duration,2011,2011-01-01,2011-12-31,2011,179.300,179.300,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001047469-12-002052
 NBIS,Nebius,Neocloud,net_income,duration,2016,2016-01-01,2016-12-31,2016,111.800,111.800,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001513845-17-000004
@@ -2659,6 +2814,25 @@ NVDA,Nvidia,Chips & servers,impairment,duration,2023,2022-01-31,2023-01-29,2022,
 NVDA,Nvidia,Chips & servers,impairment,duration,2024,2023-01-30,2024-01-28,2023,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,impairment,duration,2025,2024-01-29,2025-01-26,2024,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,impairment,duration,2026,2025-01-27,2026-01-25,2025,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2008,2007-01-29,2008-01-27,2007,0.054,0.054,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-10-000006
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2009,2008-01-28,2009-01-25,2008,0.406,0.406,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-11-000015
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2010,2009-01-26,2010-01-31,2009,3.320,3.320,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-12-000013
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2011,2010-02-01,2011-01-30,2010,3.127,3.127,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-13-000008
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2012,2011-01-31,2012-01-29,2011,3.089,3.089,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-14-000030
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2013,2012-01-30,2013-01-27,2012,3.294,3.294,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-15-000036
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2014,2013-01-28,2014-01-26,2013,10.000,10.443,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-16-000205
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2015,2014-01-27,2015-01-25,2014,46.000,46.133,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-17-000027
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2016,2015-01-26,2016-01-31,2015,47.000,47.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-18-000010
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2017,2016-02-01,2017-01-29,2016,58.000,58.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-19-000023
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2018,2017-01-30,2018-01-28,2017,61.000,61.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-20-000010
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2019,2018-01-29,2019-01-27,2018,58.000,58.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-21-000010
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2020,2019-01-28,2020-01-26,2019,52.000,52.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-22-000036
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2021,2020-01-27,2021-01-31,2020,184.000,184.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-23-000017
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2022,2021-02-01,2022-01-30,2021,236.000,236.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-24-000029
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2023,2022-01-31,2023-01-29,2022,262.000,262.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-25-000023
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2024,2023-01-30,2024-01-28,2023,257.000,257.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2025,2024-01-29,2025-01-26,2024,247.000,247.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-26-000021
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2026,2025-01-27,2026-01-25,2025,259.000,259.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,lt_debt,instant,2013,,2013-01-27,2012,0.000,,us-gaap:LongTermDebt,0001045810-14-000030
 NVDA,Nvidia,Chips & servers,lt_debt,instant,2014,,2014-01-26,2013,1356.375,,us-gaap:LongTermDebt,0001045810-15-000036
 NVDA,Nvidia,Chips & servers,lt_debt,instant,2015,,2015-01-25,2014,1384.000,,us-gaap:LongTermDebt,0001045810-16-000205
@@ -2967,6 +3141,25 @@ ORCL,Oracle,Hyperscaler,impairment,duration,2023,2022-06-01,2023-05-31,2023,0.00
 ORCL,Oracle,Hyperscaler,impairment,duration,2024,2023-06-01,2024-05-31,2024,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,impairment,duration,2025,2024-06-01,2025-05-31,2025,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,impairment,duration,2026,2025-06-01,2026-05-31,2026,0.000,0.000,us-gaap:GoodwillImpairmentLoss,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2008,2007-06-01,2008-05-31,2008,-394.000,-394.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-10-151896
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2009,2008-06-01,2009-05-31,2009,630.000,-630.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-11-174819
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2010,2009-06-01,2010-05-31,2010,754.000,-754.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-12-284007
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2011,2010-06-01,2011-05-31,2011,808.000,808.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-13-272832
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2012,2011-06-01,2012-05-31,2012,766.000,766.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-14-251351
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2013,2012-06-01,2013-05-31,2013,797.000,797.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-15-235239
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2014,2013-06-01,2014-05-31,2014,914.000,914.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-16-628942
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2015,2014-06-01,2015-05-31,2015,1143.000,1143.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-17-214833
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2016,2015-06-01,2016-05-31,2016,1467.000,1467.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-18-201034
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2017,2016-06-01,2017-05-31,2017,1798.000,1798.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001564590-19-023119
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2018,2017-06-01,2018-05-31,2018,2025.000,2025.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001564590-20-030125
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2019,2018-06-01,2019-05-31,2019,2082.000,2082.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001564590-21-033616
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2020,2019-06-01,2020-05-31,2020,1995.000,1995.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001564590-22-023675
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2021,2020-06-01,2021-05-31,2021,2496.000,2496.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000950170-23-028914
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2022,2021-06-01,2022-05-31,2022,2755.000,2755.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000950170-24-075605
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2023,2022-06-01,2023-05-31,2023,3505.000,3505.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0000950170-25-087926
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2024,2023-06-01,2024-05-31,2024,3514.000,3514.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2025,2024-06-01,2025-05-31,2025,3578.000,3578.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-277521
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2026,2025-06-01,2026-05-31,2026,4599.000,4599.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,lt_debt,instant,2009,,2009-05-31,2009,9237.000,,us-gaap:LongTermNotesPayable,0001193125-10-151896
 ORCL,Oracle,Hyperscaler,lt_debt,instant,2010,,2010-05-31,2010,11510.000,,us-gaap:LongTermNotesPayable,0001193125-11-174819
 ORCL,Oracle,Hyperscaler,lt_debt,instant,2011,,2011-05-31,2011,14772.000,,us-gaap:LongTermNotesPayable,0001193125-12-284007
@@ -3256,6 +3449,23 @@ SMCI,Super Micro,Chips & servers,impairment,duration,2023,2022-07-01,2023-06-30,
 SMCI,Super Micro,Chips & servers,impairment,duration,2024,2023-07-01,2024-06-30,2024,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,impairment,duration,2025,2024-07-01,2025-06-30,2025,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,impairment,duration,2026,2025-07-01,2026-06-30,2026,0.000,0.000,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2010,2009-07-01,2010-06-30,2010,0.383,0.383,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001445305-12-002860
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2011,2010-07-01,2011-06-30,2011,0.686,0.686,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001445305-13-002262
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2012,2011-07-01,2012-06-30,2012,0.717,0.717,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001445305-14-003958
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2013,2012-07-01,2013-06-30,2013,0.610,0.610,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-15-008827
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2014,2013-07-01,2014-06-30,2014,0.757,0.757,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001628280-16-019274
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2015,2014-07-01,2015-06-30,2015,0.965,0.965,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001375365-19-000039
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2016,2015-07-01,2016-06-30,2016,1.594,1.594,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001375365-19-000039
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2017,2016-07-01,2017-06-30,2017,2.300,2.300,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001375365-19-000079
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2018,2017-07-01,2018-06-30,2018,5.726,5.726,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001375365-20-000064
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2019,2018-07-01,2019-06-30,2019,6.690,6.690,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001375365-21-000060
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2020,2019-07-01,2020-06-30,2020,2.236,2.236,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001375365-22-000103
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2021,2020-07-01,2021-06-30,2021,2.485,2.485,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001375365-23-000036
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2022,2021-07-01,2022-06-30,2022,6.413,6.413,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001375365-25-000004
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2023,2022-07-01,2023-06-30,2023,10.491,10.491,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001375365-25-000027
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2024,2023-07-01,2024-06-30,2024,19.352,19.352,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2025,2024-07-01,2025-06-30,2025,59.573,59.573,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,interest_expense,duration,2026,2025-07-01,2026-06-30,2026,194.574,194.574,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001375365-26-000022
 SMCI,Super Micro,Chips & servers,lt_debt,instant,2011,,2011-06-30,2011,27.596,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001445305-12-002860
 SMCI,Super Micro,Chips & servers,lt_debt,instant,2012,,2012-06-30,2012,29.957,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001445305-12-003503
 SMCI,Super Micro,Chips & servers,lt_debt,instant,2013,,2013-06-30,2013,17.432,,us-gaap:ShortTermBorrowings+us-gaap:LongTermDebtNoncurrent,0001445305-14-003958

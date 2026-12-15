@@ -26,3 +26,7 @@ P23,"Computers + communication equipment ÷ GDP, 2026Q3 (like-for-like)",0.0222,
 P23,"Computers + communication equipment ÷ GDP, 2000Q4 (like-for-like)",0.0224,0.0224,5e-05,ratio,True,docs/p23_feedback.csv
 P17/P23,"Required AI revenue, central case, 12 months to Sep 2026 (US$B)",259.0,259.1719,0.5,US$B,True,docs/p17_required_revenue.md
 P17,"Cloud revenue (Microsoft Cloud, Google Cloud, AWS, OCI), 12 months to Sep 2026 (US$B)",506.0,505.893,0.5,US$B,True,docs/p17_required_revenue.md
+P23+,"Neocloud capex ÷ EBITDA, 12 months to Sep 2026",8.05,8.0528,0.05,ratio,True,docs/p23_followups.md
+P23+,Hyperscaler EBITDA added since 2022 ÷ capex since 2023,0.29,0.2865,0.005,ratio,True,docs/p23_followups.md
+P23+,"ORCL EBITDA ÷ interest expense, 12 months to Sep 2026",6.65,6.6491,0.05,×,True,docs/p23_followups.md
+P23+,"CRWV EBITDA ÷ interest expense, 12 months to Sep 2026",2.46,2.458,0.05,×,True,docs/p23_followups.md

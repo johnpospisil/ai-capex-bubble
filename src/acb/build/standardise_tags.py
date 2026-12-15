@@ -71,6 +71,9 @@ CONCEPTS = [
             (G + "ShareBasedCompensation", G + "AllocatedShareBasedCompensationExpense")),
     Concept("deferred_tax", "Deferred income taxes (cash-flow add-back)", "duration",
             (G + "DeferredIncomeTaxExpenseBenefit|" + G + "DeferredIncomeTaxesAndTaxCredits",)),
+    # P23 follow-up: interest coverage. Expensed interest only (capitalised interest on construction is excluded).
+    Concept("interest_expense", "Interest expense (expensed, excl. capitalised interest)", "duration",
+            (G + "InterestExpenseNonoperating|" + G + "InterestExpense|" + G + "InterestExpenseDebt",)),
     Concept("da", "Depreciation & amortization (cash-flow statement)", "duration",
             (G + "DepreciationDepletionAndAmortization|" + G + "DepreciationAmortizationAndAccretionNet|"
              + G + "DepreciationAndAmortization",),

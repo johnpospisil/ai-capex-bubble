@@ -50,7 +50,9 @@ format-links: [typst]
 
 **Wording changed:** "needs" → "would need" for the revenue requirement; "a shift from cash-flow funding to debt" → more borrowing while net debt rose by only 13% of capex; the neocloud cash-flow strength now notes customer prepayments; "never seen in corporate history" and "looks more like 2000" were softened.
 
-**Not yet done (suggested by the reviewers):** valuation measures (market values, implied growth, equity issuance); realised returns on the capital deployed; interest coverage and debt maturities, especially at Oracle and CoreWeave; how much of the suppliers' backlog depends on OpenAI; and market signals such as credit spreads.
+**Follow-ups done afterwards:** neoclouds on EBITDA and incurred capex; returns on the capital deployed; interest coverage and debt maturities; a caveat on Alphabet's purchase commitments ([notes](https://github.com/johnpospisil/ai-capex-bubble/blob/main/docs/p23_followups.md)).
+
+**Not done (suggested by the reviewers):** valuation measures (market values, implied growth, equity issuance); a merger-adjusted carrier group; an infrastructure-only cloud yardstick; an Oracle case study; and market signals such as credit spreads.
 
 # What the report asks and answers
 

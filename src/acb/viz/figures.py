@@ -1337,6 +1337,88 @@ def fragile_end() -> list[Path]:
     return save(fig, "p19_fragile_end", width=1200, height=720)
 
 
+def returns_and_coverage() -> list[Path]:
+    """P23 follow-ups: EBITDA added ÷ capex spent (both eras) and EBITDA ÷ interest expense by company."""
+    r = pd.read_csv(PROCESSED / "followup_returns.csv")
+    r = r[r.measure == "ebitda"]
+    ic = pd.read_csv(PROCESSED / "followup_interest_coverage.csv")
+    blue, purple, orange = GROUP_COLORS["Hyperscalers"], GROUP_COLORS["Telecom carriers"], GROUP_COLORS["Neoclouds"]
+    ink, ink2 = LIGHT["ink"], LIGHT["ink2"]
+    fig = make_subplots(rows=1, cols=2, horizontal_spacing=0.2, column_widths=[0.45, 0.55], subplot_titles=(
+        "<b>Profit added ÷ capex spent</b><br><sup>EBITDA added since the year before the boom ÷ capex since</sup>",
+        "<b>Interest coverage</b><br><sup>EBITDA ÷ interest expense (log scale)</sup>"))
+    labels = {("Hyperscalers", "2026 TTM"): "Hyperscalers<br>2022 → 12 mo. to Sep 2026",
+              ("Telecom carriers (AT&T, Sprint, WorldCom)", "1999"): "Telecom carriers<br>1996 → 1999 (same stage)",
+              ("Telecom carriers (AT&T, Sprint, WorldCom)", "2000"): "Telecom carriers<br>1996 → 2000 (peak)"}
+    rows = [dict(label=labels[(g, str(e))], color=blue if g == "Hyperscalers" else purple, all=v, lag=lv, cap=c)
+            for g, e, v, lv, c in zip(r.group, r.end_period, r.return_on_capex, r.return_lagged, r.capex_musd)]
+    rows = rows[::-1]
+    y = [d["label"] for d in rows]
+    for key, name, open_ in (("lag", "only capex spent a year or more earlier", True),
+                             ("all", "all capex spent since", False)):
+        fig.add_trace(go.Scatter(
+            x=[d[key] for d in rows], y=y, mode="markers+text", name=name, showlegend=False, cliponaxis=False,
+            marker=dict(size=13, color=[LIGHT["surface"] if open_ else d["color"] for d in rows],
+                        line=dict(width=2.5, color=[d["color"] if open_ else LIGHT["surface"] for d in rows])),
+            text=[f"{d[key]:.0%}" for d in rows], textposition="top center", textfont=dict(size=11, color=ink),
+            hovertemplate="%{y}<br>" + name + ": %{x:.0%}<extra></extra>"), row=1, col=1)
+    for d in rows:
+        fig.add_shape(type="line", x0=d["all"], x1=d["lag"], y0=d["label"], y1=d["label"],
+                      line=dict(color=d["color"], width=2), layer="below", row=1, col=1)
+    fig.update_xaxes(tickformat=".0%", range=[0, 0.8], dtick=0.2, row=1, col=1)
+    fig.add_annotation(xref="x domain", yref="y domain", x=0, y=-0.2, xanchor="left", showarrow=False, align="left",
+                       text="● all capex spent since   ○ only capex spent a year or more earlier (in service)<br>"
+                            "Telecom profit includes companies bought (MCI, TCI, MediaOne), so it is an upper bound.",
+                       font=dict(size=11, color=ink2))
+    # coverage dumbbells
+    ic = ic[ic.ticker != "NBIS"].copy()
+    order = ["CRWV", "ORCL", "HYP", "AMZN", "META", "GOOGL", "MSFT"]
+    names = {"HYP": "<b>Hyperscalers</b>", "CRWV": "CoreWeave"}
+    for t in order:
+        d = ic[ic.ticker == t].set_index("period").ebitda_to_interest
+        name = names.get(t, ic[ic.ticker == t].company.iloc[0])
+        col = orange if t == "CRWV" else blue
+        a, b = d.get("2022"), d.get("2026 TTM")
+        if pd.notna(a) and pd.notna(b):
+            fig.add_shape(type="line", x0=a, x1=b, y0=name, y1=name, line=dict(color=col, width=2), layer="below",
+                          row=1, col=2)
+        rising = pd.isna(a) or pd.isna(b) or b >= a
+        for v, open_, lab in ((a, True, "2022"), (b, False, "12 months to Sep 2026")):
+            if pd.isna(v):
+                continue
+            # labels sit outside the pair: earlier value on its far side, latest on the other
+            pos = ("middle left" if open_ else "middle right") if rising else ("middle right" if open_ else "middle left")
+            fig.add_trace(go.Scatter(
+                x=[v], y=[name], mode="markers+text", showlegend=False, cliponaxis=False,
+                marker=dict(size=13, color=LIGHT["surface"] if open_ else col,
+                            line=dict(width=2.5, color=col if open_ else LIGHT["surface"])),
+                text=[f" {v:.1f}× " if v < 10 else f" {v:.0f}× "], textposition=pos,
+                textfont=dict(size=11, color=ink),
+                hovertemplate=f"{name}<br>{lab}: %{{x:.1f}}×<extra></extra>"), row=1, col=2)
+    fig.update_xaxes(type="log", range=[0, 2.6], tickvals=[1, 2, 5, 10, 20, 50, 100, 200],
+                     ticktext=["1×", "2×", "5×", "10×", "20×", "50×", "100×", "200×"], row=1, col=2)
+    fig.update_yaxes(categoryorder="array", categoryarray=[names.get(t, ic[ic.ticker == t].company.iloc[0])
+                                                           for t in order], row=1, col=2)
+    fig.add_annotation(xref="x2 domain", yref="y2 domain", x=0, y=-0.2, xanchor="left", showarrow=False,
+                       align="left", font=dict(size=11, color=ink2),
+                       text="○ 2022   ● 12 months to Sep 2026 (Oracle to Aug)<br>Expensed interest only; interest capitalised "
+                            "into construction<br>is left out. Meta 2022: none expensed.")
+    fig.update_layout(
+        title=dict(text="Each dollar of hyperscaler capex since 2023 has come with about 29 cents of extra yearly EBITDA, "
+                        "near the carriers' 34% at the same stage;<br>interest is small next to EBITDA for most, but "
+                        "CoreWeave's EBITDA covers its interest only 2.5 times",
+                   font=dict(size=17)),
+        margin=dict(l=210, r=90, t=150, b=140), height=640,
+        annotations=list(fig.layout.annotations) + [dict(
+            xref="paper", yref="paper", x=0, y=-0.32, xanchor="left", showarrow=False, align="left",
+            font=dict(size=10, color=ink2),
+            text="Sources: followup_returns.csv, followup_interest_coverage.csv (XBRL panel; telecom 10-Ks P13). "
+                 "Capex incl. finance-lease assets taken on. Profit growth is credited wholly to the capex.")])
+    pd.concat([r.assign(chart="returns"), ic.assign(chart="coverage")]).to_csv(
+        FIGURES / "p23_returns_and_coverage.csv", index=False)
+    return save(fig, "p23_returns_and_coverage", width=1300, height=640)
+
+
 def social_card() -> list[Path]:
     """Social card (1200 x 630, Open Graph / X): the headline number beside a compact hero chart."""
     from acb.models.hero import AI_START, TELECOM_START, aligned
@@ -1388,6 +1470,6 @@ if __name__ == "__main__":
     for fn in (social_card, tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
                bonds_and_leases, funding_gap, telecom_capex, ratio_small_multiples,
                hero_capex_to_ocf, hero_alignment_sensitivity, depreciation_effect, model_check,
-               required_revenue_fan, robustness, fragile_end):
+               required_revenue_fan, robustness, fragile_end, returns_and_coverage):
         for p in fn():
             print(p)

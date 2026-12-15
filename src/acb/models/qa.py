@@ -164,6 +164,21 @@ def claims() -> pd.DataFrame:
     cloud = k[k.quarter.isin(TTM)].revenue_musd.sum() / 1e3
     add("P17", "Cloud revenue (Microsoft Cloud, Google Cloud, AWS, OCI), 12 months to Sep 2026 (US$B)", 506, cloud,
         0.5, "US$B", "docs/p17_required_revenue.md")
+    # P23 follow-ups (models/followups.py), recomputed from the quarterly panel by plain sums.
+    n = _ttm(["CRWV", "NBIS"], ["capex", LEASE, "operating_income", "da"])
+    add("P23+", "Neocloud capex ÷ EBITDA, 12 months to Sep 2026", 8.05,
+        (n.capex + n[LEASE]) / (n.operating_income + n.da), 0.05, "ratio", "docs/p23_followups.md")
+    q = _pq()
+    hq = q[q.ticker.isin(HYP)]
+    cx = hq[hq.concept.isin(["capex", LEASE]) & (hq.cal_period >= "2023Q1") & (hq.cal_period <= "2026Q3")]
+    e22 = hq[hq.concept.isin(["operating_income", "da"]) & hq.cal_period.str.startswith("2022")].value_musd.sum()
+    e_now = t.operating_income + t.da
+    add("P23+", "Hyperscaler EBITDA added since 2022 ÷ capex since 2023", 0.29, (e_now - e22) / cx.value_musd.sum(),
+        0.005, "ratio", "docs/p23_followups.md")
+    for tick, stated in (("ORCL", 6.65), ("CRWV", 2.46)):
+        o = _ttm([tick], ["operating_income", "da", "interest_expense"])
+        add("P23+", f"{tick} EBITDA ÷ interest expense, 12 months to Sep 2026", stated,
+            (o.operating_income + o.da) / o.interest_expense, 0.05, "×", "docs/p23_followups.md")
     return pd.DataFrame(rows)
 
 

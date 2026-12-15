@@ -18,6 +18,14 @@ The [reviewer packet](review.qmd) was read by two independent AI reviewers, brie
 | Macro comparison made like-for-like (computers + communication equipment in both years) | 1.55% vs 1.24% of GDP | 2.22% vs 2.24% |
 | Lease-adjusted net debt ÷ EBITDA added | −0.02× | 0.42× with lease liabilities; 1.6× also counting leases not yet started |
 
+**Follow-up checks** (also suggested by the reviewers; [`docs/p23_followups.md`](https://github.com/johnpospisil/ai-capex-bubble/blob/main/docs/p23_followups.md)):
+
+- **Neoclouds:** EBITDA is positive (47% of revenue), unlike the fibre builders (−53% in 2000), and capex is 8.1× EBITDA. Counted when incurred rather than paid, their 2025 capex is 4.6–4.8× revenue, against 2.6× in cash.
+- **Returns on capital:** hyperscaler EBITDA added since 2022 is 29% of the capex spent since 2023 (57% counting only capex a year or more old). The carriers were at 34% at the same stage (an upper bound, because it includes profit bought through mergers) and 20% by 2000.
+- **Interest coverage:** hyperscalers 39× (up from 33×), Oracle 6.6×, CoreWeave 2.5×. Expensed interest only.
+- **Maturities:** CoreWeave had $13.4B due within three years at the end of 2025, 4.2× its cash. Oracle had $22.9B, against $31.9B of cash.
+- **Alphabet:** its 6.6× commitments ratio includes energy, content and open purchase orders, so it is an upper bound for AI.
+
 ## Overall assessment: share with the caveats below
 
 - **The ratio findings are sound, but the headline gap to telecom is narrower than first reported.**
@@ -25,7 +33,7 @@ The [reviewer packet](review.qmd) was read by two independent AI reviewers, brie
   - On cash flow less stock pay and the deferred-tax add-back (135%), they reach the carriers' range. Telecom-era cash flow had neither add-back, so this stress case is a fair like-for-like reading.
   - On EBITDA, the hyperscalers (102%) are above the carriers at the same stage (90%) and a little below their 2000 level (109%).
 - **The revenue-requirement finding (P17) is a scenario result, not a measurement.** It must always be shown with its assumptions and its range.
-- **All 27 headline claims recompute**, by an independent route, to the figure stated.
+- **All 31 headline claims recompute**, by an independent route, to the figure stated.
 
 ## Methodology review
 
@@ -123,6 +131,9 @@ Each claim was recomputed by plain sums over the processed or reference tables, 
 | Computers + communication equipment ÷ GDP, 2026 Q3 vs 2000 Q4 (P23, like-for-like) | 2.22% vs 2.24% | same |
 | Required AI revenue, central case (P17/P23), recomputed by a plain loop | $259B | $259.2B |
 | Cloud revenue, 12 months to Sep 2026 (P17) | $506B | $505.9B |
+| Neocloud capex ÷ EBITDA (P23 follow-up) | 8.05× | 8.05× |
+| Hyperscaler EBITDA added since 2022 ÷ capex since 2023 (P23 follow-up) | 29% | 28.7% |
+| Oracle / CoreWeave EBITDA ÷ interest expense (P23 follow-up) | 6.65× / 2.46× | 6.65× / 2.46× |
 
 ## Robustness
 

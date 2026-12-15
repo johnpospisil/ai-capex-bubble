@@ -29,6 +29,7 @@ models:  ## Ratios (P14), hero (P15), depreciation sensitivity (P16), required r
 	uv run python -m acb.models.depreciation_sensitivity
 	uv run python -m acb.models.required_revenue
 	uv run python -m acb.models.p23_review
+	uv run python -m acb.models.followups
 
 qa:  ## Analysis QA (P18): recompute every headline claim, double counting, survivorship, robustness
 	uv run python -m acb.models.qa

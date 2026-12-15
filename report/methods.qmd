@@ -49,6 +49,9 @@ How each figure in the [report](index.qmd) was built. The step-by-step notes for
 | **Net debt** | Borrowings (notes, loans, commercial paper; not leases) − cash and marketable securities. A lease-adjusted version adds operating and finance lease liabilities, and an estimate of the present value of leases not yet commenced (undiscounted total × 0.65, Amazon's payment schedule discounted at 5.5%). |
 | **Leases not yet commenced** | Lease payments committed in signed leases that have not started. These are undiscounted and not on the balance sheet. |
 | **RPO** | Remaining performance obligations: contracted revenue not yet recognised. |
+| **Interest coverage** | EBITDA ÷ interest expense. Expensed interest only: interest capitalised into construction is left out. |
+| **Profit added ÷ capex** | EBITDA (or operating income) added since the year before the boom ÷ capex spent since. All profit growth is credited to the capex. |
+| **Incurred capex** (neoclouds) | Cash capex + equipment taken on but not yet paid for (CoreWeave, Nebius; annual disclosure only). |
 
 **Group ratios** are ratios of group totals, not averages of company ratios.
 

@@ -1,0 +1,15 @@
+measure,group,period,value,unit,note
+EBITDA margin,Neoclouds,2026 TTM,0.47131452988621875,ratio,
+EBITDA margin,Telecom fibre & CLECs,1999,-0.27055783975997333,ratio,
+EBITDA margin,Telecom fibre & CLECs,2000,-0.5333410211318361,ratio,
+Capex ÷ EBITDA,Neoclouds,2026 TTM,8.052841957304752,ratio,
+Capex ÷ EBITDA,Telecom fibre & CLECs,2000,,ratio,EBITDA negative every year 1996-2002
+(OCF − EBITDA) ÷ revenue,Neoclouds,2026 TTM,0.5441378625018632,ratio,mostly customer prepayments
+(OCF − EBITDA) ÷ revenue,Telecom fibre & CLECs,2000,0.47940150488655686,ratio,partly upfront payments for fibre capacity (IRUs)
+OCF ÷ EBITDA,Neoclouds,2026 TTM,2.15451111306334,ratio,
+"Capex ÷ revenue, cash basis (incl. finance leases)",Neoclouds,2025,2.622562182023742,ratio,
+"Capex ÷ revenue, incurred (balance reading)",Neoclouds,2025,4.6215022611645,ratio,
+"Capex ÷ revenue, incurred (flow reading)",Neoclouds,2025,4.7792714810627475,ratio,
+"Capex ÷ revenue, as reported (cash)",Telecom fibre & CLECs,2000,1.9879,ratio,telecom capex is cash; unpaid equipment not extracted
+"Incurred capex (balance reading), US$B",CoreWeave,2025,20.91,US$B,cash capex 10.3B
+"Incurred capex (balance reading), US$B",Nebius,2025,5.2514,US$B,cash capex 4.1B

@@ -380,6 +380,60 @@ FILES: dict[str, FileDoc] = {
         {"area": "Finding the measure belongs to.", "measure": "Measure or variant.", "value": "Result.",
          "value2": "Second result where the row compares two (e.g. 1999 / 2000).",
          "unit": "Unit of `value` (ratio = fraction; US$B; year)."}),
+    "followup_neoclouds.csv": FileDoc(
+        "Review follow-up: neoclouds vs fibre builders on EBITDA and incurred capex", "measure × group × period",
+        "Neoclouds (CoreWeave, Nebius) against the telecom fibre & CLEC builders on EBITDA margin, capex ÷ EBITDA, "
+        "operating cash flow above EBITDA (prepayments), and capex ÷ revenue on a cash and an incurred basis.",
+        "ratios_group.csv, noncash_ppe.csv.", "P23",
+        {"measure": "Measure.", "value": "Result.", "unit": "Unit of `value` (ratio = fraction; US$B).",
+         "note": "Caveat for the row.", "period": "Fiscal year, or 2026 TTM = 12 months to Sep 2026."}),
+    "followup_incurred_capex.csv": FileDoc(
+        "Review follow-up: neocloud capex counted when incurred", "company × fiscal year",
+        "Cash capex plus equipment taken on but not yet paid for (us-gaap:CapitalExpendituresIncurredButNotYetPaid), "
+        "under two readings of that tag: a year-end balance (add its change) or the year's non-cash additions "
+        "(add the amount). Finance-lease assets taken on are added in both.",
+        "noncash_ppe.csv, ratios_company.csv.", "P23",
+        {"year": "Fiscal year.", "capex_cash": "Cash capex, US$ millions.",
+         "leases": "Finance-lease assets taken on, US$ millions.",
+         "noncash_ppe_additions": "Value of the unpaid-capex tag, US$ millions.",
+         "change": "Change in that value from the year before, US$ millions.",
+         "incurred_balance_reading": "Cash capex + change + leases (tag read as a year-end balance), US$ millions.",
+         "incurred_flow_reading": "Cash capex + tag value + leases (tag read as the year's flow), US$ millions."}),
+    "followup_returns.csv": FileDoc(
+        "Review follow-up: profit added per dollar of capex", "group × measure × end period",
+        "EBITDA (or operating income) added since the year before each boom, divided by the capex spent since. "
+        "Credits all profit growth to the capex; telecom includes profit bought through mergers (an upper bound).",
+        "ratios_company.csv, panel_quarterly.csv.", "P23",
+        {"measure": "ebitda, operating_income, or EBITDA per net PP&E added.", "base_period": "Starting period.",
+         "end_period": "End period.", "base_musd": "Profit (or PP&E) in the base period, US$ millions.",
+         "end_musd": "Profit (or PP&E) in the end period, US$ millions.", "added_musd": "Profit added, US$ millions.",
+         "capex_musd": "Capex spent after the base period (incl. finance-lease assets), US$ millions.",
+         "return_on_capex": "added_musd ÷ capex_musd.",
+         "capex_lagged_musd": "Capex spent up to a year before the end period, US$ millions.",
+         "return_lagged": "added_musd ÷ capex_lagged_musd.", "note": "Caveat."}),
+    "followup_interest_coverage.csv": FileDoc(
+        "Review follow-up: interest coverage", "company × period",
+        "EBITDA and operating income divided by expensed interest (capitalised interest excluded), 2022 and the "
+        "12 months to Sep 2026; Nebius by fiscal year. Twelve-month interest is built from each filing's own "
+        "figures (last fiscal year + year to date − the same period a year earlier).",
+        "panel_quarterly.csv, panel_annual.csv, ratios_company.csv, XBRL company facts.", "P23",
+        {"interest_expense": "Interest expense, US$ millions.", "ebitda_to_interest": "EBITDA ÷ interest expense.",
+         "ebit_to_interest": "Operating income ÷ interest expense.", "source_tag": "XBRL tag of the twelve-month "
+         "interest figure.", "note": "Why a ratio is missing, or which companies a group row covers."}),
+    "followup_debt_maturities.csv": FileDoc(
+        "Review follow-up: debt maturities", "company",
+        "Principal due by year from each company's latest 10-K schedule (standard XBRL tags), against cash and "
+        "marketable securities and four quarters of operating cash flow at that date. Nebius tags no schedule.",
+        "XBRL company facts, panel_quarterly.csv.", "P23",
+        {"as_of": "Fiscal year-end of the schedule.", "accn": "Accession number of the 10-K.",
+         "due_1y": "Due within 12 months, US$ millions.", "due_2y": "Due in year two, US$ millions.",
+         "due_3y": "Due in year three, US$ millions.", "due_4y": "Due in year four, US$ millions.",
+         "due_5y": "Due in year five, US$ millions.", "due_after_5y": "Due after year five, US$ millions.",
+         "total_scheduled": "Sum of the schedule, US$ millions.", "cal_period": "Calendar quarter of `as_of`.",
+         "cash_and_securities": "Cash and marketable securities at `as_of`, US$ millions.",
+         "ocf_year": "Operating cash flow, four quarters to `as_of`, US$ millions.",
+         "due_within_3y": "Due within three years, US$ millions.",
+         "due_3y_to_cash": "due_within_3y ÷ cash_and_securities.", "due_3y_to_ocf": "due_within_3y ÷ ocf_year."}),
     "qa_survivorship.csv": FileDoc(
         "QA: telecom survivorship", "telecom group × fiscal year",
         "How many telecom companies report each year, and the ratios on the companies present.",
@@ -513,7 +567,7 @@ CONCEPTS = {
     "marketable_securities": "Marketable securities", "rpo": "Remaining performance obligations",
     "purchase_commitments": "Purchase commitments",
     "fin_lease_rou_added": "Finance-lease assets taken on", "op_lease_rou_added": "Operating-lease assets taken on",
-    "sbc": "Stock-based compensation", "deferred_tax": "Deferred income taxes (cash-flow add-back)",
+    "sbc": "Stock-based compensation", "interest_expense": "Interest expense (expensed)", "deferred_tax": "Deferred income taxes (cash-flow add-back)",
 }
 
 

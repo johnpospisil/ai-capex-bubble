@@ -1,31 +1,31 @@
 folder,file,column,dtype,non_null,description
-processed,panel_quarterly.csv,ticker,str,11742,Stock ticker of the company (AI-era panel).
-processed,panel_quarterly.csv,company,str,11742,Company name.
-processed,panel_quarterly.csv,group,str,11742,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
-processed,panel_quarterly.csv,concept,str,11742,Standardised financial concept (see the concept list on the Data page).
-processed,panel_quarterly.csv,kind,str,11742,"`duration` (flow over a period, e.g. capex) or `instant` (balance at a date, e.g. debt)."
-processed,panel_quarterly.csv,start,str,7533,Start date of the reporting period (YYYY-MM-DD).
-processed,panel_quarterly.csv,end,str,11742,"End date of the reporting period, or the balance-sheet date for instants."
-processed,panel_quarterly.csv,cal_year,int64,11742,Calendar year the period is assigned to (fiscal periods mapped by their midpoint).
-processed,panel_quarterly.csv,cal_quarter,int64,11742,Calendar quarter number 1-4 the period is assigned to.
-processed,panel_quarterly.csv,cal_period,str,11742,"Calendar quarter label, e.g. 2026Q3."
-processed,panel_quarterly.csv,value_musd,float64,11742,"Value, US$ millions."
-processed,panel_quarterly.csv,derived,bool,11742,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
-processed,panel_quarterly.csv,source_tag,str,11742,XBRL tag the value comes from.
-processed,panel_quarterly.csv,accn,str,11238,SEC accession number of the filing the value comes from.
-processed,panel_annual.csv,ticker,str,3408,Stock ticker of the company (AI-era panel).
-processed,panel_annual.csv,company,str,3408,Company name.
-processed,panel_annual.csv,group,str,3408,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
-processed,panel_annual.csv,concept,str,3408,Standardised financial concept (see the concept list on the Data page).
-processed,panel_annual.csv,kind,str,3408,"`duration` (flow over a period, e.g. capex) or `instant` (balance at a date, e.g. debt)."
-processed,panel_annual.csv,fiscal_year,int64,3408,Company's fiscal year.
-processed,panel_annual.csv,start,str,2409,Start date of the reporting period (YYYY-MM-DD).
-processed,panel_annual.csv,end,str,3408,"End date of the reporting period, or the balance-sheet date for instants."
-processed,panel_annual.csv,cal_year,int64,3408,Calendar year the period is assigned to (fiscal periods mapped by their midpoint).
-processed,panel_annual.csv,value_musd,float64,3408,"Value, US$ millions."
-processed,panel_annual.csv,value_first_musd,float64,2409,"Value as first reported (before any later restatement), US$ millions."
-processed,panel_annual.csv,source_tag,str,3408,XBRL tag the value comes from.
-processed,panel_annual.csv,accn,str,3408,SEC accession number of the filing the value comes from.
+processed,panel_quarterly.csv,ticker,str,12448,Stock ticker of the company (AI-era panel).
+processed,panel_quarterly.csv,company,str,12448,Company name.
+processed,panel_quarterly.csv,group,str,12448,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
+processed,panel_quarterly.csv,concept,str,12448,Standardised financial concept (see the concept list on the Data page).
+processed,panel_quarterly.csv,kind,str,12448,"`duration` (flow over a period, e.g. capex) or `instant` (balance at a date, e.g. debt)."
+processed,panel_quarterly.csv,start,str,8239,Start date of the reporting period (YYYY-MM-DD).
+processed,panel_quarterly.csv,end,str,12448,"End date of the reporting period, or the balance-sheet date for instants."
+processed,panel_quarterly.csv,cal_year,int64,12448,Calendar year the period is assigned to (fiscal periods mapped by their midpoint).
+processed,panel_quarterly.csv,cal_quarter,int64,12448,Calendar quarter number 1-4 the period is assigned to.
+processed,panel_quarterly.csv,cal_period,str,12448,"Calendar quarter label, e.g. 2026Q3."
+processed,panel_quarterly.csv,value_musd,float64,12448,"Value, US$ millions."
+processed,panel_quarterly.csv,derived,bool,12448,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
+processed,panel_quarterly.csv,source_tag,str,12448,XBRL tag the value comes from.
+processed,panel_quarterly.csv,accn,str,11944,SEC accession number of the filing the value comes from.
+processed,panel_annual.csv,ticker,str,3618,Stock ticker of the company (AI-era panel).
+processed,panel_annual.csv,company,str,3618,Company name.
+processed,panel_annual.csv,group,str,3618,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
+processed,panel_annual.csv,concept,str,3618,Standardised financial concept (see the concept list on the Data page).
+processed,panel_annual.csv,kind,str,3618,"`duration` (flow over a period, e.g. capex) or `instant` (balance at a date, e.g. debt)."
+processed,panel_annual.csv,fiscal_year,int64,3618,Company's fiscal year.
+processed,panel_annual.csv,start,str,2619,Start date of the reporting period (YYYY-MM-DD).
+processed,panel_annual.csv,end,str,3618,"End date of the reporting period, or the balance-sheet date for instants."
+processed,panel_annual.csv,cal_year,int64,3618,Calendar year the period is assigned to (fiscal periods mapped by their midpoint).
+processed,panel_annual.csv,value_musd,float64,3618,"Value, US$ millions."
+processed,panel_annual.csv,value_first_musd,float64,2619,"Value as first reported (before any later restatement), US$ millions."
+processed,panel_annual.csv,source_tag,str,3618,XBRL tag the value comes from.
+processed,panel_annual.csv,accn,str,3618,SEC accession number of the filing the value comes from.
 processed,tag_availability.csv,ticker,str,238,Stock ticker of the company (AI-era panel).
 processed,tag_availability.csv,company,str,238,Company name.
 processed,tag_availability.csv,group,str,238,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
@@ -313,14 +313,14 @@ processed,cloud_revenue_quarterly.csv,revenue_musd,float64,94,"Revenue in the qu
 processed,cloud_revenue_quarterly.csv,ttm_musd,float64,82,"Revenue, twelve months to the quarter, US$ millions (blank if a quarter is missing)."
 processed,cloud_revenue_quarterly.csv,derived,bool,94,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
 processed,cloud_revenue_quarterly.csv,accn,str,94,SEC accession number of the filing the value comes from.
-processed,qa_claims.csv,prompt,str,27,Project step the claim comes from (P05-P17).
-processed,qa_claims.csv,claim,str,27,The claim as stated.
-processed,qa_claims.csv,stated,float64,27,Value stated in the report.
-processed,qa_claims.csv,recomputed,float64,27,Value recomputed independently.
-processed,qa_claims.csv,tolerance,float64,27,Largest difference accepted.
-processed,qa_claims.csv,unit,str,27,Unit of the values.
-processed,qa_claims.csv,ok,bool,27,True if recomputed is within tolerance of stated.
-processed,qa_claims.csv,doc,str,27,Note or document where the claim is made.
+processed,qa_claims.csv,prompt,str,31,Project step the claim comes from (P05-P17).
+processed,qa_claims.csv,claim,str,31,The claim as stated.
+processed,qa_claims.csv,stated,float64,31,Value stated in the report.
+processed,qa_claims.csv,recomputed,float64,31,Value recomputed independently.
+processed,qa_claims.csv,tolerance,float64,31,Largest difference accepted.
+processed,qa_claims.csv,unit,str,31,Unit of the values.
+processed,qa_claims.csv,ok,bool,31,True if recomputed is within tolerance of stated.
+processed,qa_claims.csv,doc,str,31,Note or document where the claim is made.
 processed,qa_data_quality.csv,ticker,str,70,Stock ticker of the company (AI-era panel).
 processed,qa_data_quality.csv,concept,str,70,Standardised financial concept (see the concept list on the Data page).
 processed,qa_data_quality.csv,expected,int64,70,Quarters expected.
@@ -372,6 +372,63 @@ processed,p23_method_changes.csv,value,float64,33,Result.
 processed,p23_method_changes.csv,value2,float64,9,Second result where the row compares two (e.g. 1999 / 2000).
 processed,p23_method_changes.csv,unit,str,33,Unit of `value` (ratio = fraction; US$B; year).
 processed,p23_method_changes.csv,note,str,26,Free-text note.
+processed,followup_neoclouds.csv,measure,str,14,Measure.
+processed,followup_neoclouds.csv,group,str,14,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
+processed,followup_neoclouds.csv,period,str,14,"Fiscal year, or 2026 TTM = 12 months to Sep 2026."
+processed,followup_neoclouds.csv,value,float64,13,Result.
+processed,followup_neoclouds.csv,unit,str,14,Unit of `value` (ratio = fraction; US$B).
+processed,followup_neoclouds.csv,note,str,6,Caveat for the row.
+processed,followup_incurred_capex.csv,ticker,str,7,Stock ticker of the company (AI-era panel).
+processed,followup_incurred_capex.csv,year,int64,7,Fiscal year.
+processed,followup_incurred_capex.csv,revenue,float64,7,"Revenue, US$ millions."
+processed,followup_incurred_capex.csv,capex_cash,float64,7,"Cash capex, US$ millions."
+processed,followup_incurred_capex.csv,leases,float64,7,"Finance-lease assets taken on, US$ millions."
+processed,followup_incurred_capex.csv,capex_incl_leases,float64,7,"Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions."
+processed,followup_incurred_capex.csv,noncash_ppe_additions,float64,7,"Value of the unpaid-capex tag, US$ millions."
+processed,followup_incurred_capex.csv,change,float64,6,"Change in that value from the year before, US$ millions."
+processed,followup_incurred_capex.csv,incurred_balance_reading,float64,6,"Cash capex + change + leases (tag read as a year-end balance), US$ millions."
+processed,followup_incurred_capex.csv,incurred_flow_reading,float64,7,"Cash capex + tag value + leases (tag read as the year's flow), US$ millions."
+processed,followup_incurred_capex.csv,source_url,str,7,Link to the filing or page the value comes from.
+processed,followup_returns.csv,group,str,7,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
+processed,followup_returns.csv,measure,str,7,"ebitda, operating_income, or EBITDA per net PP&E added."
+processed,followup_returns.csv,base_period,str,7,Starting period.
+processed,followup_returns.csv,end_period,str,7,End period.
+processed,followup_returns.csv,base_musd,float64,7,"Profit (or PP&E) in the base period, US$ millions."
+processed,followup_returns.csv,end_musd,float64,7,"Profit (or PP&E) in the end period, US$ millions."
+processed,followup_returns.csv,added_musd,float64,7,"Profit added, US$ millions."
+processed,followup_returns.csv,capex_musd,float64,7,"Capex spent after the base period (incl. finance-lease assets), US$ millions."
+processed,followup_returns.csv,return_on_capex,float64,7,added_musd ÷ capex_musd.
+processed,followup_returns.csv,capex_lagged_musd,float64,6,"Capex spent up to a year before the end period, US$ millions."
+processed,followup_returns.csv,return_lagged,float64,6,added_musd ÷ capex_lagged_musd.
+processed,followup_returns.csv,note,str,7,Caveat.
+processed,followup_interest_coverage.csv,ticker,str,15,Stock ticker of the company (AI-era panel).
+processed,followup_interest_coverage.csv,company,str,15,Company name.
+processed,followup_interest_coverage.csv,period,str,15,Year (e.g. 2025) or a trailing-twelve-month label (e.g. TTM 2026Q3).
+processed,followup_interest_coverage.csv,ebitda,float64,15,"EBITDA = operating income + D&A, US$ millions."
+processed,followup_interest_coverage.csv,operating_income,float64,15,"Operating income, US$ millions."
+processed,followup_interest_coverage.csv,interest_expense,float64,14,"Interest expense, US$ millions."
+processed,followup_interest_coverage.csv,ebitda_to_interest,float64,12,EBITDA ÷ interest expense.
+processed,followup_interest_coverage.csv,ebit_to_interest,float64,12,Operating income ÷ interest expense.
+processed,followup_interest_coverage.csv,net_debt,float64,14,"Total debt minus cash and securities, US$ millions (negative = net cash)."
+processed,followup_interest_coverage.csv,source_tag,str,6,XBRL tag of the twelve-month interest figure.
+processed,followup_interest_coverage.csv,note,str,5,"Why a ratio is missing, or which companies a group row covers."
+processed,followup_debt_maturities.csv,ticker,str,6,Stock ticker of the company (AI-era panel).
+processed,followup_debt_maturities.csv,company,str,6,Company name.
+processed,followup_debt_maturities.csv,as_of,str,6,Fiscal year-end of the schedule.
+processed,followup_debt_maturities.csv,accn,str,6,Accession number of the 10-K.
+processed,followup_debt_maturities.csv,due_1y,float64,6,"Due within 12 months, US$ millions."
+processed,followup_debt_maturities.csv,due_2y,float64,6,"Due in year two, US$ millions."
+processed,followup_debt_maturities.csv,due_3y,float64,6,"Due in year three, US$ millions."
+processed,followup_debt_maturities.csv,due_4y,float64,6,"Due in year four, US$ millions."
+processed,followup_debt_maturities.csv,due_5y,float64,6,"Due in year five, US$ millions."
+processed,followup_debt_maturities.csv,due_after_5y,float64,6,"Due after year five, US$ millions."
+processed,followup_debt_maturities.csv,total_scheduled,float64,6,"Sum of the schedule, US$ millions."
+processed,followup_debt_maturities.csv,cal_period,str,6,Calendar quarter of `as_of`.
+processed,followup_debt_maturities.csv,cash_and_securities,float64,6,"Cash and marketable securities at `as_of`, US$ millions."
+processed,followup_debt_maturities.csv,ocf_year,float64,6,"Operating cash flow, four quarters to `as_of`, US$ millions."
+processed,followup_debt_maturities.csv,due_within_3y,float64,6,"Due within three years, US$ millions."
+processed,followup_debt_maturities.csv,due_3y_to_cash,float64,6,due_within_3y ÷ cash_and_securities.
+processed,followup_debt_maturities.csv,due_3y_to_ocf,float64,6,due_within_3y ÷ ocf_year.
 processed,qa_survivorship.csv,group,str,50,Telecom group.
 processed,qa_survivorship.csv,year,int64,50,"Year (calendar year for the AI panel, fiscal year for telecom)."
 processed,qa_survivorship.csv,n_companies,int64,50,Number of companies with data in the row.

@@ -33,8 +33,8 @@ CC BY 4.0 licence. The code that builds them is in the [repository](https://gith
 
 | File | What one row is | Rows | Contents |
 |---|---|---:|---|
-| **Company panel, quarterly**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_quarterly.csv"><code class="wrap">panel_<wbr>quarterly.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_quarterly.parquet) | company × concept × calendar quarter (long format) | 11,742 | Standardised financials for the 14 AI-era companies, 2015 to Q3 2026: capex, D&A, operating cash flow, revenue, leases, debt, cash, RPO and more. Discrete quarters derived from year-to-date filings; fiscal quarters mapped to calendar quarters. |
-| **Company panel, annual**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_annual.csv"><code class="wrap">panel_<wbr>annual.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_annual.parquet) | company × concept × fiscal year (long format) | 3,408 | The same concepts as the quarterly panel, by fiscal year, with the value as first reported beside the latest value. |
+| **Company panel, quarterly**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_quarterly.csv"><code class="wrap">panel_<wbr>quarterly.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_quarterly.parquet) | company × concept × calendar quarter (long format) | 12,448 | Standardised financials for the 14 AI-era companies, 2015 to Q3 2026: capex, D&A, operating cash flow, revenue, leases, debt, cash, RPO and more. Discrete quarters derived from year-to-date filings; fiscal quarters mapped to calendar quarters. |
+| **Company panel, annual**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_annual.csv"><code class="wrap">panel_<wbr>annual.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_annual.parquet) | company × concept × fiscal year (long format) | 3,618 | The same concepts as the quarterly panel, by fiscal year, with the value as first reported beside the latest value. |
 | **XBRL tag availability**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/tag_availability.csv"><code class="wrap">tag_<wbr>availability.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/tag_availability.parquet) | company × concept | 238 | Which XBRL tags each company uses for each concept, from when, and at what frequency. |
 | **Macro context, quarterly**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_quarterly.csv"><code class="wrap">macro_<wbr>quarterly.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_quarterly.parquet) | calendar quarter | 127 | US investment in equipment, computers, software and communication equipment, GDP, the 10-year Treasury yield and private data-centre construction, 1995 to 2026. |
 | **Macro context, annual**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_annual.csv"><code class="wrap">macro_<wbr>annual.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_annual.parquet) | calendar year | 31 | Annual version of the macro series. |
@@ -51,7 +51,7 @@ CC BY 4.0 licence. The code that builds them is in the [repository](https://gith
 | **Required AI revenue, latest quarter**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_latest.csv"><code class="wrap">required_<wbr>revenue_<wbr>latest.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_latest.parquet) | scenario | 108 | Every scenario at Q3 2026, with the lease layer and the comparison with cloud revenue. |
 | **Revenue comparators**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_comparators.csv"><code class="wrap">required_<wbr>revenue_<wbr>comparators.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_comparators.parquet) | calendar quarter | 31 | Cloud revenue and revenue added since 2022, the yardsticks for the required revenue. |
 | **Cloud segment revenue**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/cloud_revenue_quarterly.csv"><code class="wrap">cloud_<wbr>revenue_<wbr>quarterly.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/cloud_revenue_quarterly.parquet) | company × calendar quarter | 94 | Microsoft Cloud, Google Cloud, AWS and Oracle Cloud Infrastructure revenue from dimensional XBRL facts. |
-| **QA: headline claims recomputed**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.csv"><code class="wrap">qa_<wbr>claims.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.parquet) | claim | 27 | Every headline number in the report, recomputed independently and compared with the stated value. |
+| **QA: headline claims recomputed**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.csv"><code class="wrap">qa_<wbr>claims.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.parquet) | claim | 31 | Every headline number in the report, recomputed independently and compared with the stated value. |
 | **QA: data completeness**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_data_quality.csv"><code class="wrap">qa_<wbr>data_<wbr>quality.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_data_quality.parquet) | company × concept | 70 | Expected vs present quarters for each core concept, and negative values where none should be. |
 | **QA: double-counting checks**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_double_counting.csv"><code class="wrap">qa_<wbr>double_<wbr>counting.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_double_counting.parquet) | check | 5 | Places where the same dollars could be counted twice (e.g. Nvidia revenue is hyperscaler capex) and how the report handles each. |
 | **QA: first-reported vs latest values**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_first_vs_latest.csv"><code class="wrap">qa_<wbr>first_<wbr>vs_<wbr>latest.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_first_vs_latest.parquet) | fiscal year | 11 | Hyperscaler ratios using values as first reported vs after later restatements. |
@@ -59,6 +59,11 @@ CC BY 4.0 licence. The code that builds them is in the [repository](https://gith
 | **QA: required revenue at higher margins**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_margin_extension.csv"><code class="wrap">qa_<wbr>margin_<wbr>extension.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_margin_extension.parquet) | margin | 5 | Required-revenue grid extended to 55% and 65% margins. |
 | **QA: robustness of the headline findings**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_robustness.csv"><code class="wrap">qa_<wbr>robustness.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_robustness.parquet) | test × variant | 37 | The headline ratios recomputed under alternative choices (leave one company out, survivors only, operating cash flow less stock pay, cash capex only, other margins). |
 | **Review (P23): method changes beside the published numbers**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/p23_method_changes.csv"><code class="wrap">p23_<wbr>method_<wbr>changes.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/p23_method_changes.parquet) | area × measure | 33 | Each method change the two reviewers asked for (capex counting leased assets when taken on, OCF quality, capex ÷ EBITDA, alignment, lease-adjusted leverage, required-revenue asset mix, tax and margin), with the published figure for comparison. |
+| **Review follow-up: neoclouds vs fibre builders on EBITDA and incurred capex**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_neoclouds.csv"><code class="wrap">followup_<wbr>neoclouds.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_neoclouds.parquet) | measure × group × period | 14 | Neoclouds (CoreWeave, Nebius) against the telecom fibre & CLEC builders on EBITDA margin, capex ÷ EBITDA, operating cash flow above EBITDA (prepayments), and capex ÷ revenue on a cash and an incurred basis. |
+| **Review follow-up: neocloud capex counted when incurred**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_incurred_capex.csv"><code class="wrap">followup_<wbr>incurred_<wbr>capex.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_incurred_capex.parquet) | company × fiscal year | 7 | Cash capex plus equipment taken on but not yet paid for (us-gaap:CapitalExpendituresIncurredButNotYetPaid), under two readings of that tag: a year-end balance (add its change) or the year's non-cash additions (add the amount). Finance-lease assets taken on are added in both. |
+| **Review follow-up: profit added per dollar of capex**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_returns.csv"><code class="wrap">followup_<wbr>returns.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_returns.parquet) | group × measure × end period | 7 | EBITDA (or operating income) added since the year before each boom, divided by the capex spent since. Credits all profit growth to the capex; telecom includes profit bought through mergers (an upper bound). |
+| **Review follow-up: interest coverage**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_interest_coverage.csv"><code class="wrap">followup_<wbr>interest_<wbr>coverage.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_interest_coverage.parquet) | company × period | 15 | EBITDA and operating income divided by expensed interest (capitalised interest excluded), 2022 and the 12 months to Sep 2026; Nebius by fiscal year. Twelve-month interest is built from each filing's own figures (last fiscal year + year to date − the same period a year earlier). |
+| **Review follow-up: debt maturities**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_debt_maturities.csv"><code class="wrap">followup_<wbr>debt_<wbr>maturities.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_debt_maturities.parquet) | company | 6 | Principal due by year from each company's latest 10-K schedule (standard XBRL tags), against cash and marketable securities and four quarters of operating cash flow at that date. Nebius tags no schedule. |
 | **QA: telecom survivorship**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_survivorship.csv"><code class="wrap">qa_<wbr>survivorship.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_survivorship.parquet) | telecom group × fiscal year | 50 | How many telecom companies report each year, and the ratios on the companies present. |
 
 ## Hand-curated, every value cited (`data/reference/`)
@@ -104,6 +109,7 @@ CC BY 4.0 licence. The code that builds them is in the [repository](https://gith
 | `fin_lease_rou_added` | Finance-lease assets taken on |
 | `op_lease_rou_added` | Operating-lease assets taken on |
 | `sbc` | Stock-based compensation |
+| `interest_expense` | Interest expense (expensed) |
 | `deferred_tax` | Deferred income taxes (cash-flow add-back) |
 
 ## Sources
@@ -768,6 +774,108 @@ Each method change the two reviewers asked for (capex counting leased assets whe
 | `value2` | float64 | Second result where the row compares two (e.g. 1999 / 2000). |
 | `unit` | str | Unit of `value` (ratio = fraction; US$B; year). |
 | `note` | str | Free-text note. |
+
+### `followup_neoclouds.csv` — Review follow-up: neoclouds vs fibre builders on EBITDA and incurred capex
+
+Neoclouds (CoreWeave, Nebius) against the telecom fibre & CLEC builders on EBITDA margin, capex ÷ EBITDA, operating cash flow above EBITDA (prepayments), and capex ÷ revenue on a cash and an incurred basis.
+
+*One row:* measure × group × period. *Source:* ratios_group.csv, noncash_ppe.csv. *Used in:* P23.
+
+| Column | Type | Description |
+|---|---|---|
+| `measure` | str | Measure. |
+| `group` | str | Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor). |
+| `period` | str | Fiscal year, or 2026 TTM = 12 months to Sep 2026. |
+| `value` | float64 | Result. |
+| `unit` | str | Unit of `value` (ratio = fraction; US$B). |
+| `note` | str | Caveat for the row. |
+
+### `followup_incurred_capex.csv` — Review follow-up: neocloud capex counted when incurred
+
+Cash capex plus equipment taken on but not yet paid for (us-gaap:CapitalExpendituresIncurredButNotYetPaid), under two readings of that tag: a year-end balance (add its change) or the year's non-cash additions (add the amount). Finance-lease assets taken on are added in both.
+
+*One row:* company × fiscal year. *Source:* noncash_ppe.csv, ratios_company.csv. *Used in:* P23.
+
+| Column | Type | Description |
+|---|---|---|
+| `ticker` | str | Stock ticker of the company (AI-era panel). |
+| `year` | int64 | Fiscal year. |
+| `revenue` | float64 | Revenue, US$ millions. |
+| `capex_cash` | float64 | Cash capex, US$ millions. |
+| `leases` | float64 | Finance-lease assets taken on, US$ millions. |
+| `capex_incl_leases` | float64 | Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions. |
+| `noncash_ppe_additions` | float64 | Value of the unpaid-capex tag, US$ millions. |
+| `change` | float64 | Change in that value from the year before, US$ millions. |
+| `incurred_balance_reading` | float64 | Cash capex + change + leases (tag read as a year-end balance), US$ millions. |
+| `incurred_flow_reading` | float64 | Cash capex + tag value + leases (tag read as the year's flow), US$ millions. |
+| `source_url` | str | Link to the filing or page the value comes from. |
+
+### `followup_returns.csv` — Review follow-up: profit added per dollar of capex
+
+EBITDA (or operating income) added since the year before each boom, divided by the capex spent since. Credits all profit growth to the capex; telecom includes profit bought through mergers (an upper bound).
+
+*One row:* group × measure × end period. *Source:* ratios_company.csv, panel_quarterly.csv. *Used in:* P23.
+
+| Column | Type | Description |
+|---|---|---|
+| `group` | str | Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor). |
+| `measure` | str | ebitda, operating_income, or EBITDA per net PP&E added. |
+| `base_period` | str | Starting period. |
+| `end_period` | str | End period. |
+| `base_musd` | float64 | Profit (or PP&E) in the base period, US$ millions. |
+| `end_musd` | float64 | Profit (or PP&E) in the end period, US$ millions. |
+| `added_musd` | float64 | Profit added, US$ millions. |
+| `capex_musd` | float64 | Capex spent after the base period (incl. finance-lease assets), US$ millions. |
+| `return_on_capex` | float64 | added_musd ÷ capex_musd. |
+| `capex_lagged_musd` | float64 | Capex spent up to a year before the end period, US$ millions. |
+| `return_lagged` | float64 | added_musd ÷ capex_lagged_musd. |
+| `note` | str | Caveat. |
+
+### `followup_interest_coverage.csv` — Review follow-up: interest coverage
+
+EBITDA and operating income divided by expensed interest (capitalised interest excluded), 2022 and the 12 months to Sep 2026; Nebius by fiscal year. Twelve-month interest is built from each filing's own figures (last fiscal year + year to date − the same period a year earlier).
+
+*One row:* company × period. *Source:* panel_quarterly.csv, panel_annual.csv, ratios_company.csv, XBRL company facts. *Used in:* P23.
+
+| Column | Type | Description |
+|---|---|---|
+| `ticker` | str | Stock ticker of the company (AI-era panel). |
+| `company` | str | Company name. |
+| `period` | str | Year (e.g. 2025) or a trailing-twelve-month label (e.g. TTM 2026Q3). |
+| `ebitda` | float64 | EBITDA = operating income + D&A, US$ millions. |
+| `operating_income` | float64 | Operating income, US$ millions. |
+| `interest_expense` | float64 | Interest expense, US$ millions. |
+| `ebitda_to_interest` | float64 | EBITDA ÷ interest expense. |
+| `ebit_to_interest` | float64 | Operating income ÷ interest expense. |
+| `net_debt` | float64 | Total debt minus cash and securities, US$ millions (negative = net cash). |
+| `source_tag` | str | XBRL tag of the twelve-month interest figure. |
+| `note` | str | Why a ratio is missing, or which companies a group row covers. |
+
+### `followup_debt_maturities.csv` — Review follow-up: debt maturities
+
+Principal due by year from each company's latest 10-K schedule (standard XBRL tags), against cash and marketable securities and four quarters of operating cash flow at that date. Nebius tags no schedule.
+
+*One row:* company. *Source:* XBRL company facts, panel_quarterly.csv. *Used in:* P23.
+
+| Column | Type | Description |
+|---|---|---|
+| `ticker` | str | Stock ticker of the company (AI-era panel). |
+| `company` | str | Company name. |
+| `as_of` | str | Fiscal year-end of the schedule. |
+| `accn` | str | Accession number of the 10-K. |
+| `due_1y` | float64 | Due within 12 months, US$ millions. |
+| `due_2y` | float64 | Due in year two, US$ millions. |
+| `due_3y` | float64 | Due in year three, US$ millions. |
+| `due_4y` | float64 | Due in year four, US$ millions. |
+| `due_5y` | float64 | Due in year five, US$ millions. |
+| `due_after_5y` | float64 | Due after year five, US$ millions. |
+| `total_scheduled` | float64 | Sum of the schedule, US$ millions. |
+| `cal_period` | str | Calendar quarter of `as_of`. |
+| `cash_and_securities` | float64 | Cash and marketable securities at `as_of`, US$ millions. |
+| `ocf_year` | float64 | Operating cash flow, four quarters to `as_of`, US$ millions. |
+| `due_within_3y` | float64 | Due within three years, US$ millions. |
+| `due_3y_to_cash` | float64 | due_within_3y ÷ cash_and_securities. |
+| `due_3y_to_ocf` | float64 | due_within_3y ÷ ocf_year. |
 
 ### `qa_survivorship.csv` — QA: telecom survivorship
 
