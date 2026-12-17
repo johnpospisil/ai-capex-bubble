@@ -137,7 +137,7 @@ do not edit it by hand.
 > Pospisil, J. (2026). *Building Ahead of Demand: Is the AI Capex Boom a Bubble?* Data and code, version 1.0.0.
 > https://github.com/johnpospisil/ai-capex-bubble
 
-Each release is archived on Zenodo with a DOI, shown on the GitHub page. Citation metadata: [`CITATION.cff`](https://github.com/johnpospisil/ai-capex-bubble/blob/main/CITATION.cff).
+Each release is archived on Zenodo; [10.5281/zenodo.25309993](https://doi.org/10.5281/zenodo.25309993) always points to the latest version. Citation metadata: [`CITATION.cff`](https://github.com/johnpospisil/ai-capex-bubble/blob/main/CITATION.cff).
 
 ## Column dictionary
 

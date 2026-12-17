@@ -676,7 +676,7 @@ CITE = f"""\
 > Pospisil, J. (2026). *Building Ahead of Demand: Is the AI Capex Boom a Bubble?* Data and code, version {VERSION}.
 > {REPO}
 
-Each release is archived on Zenodo with a DOI, shown on the GitHub page. Citation metadata: [`CITATION.cff`]({REPO}/blob/main/CITATION.cff).
+Each release is archived on Zenodo; [10.5281/zenodo.25309993](https://doi.org/10.5281/zenodo.25309993) always points to the latest version. Citation metadata: [`CITATION.cff`]({REPO}/blob/main/CITATION.cff).
 """
 
 LICENCE = f"""\

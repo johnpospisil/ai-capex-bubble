@@ -11,6 +11,7 @@ authors:
   - family-names: Pospisil
     given-names: John
 version: 1.0.0
+doi: 10.5281/zenodo.25309993
 date-released: 2026-12-16
 license: CC-BY-4.0
 repository-code: "https://github.com/johnpospisil/ai-capex-bubble"

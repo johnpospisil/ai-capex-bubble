@@ -1,5 +1,7 @@
 # Building Ahead of Demand: Is the AI Capex Boom a Bubble?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25309993.svg)](https://doi.org/10.5281/zenodo.25309993)
+
 Using SEC filings, this project tracks the capital spending, depreciation, lease commitments, debt and cloud revenue of the largest AI spenders quarter by quarter. It then compares their ratios with those of the 1995–2002 telecom boom.
 
 **Report:** https://johnpospisil.github.io/ai-capex-bubble/ · **Data:** [DATA.md](DATA.md) and the [Data page](https://johnpospisil.github.io/ai-capex-bubble/data.html) · **Scenario calculator:** [in the report](https://johnpospisil.github.io/ai-capex-bubble/#calculator)
@@ -64,9 +66,9 @@ tests/           pytest suite, incl. JS-vs-Python parity tests for the calculato
 
 ## How to cite
 
-See [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button uses it). Each release is archived on Zenodo with a DOI.
+See [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button uses it). Each release is archived on Zenodo; [10.5281/zenodo.25309993](https://doi.org/10.5281/zenodo.25309993) always points to the latest version.
 
-> Pospisil, J. (2026). *Building Ahead of Demand: Is the AI Capex Boom a Bubble?* Data and code, version 1.0.0. https://github.com/johnpospisil/ai-capex-bubble
+> Pospisil, J. (2026). *Building Ahead of Demand: Is the AI Capex Boom a Bubble?* Data and code, version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25309993
 
 ## Licence
 
