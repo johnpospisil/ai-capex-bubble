@@ -802,7 +802,7 @@ def hero_capex_to_ocf() -> list[Path]:
     fig = make_subplots(rows=1, cols=2, shared_xaxes=False, horizontal_spacing=0.08, subplot_titles=(
         (f"<b>Capex ÷ operating cash flow</b><br><sup>hyperscalers {hz.capex_to_ocf:.0%} · carriers"
         f" {same.capex_to_ocf:.0%} at the same stage, {cz.capex_to_ocf:.0%} at the peak</sup>"),
-        (f"<b>Capex ÷ EBITDA</b> (not affected by taxes, stock pay or prepayments)<br><sup>hyperscalers"
+        (f"<b>Capex ÷ EBITDA</b> (before tax, no cash-flow add-backs)<br><sup>hyperscalers"
         f" {hz.capex_to_ebitda:.0%} · carriers {same.capex_to_ebitda:.0%} at the same stage,"
         f" {c.set_index('year').loc[2000, 'capex_to_ebitda']:.0%} in 2000</sup>")))
     xr = [h.year_from_start.min() - 0.4, max(h.year_from_start.max(), c.year_from_start.max()) + 0.6]
@@ -1402,7 +1402,7 @@ def returns_and_coverage() -> list[Path]:
     fig.add_annotation(xref="x2 domain", yref="y2 domain", x=0, y=-0.2, xanchor="left", showarrow=False,
                        align="left", font=dict(size=11, color=ink2),
                        text="○ 2022   ● 12 months to Sep 2026 (Oracle to Aug)<br>Expensed interest only; interest capitalised "
-                            "into construction<br>is left out. Meta 2022: none expensed.")
+                            "into construction<br>is left out.")
     fig.update_layout(
         title=dict(text="Each dollar of hyperscaler capex since 2023 has come with about 29 cents of extra yearly EBITDA, "
                         "near the carriers' 34% at the same stage;<br>interest is small next to EBITDA for most, but "

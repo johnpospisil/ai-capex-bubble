@@ -2,23 +2,30 @@ url,where,status,result
 https://www.bloomberg.com/news/articles/2025-08-22/meta-signs-10-billion-google-cloud-computing-deal-amid-ai-race,data/reference/deals.csv,403,blocked (site refuses automated requests; check by hand)
 https://www.bloomberg.com/news/articles/2025-09-15/coreweave-says-nvidia-cloud-contract-valued-at-6-3-billion,data/reference/deals.csv,403,blocked (site refuses automated requests; check by hand)
 https://www.bloomberg.com/news/articles/2026-03-03/anthropic-nears-20-billion-revenue-run-rate-amid-pentagon-feud,data/reference/ai_lab_revenue.csv,403,blocked (site refuses automated requests; check by hand)
+https://www.sec.gov/Archives/edgar/data/101830/000010183097000004/0000101830-97-000004-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
+https://www.sec.gov/Archives/edgar/data/1037949/000092735600000463/0000927356-00-000463-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
 https://apps.bea.gov/iTable/,index.html,200,ok
 https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/,data/reference/deals.csv,200,ok
 https://data.ecb.europa.eu/,index.html,200,ok
 https://docs.astral.sh/uv/,data.html,200,ok
 https://finance.yahoo.com/news/microsoft-signs-9-7-billion-110844856.html,data/reference/deals.csv,200,ok
-https://github.com/johnpospisil/ai-capex-bubble,data.html; index.html; methods.html; methods_notes.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble,data.html; index.html; methods.html; methods_notes.html; review.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/archive/refs/heads/main.zip,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/blob/main/CITATION.cff,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/blob/main/LICENSE,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/blob/main/data/LICENSE,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/data/processed/p23_method_changes.csv,methods_notes.html; review.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/blob/main/data/reference/ai_lab_revenue.csv,index.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/docs/p23_feedback.csv,review.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/docs/p23_followups.md,methods_notes.html; review.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/docs/p23_method_changes.md,methods_notes.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/blob/main/report/data.qmd,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/blob/main/report/index.qmd,index.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/blob/main/report/methods.qmd,methods.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/blob/main/report/methods_notes.md,methods_notes.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/blob/main/report/review.qmd,review.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/blob/main/src/acb/models/qa.py,methods_notes.html,200,ok
-https://github.com/johnpospisil/ai-capex-bubble/issues/new,data.html; index.html; methods.html; methods_notes.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/issues/new,data.html; index.html; methods.html; methods_notes.html; review.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/dictionary.csv,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/cloud_revenue_quarterly.csv,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/cloud_revenue_quarterly.parquet,data.html,200,ok
@@ -26,6 +33,16 @@ https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/deprecia
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/depreciation_sensitivity.parquet,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/depreciation_sensitivity_quarterly.csv,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/depreciation_sensitivity_quarterly.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_debt_maturities.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_debt_maturities.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_incurred_capex.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_incurred_capex.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_interest_coverage.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_interest_coverage.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_neoclouds.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_neoclouds.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_returns.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/followup_returns.parquet,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/funding_annual.csv,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/funding_annual.parquet,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/hero_aligned.csv,data.html,200,ok
@@ -34,6 +51,8 @@ https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_an
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_annual.parquet,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_quarterly.csv,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/macro_quarterly.parquet,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/p23_method_changes.csv,data.html,200,ok
+https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/p23_method_changes.parquet,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_annual.csv,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_annual.parquet,data.html,200,ok
 https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/panel_quarterly.csv,data.html,200,ok
@@ -120,7 +139,6 @@ https://www.sec.gov/Archives/edgar/data/1013740/000101374000000009/0001013740-00
 https://www.sec.gov/Archives/edgar/data/1015126/000095013300001269/0000950133-00-001269-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
 https://www.sec.gov/Archives/edgar/data/1015126/000104746999012070/0001047469-99-012070-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
 https://www.sec.gov/Archives/edgar/data/101830/000010183096000009/0000101830-96-000009-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
-https://www.sec.gov/Archives/edgar/data/101830/000010183097000004/0000101830-97-000004-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
 https://www.sec.gov/Archives/edgar/data/101830/000010183098000015/0000101830-98-000015-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
 https://www.sec.gov/Archives/edgar/data/101830/000095013100001968/0000950131-00-001968-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
 https://www.sec.gov/Archives/edgar/data/101830/000095013101001515/0000950131-01-001515-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
@@ -179,7 +197,6 @@ https://www.sec.gov/Archives/edgar/data/1018724/000119312520158910/d898756d424b2
 https://www.sec.gov/Archives/edgar/data/1018724/000119312521157863/d123111d424b2.htm,data/reference/bond_issues.csv,200,ok
 https://www.sec.gov/Archives/edgar/data/1018724/000119312522103074/d318345d424b5.htm,data/reference/bond_issues.csv,200,ok
 https://www.sec.gov/Archives/edgar/data/1018724/000119312522295511/d423388d424b5.htm,data/reference/bond_issues.csv,200,ok
-https://www.sec.gov/Archives/edgar/data/1037949/000092735600000463/0000927356-00-000463-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
 https://www.sec.gov/Archives/edgar/data/1037949/000092735698000349/0000927356-98-000349-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
 https://www.sec.gov/Archives/edgar/data/1037949/000092735699000382/0000927356-99-000382-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok
 https://www.sec.gov/Archives/edgar/data/1037949/000103570401000204/0001035704-01-000204-index.htm,data/reference/telecom_discrepancies.csv; data/reference/telecom_financials.csv,200,ok

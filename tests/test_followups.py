@@ -33,3 +33,12 @@ def test_ttm_prefers_the_tag_with_the_latest_figure():
         _fact("InterestExpenseDebt", "2025-01-01", "2025-12-31", 20),
     ])
     assert ttm_from_filings(f, "X") == (20, "InterestExpenseDebt")
+
+
+def test_meta_2022_interest_comes_from_the_annual_figure():
+    """Meta tags no full set of 2022 quarters; its 10-K shows $185M for the year."""
+    from acb.config import PROCESSED
+    d = pd.read_csv(PROCESSED / "followup_interest_coverage.csv")
+    m = d[(d.ticker == "META") & (d.period == "2022")].iloc[0]
+    assert m.interest_expense == 185
+    assert d[d.ticker.isin(["MSFT", "GOOGL", "AMZN", "META", "ORCL"])].ebitda_to_interest.notna().all()

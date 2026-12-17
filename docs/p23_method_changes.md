@@ -49,7 +49,7 @@ Every change below is computed beside the earlier figure by `src/acb/models/p23_
 - Formula: charge = (CRF(*r*, *L*) − tax ÷ *L*) ÷ (1 − tax), on the server half over *L* and the other half over 20 years; required revenue = charges ÷ margin. `required_revenue.required_mixed`; the calculator (`report/js/calculator.js`) uses the same formula and matches within 0.01%.
 - Sensitivities: margin 45% $288B, 55% $236B; buildings charged a year after the spend $207B; servers 60% of capex $279B; 3-year server life $344B.
 - Grid (108 scenarios, margins 35/50/65%): **$110B–$703B**, median $276B; 89 of 108 at or below the revenue added since 2022 ($416B).
-- Servers were 43% of the rise in gross PP&E since 2023, so a 50% server share is not low.
+- Servers were 43% of the rise in gross PP&E since 2023. That is a lower bound (retired servers leave the total), so the true share could be above the assumed 50%; at 60% the central case rises to $279B.
 - Margin-free check: the pre-tax capital charge is $130B a year, against $417B of EBITDA added since 2022 ($296B → $712B).
 - Layers: neoclouds $26B, leases not yet started $148B; with both, $433B.
 

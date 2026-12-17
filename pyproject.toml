@@ -1,6 +1,6 @@
 [project]
 name = "acb"
-version = "0.9.0"
+version = "1.0.0"
 description = "Is the AI capex boom a bubble? SEC XBRL analysis of AI capital spending vs the 1996-2001 telecom boom."
 readme = "README.md"
 license = "MIT"

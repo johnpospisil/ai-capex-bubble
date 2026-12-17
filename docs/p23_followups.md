@@ -41,9 +41,9 @@ EBITDA ÷ expensed interest (interest capitalised into construction is excluded,
 | Microsoft | 49× | 64× |
 | Alphabet | 247× | 60× (decrease) |
 | Amazon | 23× | 41× |
-| Meta | none expensed | 40× |
+| Meta | 203× | 40× (decrease) |
 | Oracle (to Aug) | 6.2× | 6.6× |
-| Hyperscalers (2022 without Meta) | 33× | 39× |
+| Hyperscalers | 37× | 39× |
 | CoreWeave | — | 2.5× (operating income −$0.08B vs interest $2.1B) |
 | Nebius | EBITDA negative | EBITDA negative |
 

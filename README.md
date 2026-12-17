@@ -64,9 +64,9 @@ tests/           pytest suite, incl. JS-vs-Python parity tests for the calculato
 
 ## How to cite
 
-See [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button uses it). A Zenodo DOI will be added with the v1.0 release.
+See [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button uses it). Each release is archived on Zenodo with a DOI.
 
-> Pospisil, J. (2026). *Building Ahead of Demand: Is the AI Capex Boom a Bubble?* Data and code, version 0.9.0. https://github.com/johnpospisil/ai-capex-bubble
+> Pospisil, J. (2026). *Building Ahead of Demand: Is the AI Capex Boom a Bubble?* Data and code, version 1.0.0. https://github.com/johnpospisil/ai-capex-bubble
 
 ## Licence
 

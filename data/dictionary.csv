@@ -406,12 +406,12 @@ processed,followup_interest_coverage.csv,company,str,15,Company name.
 processed,followup_interest_coverage.csv,period,str,15,Year (e.g. 2025) or a trailing-twelve-month label (e.g. TTM 2026Q3).
 processed,followup_interest_coverage.csv,ebitda,float64,15,"EBITDA = operating income + D&A, US$ millions."
 processed,followup_interest_coverage.csv,operating_income,float64,15,"Operating income, US$ millions."
-processed,followup_interest_coverage.csv,interest_expense,float64,14,"Interest expense, US$ millions."
-processed,followup_interest_coverage.csv,ebitda_to_interest,float64,12,EBITDA ÷ interest expense.
-processed,followup_interest_coverage.csv,ebit_to_interest,float64,12,Operating income ÷ interest expense.
+processed,followup_interest_coverage.csv,interest_expense,float64,15,"Interest expense, US$ millions."
+processed,followup_interest_coverage.csv,ebitda_to_interest,float64,13,EBITDA ÷ interest expense.
+processed,followup_interest_coverage.csv,ebit_to_interest,float64,13,Operating income ÷ interest expense.
 processed,followup_interest_coverage.csv,net_debt,float64,14,"Total debt minus cash and securities, US$ millions (negative = net cash)."
 processed,followup_interest_coverage.csv,source_tag,str,6,XBRL tag of the twelve-month interest figure.
-processed,followup_interest_coverage.csv,note,str,5,"Why a ratio is missing, or which companies a group row covers."
+processed,followup_interest_coverage.csv,note,str,4,"Why a ratio is missing, or which companies a group row covers."
 processed,followup_debt_maturities.csv,ticker,str,6,Stock ticker of the company (AI-era panel).
 processed,followup_debt_maturities.csv,company,str,6,Company name.
 processed,followup_debt_maturities.csv,as_of,str,6,Fiscal year-end of the schedule.

@@ -72,7 +72,7 @@ How each figure in the [report](index.qmd) was built. The step-by-step notes for
 ## Required-revenue model
 
 - **AI capex.** Hyperscaler capex above each company's 2022 average quarter, multiplied by an AI share of 50%, 75% or 100%.
-- **Asset mix.** Half of the AI capex is servers and network gear, charged over the server life *L*; the other half is buildings and power, charged over 20 years. Servers were 43% of the rise in gross PP&E since 2023, so a half share is if anything generous to the servers' (shorter, costlier) life.
+- **Asset mix.** Half of the AI capex is servers and network gear, charged over the server life *L*; the other half is buildings and power, charged over 20 years. The split is an assumption. Servers were 43% of the rise in gross PP&E since 2023, but that is a lower bound, because old servers leave the total as they are retired. With servers at 60% the central requirement rises from $259B to $279B.
 - **Annual capital charge.** Each quarter's AI capex is charged a level annual amount over its life, the capital recovery factor CRF = *r* ÷ (1 − (1 + *r*)<sup>−L</sup>). This is depreciation plus cost of capital, spread evenly. It is grossed up for a 21% tax rate on the return: charge = (CRF − 0.21 ÷ *L*) ÷ (1 − 0.21), because depreciation is tax-deductible.
 - **Required revenue** = the charges of all purchases still within their life ÷ the margin left after running costs, measured before depreciation. Central margin 50%.
 - **Grid (108 scenarios):**

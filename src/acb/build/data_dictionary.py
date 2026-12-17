@@ -27,7 +27,7 @@ from acb.config import PROCESSED, REFERENCE, ROOT
 
 REPO = "https://github.com/johnpospisil/ai-capex-bubble"
 RAW_URL = f"{REPO}/raw/main/data"
-VERSION = "0.9.0"  # becomes 1.0.0 with the Zenodo release (P24)
+VERSION = "1.0.0"
 
 
 @dataclass(frozen=True)
@@ -676,7 +676,7 @@ CITE = f"""\
 > Pospisil, J. (2026). *Building Ahead of Demand: Is the AI Capex Boom a Bubble?* Data and code, version {VERSION}.
 > {REPO}
 
-A DOI (Zenodo) will be added with the v1.0 release. Citation metadata: [`CITATION.cff`]({REPO}/blob/main/CITATION.cff).
+Each release is archived on Zenodo with a DOI, shown on the GitHub page. Citation metadata: [`CITATION.cff`]({REPO}/blob/main/CITATION.cff).
 """
 
 LICENCE = f"""\

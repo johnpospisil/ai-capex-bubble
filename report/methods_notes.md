@@ -22,7 +22,7 @@ The [reviewer packet](review.qmd) was read by two independent AI reviewers, brie
 
 - **Neoclouds:** EBITDA is positive (47% of revenue), unlike the fibre builders (−53% in 2000), and capex is 8.1× EBITDA. Counted when incurred rather than paid, their 2025 capex is 4.6–4.8× revenue, against 2.6× in cash.
 - **Returns on capital:** hyperscaler EBITDA added since 2022 is 29% of the capex spent since 2023 (57% counting only capex a year or more old). The carriers were at 34% at the same stage (an upper bound, because it includes profit bought through mergers) and 20% by 2000.
-- **Interest coverage:** hyperscalers 39× (up from 33×), Oracle 6.6×, CoreWeave 2.5×. Expensed interest only.
+- **Interest coverage:** hyperscalers 39× (37× in 2022), Oracle 6.6×, CoreWeave 2.5×. Expensed interest only.
 - **Maturities:** CoreWeave had $13.4B due within three years at the end of 2025, 4.2× its cash. Oracle had $22.9B, against $31.9B of cash.
 - **Alphabet:** its 6.6× commitments ratio includes energy, content and open purchase orders, so it is an upper bound for AI.
 
@@ -74,7 +74,7 @@ The [reviewer packet](review.qmd) was read by two independent AI reviewers, brie
    - Hyperscalers added back **$94.6B** of stock compensation in the 12 months to Sep 2026. Telecom-era options were not expensed, so there was no equivalent add-back then.
    - After the 2025 tax law (bonus depreciation, R&D expensing), they also added back **$90.3B** of deferred tax.
    - Capex ÷ OCF rises from **100%** to **115%** without stock pay, and to **135%** without both. The second figure is inside the carriers' range (118–162%).
-   - Capex ÷ EBITDA (102%) is not affected by either add-back, which is why it is now shown beside the headline.
+   - Capex ÷ EBITDA (102%) uses neither add-back, which is why it is now shown beside the headline. It is not perfectly like-for-like: AI-era EBITDA is after stock pay expense, while telecom-era options were not expensed.
 4. **Medium: the same dollars appear in more than one place.** None of these is summed in the report (`qa_double_counting.csv`):
 
    | Overlap | Size | Handling |
@@ -162,7 +162,7 @@ The full table is in `qa_robustness.csv`; see the chart `figures/p18_robustness.
 | AT&T and Sprint only | 150% | 129% |
 | Leave-one-out | — | 135–161% |
 
-**On reported cash flow, every hyperscaler variant is below every telecom variant.** The stress case (135%) is inside the telecom range, above the constant-three and survivors' peaks.
+**On reported twelve-month cash flow, every hyperscaler variant is below every telecom variant.** Two other readings are not. The latest quarter alone (121%) is above the constant-three carriers at the same stage (118%). The stress case (135%) is above the four carriers at the same stage (126%) and the survivors' 2000 peak (129%), and level with the constant three's 2000 peak (135%).
 
 **Required AI revenue, central case** ($259B a year):
 

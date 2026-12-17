@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+from acb.companies import COMPANIES
 from acb.config import INTERIM, PROCESSED, REFERENCE
 
 HYPERSCALERS = ["MSFT", "GOOGL", "AMZN", "META", "ORCL"]
@@ -201,6 +202,9 @@ def interest_coverage() -> pd.DataFrame:
                 s = q[(q.ticker == t) & (q.concept == "interest_expense")].set_index("cal_period").value_musd
                 keep = [p for p in s.index if p.startswith("2022")]
                 interest = s.loc[keep].sum() if len(keep) == 4 else float("nan")
+                if len(keep) < 4 and COMPANIES[t][2] == 12:  # December year-end: the 10-K's full year is calendar 2022
+                    i = a[(a.ticker == t) & (a.concept == "interest_expense") & (a.fiscal_year == fy)].value_musd
+                    interest = float(i.iloc[0]) if len(i) else float("nan")
             else:
                 interest, tag = ttm_from_filings(f, t)
             r = c[(c.ticker == t) & (c.period == label)]
