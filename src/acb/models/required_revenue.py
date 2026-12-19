@@ -57,7 +57,7 @@ import numpy as np
 import pandas as pd
 
 from acb.build.standardise_tags import calendar_quarter, quarters_from_durations
-from acb.config import INTERIM, PROCESSED, REFERENCE, ROOT
+from acb.config import INTERIM, PROCESSED, REFERENCE, ROOT, TTM_END
 from acb.ingest import sec_client
 from acb.ingest.filing_text import html_to_text
 from acb.ingest.sec_client import SEC_CACHE
@@ -67,7 +67,6 @@ LEASE_FLOW = "fin_lease_rou_added"  # P23: leased assets count when taken on (wa
 NEOCLOUDS = ("CRWV", "NBIS")
 BASE_YEAR = 2022
 FIRST_QUARTER = "2019Q1"
-TTM_END = "2026Q3"
 
 LIVES = (3, 4, 5, 6)
 SPREADS = (0.02, 0.04, 0.06)

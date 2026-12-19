@@ -9,7 +9,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 from acb.companies import COMPANIES, GROUP_ORDER
-from acb.config import FIGURES, PROCESSED, REFERENCE
+from acb.config import FIGURES, PROCESSED, REFERENCE, TTM_END, ttm_label, ttm_month
 from acb.viz.theme import CATEGORICAL, GROUP_COLORS, LIGHT, NEUTRAL, SEQ_BLUE
 
 
@@ -920,8 +920,9 @@ DEP_SERIES = [  # (column, $ label, % label, legend name, categorical slot)
 ]
 
 
-def depreciation_effect(year: str = "2026 TTM") -> list[Path]:
+def depreciation_effect(year: str | None = None) -> list[Path]:
     """Chart 3: earnings effect of server useful-life changes, by company (vintage model, P16)."""
+    year = year or ttm_label()
     y = pd.read_csv(PROCESSED / "depreciation_sensitivity.csv")
     w = y[(y.year == year) & y.ticker.isin(DEP_COMPANIES)].set_index("ticker").loc[DEP_COMPANIES]
     w = w.sort_values("boost_vs_old")
@@ -973,7 +974,7 @@ def depreciation_effect(year: str = "2026 TTM") -> list[Path]:
         title=dict(text=f"Longer server lives raised hyperscaler operating income by &#36;{hs.boost_vs_old / 1e3:,.1f}B"
                         f" ({hs.boost_pct_oi:.0%}) in the last 12 months, up from &#36;{prev.boost_vs_old / 1e3:,.1f}B"
                         " in 2025"
-                        "<br><sup>Twelve months to Sep 2026 (Nvidia to Jul 2026). Modelled server and network-equipment"
+                        f"<br><sup>Twelve months to {ttm_month()} (Nvidia one quarter earlier). Modelled server and network-equipment"
                         " depreciation at the pre-2020 lives (3 years; Oracle, Nebius 4; CoreWeave 5) and at a 3-year"
                         " life,<br>compared with the lives in force. Where the pre-2020 life was 3 years the two bars"
                         " are the same.</sup>", yref="container", y=0.97, yanchor="top"),
@@ -1220,7 +1221,7 @@ def robustness() -> list[Path]:
     rows_l = list(tel.variant.iloc[::-1]) + list(same.variant.iloc[::-1]) + list(hyp.variant.iloc[::-1])
     for d, col, name, open_ in ((tel, purple, "Telecom carriers, 2000 (peak)", False),
                                 (same, purple, "Telecom carriers, 1999 (same stage)", True),
-                                (hyp, blue, "Hyperscalers, 12 months to Sep 2026", False)):
+                                (hyp, blue, f"Hyperscalers, 12 months to {ttm_month()}", False)):
         head = d.variant.str.contains("Headline|Four carriers")
         fig.add_trace(go.Scatter(
             x=d.value, y=d.variant, mode="markers+text", name=name,
@@ -1235,7 +1236,7 @@ def robustness() -> list[Path]:
 
     head = req.variant.str.startswith("Central")
     fig.add_trace(go.Scatter(
-        x=req.value, y=req.variant, mode="markers+text", name="Required AI revenue (hyperscalers), Sep 2026",
+        x=req.value, y=req.variant, mode="markers+text", name=f"Required AI revenue (hyperscalers), {ttm_month()}",
         marker=dict(size=[13 if h else 9 for h in head], color=blue,
                     symbol=["diamond" if h else "circle" for h in head], line=dict(width=2, color=blue)),
         text=[f"&#36;{v:,.0f}B" for v in req.value], textposition="middle right",
@@ -1274,9 +1275,9 @@ def fragile_end() -> list[Path]:
     from acb.models.hero import AI_START, TELECOM_START
     g = pd.read_parquet(PROCESSED / "ratios_group.parquet")
     g = g[g.basis == "as_reported"]
-    neo = g[(g.group == "Neoclouds") & ~((g.is_ttm) & (g.period != "2026 TTM"))].copy()
+    neo = g[(g.group == "Neoclouds") & ~((g.is_ttm) & (g.period != ttm_label()))].copy()
     neo = neo[neo.year >= AI_START]
-    neo.loc[neo.period == "2026 TTM", "year"] = 2026
+    neo.loc[neo.period == ttm_label(), "year"] = int(TTM_END[:4])
     neo["x"] = neo.year - AI_START
     fib = g[(g.group == "Telecom fibre & CLECs") & ~g.is_ttm].copy()
     fib["x"] = fib.year - TELECOM_START
@@ -1313,7 +1314,7 @@ def fragile_end() -> list[Path]:
     fig.add_annotation(x=pk.x, y=pk.capex_to_revenue, text=f"<b>Fibre & CLECs</b> peak {pk.capex_to_revenue:.1f}×"
                        f" ({pk.period})", xanchor="left", xshift=10, showarrow=False, font=dict(size=12, color=LIGHT["ink"]))
     fig.add_annotation(x=nl.x, y=nl.capex_to_revenue, text=f"<b>Neoclouds</b> {nl.capex_to_revenue:.1f}×"
-                       f"<br>(12 months to Sep 2026)", xanchor="left", xshift=10, showarrow=False, align="left",
+                       f"<br>(12 months to {ttm_month()})", xanchor="left", xshift=10, showarrow=False, align="left",
                        font=dict(size=12, color=LIGHT["ink"]))
     fig.update_layout(
         title=dict(text="At the fragile end, today's neoclouds spend more on capex relative to revenue than the fibre"
@@ -1347,7 +1348,7 @@ def returns_and_coverage() -> list[Path]:
     fig = make_subplots(rows=1, cols=2, horizontal_spacing=0.2, column_widths=[0.45, 0.55], subplot_titles=(
         "<b>Profit added ÷ capex spent</b><br><sup>EBITDA added since the year before the boom ÷ capex since</sup>",
         "<b>Interest coverage</b><br><sup>EBITDA ÷ interest expense (log scale)</sup>"))
-    labels = {("Hyperscalers", "2026 TTM"): "Hyperscalers<br>2022 → 12 mo. to Sep 2026",
+    labels = {("Hyperscalers", ttm_label()): f"Hyperscalers<br>2022 → 12 mo. to {ttm_month()}",
               ("Telecom carriers (AT&T, Sprint, WorldCom)", "1999"): "Telecom carriers<br>1996 → 1999 (same stage)",
               ("Telecom carriers (AT&T, Sprint, WorldCom)", "2000"): "Telecom carriers<br>1996 → 2000 (peak)"}
     rows = [dict(label=labels[(g, str(e))], color=blue if g == "Hyperscalers" else purple, all=v, lag=lv, cap=c)
@@ -1378,12 +1379,12 @@ def returns_and_coverage() -> list[Path]:
         d = ic[ic.ticker == t].set_index("period").ebitda_to_interest
         name = names.get(t, ic[ic.ticker == t].company.iloc[0])
         col = orange if t == "CRWV" else blue
-        a, b = d.get("2022"), d.get("2026 TTM")
+        a, b = d.get("2022"), d.get(ttm_label())
         if pd.notna(a) and pd.notna(b):
             fig.add_shape(type="line", x0=a, x1=b, y0=name, y1=name, line=dict(color=col, width=2), layer="below",
                           row=1, col=2)
         rising = pd.isna(a) or pd.isna(b) or b >= a
-        for v, open_, lab in ((a, True, "2022"), (b, False, "12 months to Sep 2026")):
+        for v, open_, lab in ((a, True, "2022"), (b, False, f"12 months to {ttm_month()}")):
             if pd.isna(v):
                 continue
             # labels sit outside the pair: earlier value on its far side, latest on the other
@@ -1401,7 +1402,7 @@ def returns_and_coverage() -> list[Path]:
                                                            for t in order], row=1, col=2)
     fig.add_annotation(xref="x2 domain", yref="y2 domain", x=0, y=-0.2, xanchor="left", showarrow=False,
                        align="left", font=dict(size=11, color=ink2),
-                       text="○ 2022   ● 12 months to Sep 2026 (Oracle to Aug)<br>Expensed interest only; interest capitalised "
+                       text=f"○ 2022   ● 12 months to {ttm_month()} (Oracle to Aug)<br>Expensed interest only; interest capitalised "
                             "into construction<br>is left out.")
     fig.update_layout(
         title=dict(text="Each dollar of hyperscaler capex since 2023 has come with about 29 cents of extra yearly EBITDA, "

@@ -604,3 +604,13 @@ reference,nebius_quarterly.csv,accn,str,41,SEC accession number of the filing th
 reference,nebius_quarterly.csv,filed,str,41,Date the filing was made.
 reference,nebius_quarterly.csv,source_url,str,41,Link to the filing or page the value comes from.
 reference,nebius_quarterly.csv,source_note,str,41,"Where in the source the value sits (statement, note, page or section)."
+reference,xbrl_fact_exclusions.csv,ticker,str,2,Stock ticker of the company (AI-era panel).
+reference,xbrl_fact_exclusions.csv,tag,str,2,"Taxonomy and tag, e.g. us-gaap:ShareBasedCompensation."
+reference,xbrl_fact_exclusions.csv,start,str,2,Period start.
+reference,xbrl_fact_exclusions.csv,end,str,2,Period end.
+reference,xbrl_fact_exclusions.csv,accn,str,2,Accession number of the filing with the wrong tag.
+reference,xbrl_fact_exclusions.csv,value_musd,int64,2,"Tagged value, US$ millions."
+reference,xbrl_fact_exclusions.csv,correct_musd,int64,2,"Value printed in the filing, US$ millions."
+reference,xbrl_fact_exclusions.csv,reason,str,2,What is wrong with the tag.
+reference,xbrl_fact_exclusions.csv,source_url,str,2,Link to the filing or page the value comes from.
+reference,xbrl_fact_exclusions.csv,source_note,str,2,"Where in the source the value sits (statement, note, page or section)."

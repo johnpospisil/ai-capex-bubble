@@ -26,12 +26,21 @@ import pandas as pd
 
 from acb.build.standardise_tags import calendar_quarter, quarters_from_durations
 from acb.companies import COMPANIES
-from acb.config import INTERIM, PROCESSED, REFERENCE
+from acb.config import (
+    INTERIM,
+    PROCESSED,
+    REFERENCE,
+    TTM_END,
+    in_window,
+    ttm_month,
+    ttm_quarters,
+)
 from acb.ingest.filing_text import TEXT_CACHE
 
 HYP = ("MSFT", "GOOGL", "AMZN", "META", "ORCL")
 NEO = ("CRWV", "NBIS")
-TTM = ("2025Q4", "2026Q1", "2026Q2", "2026Q3")
+TTM = ttm_quarters()
+MONTH = ttm_month()
 CARRIERS = ("AT&T", "Qwest", "Sprint", "WorldCom")
 LEASE = "fin_lease_rou_added"  # P23: capex counts finance-lease assets when taken on (was fin_lease_principal)
 CRWV_10K = "0001769628-26-000104"  # CoreWeave 10-K for 2025
@@ -75,9 +84,9 @@ def _recompute_required_central() -> float:
     base = total.loc[total.index.str.startswith("2022")].mean()
     above = (total - base).clip(lower=0).fillna(0).sum(axis=1)
     m = pd.read_csv(PROCESSED / "macro_quarterly.csv").set_index("quarter")
-    r = m.loc["2026Q3", "treasury_10y_pct"] / 100 + 0.04
+    r = m.loc[TTM_END, "treasury_10y_pct"] / 100 + 0.04
     tax, need = 0.21, 0.0
-    periods = [p for p in sorted(total.index) if p <= "2026Q3"]
+    periods = [p for p in sorted(total.index) if p <= TTM_END]
     for life, part in ((5, 0.5), (20, 0.5)):
         charge = (r / (1 - (1 + r) ** -life) - tax / life) / (1 - tax)
         need += sum(0.75 * part * above[p] for p in periods[-life * 4:]) * charge
@@ -93,13 +102,13 @@ def claims() -> pd.DataFrame:
 
     t = _ttm(HYP, ["capex", LEASE, "fin_lease_principal", "ocf", "revenue", "operating_income", "da", "sbc"])
     capex = t.capex + t[LEASE]
-    add("P23", "Hyperscaler capex incl. finance-lease assets taken on ÷ operating cash flow, 12 months to Sep 2026",
+    add("P23", f"Hyperscaler capex incl. finance-lease assets taken on ÷ operating cash flow, 12 months to {MONTH}",
         1.00, capex / t.ocf, 0.005, "ratio", "docs/p23_method_changes.md")
     add("P14", "…with finance-lease principal instead (P14-P22 headline)", 0.97,
         (t.capex + t.fin_lease_principal) / t.ocf, 0.005, "ratio", "docs/p14_ratios.md")
     add("P23", "…with operating cash flow less stock pay", 1.15, capex / (t.ocf - t.sbc), 0.005, "ratio",
         "docs/p23_method_changes.md")
-    add("P23", "Hyperscaler capex ÷ EBITDA, 12 months to Sep 2026", 1.02, capex / (t.operating_income + t.da), 0.005,
+    add("P23", f"Hyperscaler capex ÷ EBITDA, 12 months to {MONTH}", 1.02, capex / (t.operating_income + t.da), 0.005,
         "ratio", "docs/p23_method_changes.md")
     tel = _telecom()
     tel = tel[tel.company.isin(CARRIERS)].groupby("fiscal_year")[["capex", "operating_income", "d_and_a"]].sum()
@@ -109,9 +118,9 @@ def claims() -> pd.DataFrame:
     add("P23", "Telecom carriers' capex ÷ EBITDA, 2000", 1.09,
         tel.loc[2000, "capex"] / (tel.loc[2000, "operating_income"] + tel.loc[2000, "d_and_a"]), 0.005, "ratio",
         "docs/p23_method_changes.md")
-    add("P14", "Hyperscaler free cash flow after capex ÷ revenue, 12 months to Sep 2026",
+    add("P14", f"Hyperscaler free cash flow after capex ÷ revenue, 12 months to {MONTH}",
         0.00, (t.ocf - capex) / t.revenue, 0.005, "ratio", "docs/p14_ratios.md")
-    add("P15", "Hyperscaler capex ÷ revenue, 12 months to Sep 2026", 0.38, capex / t.revenue, 0.005, "ratio",
+    add("P15", f"Hyperscaler capex ÷ revenue, 12 months to {MONTH}", 0.38, capex / t.revenue, 0.005, "ratio",
         "docs/p15_hero.md")
     add("P13/P15", "Telecom carriers' capex ÷ operating cash flow, 2000, as reported", 1.41, _carriers_ratio(2000),
         0.005, "ratio", "docs/p13_telecom.md")
@@ -144,7 +153,7 @@ def claims() -> pd.DataFrame:
 
     q = pd.read_csv(PROCESSED / "depreciation_sensitivity_quarterly.csv")
     boost = q[q.ticker.isin(HYP) & q.quarter.isin(TTM)].eval("dep_old - dep_actual").sum()
-    add("P16/P23", "Longer server lives raised hyperscaler operating income, 12 months to Sep 2026 (US$B)", 35.8,
+    add("P16/P23", f"Longer server lives raised hyperscaler operating income, 12 months to {MONTH} (US$B)", 35.8,
         boost / 1e3, 0.05, "US$B", "docs/p16_depreciation.md")
 
     m = pd.read_csv(PROCESSED / "macro_quarterly.csv").set_index("quarter")
@@ -158,46 +167,50 @@ def claims() -> pd.DataFrame:
     add("P23", "Computers + communication equipment ÷ GDP, 2000Q4 (like-for-like)", 0.0224,
         cc["2000Q4"] / m.loc["2000Q4", "gdp"], 0.00005, "ratio", "docs/p23_feedback.csv")
 
-    add("P17/P23", "Required AI revenue, central case, 12 months to Sep 2026 (US$B)", 259,
+    add("P17/P23", f"Required AI revenue, central case, 12 months to {MONTH} (US$B)", 259,
         _recompute_required_central() / 1e3, 0.5, "US$B", "docs/p17_required_revenue.md")
     k = pd.read_csv(PROCESSED / "cloud_revenue_quarterly.csv")
     cloud = k[k.quarter.isin(TTM)].revenue_musd.sum() / 1e3
-    add("P17", "Cloud revenue (Microsoft Cloud, Google Cloud, AWS, OCI), 12 months to Sep 2026 (US$B)", 506, cloud,
+    add("P17", f"Cloud revenue (Microsoft Cloud, Google Cloud, AWS, OCI), 12 months to {MONTH} (US$B)", 506, cloud,
         0.5, "US$B", "docs/p17_required_revenue.md")
     # P23 follow-ups (models/followups.py), recomputed from the quarterly panel by plain sums.
     n = _ttm(["CRWV", "NBIS"], ["capex", LEASE, "operating_income", "da"])
-    add("P23+", "Neocloud capex ÷ EBITDA, 12 months to Sep 2026", 8.05,
+    add("P23+", f"Neocloud capex ÷ EBITDA, 12 months to {MONTH}", 8.05,
         (n.capex + n[LEASE]) / (n.operating_income + n.da), 0.05, "ratio", "docs/p23_followups.md")
     q = _pq()
     hq = q[q.ticker.isin(HYP)]
-    cx = hq[hq.concept.isin(["capex", LEASE]) & (hq.cal_period >= "2023Q1") & (hq.cal_period <= "2026Q3")]
+    cx = hq[hq.concept.isin(["capex", LEASE]) & (hq.cal_period >= "2023Q1") & (hq.cal_period <= TTM_END)]
     e22 = hq[hq.concept.isin(["operating_income", "da"]) & hq.cal_period.str.startswith("2022")].value_musd.sum()
     e_now = t.operating_income + t.da
     add("P23+", "Hyperscaler EBITDA added since 2022 ÷ capex since 2023", 0.29, (e_now - e22) / cx.value_musd.sum(),
         0.005, "ratio", "docs/p23_followups.md")
     for tick, stated in (("ORCL", 6.65), ("CRWV", 2.46)):
         o = _ttm([tick], ["operating_income", "da", "interest_expense"])
-        add("P23+", f"{tick} EBITDA ÷ interest expense, 12 months to Sep 2026", stated,
+        add("P23+", f"{tick} EBITDA ÷ interest expense, 12 months to {MONTH}", stated,
             (o.operating_income + o.da) / o.interest_expense, 0.05, "×", "docs/p23_followups.md")
     return pd.DataFrame(rows)
 
 
 # ---------------------------------------------------------------- 2. double counting
-def nvidia_data_center_ttm() -> tuple[float, str]:
+def nvidia_data_center_ttm() -> tuple[float, str, str]:
+    """Nvidia's last four quarters of data-centre revenue inside the window, the months they cover, and the
+    calendar quarter the last one maps to (end - 45 days, the panel's rule)."""
     f = pd.read_parquet(INTERIM / "facts_long.parquet", columns=["ticker", "tag", "unit", "dims", "start", "end",
                                                                   "val", "accn", "filed"])
     d = f[(f.ticker == "NVDA") & f.tag.isin(["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"])
           & f.dims.fillna("").str.contains(r"(?i)ProductOrServiceAxis=nvda:Data ?center", regex=True)]
     d = d.sort_values("filed").drop_duplicates(["start", "end"], keep="last")
-    qd = quarters_from_durations(d).sort_values("end").tail(4)
-    return float(qd.val.sum() / 1e6), f"{qd.end.iloc[0]:%b %Y}–{qd.end.iloc[-1]:%b %Y}"
+    qd = quarters_from_durations(d)
+    qd = qd[in_window(qd.end)].sort_values("end").tail(4)
+    last = (qd.end.iloc[-1] - pd.Timedelta(days=45)).to_period("Q")
+    return float(qd.val.sum() / 1e6), f"{qd.end.iloc[0]:%b %Y}–{qd.end.iloc[-1]:%b %Y}", str(last)
 
 
 def double_counting() -> pd.DataFrame:
     rows = []
     # 1. Nvidia data-centre revenue vs its customers' capex
-    dc, window = nvidia_data_center_ttm()
-    nv_q = ("2025Q3", "2025Q4", "2026Q1", "2026Q2")  # Nvidia's last four quarters map to these calendar quarters
+    dc, window, nv_end = nvidia_data_center_ttm()
+    nv_q = ttm_quarters(nv_end)  # the calendar quarters Nvidia's four quarters map to
     t = _ttm(HYP + NEO, ["capex", LEASE], nv_q)
     cap = t.sum()
     rows.append(dict(
@@ -253,7 +266,7 @@ def double_counting() -> pd.DataFrame:
     # 5. Finance-lease principal: capex incl. leases vs leases also counted as debt
     rows.append(dict(
         check="Finance leases in both capex (headline) and debt",
-        a_label="Hyperscaler finance-lease assets taken on, 12 months to Sep 2026",
+        a_label=f"Hyperscaler finance-lease assets taken on, 12 months to {MONTH}",
         a_musd=_ttm(HYP, [LEASE]).sum(), b_label="Hyperscaler cash capex, same period",
         b_musd=_ttm(HYP, ["capex"]).sum(), ratio=_ttm(HYP, [LEASE]).sum() / _ttm(HYP, ["capex"]).sum(),
         handling="Different measures, not added: capex_incl_leases counts leased assets when taken on (a flow); the"
@@ -365,7 +378,7 @@ def _required(life=5, spread=0.04, margin=0.50, share=0.75, base_year=2022, simp
     )
     cq = capex_quarterly()
     wide = cq.pivot_table(index="quarter", columns="ticker", values="capex_incl_leases")
-    wide = wide[wide.index <= pd.Period("2026Q3", "Q")]
+    wide = wide[wide.index <= pd.Period(TTM_END, "Q")]
     above = sum((wide[t] - wide.loc[wide.index.year == base_year, t].mean()).clip(lower=0).fillna(0)
                 for t in HYPERSCALERS)
     r = treasury_latest()[0] + spread
@@ -383,7 +396,7 @@ def robustness() -> pd.DataFrame:
     def add(test, variant, value, unit, note=""):
         rows.append(dict(test=test, variant=variant, value=round(float(value), 4), unit=unit, note=note))
 
-    T = "Hyperscaler capex ÷ OCF, 12 months to Sep 2026"
+    T = f"Hyperscaler capex ÷ OCF, 12 months to {MONTH}"
     add(T, "Headline: five hyperscalers", _hyp_ratio(), "ratio")
     add(T, "Lease principal, not assets (P14-P22)", _hyp_ratio(lease="fin_lease_principal"), "ratio")
     add(T, "Cash capex only", _hyp_ratio(lease=None), "ratio")
@@ -396,7 +409,7 @@ def robustness() -> pd.DataFrame:
         f"stock compensation US${sbc / 1e3:.1f}B; telecom-era options were not expensed, so no add-back then")
     add(T, "OCF less stock pay & deferred tax (stress)", (t.capex + t[LEASE]) / (t.ocf - sbc - t.deferred_tax),
         "ratio", f"deferred-tax add-back US${t.deferred_tax / 1e3:.1f}B after the 2025 tax law; AI side only")
-    add(T, "Latest quarter alone (2026Q3)", _hyp_ratio(quarters=("2026Q3",)), "ratio", "exit rate; no telecom quarters")
+    add(T, f"Latest quarter alone ({TTM_END})", _hyp_ratio(quarters=(TTM_END,)), "ratio", "exit rate; no telecom quarters")
     fl = first_vs_latest()
     worst = fl.loc[fl.ocf_ratio_change_pts.abs().idxmax()]
     add(T, f"Largest restatement effect, fiscal {int(worst.fiscal_year)}: as first reported",
@@ -420,7 +433,7 @@ def robustness() -> pd.DataFrame:
     add(C, "Without Sprint", _carriers_ratio(2000, ("AT&T", "Qwest", "WorldCom")), "ratio", "leave-one-out")
     add(C, "Survivors only (AT&T, Sprint)", _carriers_ratio(2000, ("AT&T", "Sprint")), "ratio", "survivorship")
 
-    R = "Required AI revenue, central case, US$B a year (Sep 2026)"
+    R = f"Required AI revenue, central case, US$B a year ({MONTH})"
     add(R, "Central: servers 5 yrs (half of capex), +4%, 50% margin, 75% AI, 21% tax", _required() / 1e3, "US$B")
     add(R, "Margin 35% (P17-P22 central)", _required(margin=0.35) / 1e3, "US$B")
     add(R, "Margin 65% (mature cloud)", _required(margin=0.65) / 1e3, "US$B")

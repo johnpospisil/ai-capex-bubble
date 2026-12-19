@@ -12,7 +12,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from acb.config import PROCESSED, REFERENCE
+from acb.config import PROCESSED, REFERENCE, quarter_shift, ttm_label, ttm_month
 from acb.models.required_revenue import (
     HYPERSCALERS,
     LONG_LIFE,
@@ -26,7 +26,8 @@ from acb.models.required_revenue import (
     treasury_latest,
 )
 
-TTM = "2026 TTM"
+TTM = ttm_label()
+MONTH = ttm_month()
 CARRIERS_CONSTANT = ["AT&T", "Sprint", "WorldCom"]  # present 1995-2002; Qwest enters in 1997 via LCI/US WEST
 BOOM_GROWTH, BOOM_YEARS = 0.30, 3  # year 0 = first of 3 straight years with capex growth above 30%
 LEASE_DISCOUNT = 0.055  # incremental borrowing rate for the present value of leases not yet commenced
@@ -164,7 +165,7 @@ def build() -> pd.DataFrame:
     hc = c[(c.group == "Hyperscalers") & (c.period == TTM)].set_index("ticker")
 
     # 1. capex definition and OCF quality
-    A = "Capex ÷ OCF, hyperscalers, 12 months to Sep 2026"
+    A = f"Capex ÷ OCF, hyperscalers, 12 months to {MONTH}"
     add(A, "Before (P14-P22): capex + finance-lease principal", h.capex_principal_to_ocf)
     add(A, "Adopted: capex + finance-lease assets taken on", h.capex_to_ocf,
         note=f"finance-lease assets taken on {(h.capex_incl_leases - h.capex) / 1e3:,.1f}B vs principal "
@@ -178,7 +179,7 @@ def build() -> pd.DataFrame:
         value2=car.loc[2000, "capex_to_ocf"], note=f"restated peak {car_r.loc[2000, 'capex_to_ocf']:.0%}")
 
     B = "Capex ÷ EBITDA (margin- and tax-neutral)"
-    add(B, "Hyperscalers, 12 months to Sep 2026", h.capex_to_ebitda)
+    add(B, f"Hyperscalers, 12 months to {MONTH}", h.capex_to_ebitda)
     add(B, "Telecom carriers, year 3 (1999) / 2000", car.loc[1999, "capex_to_ebitda"],
         value2=car.loc[2000, "capex_to_ebitda"],
         note=f"1998 {car.loc[1998, 'capex_to_ebitda']:.0%} (WorldCom/MCI and Qwest/LCI merger charges cut EBITDA);"
@@ -190,14 +191,14 @@ def build() -> pd.DataFrame:
     q = pd.read_parquet(PROCESSED / "panel_quarterly.parquet")
     hq = q[q.ticker.isin(HYPERSCALERS)].pivot_table(index="cal_period", columns="concept", values="value_musd",
                                                      aggfunc="sum")
-    for p in ("2026Q2", "2026Q3"):
+    for p in (quarter_shift(TTM_END, -1), TTM_END):
         r = hq.loc[p]
         add("Latest quarter alone", f"Hyperscaler capex + finance-lease assets ÷ OCF, {p}",
             (r.capex + r.fin_lease_rou_added) / r.ocf, note="telecom has no quarterly panel to set beside it")
 
     # 3. alignment
     hy = g[(g.group == "Hyperscalers") & ~g.is_ttm].set_index("year").capex_incl_leases
-    hy.loc[2026] = h.capex_incl_leases  # 2026 TTM stands for 2026
+    hy.loc[int(TTM_END[:4])] = h.capex_incl_leases  # the twelve months to TTM_END stand for its year
     ai0, tel0 = boom_start(hy), boom_start(car.capex_incl_leases)
     add("Alignment", "Data-dated year 0: hyperscalers / carriers", ai0, value2=tel0, unit="year",
         note=f"start of the latest run of {BOOM_YEARS}+ straight years of capex growth above {BOOM_GROWTH:.0%}; gap "
@@ -212,11 +213,11 @@ def build() -> pd.DataFrame:
         value2=const[2000], note=f"peak {const.max():.0%} ({const.idxmax()})")
     med = cc.groupby("year").capex_to_ocf.median()
     add("Alignment", "Median carrier: 1999 / 2000", med[1999], value2=med[2000])
-    add("Alignment", "Median hyperscaler, 12 months to Sep 2026", hc.capex_to_ocf.median(),
+    add("Alignment", f"Median hyperscaler, 12 months to {MONTH}", hc.capex_to_ocf.median(),
         note="; ".join(f"{t} {v:.0%}" for t, v in hc.capex_to_ocf.sort_values(ascending=False).items()))
 
     # 4. leverage incl. leases
-    D = "Net debt ÷ EBITDA, hyperscalers, Sep 2026"
+    D = f"Net debt ÷ EBITDA, hyperscalers, {MONTH}"
     add(D, "Net debt (as before)", h.net_debt / h.ebitda)
     add(D, "+ lease liabilities on the balance sheet", h.net_debt_incl_leases / h.ebitda,
         note=f"lease liabilities {h.lease_liab / 1e3:,.0f}B (after the MSFT tagging fix)")

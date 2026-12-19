@@ -1,0 +1,94 @@
+name: Quarterly refresh
+
+# After each earnings season: pull the latest SEC filings and macro series, rebuild the panel, models, QA,
+# data dictionary and charts, run the tests, and open a pull request whose description is the changelog of
+# changed numbers plus a checklist for the hand-curated tables. Nothing is merged or released automatically.
+#
+# Timing: the analysis window ends at the latest calendar quarter all five hyperscalers have reported. Their
+# 10-Qs/10-Ks are in by early March, June, September and December (Oracle's fiscal quarters end Feb/May/Aug/Nov
+# and are filed about two weeks later), so the run is on the 5th of those months.
+on:
+  schedule:
+    - cron: "0 12 5 3,6,9,12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: quarterly-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: uv sync
+
+      # Raw downloads are not in the repository. Reuse the last run's cache when GitHub still has it, so filings
+      # already downloaded are not fetched again; company facts and macro series are re-fetched once per run
+      # (ACB_REFRESH_SINCE), filings never are.
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: sec-raw-${{ github.run_id }}
+          restore-keys: sec-raw-
+
+      - name: Check the SEC contact is set
+        run: test -n "$SEC_USER_AGENT" || { echo "::error::Repository secret SEC_USER_AGENT is missing"; exit 1; }
+
+      - name: Mark the start of this refresh
+        run: echo "ACB_REFRESH_SINCE=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: Ingest (SEC XBRL and filings, BEA, Treasury, Census)
+        run: make ingest
+      - name: Build panels and reference tables
+        run: make build
+      - name: Move the analysis window to the latest quarter every hyperscaler has reported
+        run: uv run python -m acb.build.refresh window
+      - name: Models
+        run: make models
+      - name: QA (a failing claim is reported in the pull request, not fatal)
+        run: make qa || true
+      - name: Data dictionary and charts
+        run: make docs figures
+      - name: Tests (failures are reported in the pull request, not fatal)
+        run: uv run pytest -q > refresh_tests.log 2>&1 || true
+      - name: Changelog
+        run: uv run python -m acb.build.refresh changelog
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="refresh/$(date -u +%Y-%m-%d)-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data/processed data/reference data/dictionary.csv DATA.md report/data.qmd report/data \
+                  report/figures src/acb/config.py
+          if git diff --cached --quiet; then
+            echo "Nothing changed since the last refresh."
+            exit 0
+          fi
+          window=$(grep -oE 'TTM_END_DEFAULT = "[0-9]{4}Q[1-4]"' src/acb/config.py | grep -oE '[0-9]{4}Q[1-4]')
+          git commit -q -m "Quarterly refresh: SEC data to $(date -u +%Y-%m-%d), window $window"
+          git push -q origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Quarterly refresh $(date -u +%Y-%m-%d) (window $window)" \
+            --body-file refresh_changelog.md
+          {
+            echo "## Quarterly refresh"
+            echo ""
+            echo "Pull request opened from \`$branch\`. The tests workflow does not run on pull requests opened"
+            echo "by GitHub Actions; this run's own test results are in the pull request description."
+          } >> "$GITHUB_STEP_SUMMARY"

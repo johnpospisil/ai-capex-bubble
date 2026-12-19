@@ -20,7 +20,7 @@ from dataclasses import dataclass
 import pandas as pd
 
 from acb.companies import COMPANIES
-from acb.config import INTERIM, PROCESSED, REFERENCE
+from acb.config import INTERIM, PROCESSED, REFERENCE, in_window
 from acb.ingest import sec_client
 from acb.ingest.edgar_text import ARCHIVES
 from acb.ingest.filing_text import TEXT_CACHE
@@ -206,10 +206,12 @@ def build() -> tuple[pd.DataFrame, pd.DataFrame]:
     df = df[["ticker", "company", "period_end", "item", "value_musd", "method", "form", "filed", "accn",
              "source_url", "source_note"]].sort_values(["ticker", "item", "period_end"]).reset_index(drop=True)
 
-    latest = df.sort_values("period_end").groupby(["ticker", "item"]).tail(1)
+    # "Latest" means latest inside the analysis window, so a quarter reported after it waits for the next refresh.
+    latest = df[in_window(df.period_end)].sort_values("period_end").groupby(["ticker", "item"]).tail(1)
     wide = latest.pivot(index="ticker", columns="item", values="value_musd")
     wide["as_of"] = latest.groupby("ticker").period_end.max()
     cap = ttm_capex()
+    cap = cap[in_window(cap.end)]
     cap = cap[cap.end == cap.groupby("ticker").end.transform("max")].set_index("ticker")
     wide = wide.join(cap[["end", "capex_ttm", "capex_incl_leases_ttm"]].rename(columns={"end": "capex_ttm_to"}))
     wide["capex_ttm_to"] = wide.capex_ttm_to.dt.strftime("%Y-%m-%d")

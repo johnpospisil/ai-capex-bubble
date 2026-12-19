@@ -187,6 +187,11 @@ def load_facts() -> pd.DataFrame:
     f = f[f["unit"] == "USD"]
     f = f.assign(key=f["taxonomy"] + ":" + f["tag"])[["ticker", "key", "start", "end", "val", "val_first", "accn",
                                                       "form", "filed"]]
+    # Filer tagging errors, each checked against the filing's printed table (cited in the file).
+    x = pd.read_csv(REFERENCE / "xbrl_fact_exclusions.csv", parse_dates=["start", "end"])
+    drop = pd.MultiIndex.from_frame(x[["ticker", "tag", "start", "end", "accn"]])
+    keyed = pd.MultiIndex.from_frame(f[["ticker", "key", "start", "end", "accn"]])
+    f = f[~keyed.isin(drop)]
     m = pd.read_csv(REFERENCE / "nebius_quarterly.csv", parse_dates=["start", "end"])
     m = pd.DataFrame({
         "ticker": m["ticker"], "key": "manual:" + m["concept"], "start": m["start"], "end": m["end"],

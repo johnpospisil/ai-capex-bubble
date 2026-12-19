@@ -12,3 +12,7 @@ data/interim/*
 report/_site/
 report/.quarto/
 /.quarto/
+
+# quarterly refresh (P25): written each run, used as the pull request description
+refresh_changelog.md
+refresh_tests.log

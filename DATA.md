@@ -80,6 +80,7 @@ do not edit it by hand.
 | **Equity offerings**<br>[`equity_offerings.csv`](data/reference/equity_offerings.csv) · [Parquet](data/reference/equity_offerings.parquet) | offering filing | 55 | Share offering filings by the panel companies (used to separate equity from debt funding). |
 | **Non-cash PP&E additions, incl. vendor-financed (cited)**<br>[`noncash_ppe.csv`](data/reference/noncash_ppe.csv) · [Parquet](data/reference/noncash_ppe.parquet) | company × fiscal year-end | 65 | Property and equipment added without cash in the year (e.g. CoreWeave's OEM-financed equipment), beside cash capex. |
 | **Nebius quarterly figures (cited)**<br>[`nebius_quarterly.csv`](data/reference/nebius_quarterly.csv) · [Parquet](data/reference/nebius_quarterly.parquet) | concept × quarter | 41 | Nebius files annual XBRL only (20-F), so its quarters come from the 6-K earnings releases. |
+| **XBRL facts left out as filer tagging errors (cited)**<br>[`xbrl_fact_exclusions.csv`](data/reference/xbrl_fact_exclusions.csv) · [Parquet](data/reference/xbrl_fact_exclusions.parquet) | one fact | 2 | Facts a company tagged wrongly (e.g. one line of a table tagged as the total), each checked against the filing's printed table; the panel build skips them. |
 
 ## Concepts in the company panel
 
@@ -1148,5 +1149,24 @@ Nebius files annual XBRL only (20-F), so its quarters come from the 6-K earnings
 | `form` | str | SEC form type (10-K, 10-Q, 8-K, 20-F, 6-K, 424B2, ...). |
 | `accn` | str | SEC accession number of the filing the value comes from. |
 | `filed` | str | Date the filing was made. |
+| `source_url` | str | Link to the filing or page the value comes from. |
+| `source_note` | str | Where in the source the value sits (statement, note, page or section). |
+
+### `xbrl_fact_exclusions.csv` — XBRL facts left out as filer tagging errors (cited)
+
+Facts a company tagged wrongly (e.g. one line of a table tagged as the total), each checked against the filing's printed table; the panel build skips them.
+
+*One row:* one fact. *Source:* 10-K/10-Q filings (printed tables). *Used in:* Panel input.
+
+| Column | Type | Description |
+|---|---|---|
+| `ticker` | str | Stock ticker of the company (AI-era panel). |
+| `tag` | str | Taxonomy and tag, e.g. us-gaap:ShareBasedCompensation. |
+| `start` | str | Period start. |
+| `end` | str | Period end. |
+| `accn` | str | Accession number of the filing with the wrong tag. |
+| `value_musd` | int64 | Tagged value, US$ millions. |
+| `correct_musd` | int64 | Value printed in the filing, US$ millions. |
+| `reason` | str | What is wrong with the tag. |
 | `source_url` | str | Link to the filing or page the value comes from. |
 | `source_note` | str | Where in the source the value sits (statement, note, page or section). |

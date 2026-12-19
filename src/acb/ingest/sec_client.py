@@ -13,7 +13,7 @@ from typing import Any
 
 import requests
 
-from acb.config import RAW, sec_user_agent
+from acb.config import RAW, sec_user_agent, stale
 
 SEC_CACHE = RAW / "sec"
 MAX_RPS = 8  # stay under SEC's 10/s ceiling
@@ -40,8 +40,14 @@ def _throttle() -> None:
         _last_request = time.monotonic()
 
 
-def fetch(url: str, cache_path: Path, *, refresh: bool = False, retries: int = 4) -> bytes:
-    """GET url, caching the body at cache_path. Returns the bytes."""
+def fetch(url: str, cache_path: Path, *, refresh: bool = False, retries: int = 4, mutable: bool = False) -> bytes:
+    """GET url, caching the body at cache_path. Returns the bytes.
+
+    mutable: the resource changes over time (company facts, submissions); it is fetched again during a quarterly
+    refresh (see config.stale). Filing documents are immutable and always served from the cache.
+    """
+    if mutable and stale(cache_path):
+        refresh = True
     if cache_path.exists() and not refresh:
         return cache_path.read_bytes()
     for attempt in range(retries):
@@ -60,14 +66,14 @@ def fetch(url: str, cache_path: Path, *, refresh: bool = False, retries: int = 4
     raise RuntimeError(f"SEC request failed after {retries} attempts: {url}")
 
 
-def fetch_json(url: str, cache_path: Path, *, refresh: bool = False) -> Any:
-    return json.loads(fetch(url, cache_path, refresh=refresh))
+def fetch_json(url: str, cache_path: Path, *, refresh: bool = False, mutable: bool = False) -> Any:
+    return json.loads(fetch(url, cache_path, refresh=refresh, mutable=mutable))
 
 
 def company_tickers(refresh: bool = False) -> dict[str, int]:
     """Ticker -> CIK map from SEC's company_tickers.json."""
     data = fetch_json(
-        "https://www.sec.gov/files/company_tickers.json", SEC_CACHE / "company_tickers.json", refresh=refresh
+        "https://www.sec.gov/files/company_tickers.json", SEC_CACHE / "company_tickers.json", refresh=refresh, mutable=True
     )
     return {row["ticker"].upper(): int(row["cik_str"]) for row in data.values()}
 
@@ -77,7 +83,7 @@ def companyfacts(cik: int, refresh: bool = False) -> dict:
     return fetch_json(
         f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik10}.json",
         SEC_CACHE / "companyfacts" / f"CIK{cik10}.json",
-        refresh=refresh,
+        refresh=refresh, mutable=True,
     )
 
 
@@ -86,5 +92,5 @@ def submissions(cik: int, refresh: bool = False) -> dict:
     return fetch_json(
         f"https://data.sec.gov/submissions/CIK{cik10}.json",
         SEC_CACHE / "submissions" / f"CIK{cik10}.json",
-        refresh=refresh,
+        refresh=refresh, mutable=True,
     )

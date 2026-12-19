@@ -554,6 +554,14 @@ FILES: dict[str, FileDoc] = {
         "Nebius quarterly figures (cited)", "concept × quarter",
         "Nebius files annual XBRL only (20-F), so its quarters come from the 6-K earnings releases.",
         "Nebius 6-K earnings releases.", "Panel input"),
+    "xbrl_fact_exclusions.csv": FileDoc(
+        "XBRL facts left out as filer tagging errors (cited)", "one fact",
+        "Facts a company tagged wrongly (e.g. one line of a table tagged as the total), each checked against the "
+        "filing's printed table; the panel build skips them.", "10-K/10-Q filings (printed tables).", "Panel input",
+        {"tag": "Taxonomy and tag, e.g. us-gaap:ShareBasedCompensation.", "start": "Period start.",
+         "end": "Period end.", "accn": "Accession number of the filing with the wrong tag.",
+         "value_musd": "Tagged value, US$ millions.", "correct_musd": "Value printed in the filing, US$ millions.",
+         "reason": "What is wrong with the tag."}),
 }
 
 CONCEPTS = {

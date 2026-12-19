@@ -13,7 +13,7 @@ import io
 import pandas as pd
 import requests
 
-from acb.config import PROCESSED, RAW
+from acb.config import PROCESSED, RAW, stale
 
 HEADERS = {"User-Agent": "acb-research-client"}
 BEA_Q = "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt"
@@ -36,8 +36,10 @@ BEA_SERIES = {
 }
 
 
-def _get(url: str, path, refresh: bool = False) -> bytes:
-    if path.exists() and not refresh:
+def _get(url: str, path, refresh: bool = False, mutable: bool = True) -> bytes:
+    """Cached download. Series that get revised (mutable) are fetched again during a quarterly refresh
+    (config.stale); past years of daily Treasury yields are final and are not."""
+    if path.exists() and not refresh and not (mutable and stale(path)):
         return path.read_bytes()
     r = requests.get(url, headers=HEADERS, timeout=120)
     r.raise_for_status()
@@ -67,7 +69,8 @@ def treasury_10y(start_year: int = 1995, end_year: int | None = None, refresh: b
     end_year = end_year or pd.Timestamp.today().year
     frames = []
     for y in range(start_year, end_year + 1):
-        b = _get(TREASURY.format(y=y), RAW / "treasury" / f"yield_curve_{y}.csv", refresh or y == end_year)
+        b = _get(TREASURY.format(y=y), RAW / "treasury" / f"yield_curve_{y}.csv", refresh or y == end_year,
+                 mutable=y >= end_year - 1)
         df = pd.read_csv(io.BytesIO(b))
         frames.append(df[["Date", "10 Yr"]])
     d = pd.concat(frames)

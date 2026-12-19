@@ -48,6 +48,15 @@ make setup
 make all              # ingest -> build -> models -> qa -> docs -> figures -> test -> report
 ```
 
+**3. Quarterly refresh.** `.github/workflows/quarterly_refresh.yml` runs on the 5th of March, June, September and December (or by hand from the Actions tab). It downloads the new filings, moves the twelve-month window to the latest quarter all five hyperscalers have reported, rebuilds everything, and opens a pull request. The pull request's description lists new quarters, revised history, the headline ratios before and after, any claim that no longer matches, the test results, and a checklist of hand-curated tables to update. Nothing is merged or released automatically. To run the same refresh locally:
+
+```bash
+export ACB_REFRESH_SINCE=$(date +%s)   # fetch company facts and macro series again, once; filings are never re-fetched
+make ingest build && uv run python -m acb.build.refresh window
+make models qa docs figures && uv run pytest -q > refresh_tests.log
+uv run python -m acb.build.refresh changelog   # writes refresh_changelog.md
+```
+
 Useful single steps: `make models` (ratios and scenario models), `make qa` (recompute every headline claim), `make docs` (regenerate DATA.md, the Data page and the Parquet copies), `make verify` (check pinned values against the filings' printed statements), `make help` (all targets).
 
 ## Layout

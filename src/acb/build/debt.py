@@ -17,7 +17,7 @@ from __future__ import annotations
 import pandas as pd
 
 from acb.companies import COMPANIES
-from acb.config import INTERIM, PROCESSED, REFERENCE
+from acb.config import INTERIM, PROCESSED, REFERENCE, TTM_END
 
 FLOWS = ("ocf", "capex", "fin_lease_principal", "fin_lease_rou_added")
 BALANCES = ("lt_debt", "cash", "marketable_securities")
@@ -28,6 +28,7 @@ CRWV_LABEL = "liabilities related to property and equipment additions, including
 
 def funding_annual(since: int = 2015) -> pd.DataFrame:
     q = pd.read_parquet(PROCESSED / "panel_quarterly.parquet")
+    q = q[q.cal_period <= TTM_END]  # quarters after the analysis window wait for the next refresh
     q = q[q["cal_year"] >= since]
     flows = (q[q["concept"].isin(FLOWS)]
              .pivot_table(index=["ticker", "cal_year", "cal_quarter"], columns="concept", values="value_musd")

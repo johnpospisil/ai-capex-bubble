@@ -32,7 +32,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from acb.config import PROCESSED, REFERENCE
+from acb.config import PROCESSED, REFERENCE, TTM_END, ttm_label
 
 TICKERS = ("MSFT", "GOOGL", "AMZN", "META", "ORCL", "NVDA", "CRWV", "NBIS")
 HYPERSCALERS = ("MSFT", "GOOGL", "AMZN", "META", "ORCL")
@@ -42,7 +42,6 @@ FIRST_QUARTER = {"NBIS": "2022Q1"}  # Nebius before 2022 is Yandex
 EXTRA_STEPS = {"META": [("2022-04-01", 4.5), ("2022-10-01", 5.0)]}
 AMZN_SUBSET_CHANGE = "AMZN-2025"
 PRETAX = ("depreciation_reduction", "operating_income", "operating_expense_reduction")
-TTM_END = "2026Q3"
 
 
 def _quarter(date: str) -> pd.Period:
@@ -277,6 +276,6 @@ if __name__ == "__main__":
     q, y, c = build()
     pd.set_option("display.width", 220)
     print(c.drop(columns="source_url").to_string())
-    show = y[y.year.isin(["2023", "2024", "2025", "2026 TTM"])]
+    show = y[y.year.isin([str(int(TTM_END[:4]) - k) for k in (3, 2, 1)] + [ttm_label()])]
     print(show[["ticker", "year", "server_additions", "dep_actual", "da", "server_dep_share_of_da", "boost_vs_old",
                 "boost_pct_oi", "cut_3y", "cut_3y_pct_oi"]].round(2).to_string())

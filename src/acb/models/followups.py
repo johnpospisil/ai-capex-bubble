@@ -15,13 +15,24 @@ from __future__ import annotations
 import pandas as pd
 
 from acb.companies import COMPANIES
-from acb.config import INTERIM, PROCESSED, REFERENCE
+from acb.config import (
+    INTERIM,
+    PROCESSED,
+    REFERENCE,
+    TTM_END,
+    in_window,
+    quarter_end_date,
+    quarter_shift,
+    ttm_label,
+    ttm_month,
+)
 
 HYPERSCALERS = ["MSFT", "GOOGL", "AMZN", "META", "ORCL"]
 NEOCLOUDS = ["CRWV", "NBIS"]
 NAMES = {"MSFT": "Microsoft", "GOOGL": "Alphabet", "AMZN": "Amazon", "META": "Meta", "ORCL": "Oracle",
          "CRWV": "CoreWeave", "NBIS": "Nebius"}
-TTM_END = "2026Q3"
+LABEL = ttm_label()
+MONTH = ttm_month()
 G = "us-gaap:"
 
 
@@ -71,19 +82,19 @@ def neocloud_checks() -> pd.DataFrame:
     def add(measure, who, period, value, unit="ratio", note=""):
         rows.append(dict(measure=measure, group=who, period=period, value=value, unit=unit, note=note))
 
-    neo = g[(g.group == "Neoclouds") & (g.period == "2026 TTM")].iloc[0]
+    neo = g[(g.group == "Neoclouds") & (g.period == LABEL)].iloc[0]
     fib = g[g.group == "Telecom fibre & CLECs"].set_index("period")
-    add("EBITDA margin", "Neoclouds", "2026 TTM", neo.ebitda / neo.revenue)
+    add("EBITDA margin", "Neoclouds", LABEL, neo.ebitda / neo.revenue)
     for y in ("1999", "2000"):
         add("EBITDA margin", "Telecom fibre & CLECs", y, fib.loc[y, "ebitda"] / fib.loc[y, "revenue"])
-    add("Capex ÷ EBITDA", "Neoclouds", "2026 TTM", neo.capex_incl_leases / neo.ebitda)
+    add("Capex ÷ EBITDA", "Neoclouds", LABEL, neo.capex_incl_leases / neo.ebitda)
     add("Capex ÷ EBITDA", "Telecom fibre & CLECs", "2000", float("nan"), note="EBITDA negative every year 1996-2002")
-    add("(OCF − EBITDA) ÷ revenue", "Neoclouds", "2026 TTM", (neo.ocf - neo.ebitda) / neo.revenue,
+    add("(OCF − EBITDA) ÷ revenue", "Neoclouds", LABEL, (neo.ocf - neo.ebitda) / neo.revenue,
         note="mostly customer prepayments")
     add("(OCF − EBITDA) ÷ revenue", "Telecom fibre & CLECs", "2000",
         (fib.loc["2000", "ocf"] - fib.loc["2000", "ebitda"]) / fib.loc["2000", "revenue"],
         note="partly upfront payments for fibre capacity (IRUs)")
-    add("OCF ÷ EBITDA", "Neoclouds", "2026 TTM", neo.ocf / neo.ebitda)
+    add("OCF ÷ EBITDA", "Neoclouds", LABEL, neo.ocf / neo.ebitda)
 
     inc = incurred_capex()
     y = inc[inc.year == 2025]
@@ -112,17 +123,17 @@ def returns_on_capital() -> pd.DataFrame:
     c = _company()
     h = c[c.ticker.isin(HYPERSCALERS)]
     base = h[h.period == "2022"][["ebitda", "operating_income"]].sum()
-    end = h[h.period == "2026 TTM"][["ebitda", "operating_income"]].sum()
+    end = h[h.period == LABEL][["ebitda", "operating_income"]].sum()
     hq = q[q.ticker.isin(HYPERSCALERS) & q.concept.isin(["capex", "fin_lease_rou_added"])]
     hq = hq.groupby("cal_period").value_musd.sum()
     cum = hq[(hq.index >= "2023Q1") & (hq.index <= TTM_END)].sum()
-    cum_lag = hq[(hq.index >= "2023Q1") & (hq.index <= "2025Q3")].sum()
+    cum_lag = hq[(hq.index >= "2023Q1") & (hq.index <= quarter_shift(TTM_END, -4))].sum()
     for what in ("ebitda", "operating_income"):
         d = end[what] - base[what]
-        rows.append(dict(group="Hyperscalers", measure=what, base_period="2022", end_period="2026 TTM",
+        rows.append(dict(group="Hyperscalers", measure=what, base_period="2022", end_period=LABEL,
                          base_musd=base[what], end_musd=end[what], added_musd=d, capex_musd=cum,
                          return_on_capex=d / cum, capex_lagged_musd=cum_lag, return_lagged=d / cum_lag,
-                         note="capex 2023Q1-2026Q3 incl. finance-lease assets; lagged = capex to 2025Q3"))
+                         note=f"capex 2023Q1-{TTM_END} incl. finance-lease assets; lagged = capex to {quarter_shift(TTM_END, -4)}"))
     ppe = q[q.ticker.isin(HYPERSCALERS) & (q.concept == "ppe_net")].groupby("cal_period").value_musd.sum()
     dppe = ppe.get(TTM_END) - ppe.get("2022Q4")
     d = end.ebitda - base.ebitda
@@ -158,9 +169,10 @@ def _facts() -> pd.DataFrame:
                            columns=["ticker", "tag", "start", "end", "val", "form", "accn", "dims"])
 
 
-def ttm_from_filings(f: pd.DataFrame, ticker: str, tags=INTEREST_TAGS, end_by="2026-09-30") -> tuple[float, str]:
+def ttm_from_filings(f: pd.DataFrame, ticker: str, tags=INTEREST_TAGS, end_by: str | None = None) -> tuple[float, str]:
     """Twelve months to the latest quarter from the filings' own figures: last fiscal year + this year to date −
     the same period a year earlier, on one tag. Avoids gaps where a company tags no stand-alone Q1."""
+    end_by = end_by or quarter_end_date()
     x = f[(f.ticker == ticker) & f.tag.isin(tags) & f.start.notna() & (f.end <= end_by)]
     x = x[x.dims.isna() | (x.dims == "")] if "dims" in x else x
     if x.empty:
@@ -192,7 +204,7 @@ def interest_coverage() -> pd.DataFrame:
     c = _company()
     rows = []
     for t in HYPERSCALERS + NEOCLOUDS:
-        periods = [("2024", 2024), ("2025", 2025)] if t == "NBIS" else [("2022", 2022), ("2026 TTM", None)]
+        periods = [("2024", 2024), ("2025", 2025)] if t == "NBIS" else [("2022", 2022), (LABEL, None)]
         for label, fy in periods:
             tag = ""
             if t == "NBIS":
@@ -219,7 +231,7 @@ def interest_coverage() -> pd.DataFrame:
                              net_debt=r.net_debt, source_tag=tag,
                              note="" if ok else ("EBITDA negative" if r.ebitda <= 0 else "no expensed interest tagged")))
     df = pd.DataFrame(rows)
-    for label in ("2022", "2026 TTM"):
+    for label in ("2022", LABEL):
         s = df[(df.period == label) & df.ticker.isin(HYPERSCALERS) & df.ebitda_to_interest.notna()]
         df.loc[len(df)] = dict(ticker="HYP", company="Hyperscalers (group)", period=label, ebitda=s.ebitda.sum(),
                                operating_income=s.operating_income.sum(), interest_expense=s.interest_expense.sum(),
@@ -250,7 +262,7 @@ def debt_maturities() -> pd.DataFrame:
     q = _quarterly()
     rows = []
     for t in HYPERSCALERS + NEOCLOUDS:
-        ft = f[(f.ticker == t) & f.tag.isin([x for v in MATURITY_TAGS.values() for x in v])]
+        ft = f[(f.ticker == t) & f.tag.isin([x for v in MATURITY_TAGS.values() for x in v]) & in_window(f.end)]
         if ft.empty:
             continue
         end = ft.end.max()

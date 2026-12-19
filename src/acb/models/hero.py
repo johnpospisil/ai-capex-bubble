@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from acb.config import PROCESSED
+from acb.config import PROCESSED, TTM_END
 
 AI_START, TELECOM_START = 2023, 1996
 GAPS = (26, 27, 28)  # AI start year - telecom start year; 27 is the headline
@@ -51,7 +51,7 @@ def _hyperscaler_financing(ttm_period: str) -> dict:
     """Operating cash flow vs capex, and the change in net debt, over the latest twelve months."""
     q = pd.read_parquet(PROCESSED / "panel_quarterly.parquet")
     q = q[q.ticker.isin(HYPERSCALERS)]
-    end = q[q.concept == "capex"].groupby("ticker").cal_period.max().min()
+    end = min(q[q.concept == "capex"].groupby("ticker").cal_period.max().min(), TTM_END)
     year, qn = int(end[:4]), int(end[-1])
     start = f"{year - 1}Q{qn}"
     bal = q[q.concept.isin(["lt_debt", "cash", "marketable_securities"]) & q.cal_period.isin([start, end])]

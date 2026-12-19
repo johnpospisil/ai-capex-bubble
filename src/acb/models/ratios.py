@@ -43,7 +43,7 @@ from __future__ import annotations
 import pandas as pd
 
 from acb.companies import COMPANIES
-from acb.config import PROCESSED
+from acb.config import PROCESSED, TTM_END
 
 FLOWS = ["revenue", "operating_income", "da", "impairment", "ocf", "capex", "fin_lease_principal",
          "fin_lease_rou_added", "op_lease_rou_added", "sbc", "deferred_tax"]
@@ -100,6 +100,7 @@ def _impairment_quarters(q: pd.DataFrame, a: pd.DataFrame) -> pd.DataFrame:
 def ai_flows() -> tuple[pd.DataFrame, str]:
     """Calendar-year flows per company (+ trailing twelve months for the current year) and the TTM label."""
     q = pd.read_parquet(PROCESSED / "panel_quarterly.parquet")
+    q = q[q.cal_period <= TTM_END]  # quarters after the analysis window wait for the next refresh
     a = pd.read_parquet(PROCESSED / "panel_annual.parquet")
     base = q[q.concept.isin([c for c in FLOWS if c != "impairment"])]
     wide = base.pivot_table(index=["ticker", "cal_year", "cal_quarter"], columns="concept", values="value_musd").reset_index()
@@ -121,6 +122,7 @@ def ai_flows() -> tuple[pd.DataFrame, str]:
         index=["ticker", "fiscal_year"], columns="concept", values="value_musd").reset_index()
     aa = aa.rename(columns={"fiscal_year": "cal_year"})
     have = set(zip(full.ticker, full.cal_year, strict=True))
+    aa = aa[aa.cal_year * 4 + 3 <= int(TTM_END[:4]) * 4 + int(TTM_END[-1]) - 1]  # years finished inside the window
     aa = aa[[(t, y) not in have for t, y in zip(aa.ticker, aa.cal_year, strict=True)]].dropna(subset=["revenue", "ocf", "capex"])
     aa[ZERO_FILL] = aa.reindex(columns=ZERO_FILL).fillna(0.0)
     aa = aa.assign(period=aa.cal_year.astype(str))
@@ -128,11 +130,12 @@ def ai_flows() -> tuple[pd.DataFrame, str]:
     # Trailing twelve months to the latest quarter the hyperscalers have all reported.
     hyp = [t for t, (_, g, _) in COMPANIES.items() if g == "Hyperscaler"]
     end_qi = int(wide[wide.ticker.isin(hyp)].groupby("ticker").qi.max().min())
+    end_qi = min(end_qi, int(TTM_END[:4]) * 4 + int(TTM_END[-1]) - 1)  # never past the configured window
     end_year, end_q = divmod(end_qi, 4)
     label = f"{end_year} TTM"
     ttm = []
     if end_q + 1 < 4:  # the year is not complete: show the trailing twelve months instead
-        for t, g in wide.groupby("ticker"):
+        for t, g in wide[wide.qi <= end_qi].groupby("ticker"):  # quarters after the window wait for the next refresh
             # a company whose latest fiscal quarter maps one calendar quarter earlier (Nvidia, Broadcom) uses
             # the four quarters to its latest quarter
             last = int(g.qi.max())
@@ -154,6 +157,7 @@ def ai_balances() -> pd.DataFrame:
     """Debt and cash at the last quarter-end of each calendar year (funding_annual, P12) and at the TTM end."""
     f = pd.read_parquet(PROCESSED / "funding_annual.parquet")
     q = pd.read_parquet(PROCESSED / "panel_quarterly.parquet")
+    q = q[q.cal_period <= TTM_END]  # quarters after the analysis window wait for the next refresh
     cash = (q[q.concept == "cash"].sort_values("end").groupby(["ticker", "cal_year"]).tail(1)
             [["ticker", "cal_year", "value_musd"]].rename(columns={"value_musd": "cash_only"}))
     b = f[["ticker", "cal_year", "total_debt", "cash_and_securities"]].merge(cash, on=["ticker", "cal_year"], how="left")
