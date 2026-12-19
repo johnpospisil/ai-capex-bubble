@@ -2,7 +2,7 @@ prompt,claim,stated,recomputed,tolerance,unit,ok,doc
 P23,"Hyperscaler capex incl. finance-lease assets taken on ÷ operating cash flow, 12 months to Sep 2026",1.0,1.0028,0.005,ratio,True,docs/p23_method_changes.md
 P14,…with finance-lease principal instead (P14-P22 headline),0.97,0.9719,0.005,ratio,True,docs/p14_ratios.md
 P23,…with operating cash flow less stock pay,1.15,1.1536,0.005,ratio,True,docs/p23_method_changes.md
-P23,"Hyperscaler capex ÷ EBITDA, 12 months to Sep 2026",1.02,1.019,0.005,ratio,True,docs/p23_method_changes.md
+P23,"Hyperscaler capex ÷ EBITDA, 12 months to Sep 2026",1.02,1.0191,0.005,ratio,True,docs/p23_method_changes.md
 P23,"Telecom carriers' capex ÷ EBITDA, 1999 (same stage)",0.9,0.8967,0.005,ratio,True,docs/p23_method_changes.md
 P23,"Telecom carriers' capex ÷ EBITDA, 2000",1.09,1.0901,0.005,ratio,True,docs/p23_method_changes.md
 P14,"Hyperscaler free cash flow after capex ÷ revenue, 12 months to Sep 2026",0.0,-0.0011,0.005,ratio,True,docs/p14_ratios.md
@@ -13,20 +13,20 @@ P15,"Telecom carriers' capex ÷ revenue, 2000, as reported",0.28,0.2805,0.005,ra
 P15,"Telecom carriers' capex ÷ operating cash flow, 1999 (year 3)",1.26,1.264,0.005,ratio,True,docs/p15_hero.md
 P10,"Leases signed, not yet commenced: Microsoft + Alphabet + Amazon + Meta (US$B)",1016.0,1015.752,0.5,US$B,True,docs/p10_commitments.md
 P10,…plus Oracle and CoreWeave (US$T),1.35,1.3512,0.005,US$T,True,docs/p10_commitments.md
-P12,Bond issues found (count),154.0,154.0,0.0,count,True,docs/p12_debt.md
-P12,"Bond issues, total principal (US$B)",990.0,990.3108,0.5,US$B,True,docs/p12_debt.md
+P12,Bond issues found (count),154.0,155.0,0.0,count,False,docs/p12_debt.md
+P12,"Bond issues, total principal (US$B)",990.0,991.0608,0.5,US$B,False,docs/p12_debt.md
 P12,Hyperscaler bonds issued in 2025 (US$B),108.0,107.8966,0.5,US$B,True,docs/p12_debt.md
 P12,Hyperscaler bonds issued in 2026 to November (US$B),286.0,286.3684,0.5,US$B,True,docs/p12_debt.md
 P11,OpenAI compute commitments (US$B),710.0,710.4,0.5,US$B,True,docs/p11_deals.md
 P11,…as a multiple of OpenAI's end-2025 run rate ($20B),35.0,35.52,0.6,×,True,docs/p11_deals.md
-P16/P23,"Longer server lives raised hyperscaler operating income, 12 months to Sep 2026 (US$B)",35.8,35.7636,0.05,US$B,True,docs/p16_depreciation.md
+P16/P23,"Longer server lives raised hyperscaler operating income, 12 months to Sep 2026 (US$B)",35.8,35.7623,0.05,US$B,True,docs/p16_depreciation.md
 P07,"Computers & peripherals investment ÷ GDP, 2026Q3",0.0155,0.0155,5e-05,ratio,True,CLAUDE.md P07
 P07,"Communication equipment investment ÷ GDP, 2000Q4 (telecom peak)",0.0124,0.0124,5e-05,ratio,True,CLAUDE.md P07
 P23,"Computers + communication equipment ÷ GDP, 2026Q3 (like-for-like)",0.0222,0.0222,5e-05,ratio,True,docs/p23_feedback.csv
 P23,"Computers + communication equipment ÷ GDP, 2000Q4 (like-for-like)",0.0224,0.0224,5e-05,ratio,True,docs/p23_feedback.csv
 P17/P23,"Required AI revenue, central case, 12 months to Sep 2026 (US$B)",259.0,259.1719,0.5,US$B,True,docs/p17_required_revenue.md
-P17,"Cloud revenue (Microsoft Cloud, Google Cloud, AWS, OCI), 12 months to Sep 2026 (US$B)",506.0,505.893,0.5,US$B,True,docs/p17_required_revenue.md
+P17,"Cloud revenue (Microsoft Cloud, Google Cloud, AWS, OCI), 12 months to Sep 2026 (US$B)",506.0,505.894,0.5,US$B,True,docs/p17_required_revenue.md
 P23+,"Neocloud capex ÷ EBITDA, 12 months to Sep 2026",8.05,8.0528,0.05,ratio,True,docs/p23_followups.md
 P23+,Hyperscaler EBITDA added since 2022 ÷ capex since 2023,0.29,0.2865,0.005,ratio,True,docs/p23_followups.md
-P23+,"ORCL EBITDA ÷ interest expense, 12 months to Sep 2026",6.65,6.6491,0.05,×,True,docs/p23_followups.md
+P23+,"ORCL EBITDA ÷ interest expense, 12 months to Sep 2026",6.65,6.6424,0.05,×,True,docs/p23_followups.md
 P23+,"CRWV EBITDA ÷ interest expense, 12 months to Sep 2026",2.46,2.458,0.05,×,True,docs/p23_followups.md

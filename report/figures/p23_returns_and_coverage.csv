@@ -1,5 +1,5 @@
 group,measure,base_period,end_period,base_musd,end_musd,added_musd,capex_musd,return_on_capex,capex_lagged_musd,return_lagged,note,chart,ticker,company,period,ebitda,operating_income,interest_expense,ebitda_to_interest,ebit_to_interest,net_debt,source_tag
-Hyperscalers,ebitda,2022,2026 TTM,295709.0,712249.0,416540.0,1453714.75,0.28653489276352184,727923.75,0.5722302645022916,capex 2023Q1-2026Q3 incl. finance-lease assets; lagged = capex to 2025Q3,returns,,,,,,,,,,
+Hyperscalers,ebitda,2022,2026 TTM,295709.0,712215.0,416506.0,1453714.75,0.28651150440621176,727923.75,0.5721835563134188,capex 2023Q1-2026Q3 incl. finance-lease assets; lagged = capex to 2025Q3,returns,,,,,,,,,,
 "Telecom carriers (AT&T, Sprint, WorldCom)",ebitda,1996,1999,13867.400000000001,33885.0,20017.6,59252.6,0.3378349642041024,30116.6,0.6646699826673661,"includes profit bought through mergers (WorldCom-MCI 1998, AT&T-TCI 1999, AT&T-MediaOne 2000), so an upper bound",returns,,,,,,,,,,
 "Telecom carriers (AT&T, Sprint, WorldCom)",ebitda,1996,2000,13867.400000000001,32224.0,18356.6,93412.59999999999,0.1965109631891201,59252.6,0.3098024390490881,"includes profit bought through mergers (WorldCom-MCI 1998, AT&T-TCI 1999, AT&T-MediaOne 2000), so an upper bound",returns,,,,,,,,,,
 ,,,,,,,,,,,,coverage,MSFT,Microsoft,2022,97005.0,82815.0,1989.0,48.77073906485671,41.63650075414781,-51392.0,
@@ -11,7 +11,7 @@ Hyperscalers,ebitda,2022,2026 TTM,295709.0,712249.0,416540.0,1453714.75,0.286534
 ,,,,,,,,,,,,coverage,META,Meta,2022,37630.0,28944.0,185.0,203.40540540540542,156.45405405405404,-30815.0,
 ,,,,,,,,,,,,coverage,META,Meta,2026 TTM,104300.0,79380.0,2592.0,40.239197530864196,30.625,1220.0,InterestExpenseDebt
 ,,,,,,,,,,,,coverage,ORCL,Oracle,2022,18588.0,14018.0,3014.0,6.1672196416721965,4.650962176509622,83569.0,
-,,,,,,,,,,,,coverage,ORCL,Oracle,2026 TTM,33937.0,23056.0,5104.0,6.6490987460815045,4.517241379310345,88260.0,InterestExpense
+,,,,,,,,,,,,coverage,ORCL,Oracle,2026 TTM,33903.0,23056.0,5104.0,6.642437304075235,4.517241379310345,88260.0,InterestExpense
 ,,,,,,,,,,,,coverage,CRWV,CoreWeave,2026 TTM,5174.0,-76.0,2105.0,2.457957244655582,-0.036104513064133016,42689.0,InterestExpenseDebt
 ,,,,,,,,,,,"companies: MSFT, GOOGL, AMZN, META, ORCL",coverage,HYP,Hyperscalers (group),2022,295709.0,212867.0,7912.0,37.37474721941355,26.90432254802831,-96572.0,
-,,,,,,,,,,,"companies: MSFT, GOOGL, AMZN, META, ORCL",coverage,HYP,Hyperscalers (group),2026 TTM,712249.0,526969.0,18479.0,38.543698252069916,28.51718166567455,-11867.0,
+,,,,,,,,,,,"companies: MSFT, GOOGL, AMZN, META, ORCL",coverage,HYP,Hyperscalers (group),2026 TTM,712215.0,526969.0,18479.0,38.54185832566697,28.51718166567455,-11867.0,

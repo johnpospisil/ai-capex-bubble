@@ -9,8 +9,8 @@ period,group,capex_to_revenue,capex_to_ocf,fcf_margin,da_minus_revenue_growth,ne
 2022,Hyperscalers,0.1395,0.5632,0.1082,0.1208,-0.3266,-0.323
 2023,Hyperscalers,0.1245,0.4275,0.1667,0.0359,-0.3132,-0.3109
 2024,Hyperscalers,0.1769,0.5434,0.1487,0.0539,-0.2516,-0.2514
-2025,Hyperscalers,0.2646,0.7406,0.0927,0.1516,-0.1936,-0.1932
-2026 TTM,Hyperscalers,0.3764,1.0028,-0.0011,0.1687,-0.0167,-0.0166
+2025,Hyperscalers,0.2645,0.7404,0.0928,0.1516,-0.1936,-0.1932
+2026 TTM,Hyperscalers,0.3764,1.0028,-0.0011,0.1684,-0.0167,-0.0166
 2022,Neoclouds,10.4519,,-20.8,,,
 2023,Neoclouds,13.2064,1.9576,-6.4602,0.3395,,
 2024,Neoclouds,4.8101,3.8931,-3.5746,-1.2966,5.5307,5.5307
@@ -27,7 +27,7 @@ period,group,capex_to_revenue,capex_to_ocf,fcf_margin,da_minus_revenue_growth,ne
 2023,Chip & server vendors,0.0165,0.0448,0.3516,-0.4706,0.7978,0.7977
 2024,Chip & server vendors,0.0201,0.054,0.3529,-0.2988,0.1499,0.1499
 2025,Chip & server vendors,0.023,0.0568,0.3824,-0.507,-0.0347,-0.0347
-2026 TTM,Chip & server vendors,0.0222,0.0615,0.3395,-0.6968,0.1319,0.1319
+2026 TTM,Chip & server vendors,0.0254,0.0691,0.3425,-0.7556,0.0649,0.0649
 2015,Data-centre landlords,0.3718,0.9866,0.0051,,2.7487,2.7487
 2016,Data-centre landlords,0.3459,1.031,-0.0104,0.12,3.1305,3.1141
 2017,Data-centre landlords,0.3705,1.0271,-0.0098,0.0404,3.7487,3.7487
