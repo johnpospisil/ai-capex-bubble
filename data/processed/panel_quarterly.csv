@@ -3357,14 +3357,15 @@ AVGO,Broadcom,Chips & servers,capex,duration,2023-07-31,2023-10-29,2023,3,2023Q3
 AVGO,Broadcom,Chips & servers,capex,duration,2023-10-30,2024-02-04,2023,4,2023Q4,122.000,False,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-25-000021
 AVGO,Broadcom,Chips & servers,capex,duration,2024-02-05,2024-05-05,2024,1,2024Q1,132.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,capex,duration,2024-05-06,2024-08-04,2024,2,2024Q2,172.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,capex,duration,2024-08-05,2024-11-03,2024,3,2024Q3,122.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,capex,duration,2024-08-05,2024-11-03,2024,3,2024Q3,122.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,capex,duration,2024-11-04,2025-02-02,2024,4,2024Q4,100.000,False,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,capex,duration,2025-02-03,2025-05-04,2025,1,2025Q1,144.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,capex,duration,2025-05-05,2025-08-03,2025,2,2025Q2,142.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-26-000080
-AVGO,Broadcom,Chips & servers,capex,duration,2025-08-04,2025-11-02,2025,3,2025Q3,237.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,capex,duration,2025-08-04,2025-11-02,2025,3,2025Q3,237.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,capex,duration,2025-11-03,2026-02-01,2025,4,2025Q4,250.000,False,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,capex,duration,2026-02-02,2026-05-03,2026,1,2026Q1,231.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,capex,duration,2026-05-04,2026-08-02,2026,2,2026Q2,532.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,capex,duration,2026-08-03,2026-11-01,2026,3,2026Q3,945.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,cash,instant,,2017-04-30,2017,1,2017Q1,4254.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-18-000019
 AVGO,Broadcom,Chips & servers,cash,instant,,2017-07-30,2017,2,2017Q2,5249.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-18-000039
 AVGO,Broadcom,Chips & servers,cash,instant,,2017-10-29,2017,3,2017Q3,11204.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-20-000226
@@ -3399,10 +3400,11 @@ AVGO,Broadcom,Chips & servers,cash,instant,,2024-11-03,2024,3,2024Q3,9348.000,Fa
 AVGO,Broadcom,Chips & servers,cash,instant,,2025-02-02,2024,4,2024Q4,9307.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-25-000021
 AVGO,Broadcom,Chips & servers,cash,instant,,2025-05-04,2025,1,2025Q1,9472.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,cash,instant,,2025-08-03,2025,2,2025Q2,10718.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,cash,instant,,2025-11-02,2025,3,2025Q3,16178.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,cash,instant,,2025-11-02,2025,3,2025Q3,16178.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,cash,instant,,2026-02-01,2025,4,2025Q4,14174.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,cash,instant,,2026-05-03,2026,1,2026Q1,19628.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,cash,instant,,2026-08-02,2026,2,2026Q2,23975.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,cash,instant,,2026-11-01,2026,3,2026Q3,28624.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,da,duration,2017-07-31,2017-10-29,2017,3,2017Q3,1216.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,da,duration,2017-10-30,2018-02-04,2017,4,2017Q4,1180.000,False,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-19-000036
 AVGO,Broadcom,Chips & servers,da,duration,2018-02-05,2018-05-06,2018,1,2018Q1,960.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-19-000101
@@ -3431,14 +3433,15 @@ AVGO,Broadcom,Chips & servers,da,duration,2023-07-31,2023-10-29,2023,3,2023Q3,91
 AVGO,Broadcom,Chips & servers,da,duration,2023-10-30,2024-02-04,2023,4,2023Q4,2311.000,False,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-25-000021
 AVGO,Broadcom,Chips & servers,da,duration,2024-02-05,2024-05-05,2024,1,2024Q1,2492.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,da,duration,2024-05-06,2024-08-04,2024,2,2024Q2,2486.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,da,duration,2024-08-05,2024-11-03,2024,3,2024Q3,2571.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,da,duration,2024-08-05,2024-11-03,2024,3,2024Q3,2571.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,da,duration,2024-11-04,2025-02-02,2024,4,2024Q4,2137.000,False,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,da,duration,2025-02-03,2025-05-04,2025,1,2025Q1,2131.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,da,duration,2025-05-05,2025-08-03,2025,2,2025Q2,2168.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-26-000080
-AVGO,Broadcom,Chips & servers,da,duration,2025-08-04,2025-11-02,2025,3,2025Q3,2200.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,da,duration,2025-08-04,2025-11-02,2025,3,2025Q3,2200.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,da,duration,2025-11-03,2026-02-01,2025,4,2025Q4,2119.000,False,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,da,duration,2026-02-02,2026-05-03,2026,1,2026Q1,2130.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,da,duration,2026-05-04,2026-08-02,2026,2,2026Q2,2177.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,da,duration,2026-08-03,2026-11-01,2026,3,2026Q3,2191.000,True,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2017-05-01,2017-07-30,2017,2,2017Q2,0.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-18-000039
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2017-07-31,2017-10-29,2017,3,2017Q3,3980.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2017-10-30,2018-02-04,2017,4,2017Q4,0.000,False,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-19-000036
@@ -3468,14 +3471,15 @@ AVGO,Broadcom,Chips & servers,debt_issued,duration,2023-07-31,2023-10-29,2023,3,
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2023-10-30,2024-02-04,2023,4,2023Q4,30010.000,False,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-25-000021
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2024-02-05,2024-05-05,2024,1,2024Q1,0.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2024-05-06,2024-08-04,2024,2,2024Q2,4975.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,debt_issued,duration,2024-08-05,2024-11-03,2024,3,2024Q3,4969.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,debt_issued,duration,2024-08-05,2024-11-03,2024,3,2024Q3,4969.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2024-11-04,2025-02-02,2024,4,2024Q4,2986.000,False,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2025-02-03,2025-05-04,2025,1,2025Q1,749.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2025-05-05,2025-08-03,2025,2,2025Q2,6960.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-26-000080
-AVGO,Broadcom,Chips & servers,debt_issued,duration,2025-08-04,2025-11-02,2025,3,2025Q3,4971.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,debt_issued,duration,2025-08-04,2025-11-02,2025,3,2025Q3,4971.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2025-11-03,2026-02-01,2025,4,2025Q4,4474.000,False,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2026-02-02,2026-05-03,2026,1,2026Q1,0.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2026-05-04,2026-08-02,2026,2,2026Q2,0.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,debt_issued,duration,2026-08-03,2026-11-01,2026,3,2026Q3,0.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2018-02-04,2017,4,2017Q4,-2137.000,True,filled:deferred_tax (annual residual),
 AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2018-05-06,2018,1,2018Q1,-2137.000,True,filled:deferred_tax (annual residual),
 AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2018-08-05,2018,2,2018Q2,-2137.000,True,filled:deferred_tax (annual residual),
@@ -3508,9 +3512,10 @@ AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2025-02-02,2024,4,2024Q4,-5
 AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2025-05-04,2025,1,2025Q1,-508.250,True,filled:deferred_tax (annual residual),
 AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2025-08-03,2025,2,2025Q2,-508.250,True,filled:deferred_tax (annual residual),
 AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2025-11-02,2025,3,2025Q3,-508.250,True,filled:deferred_tax (annual residual),
-AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2026-02-01,2025,4,2025Q4,-508.250,True,filled:deferred_tax (annual residual),
-AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2026-05-03,2026,1,2026Q1,-508.250,True,filled:deferred_tax (annual residual),
-AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2026-08-02,2026,2,2026Q2,-508.250,True,filled:deferred_tax (annual residual),
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2026-02-01,2025,4,2025Q4,-182.750,True,filled:deferred_tax (annual residual),
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2026-05-03,2026,1,2026Q1,-182.750,True,filled:deferred_tax (annual residual),
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2026-08-02,2026,2,2026Q2,-182.750,True,filled:deferred_tax (annual residual),
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,,2026-11-01,2026,3,2026Q3,-182.750,True,filled:deferred_tax (annual residual),
 AVGO,Broadcom,Chips & servers,depreciation,duration,2017-07-31,2017-10-29,2017,3,2017Q3,117.000,True,us-gaap:Depreciation,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,depreciation,duration,2017-10-30,2018-02-04,2017,4,2017Q4,126.000,False,us-gaap:Depreciation,0001730168-19-000036
 AVGO,Broadcom,Chips & servers,depreciation,duration,2018-02-05,2018-05-06,2018,1,2018Q1,128.000,True,us-gaap:Depreciation,0001730168-19-000101
@@ -3539,14 +3544,15 @@ AVGO,Broadcom,Chips & servers,depreciation,duration,2023-07-31,2023-10-29,2023,3
 AVGO,Broadcom,Chips & servers,depreciation,duration,2023-10-30,2024-02-04,2023,4,2023Q4,139.000,False,us-gaap:Depreciation,0001730168-25-000021
 AVGO,Broadcom,Chips & servers,depreciation,duration,2024-02-05,2024-05-05,2024,1,2024Q1,149.000,True,us-gaap:Depreciation,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,depreciation,duration,2024-05-06,2024-08-04,2024,2,2024Q2,149.000,True,us-gaap:Depreciation,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,depreciation,duration,2024-08-05,2024-11-03,2024,3,2024Q3,156.000,True,us-gaap:Depreciation,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,depreciation,duration,2024-08-05,2024-11-03,2024,3,2024Q3,156.000,True,us-gaap:Depreciation,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,depreciation,duration,2024-11-04,2025-02-02,2024,4,2024Q4,142.000,False,us-gaap:Depreciation,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,depreciation,duration,2025-02-03,2025-05-04,2025,1,2025Q1,142.000,True,us-gaap:Depreciation,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,depreciation,duration,2025-05-05,2025-08-03,2025,2,2025Q2,142.000,True,us-gaap:Depreciation,0001730168-26-000080
-AVGO,Broadcom,Chips & servers,depreciation,duration,2025-08-04,2025-11-02,2025,3,2025Q3,148.000,True,us-gaap:Depreciation,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,depreciation,duration,2025-08-04,2025-11-02,2025,3,2025Q3,148.000,True,us-gaap:Depreciation,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,depreciation,duration,2025-11-03,2026-02-01,2025,4,2025Q4,150.000,False,us-gaap:Depreciation,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,depreciation,duration,2026-02-02,2026-05-03,2026,1,2026Q1,163.000,True,us-gaap:Depreciation,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,depreciation,duration,2026-05-04,2026-08-02,2026,2,2026Q2,171.000,True,us-gaap:Depreciation,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,depreciation,duration,2026-08-03,2026-11-01,2026,3,2026Q3,185.000,True,us-gaap:Depreciation,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,,2020-02-02,2019,4,2019Q4,55.000,False,us-gaap:FinanceLeaseLiability,0001730168-20-000045
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,,2020-05-03,2020,1,2020Q1,55.000,False,us-gaap:FinanceLeaseLiability,0001730168-20-000109
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,,2020-08-02,2020,2,2020Q2,67.000,False,us-gaap:FinanceLeaseLiability,0001730168-20-000164
@@ -3597,6 +3603,7 @@ AVGO,Broadcom,Chips & servers,fin_lease_rou_added,duration,,2025-11-02,2025,3,20
 AVGO,Broadcom,Chips & servers,fin_lease_rou_added,duration,,2026-02-01,2025,4,2025Q4,12.250,True,filled:fin_lease_rou_added (annual residual),
 AVGO,Broadcom,Chips & servers,fin_lease_rou_added,duration,,2026-05-03,2026,1,2026Q1,12.250,True,filled:fin_lease_rou_added (annual residual),
 AVGO,Broadcom,Chips & servers,fin_lease_rou_added,duration,,2026-08-02,2026,2,2026Q2,12.250,True,filled:fin_lease_rou_added (annual residual),
+AVGO,Broadcom,Chips & servers,fin_lease_rou_added,duration,,2026-11-01,2026,3,2026Q3,12.250,True,filled:fin_lease_rou_added (annual residual),
 AVGO,Broadcom,Chips & servers,impairment,duration,2017-10-30,2018-02-04,2017,4,2017Q4,6.000,True,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-19-000101
 AVGO,Broadcom,Chips & servers,impairment,duration,2018-02-05,2018-05-06,2018,1,2018Q1,6.000,False,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-19-000101
 AVGO,Broadcom,Chips & servers,impairment,duration,2018-05-07,2018-08-05,2018,2,2018Q2,1.000,False,us-gaap:ImpairmentOfLongLivedAssetsHeldForUse,0001730168-19-000118
@@ -3635,14 +3642,15 @@ AVGO,Broadcom,Chips & servers,interest_expense,duration,2023-07-31,2023-10-29,20
 AVGO,Broadcom,Chips & servers,interest_expense,duration,2023-10-30,2024-02-04,2023,4,2023Q4,926.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,interest_expense,duration,2024-02-05,2024-05-05,2024,1,2024Q1,1047.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,interest_expense,duration,2024-05-06,2024-08-04,2024,2,2024Q2,1064.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,interest_expense,duration,2024-08-05,2024-11-03,2024,3,2024Q3,916.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2024-08-05,2024-11-03,2024,3,2024Q3,916.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,interest_expense,duration,2024-11-04,2025-02-02,2024,4,2024Q4,873.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,interest_expense,duration,2025-02-03,2025-05-04,2025,1,2025Q1,769.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,interest_expense,duration,2025-05-05,2025-08-03,2025,2,2025Q2,807.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-26-000080
-AVGO,Broadcom,Chips & servers,interest_expense,duration,2025-08-04,2025-11-02,2025,3,2025Q3,761.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2025-08-04,2025-11-02,2025,3,2025Q3,761.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,interest_expense,duration,2025-11-03,2026-02-01,2025,4,2025Q4,801.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,interest_expense,duration,2026-02-02,2026-05-03,2026,1,2026Q1,776.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,interest_expense,duration,2026-05-04,2026-08-02,2026,2,2026Q2,778.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2026-08-03,2026-11-01,2026,3,2026Q3,650.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,lt_debt,instant,,2017-10-29,2017,3,2017Q3,17548.000,False,us-gaap:LongTermDebt,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,lt_debt,instant,,2018-05-06,2018,1,2018Q1,17598.000,False,us-gaap:LongTermDebt,0001730168-18-000019
 AVGO,Broadcom,Chips & servers,lt_debt,instant,,2018-08-05,2018,2,2018Q2,17604.000,False,us-gaap:LongTermDebt,0001730168-18-000039
@@ -3674,10 +3682,11 @@ AVGO,Broadcom,Chips & servers,lt_debt,instant,,2024-11-03,2024,3,2024Q3,69847.00
 AVGO,Broadcom,Chips & servers,lt_debt,instant,,2025-02-02,2024,4,2024Q4,64757.000,False,us-gaap:DebtInstrumentCarryingAmount,0001730168-25-000021
 AVGO,Broadcom,Chips & servers,lt_debt,instant,,2025-05-04,2025,1,2025Q1,65507.000,False,us-gaap:DebtInstrumentCarryingAmount,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,lt_debt,instant,,2025-08-03,2025,2,2025Q2,65757.000,False,us-gaap:DebtInstrumentCarryingAmount,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,lt_debt,instant,,2025-11-02,2025,3,2025Q3,65136.000,False,us-gaap:LongTermDebt,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,lt_debt,instant,,2025-11-02,2025,3,2025Q3,65136.000,False,us-gaap:LongTermDebt,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,lt_debt,instant,,2026-02-01,2025,4,2025Q4,66057.000,False,us-gaap:LongTermDebt,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,lt_debt,instant,,2026-05-03,2026,1,2026Q1,64907.000,False,us-gaap:LongTermDebt,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,lt_debt,instant,,2026-08-02,2026,2,2026Q2,59419.000,False,us-gaap:LongTermDebt,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,lt_debt,instant,,2026-11-01,2026,3,2026Q3,57223.000,False,us-gaap:LongTermDebt,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,net_income,duration,2016-10-31,2017-01-29,2016,4,2016Q4,239.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,net_income,duration,2017-01-30,2017-04-30,2017,1,2017Q1,440.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,net_income,duration,2017-05-01,2017-07-30,2017,2,2017Q2,481.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-18-000084
@@ -3713,10 +3722,11 @@ AVGO,Broadcom,Chips & servers,net_income,duration,2024-08-05,2024-11-03,2024,3,2
 AVGO,Broadcom,Chips & servers,net_income,duration,2024-11-04,2025-02-02,2024,4,2024Q4,5503.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,net_income,duration,2025-02-03,2025-05-04,2025,1,2025Q1,4965.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,net_income,duration,2025-05-05,2025-08-03,2025,2,2025Q2,4140.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-26-000080
-AVGO,Broadcom,Chips & servers,net_income,duration,2025-08-04,2025-11-02,2025,3,2025Q3,8518.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,net_income,duration,2025-08-04,2025-11-02,2025,3,2025Q3,8518.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,net_income,duration,2025-11-03,2026-02-01,2025,4,2025Q4,7349.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-26-000080
 AVGO,Broadcom,Chips & servers,net_income,duration,2026-02-02,2026-05-03,2026,1,2026Q1,9310.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-26-000080
 AVGO,Broadcom,Chips & servers,net_income,duration,2026-05-04,2026-08-02,2026,2,2026Q2,13088.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,net_income,duration,2026-08-03,2026-11-01,2026,3,2026Q3,15719.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,ocf,duration,2017-05-01,2017-07-30,2017,2,2017Q2,1656.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-18-000039
 AVGO,Broadcom,Chips & servers,ocf,duration,2017-07-31,2017-10-29,2017,3,2017Q3,1959.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,ocf,duration,2017-10-30,2018-02-04,2017,4,2017Q4,1685.000,False,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-19-000036
@@ -3746,14 +3756,15 @@ AVGO,Broadcom,Chips & servers,ocf,duration,2023-07-31,2023-10-29,2023,3,2023Q3,4
 AVGO,Broadcom,Chips & servers,ocf,duration,2023-10-30,2024-02-04,2023,4,2023Q4,4815.000,False,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-25-000021
 AVGO,Broadcom,Chips & servers,ocf,duration,2024-02-05,2024-05-05,2024,1,2024Q1,4580.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,ocf,duration,2024-05-06,2024-08-04,2024,2,2024Q2,4963.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,ocf,duration,2024-08-05,2024-11-03,2024,3,2024Q3,5604.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,ocf,duration,2024-08-05,2024-11-03,2024,3,2024Q3,5604.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,ocf,duration,2024-11-04,2025-02-02,2024,4,2024Q4,6113.000,False,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,ocf,duration,2025-02-03,2025-05-04,2025,1,2025Q1,6555.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,ocf,duration,2025-05-05,2025-08-03,2025,2,2025Q2,7166.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-26-000080
-AVGO,Broadcom,Chips & servers,ocf,duration,2025-08-04,2025-11-02,2025,3,2025Q3,7703.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,ocf,duration,2025-08-04,2025-11-02,2025,3,2025Q3,7703.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,ocf,duration,2025-11-03,2026-02-01,2025,4,2025Q4,8260.000,False,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,ocf,duration,2026-02-02,2026-05-03,2026,1,2026Q1,10493.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,ocf,duration,2026-05-04,2026-08-02,2026,2,2026Q2,14197.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,ocf,duration,2026-08-03,2026-11-01,2026,3,2026Q3,14289.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,,2019-11-04,2019,3,2019Q3,591.000,False,us-gaap:OperatingLeaseLiability,0001730168-20-000226
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,,2020-02-02,2019,4,2019Q4,663.000,False,us-gaap:OperatingLeaseLiability,0001730168-20-000045
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,,2020-05-03,2020,1,2020Q1,648.000,False,us-gaap:OperatingLeaseLiability,0001730168-20-000109
@@ -3764,6 +3775,7 @@ AVGO,Broadcom,Chips & servers,op_lease_liab,instant,,2022-10-30,2022,3,2022Q3,46
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,,2023-10-29,2023,3,2023Q3,419.000,False,us-gaap:OperatingLeaseLiability,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,,2024-11-03,2024,3,2024Q3,1350.000,False,us-gaap:OperatingLeaseLiability,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,,2025-11-02,2025,3,2025Q3,1325.000,False,us-gaap:OperatingLeaseLiability,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,op_lease_liab,instant,,2026-11-01,2026,3,2026Q3,1159.000,False,us-gaap:OperatingLeaseLiability,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2019-11-04,2020-02-02,2019,4,2019Q4,642.000,False,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-20-000045
 AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2020-02-03,2020-05-03,2020,1,2020Q1,17.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-20-000109
 AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2020-05-04,2020-08-02,2020,2,2020Q2,15.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-20-000164
@@ -3788,9 +3800,10 @@ AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,,2025-02-02,2024,4,202
 AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,,2025-05-04,2025,1,2025Q1,55.000,True,filled:op_lease_rou_added (annual residual),
 AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,,2025-08-03,2025,2,2025Q2,55.000,True,filled:op_lease_rou_added (annual residual),
 AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,,2025-11-02,2025,3,2025Q3,55.000,True,filled:op_lease_rou_added (annual residual),
-AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,,2026-02-01,2025,4,2025Q4,55.000,True,filled:op_lease_rou_added (annual residual),
-AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,,2026-05-03,2026,1,2026Q1,55.000,True,filled:op_lease_rou_added (annual residual),
-AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,,2026-08-02,2026,2,2026Q2,55.000,True,filled:op_lease_rou_added (annual residual),
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,,2026-02-01,2025,4,2025Q4,59.750,True,filled:op_lease_rou_added (annual residual),
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,,2026-05-03,2026,1,2026Q1,59.750,True,filled:op_lease_rou_added (annual residual),
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,,2026-08-02,2026,2,2026Q2,59.750,True,filled:op_lease_rou_added (annual residual),
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,,2026-11-01,2026,3,2026Q3,59.750,True,filled:op_lease_rou_added (annual residual),
 AVGO,Broadcom,Chips & servers,operating_income,duration,2016-10-31,2017-01-29,2016,4,2016Q4,506.000,False,us-gaap:OperatingIncomeLoss,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,operating_income,duration,2017-01-30,2017-04-30,2017,1,2017Q1,474.000,False,us-gaap:OperatingIncomeLoss,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,operating_income,duration,2017-05-01,2017-07-30,2017,2,2017Q2,648.000,False,us-gaap:OperatingIncomeLoss,0001730168-18-000084
@@ -3822,14 +3835,15 @@ AVGO,Broadcom,Chips & servers,operating_income,duration,2023-07-31,2023-10-29,20
 AVGO,Broadcom,Chips & servers,operating_income,duration,2023-10-30,2024-02-04,2023,4,2023Q4,2083.000,True,us-gaap:OperatingIncomeLoss,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,operating_income,duration,2024-02-05,2024-05-05,2024,1,2024Q1,2965.000,False,us-gaap:OperatingIncomeLoss,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,operating_income,duration,2024-05-06,2024-08-04,2024,2,2024Q2,3788.000,False,us-gaap:OperatingIncomeLoss,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,operating_income,duration,2024-08-05,2024-11-03,2024,3,2024Q3,4627.000,True,us-gaap:OperatingIncomeLoss,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,operating_income,duration,2024-08-05,2024-11-03,2024,3,2024Q3,4627.000,True,us-gaap:OperatingIncomeLoss,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,operating_income,duration,2024-11-04,2025-02-02,2024,4,2024Q4,6260.000,True,us-gaap:OperatingIncomeLoss,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,operating_income,duration,2025-02-03,2025-05-04,2025,1,2025Q1,5829.000,False,us-gaap:OperatingIncomeLoss,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,operating_income,duration,2025-05-05,2025-08-03,2025,2,2025Q2,5887.000,False,us-gaap:OperatingIncomeLoss,0001730168-26-000080
-AVGO,Broadcom,Chips & servers,operating_income,duration,2025-08-04,2025-11-02,2025,3,2025Q3,7508.000,True,us-gaap:OperatingIncomeLoss,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,operating_income,duration,2025-08-04,2025-11-02,2025,3,2025Q3,7508.000,True,us-gaap:OperatingIncomeLoss,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,operating_income,duration,2025-11-03,2026-02-01,2025,4,2025Q4,8563.000,True,us-gaap:OperatingIncomeLoss,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,operating_income,duration,2026-02-02,2026-05-03,2026,1,2026Q1,10788.000,False,us-gaap:OperatingIncomeLoss,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,operating_income,duration,2026-05-04,2026-08-02,2026,2,2026Q2,15955.000,False,us-gaap:OperatingIncomeLoss,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,operating_income,duration,2026-08-03,2026-11-01,2026,3,2026Q3,19436.000,True,us-gaap:OperatingIncomeLoss,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,ppe_net,instant,,2017-10-29,2017,3,2017Q3,2599.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,ppe_net,instant,,2018-05-06,2018,1,2018Q1,2720.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001730168-18-000019
 AVGO,Broadcom,Chips & servers,ppe_net,instant,,2018-08-05,2018,2,2018Q2,2695.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001730168-18-000039
@@ -3861,10 +3875,11 @@ AVGO,Broadcom,Chips & servers,ppe_net,instant,,2024-11-03,2024,3,2024Q3,2521.000
 AVGO,Broadcom,Chips & servers,ppe_net,instant,,2025-02-02,2024,4,2024Q4,2465.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001730168-25-000021
 AVGO,Broadcom,Chips & servers,ppe_net,instant,,2025-05-04,2025,1,2025Q1,2462.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,ppe_net,instant,,2025-08-03,2025,2,2025Q2,2451.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,ppe_net,instant,,2025-11-02,2025,3,2025Q3,2530.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,ppe_net,instant,,2025-11-02,2025,3,2025Q3,2530.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,ppe_net,instant,,2026-02-01,2025,4,2025Q4,2599.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,ppe_net,instant,,2026-05-03,2026,1,2026Q1,2788.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,ppe_net,instant,,2026-08-02,2026,2,2026Q2,3144.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,ppe_net,instant,,2026-11-01,2026,3,2026Q3,3908.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,purchase_commitments,instant,,2018-05-06,2018,1,2018Q1,931.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-18-000019
 AVGO,Broadcom,Chips & servers,purchase_commitments,instant,,2018-08-05,2018,2,2018Q2,946.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-18-000039
 AVGO,Broadcom,Chips & servers,purchase_commitments,instant,,2018-11-04,2018,3,2018Q3,852.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-18-000084
@@ -3899,6 +3914,7 @@ AVGO,Broadcom,Chips & servers,purchase_commitments,instant,,2025-11-02,2025,3,20
 AVGO,Broadcom,Chips & servers,purchase_commitments,instant,,2026-02-01,2025,4,2025Q4,54.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,purchase_commitments,instant,,2026-05-03,2026,1,2026Q1,128110.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,purchase_commitments,instant,,2026-08-02,2026,2,2026Q2,126821.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,purchase_commitments,instant,,2026-11-01,2026,3,2026Q3,130471.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,revenue,duration,2016-10-31,2017-01-29,2016,4,2016Q4,4139.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,revenue,duration,2017-01-30,2017-04-30,2017,1,2017Q1,4190.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,revenue,duration,2017-05-01,2017-07-30,2017,2,2017Q2,4463.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-18-000084
@@ -3930,14 +3946,15 @@ AVGO,Broadcom,Chips & servers,revenue,duration,2023-07-31,2023-10-29,2023,3,2023
 AVGO,Broadcom,Chips & servers,revenue,duration,2023-10-30,2024-02-04,2023,4,2023Q4,11961.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,revenue,duration,2024-02-05,2024-05-05,2024,1,2024Q1,12487.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,revenue,duration,2024-05-06,2024-08-04,2024,2,2024Q2,13072.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,revenue,duration,2024-08-05,2024-11-03,2024,3,2024Q3,14054.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,revenue,duration,2024-08-05,2024-11-03,2024,3,2024Q3,14054.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,revenue,duration,2024-11-04,2025-02-02,2024,4,2024Q4,14916.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,revenue,duration,2025-02-03,2025-05-04,2025,1,2025Q1,15004.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,revenue,duration,2025-05-05,2025-08-03,2025,2,2025Q2,15952.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-26-000080
-AVGO,Broadcom,Chips & servers,revenue,duration,2025-08-04,2025-11-02,2025,3,2025Q3,18015.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,revenue,duration,2025-08-04,2025-11-02,2025,3,2025Q3,18015.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,revenue,duration,2025-11-03,2026-02-01,2025,4,2025Q4,19311.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,revenue,duration,2026-02-02,2026-05-03,2026,1,2026Q1,22187.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,revenue,duration,2026-05-04,2026-08-02,2026,2,2026Q2,29591.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,revenue,duration,2026-08-03,2026-11-01,2026,3,2026Q3,35442.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,rpo,instant,,2021-05-02,2021,1,2021Q1,6100.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001730168-21-000116
 AVGO,Broadcom,Chips & servers,rpo,instant,,2021-08-01,2021,2,2021Q2,12100.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001730168-21-000123
 AVGO,Broadcom,Chips & servers,rpo,instant,,2021-10-31,2021,3,2021Q3,13600.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001730168-21-000153
@@ -3960,6 +3977,7 @@ AVGO,Broadcom,Chips & servers,rpo,instant,,2025-11-02,2025,3,2025Q3,33300.000,Fa
 AVGO,Broadcom,Chips & servers,rpo,instant,,2026-02-01,2025,4,2025Q4,45000.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,rpo,instant,,2026-05-03,2026,1,2026Q1,164600.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,rpo,instant,,2026-08-02,2026,2,2026Q2,179200.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,rpo,instant,,2026-11-01,2026,3,2026Q3,186000.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,sbc,duration,2017-01-30,2017-04-30,2017,1,2017Q1,216.000,False,us-gaap:AllocatedShareBasedCompensationExpense,0001730168-18-000019
 AVGO,Broadcom,Chips & servers,sbc,duration,2017-05-01,2017-07-30,2017,2,2017Q2,251.000,True,us-gaap:ShareBasedCompensation,0001730168-18-000039
 AVGO,Broadcom,Chips & servers,sbc,duration,2017-07-31,2017-10-29,2017,3,2017Q3,252.000,True,us-gaap:ShareBasedCompensation,0001730168-20-000126
@@ -3990,14 +4008,15 @@ AVGO,Broadcom,Chips & servers,sbc,duration,2023-07-31,2023-10-29,2023,3,2023Q3,6
 AVGO,Broadcom,Chips & servers,sbc,duration,2023-10-30,2024-02-04,2023,4,2023Q4,1582.000,False,us-gaap:ShareBasedCompensation,0001730168-25-000021
 AVGO,Broadcom,Chips & servers,sbc,duration,2024-02-05,2024-05-05,2024,1,2024Q1,1457.000,True,us-gaap:ShareBasedCompensation,0001730168-25-000064
 AVGO,Broadcom,Chips & servers,sbc,duration,2024-05-06,2024-08-04,2024,2,2024Q2,1388.000,True,us-gaap:ShareBasedCompensation,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,sbc,duration,2024-08-05,2024-11-03,2024,3,2024Q3,1314.000,True,us-gaap:ShareBasedCompensation,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,sbc,duration,2024-08-05,2024-11-03,2024,3,2024Q3,1314.000,True,us-gaap:ShareBasedCompensation,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,sbc,duration,2024-11-04,2025-02-02,2024,4,2024Q4,1280.000,False,us-gaap:ShareBasedCompensation,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,sbc,duration,2025-02-03,2025-05-04,2025,1,2025Q1,1771.000,True,us-gaap:ShareBasedCompensation,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,sbc,duration,2025-05-05,2025-08-03,2025,2,2025Q2,2322.000,True,us-gaap:ShareBasedCompensation,0001730168-26-000080
-AVGO,Broadcom,Chips & servers,sbc,duration,2025-08-04,2025-11-02,2025,3,2025Q3,2195.000,True,us-gaap:ShareBasedCompensation,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,sbc,duration,2025-08-04,2025-11-02,2025,3,2025Q3,2195.000,True,us-gaap:ShareBasedCompensation,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,sbc,duration,2025-11-03,2026-02-01,2025,4,2025Q4,2176.000,False,us-gaap:ShareBasedCompensation,0001730168-26-000016
 AVGO,Broadcom,Chips & servers,sbc,duration,2026-02-02,2026-05-03,2026,1,2026Q1,2092.000,True,us-gaap:ShareBasedCompensation,0001730168-26-000054
 AVGO,Broadcom,Chips & servers,sbc,duration,2026-05-04,2026-08-02,2026,2,2026Q2,2019.000,True,us-gaap:ShareBasedCompensation,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,sbc,duration,2026-08-03,2026-11-01,2026,3,2026Q3,2041.000,True,us-gaap:ShareBasedCompensation,0001730168-26-000094
 CRWV,CoreWeave,Neocloud,capex,duration,2024-01-01,2024-03-31,2024,1,2024Q1,1741.935,False,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001769628-25-000014
 CRWV,CoreWeave,Neocloud,capex,duration,2024-04-01,2024-06-30,2024,2,2024Q2,2247.161,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001769628-25-000041
 CRWV,CoreWeave,Neocloud,capex,duration,2024-07-01,2024-09-30,2024,3,2024Q3,1215.155,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001769628-25-000062
@@ -9340,10 +9359,11 @@ NVDA,Nvidia,Chips & servers,capex,duration,2024-07-29,2024-10-27,2024,3,2024Q3,8
 NVDA,Nvidia,Chips & servers,capex,duration,2024-10-28,2025-01-26,2024,4,2024Q4,1077.000,True,us-gaap:PaymentsToAcquireProductiveAssets|nvda:PurchasesOfPropertyAndEquipmentAndIntangibleAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,capex,duration,2025-01-27,2025-04-27,2025,1,2025Q1,1227.000,False,us-gaap:PaymentsToAcquireProductiveAssets|nvda:PurchasesOfPropertyAndEquipmentAndIntangibleAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,capex,duration,2025-04-28,2025-07-27,2025,2,2025Q2,1895.000,True,us-gaap:PaymentsToAcquireProductiveAssets|nvda:PurchasesOfPropertyAndEquipmentAndIntangibleAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001045810-26-000075
-NVDA,Nvidia,Chips & servers,capex,duration,2025-07-28,2025-10-26,2025,3,2025Q3,1636.000,True,us-gaap:PaymentsToAcquireProductiveAssets|nvda:PurchasesOfPropertyAndEquipmentAndIntangibleAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001045810-25-000230
+NVDA,Nvidia,Chips & servers,capex,duration,2025-07-28,2025-10-26,2025,3,2025Q3,1636.000,True,us-gaap:PaymentsToAcquireProductiveAssets|nvda:PurchasesOfPropertyAndEquipmentAndIntangibleAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,capex,duration,2025-10-27,2026-01-25,2025,4,2025Q4,1284.000,True,us-gaap:PaymentsToAcquireProductiveAssets|nvda:PurchasesOfPropertyAndEquipmentAndIntangibleAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,capex,duration,2026-01-26,2026-04-26,2026,1,2026Q1,1757.000,False,us-gaap:PaymentsToAcquireProductiveAssets|nvda:PurchasesOfPropertyAndEquipmentAndIntangibleAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,capex,duration,2026-04-27,2026-07-26,2026,2,2026Q2,2677.000,True,us-gaap:PaymentsToAcquireProductiveAssets|nvda:PurchasesOfPropertyAndEquipmentAndIntangibleAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,capex,duration,2026-07-27,2026-10-25,2026,3,2026Q3,4422.000,True,us-gaap:PaymentsToAcquireProductiveAssets|nvda:PurchasesOfPropertyAndEquipmentAndIntangibleAssets|us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,cash,instant,,2008-07-27,2008,2,2008Q2,719.143,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-09-000024
 NVDA,Nvidia,Chips & servers,cash,instant,,2008-10-26,2008,3,2008Q3,461.253,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-09-000036
 NVDA,Nvidia,Chips & servers,cash,instant,,2009-01-25,2008,4,2008Q4,417.688,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-12-000013
@@ -9414,9 +9434,10 @@ NVDA,Nvidia,Chips & servers,cash,instant,,2025-01-26,2024,4,2024Q4,8589.000,Fals
 NVDA,Nvidia,Chips & servers,cash,instant,,2025-04-27,2025,1,2025Q1,15234.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-25-000116
 NVDA,Nvidia,Chips & servers,cash,instant,,2025-07-27,2025,2,2025Q2,11639.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-25-000209
 NVDA,Nvidia,Chips & servers,cash,instant,,2025-10-26,2025,3,2025Q3,11486.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-25-000230
-NVDA,Nvidia,Chips & servers,cash,instant,,2026-01-25,2025,4,2025Q4,10605.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,cash,instant,,2026-01-25,2025,4,2025Q4,10605.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,cash,instant,,2026-04-26,2026,1,2026Q1,13237.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,cash,instant,,2026-07-26,2026,2,2026Q2,22443.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,cash,instant,,2026-10-25,2026,3,2026Q3,29089.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,da,duration,2008-10-27,2009-01-25,2008,4,2008Q4,48.055,True,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-11-000015
 NVDA,Nvidia,Chips & servers,da,duration,2009-01-26,2009-04-26,2009,1,2009Q1,50.658,True,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-10-000029
 NVDA,Nvidia,Chips & servers,da,duration,2009-04-27,2009-07-26,2009,2,2009Q2,49.322,False,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-10-000029
@@ -9484,10 +9505,11 @@ NVDA,Nvidia,Chips & servers,da,duration,2024-07-29,2024-10-27,2024,3,2024Q3,478.
 NVDA,Nvidia,Chips & servers,da,duration,2024-10-28,2025-01-26,2024,4,2024Q4,543.000,True,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,da,duration,2025-01-27,2025-04-27,2025,1,2025Q1,611.000,False,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,da,duration,2025-04-28,2025-07-27,2025,2,2025Q2,669.000,True,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-26-000075
-NVDA,Nvidia,Chips & servers,da,duration,2025-07-28,2025-10-26,2025,3,2025Q3,751.000,True,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-25-000230
+NVDA,Nvidia,Chips & servers,da,duration,2025-07-28,2025-10-26,2025,3,2025Q3,751.000,True,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,da,duration,2025-10-27,2026-01-25,2025,4,2025Q4,812.000,True,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,da,duration,2026-01-26,2026-04-26,2026,1,2026Q1,997.000,False,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,da,duration,2026-04-27,2026-07-26,2026,2,2026Q2,1127.000,True,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,da,duration,2026-07-27,2026-10-25,2026,3,2026Q3,1254.000,True,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,debt_issued,duration,2016-08-01,2016-10-30,2016,3,2016Q3,1988.000,False,us-gaap:ProceedsFromIssuanceOfDebt,0001045810-16-000353
 NVDA,Nvidia,Chips & servers,debt_issued,duration,2017-01-30,2017-04-30,2017,1,2017Q1,1980.000,False,us-gaap:ProceedsFromIssuanceOfDebt,0001045810-17-000075
 NVDA,Nvidia,Chips & servers,debt_issued,duration,2017-05-01,2017-07-30,2017,2,2017Q2,1980.000,False,us-gaap:ProceedsFromIssuanceOfDebt,0001045810-17-000123
@@ -9509,6 +9531,8 @@ NVDA,Nvidia,Chips & servers,debt_issued,duration,2021-08-02,2021-10-31,2021,3,20
 NVDA,Nvidia,Chips & servers,debt_issued,duration,2021-11-01,2022-01-30,2021,4,2021Q4,0.000,True,us-gaap:ProceedsFromDebtNetOfIssuanceCosts,0001045810-24-000029
 NVDA,Nvidia,Chips & servers,debt_issued,duration,2022-08-01,2022-10-30,2022,3,2022Q3,0.000,True,us-gaap:ProceedsFromDebtNetOfIssuanceCosts,0001045810-22-000166
 NVDA,Nvidia,Chips & servers,debt_issued,duration,2022-10-31,2023-01-29,2022,4,2022Q4,0.000,True,us-gaap:ProceedsFromDebtNetOfIssuanceCosts,0001045810-24-000029
+NVDA,Nvidia,Chips & servers,debt_issued,duration,2025-07-28,2025-10-26,2025,3,2025Q3,0.000,True,us-gaap:ProceedsFromDebtNetOfIssuanceCosts,0001045810-26-000101
+NVDA,Nvidia,Chips & servers,debt_issued,duration,2026-07-27,2026-10-25,2026,3,2026Q3,0.000,True,us-gaap:ProceedsFromDebtNetOfIssuanceCosts,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,deferred_tax,duration,2008-10-27,2009-01-25,2008,4,2008Q4,-24.845,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-11-000015
 NVDA,Nvidia,Chips & servers,deferred_tax,duration,2009-01-26,2009-04-26,2009,1,2009Q1,-15.378,False,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-10-000018
 NVDA,Nvidia,Chips & servers,deferred_tax,duration,2009-04-27,2009-07-26,2009,2,2009Q2,-12.653,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-10-000029
@@ -9576,10 +9600,11 @@ NVDA,Nvidia,Chips & servers,deferred_tax,duration,2024-07-29,2024-10-27,2024,3,2
 NVDA,Nvidia,Chips & servers,deferred_tax,duration,2024-10-28,2025-01-26,2024,4,2024Q4,-598.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,deferred_tax,duration,2025-01-27,2025-04-27,2025,1,2025Q1,-2177.000,False,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,deferred_tax,duration,2025-04-28,2025-07-27,2025,2,2025Q2,17.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-26-000075
-NVDA,Nvidia,Chips & servers,deferred_tax,duration,2025-07-28,2025-10-26,2025,3,2025Q3,125.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-25-000230
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2025-07-28,2025-10-26,2025,3,2025Q3,125.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,deferred_tax,duration,2025-10-27,2026-01-25,2025,4,2025Q4,611.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,deferred_tax,duration,2026-01-26,2026-04-26,2026,1,2026Q1,1584.000,False,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,deferred_tax,duration,2026-04-27,2026-07-26,2026,2,2026Q2,-602.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,deferred_tax,duration,2026-07-27,2026-10-25,2026,3,2026Q3,676.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,interest_expense,duration,2013-01-28,2013-04-28,2013,1,2013Q1,0.853,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-14-000158
 NVDA,Nvidia,Chips & servers,interest_expense,duration,2013-04-29,2013-07-28,2013,2,2013Q2,0.836,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-14-000158
 NVDA,Nvidia,Chips & servers,interest_expense,duration,2013-07-29,2013-10-27,2013,3,2013Q3,0.819,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-14-000188
@@ -9630,10 +9655,11 @@ NVDA,Nvidia,Chips & servers,interest_expense,duration,2024-07-29,2024-10-27,2024
 NVDA,Nvidia,Chips & servers,interest_expense,duration,2024-10-28,2025-01-26,2024,4,2024Q4,61.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,interest_expense,duration,2025-01-27,2025-04-27,2025,1,2025Q1,62.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-26-000075
 NVDA,Nvidia,Chips & servers,interest_expense,duration,2025-04-28,2025-07-27,2025,2,2025Q2,62.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-26-000075
-NVDA,Nvidia,Chips & servers,interest_expense,duration,2025-07-28,2025-10-26,2025,3,2025Q3,61.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-25-000230
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2025-07-28,2025-10-26,2025,3,2025Q3,61.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,interest_expense,duration,2025-10-27,2026-01-25,2025,4,2025Q4,73.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,interest_expense,duration,2026-01-26,2026-04-26,2026,1,2026Q1,102.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-26-000075
 NVDA,Nvidia,Chips & servers,interest_expense,duration,2026-04-27,2026-07-26,2026,2,2026Q2,227.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,interest_expense,duration,2026-07-27,2026-10-25,2026,3,2026Q3,399.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,lt_debt,instant,,2013-01-27,2012,4,2012Q4,0.000,False,us-gaap:LongTermDebt,0001045810-14-000030
 NVDA,Nvidia,Chips & servers,lt_debt,instant,,2014-01-26,2013,4,2013Q4,1356.375,False,us-gaap:LongTermDebt,0001045810-15-000036
 NVDA,Nvidia,Chips & servers,lt_debt,instant,,2014-04-27,2014,1,2014Q1,1363.276,False,us-gaap:LongTermDebt,0001045810-14-000085
@@ -9681,9 +9707,10 @@ NVDA,Nvidia,Chips & servers,lt_debt,instant,,2025-01-26,2024,4,2024Q4,8463.000,F
 NVDA,Nvidia,Chips & servers,lt_debt,instant,,2025-04-27,2025,1,2025Q1,8464.000,False,us-gaap:LongTermDebt,0001045810-25-000116
 NVDA,Nvidia,Chips & servers,lt_debt,instant,,2025-07-27,2025,2,2025Q2,8466.000,False,us-gaap:LongTermDebt,0001045810-25-000209
 NVDA,Nvidia,Chips & servers,lt_debt,instant,,2025-10-26,2025,3,2025Q3,8467.000,False,us-gaap:LongTermDebt,0001045810-25-000230
-NVDA,Nvidia,Chips & servers,lt_debt,instant,,2026-01-25,2025,4,2025Q4,8468.000,False,us-gaap:LongTermDebt,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,lt_debt,instant,,2026-01-25,2025,4,2025Q4,8468.000,False,us-gaap:LongTermDebt,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,lt_debt,instant,,2026-04-26,2026,1,2026Q1,8470.000,False,us-gaap:LongTermDebt,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,lt_debt,instant,,2026-07-26,2026,2,2026Q2,33366.000,False,us-gaap:LongTermDebt,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,lt_debt,instant,,2026-10-25,2026,3,2026Q3,32371.000,False,us-gaap:LongTermDebt,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,marketable_securities,instant,,2009-01-25,2008,4,2008Q4,837.702,False,us-gaap:MarketableSecuritiesCurrent,0001045810-10-000006
 NVDA,Nvidia,Chips & servers,marketable_securities,instant,,2009-07-26,2009,2,2009Q2,942.320,False,us-gaap:MarketableSecuritiesCurrent,0001045810-09-000024
 NVDA,Nvidia,Chips & servers,marketable_securities,instant,,2009-10-25,2009,3,2009Q3,1019.589,False,us-gaap:MarketableSecuritiesCurrent,0001045810-09-000036
@@ -9820,10 +9847,11 @@ NVDA,Nvidia,Chips & servers,net_income,duration,2024-07-29,2024-10-27,2024,3,202
 NVDA,Nvidia,Chips & servers,net_income,duration,2024-10-28,2025-01-26,2024,4,2024Q4,22091.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001045810-26-000036
 NVDA,Nvidia,Chips & servers,net_income,duration,2025-01-27,2025-04-27,2025,1,2025Q1,18775.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001045810-26-000075
 NVDA,Nvidia,Chips & servers,net_income,duration,2025-04-28,2025-07-27,2025,2,2025Q2,26422.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001045810-26-000075
-NVDA,Nvidia,Chips & servers,net_income,duration,2025-07-28,2025-10-26,2025,3,2025Q3,31910.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001045810-25-000230
+NVDA,Nvidia,Chips & servers,net_income,duration,2025-07-28,2025-10-26,2025,3,2025Q3,31910.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,net_income,duration,2025-10-27,2026-01-25,2025,4,2025Q4,42960.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001045810-26-000036
 NVDA,Nvidia,Chips & servers,net_income,duration,2026-01-26,2026-04-26,2026,1,2026Q1,58322.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001045810-26-000075
 NVDA,Nvidia,Chips & servers,net_income,duration,2026-04-27,2026-07-26,2026,2,2026Q2,59688.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,net_income,duration,2026-07-27,2026-10-25,2026,3,2026Q3,65287.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,ocf,duration,2008-10-27,2009-01-25,2008,4,2008Q4,-19.845,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001045810-11-000015
 NVDA,Nvidia,Chips & servers,ocf,duration,2009-01-26,2009-04-26,2009,1,2009Q1,142.128,False,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001045810-10-000018
 NVDA,Nvidia,Chips & servers,ocf,duration,2009-04-27,2009-07-26,2009,2,2009Q2,135.117,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001045810-10-000029
@@ -9891,10 +9919,11 @@ NVDA,Nvidia,Chips & servers,ocf,duration,2024-07-29,2024-10-27,2024,3,2024Q3,176
 NVDA,Nvidia,Chips & servers,ocf,duration,2024-10-28,2025-01-26,2024,4,2024Q4,16629.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,ocf,duration,2025-01-27,2025-04-27,2025,1,2025Q1,27414.000,False,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,ocf,duration,2025-04-28,2025-07-27,2025,2,2025Q2,15365.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001045810-26-000075
-NVDA,Nvidia,Chips & servers,ocf,duration,2025-07-28,2025-10-26,2025,3,2025Q3,23751.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001045810-25-000230
+NVDA,Nvidia,Chips & servers,ocf,duration,2025-07-28,2025-10-26,2025,3,2025Q3,23751.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,ocf,duration,2025-10-27,2026-01-25,2025,4,2025Q4,36188.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,ocf,duration,2026-01-26,2026-04-26,2026,1,2026Q1,50344.000,False,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,ocf,duration,2026-04-27,2026-07-26,2026,2,2026Q2,24077.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,ocf,duration,2026-07-27,2026-10-25,2026,3,2026Q3,48254.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,op_lease_liab,instant,,2019-01-28,2018,4,2018Q4,500.000,False,us-gaap:OperatingLeaseLiability,0001045810-20-000010
 NVDA,Nvidia,Chips & servers,op_lease_liab,instant,,2019-04-28,2019,1,2019Q1,566.000,False,us-gaap:OperatingLeaseLiability,0001045810-19-000079
 NVDA,Nvidia,Chips & servers,op_lease_liab,instant,,2019-07-28,2019,2,2019Q2,567.000,False,us-gaap:OperatingLeaseLiability,0001045810-19-000144
@@ -9926,6 +9955,7 @@ NVDA,Nvidia,Chips & servers,op_lease_liab,instant,,2025-10-26,2025,3,2025Q3,2355
 NVDA,Nvidia,Chips & servers,op_lease_liab,instant,,2026-01-25,2025,4,2025Q4,2944.000,False,us-gaap:OperatingLeaseLiability,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,op_lease_liab,instant,,2026-04-26,2026,1,2026Q1,4344.000,False,us-gaap:OperatingLeaseLiability,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,op_lease_liab,instant,,2026-07-26,2026,2,2026Q2,5494.000,False,us-gaap:OperatingLeaseLiability,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,op_lease_liab,instant,,2026-10-25,2026,3,2026Q3,6342.000,False,us-gaap:OperatingLeaseLiability,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2019-01-28,2019-04-28,2019,1,2019Q1,87.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-19-000144
 NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2019-04-29,2019-07-28,2019,2,2019Q2,21.000,False,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-19-000144
 NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2019-07-29,2019-10-27,2019,3,2019Q3,14.000,False,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-19-000170
@@ -9952,10 +9982,11 @@ NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2024-07-29,2024-10-27,20
 NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2024-10-28,2025-01-26,2024,4,2024Q4,198.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2025-01-27,2025-04-27,2025,1,2025Q1,98.000,False,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2025-04-28,2025-07-27,2025,2,2025Q2,360.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-26-000075
-NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2025-07-28,2025-10-26,2025,3,2025Q3,294.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-25-000230
+NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2025-07-28,2025-10-26,2025,3,2025Q3,294.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2025-10-27,2026-01-25,2025,4,2025Q4,687.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2026-01-26,2026-04-26,2026,1,2026Q1,1516.000,False,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2026-04-27,2026-07-26,2026,2,2026Q2,1276.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,op_lease_rou_added,duration,2026-07-27,2026-10-25,2026,3,2026Q3,1158.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,operating_income,duration,2008-04-27,2008-07-27,2008,2,2008Q2,-155.392,False,us-gaap:OperatingIncomeLoss,0001045810-09-000024
 NVDA,Nvidia,Chips & servers,operating_income,duration,2008-07-28,2008-10-26,2008,3,2008Q3,56.796,False,us-gaap:OperatingIncomeLoss,0001045810-09-000036
 NVDA,Nvidia,Chips & servers,operating_income,duration,2008-10-27,2009-01-25,2008,4,2008Q4,-175.083,True,us-gaap:OperatingIncomeLoss,0001045810-11-000015
@@ -10025,10 +10056,11 @@ NVDA,Nvidia,Chips & servers,operating_income,duration,2024-07-29,2024-10-27,2024
 NVDA,Nvidia,Chips & servers,operating_income,duration,2024-10-28,2025-01-26,2024,4,2024Q4,24034.000,True,us-gaap:OperatingIncomeLoss,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,operating_income,duration,2025-01-27,2025-04-27,2025,1,2025Q1,21638.000,True,us-gaap:OperatingIncomeLoss,0001045810-26-000075
 NVDA,Nvidia,Chips & servers,operating_income,duration,2025-04-28,2025-07-27,2025,2,2025Q2,28440.000,False,us-gaap:OperatingIncomeLoss,0001045810-26-000075
-NVDA,Nvidia,Chips & servers,operating_income,duration,2025-07-28,2025-10-26,2025,3,2025Q3,36010.000,False,us-gaap:OperatingIncomeLoss,0001045810-25-000230
+NVDA,Nvidia,Chips & servers,operating_income,duration,2025-07-28,2025-10-26,2025,3,2025Q3,36010.000,False,us-gaap:OperatingIncomeLoss,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,operating_income,duration,2025-10-27,2026-01-25,2025,4,2025Q4,44299.000,True,us-gaap:OperatingIncomeLoss,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,operating_income,duration,2026-01-26,2026-04-26,2026,1,2026Q1,53536.000,True,us-gaap:OperatingIncomeLoss,0001045810-26-000075
 NVDA,Nvidia,Chips & servers,operating_income,duration,2026-04-27,2026-07-26,2026,2,2026Q2,63734.000,False,us-gaap:OperatingIncomeLoss,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,operating_income,duration,2026-07-27,2026-10-25,2026,3,2026Q3,77520.000,False,us-gaap:OperatingIncomeLoss,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,ppe_net,instant,,2009-01-25,2008,4,2008Q4,625.798,False,us-gaap:PropertyPlantAndEquipmentNet,0001045810-10-000006
 NVDA,Nvidia,Chips & servers,ppe_net,instant,,2009-07-26,2009,2,2009Q2,582.914,False,us-gaap:PropertyPlantAndEquipmentNet,0001045810-09-000024
 NVDA,Nvidia,Chips & servers,ppe_net,instant,,2009-10-25,2009,3,2009Q3,565.296,False,us-gaap:PropertyPlantAndEquipmentNet,0001045810-09-000036
@@ -10096,9 +10128,10 @@ NVDA,Nvidia,Chips & servers,ppe_net,instant,,2025-01-26,2024,4,2024Q4,6283.000,F
 NVDA,Nvidia,Chips & servers,ppe_net,instant,,2025-04-27,2025,1,2025Q1,7136.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001045810-25-000116
 NVDA,Nvidia,Chips & servers,ppe_net,instant,,2025-07-27,2025,2,2025Q2,9141.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001045810-25-000209
 NVDA,Nvidia,Chips & servers,ppe_net,instant,,2025-10-26,2025,3,2025Q3,9780.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001045810-25-000230
-NVDA,Nvidia,Chips & servers,ppe_net,instant,,2026-01-25,2025,4,2025Q4,10383.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,ppe_net,instant,,2026-01-25,2025,4,2025Q4,10383.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,ppe_net,instant,,2026-04-26,2026,1,2026Q1,12403.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,ppe_net,instant,,2026-07-26,2026,2,2026Q2,14285.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,ppe_net,instant,,2026-10-25,2026,3,2026Q3,19227.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,purchase_commitments,instant,,2020-01-26,2019,4,2019Q4,186.000,False,us-gaap:PurchaseObligation,0001045810-20-000010
 NVDA,Nvidia,Chips & servers,purchase_commitments,instant,,2021-01-31,2020,4,2020Q4,317.000,False,us-gaap:PurchaseObligation,0001045810-21-000010
 NVDA,Nvidia,Chips & servers,purchase_commitments,instant,,2021-10-31,2021,3,2021Q3,7833.000,False,us-gaap:PurchaseObligation,0001045810-21-000163
@@ -10187,10 +10220,11 @@ NVDA,Nvidia,Chips & servers,revenue,duration,2024-07-29,2024-10-27,2024,3,2024Q3
 NVDA,Nvidia,Chips & servers,revenue,duration,2024-10-28,2025-01-26,2024,4,2024Q4,39331.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,revenue,duration,2025-01-27,2025-04-27,2025,1,2025Q1,44062.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001045810-26-000075
 NVDA,Nvidia,Chips & servers,revenue,duration,2025-04-28,2025-07-27,2025,2,2025Q2,46743.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001045810-26-000075
-NVDA,Nvidia,Chips & servers,revenue,duration,2025-07-28,2025-10-26,2025,3,2025Q3,57006.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001045810-25-000230
+NVDA,Nvidia,Chips & servers,revenue,duration,2025-07-28,2025-10-26,2025,3,2025Q3,57006.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,revenue,duration,2025-10-27,2026-01-25,2025,4,2025Q4,68127.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,revenue,duration,2026-01-26,2026-04-26,2026,1,2026Q1,81616.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001045810-26-000075
 NVDA,Nvidia,Chips & servers,revenue,duration,2026-04-27,2026-07-26,2026,2,2026Q2,96221.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,revenue,duration,2026-07-27,2026-10-25,2026,3,2026Q3,115844.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,rpo,instant,,2019-01-27,2018,4,2018Q4,305.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001045810-19-000023
 NVDA,Nvidia,Chips & servers,rpo,instant,,2019-04-28,2019,1,2019Q1,294.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001045810-19-000079
 NVDA,Nvidia,Chips & servers,rpo,instant,,2019-07-28,2019,2,2019Q2,418.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001045810-19-000144
@@ -10222,6 +10256,7 @@ NVDA,Nvidia,Chips & servers,rpo,instant,,2025-10-26,2025,3,2025Q3,2500.000,False
 NVDA,Nvidia,Chips & servers,rpo,instant,,2026-01-25,2025,4,2025Q4,2300.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,rpo,instant,,2026-04-26,2026,1,2026Q1,2600.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,rpo,instant,,2026-07-26,2026,2,2026Q2,3200.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,rpo,instant,,2026-10-25,2026,3,2026Q3,3900.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,sbc,duration,2008-10-27,2009-01-25,2008,4,2008Q4,41.833,True,us-gaap:ShareBasedCompensation,0001045810-11-000015
 NVDA,Nvidia,Chips & servers,sbc,duration,2009-01-26,2009-04-26,2009,1,2009Q1,34.113,False,us-gaap:ShareBasedCompensation,0001045810-10-000018
 NVDA,Nvidia,Chips & servers,sbc,duration,2009-04-27,2009-07-26,2009,2,2009Q2,25.376,True,us-gaap:ShareBasedCompensation,0001045810-10-000029
@@ -10289,10 +10324,11 @@ NVDA,Nvidia,Chips & servers,sbc,duration,2024-07-29,2024-10-27,2024,3,2024Q3,125
 NVDA,Nvidia,Chips & servers,sbc,duration,2024-10-28,2025-01-26,2024,4,2024Q4,1321.000,True,us-gaap:ShareBasedCompensation,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,sbc,duration,2025-01-27,2025-04-27,2025,1,2025Q1,1474.000,False,us-gaap:ShareBasedCompensation,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,sbc,duration,2025-04-28,2025-07-27,2025,2,2025Q2,1625.000,True,us-gaap:ShareBasedCompensation,0001045810-26-000075
-NVDA,Nvidia,Chips & servers,sbc,duration,2025-07-28,2025-10-26,2025,3,2025Q3,1654.000,True,us-gaap:ShareBasedCompensation,0001045810-25-000230
+NVDA,Nvidia,Chips & servers,sbc,duration,2025-07-28,2025-10-26,2025,3,2025Q3,1654.000,True,us-gaap:ShareBasedCompensation,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,sbc,duration,2025-10-27,2026-01-25,2025,4,2025Q4,1633.000,True,us-gaap:ShareBasedCompensation,0001045810-26-000021
 NVDA,Nvidia,Chips & servers,sbc,duration,2026-01-26,2026-04-26,2026,1,2026Q1,1928.000,False,us-gaap:ShareBasedCompensation,0001045810-26-000052
 NVDA,Nvidia,Chips & servers,sbc,duration,2026-04-27,2026-07-26,2026,2,2026Q2,2026.000,True,us-gaap:ShareBasedCompensation,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,sbc,duration,2026-07-27,2026-10-25,2026,3,2026Q3,2088.000,True,us-gaap:ShareBasedCompensation,0001045810-26-000101
 ORCL,Oracle,Hyperscaler,capex,duration,2010-06-01,2010-08-31,2010,3,2010Q3,118.000,False,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-11-255436
 ORCL,Oracle,Hyperscaler,capex,duration,2010-09-01,2010-11-30,2010,4,2010Q4,121.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-11-351954
 ORCL,Oracle,Hyperscaler,capex,duration,2010-12-01,2011-02-28,2011,1,2011Q1,133.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-12-129918
@@ -10354,10 +10390,11 @@ ORCL,Oracle,Hyperscaler,capex,duration,2024-09-01,2024-11-30,2024,4,2024Q4,3970.
 ORCL,Oracle,Hyperscaler,capex,duration,2024-12-01,2025-02-28,2025,1,2025Q1,5862.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,capex,duration,2025-03-01,2025-05-31,2025,2,2025Q2,9080.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,capex,duration,2025-06-01,2025-08-31,2025,3,2025Q3,8502.000,False,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-26-389274
-ORCL,Oracle,Hyperscaler,capex,duration,2025-09-01,2025-11-30,2025,4,2025Q4,12033.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-25-315925
+ORCL,Oracle,Hyperscaler,capex,duration,2025-09-01,2025-11-30,2025,4,2025Q4,12033.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,capex,duration,2025-12-01,2026-02-28,2026,1,2026Q1,18635.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,capex,duration,2026-03-01,2026-05-31,2026,2,2026Q2,16493.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,capex,duration,2026-06-01,2026-08-31,2026,3,2026Q3,28499.000,False,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,capex,duration,2026-09-01,2026-11-30,2026,4,2026Q4,30825.000,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,cash,instant,,2008-08-31,2008,3,2008Q3,8553.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-09-195193
 ORCL,Oracle,Hyperscaler,cash,instant,,2008-11-30,2008,4,2008Q4,7353.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-09-257212
 ORCL,Oracle,Hyperscaler,cash,instant,,2009-02-28,2009,1,2009Q1,8211.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-10-070192
@@ -10429,8 +10466,9 @@ ORCL,Oracle,Hyperscaler,cash,instant,,2025-05-31,2025,2,2025Q2,10786.000,False,u
 ORCL,Oracle,Hyperscaler,cash,instant,,2025-08-31,2025,3,2025Q3,10445.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-25-200095
 ORCL,Oracle,Hyperscaler,cash,instant,,2025-11-30,2025,4,2025Q4,19241.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,cash,instant,,2026-02-28,2026,1,2026Q1,38455.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-26-101045
-ORCL,Oracle,Hyperscaler,cash,instant,,2026-05-31,2026,2,2026Q2,31289.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,cash,instant,,2026-05-31,2026,2,2026Q2,31289.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,cash,instant,,2026-08-31,2026,3,2026Q3,36369.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,cash,instant,,2026-11-30,2026,4,2026Q4,33884.000,False,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,da,duration,2008-06-01,2008-08-31,2008,3,2008Q3,477.000,False,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-09-195193
 ORCL,Oracle,Hyperscaler,da,duration,2008-09-01,2008-11-30,2008,4,2008Q4,496.000,True,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-09-257212
 ORCL,Oracle,Hyperscaler,da,duration,2008-12-01,2009-02-28,2009,1,2009Q1,501.000,True,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-10-070192
@@ -10499,11 +10537,12 @@ ORCL,Oracle,Hyperscaler,da,duration,2024-06-01,2024-08-31,2024,3,2024Q3,1428.000
 ORCL,Oracle,Hyperscaler,da,duration,2024-09-01,2024-11-30,2024,4,2024Q4,1499.000,True,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,da,duration,2024-12-01,2025-02-28,2025,1,2025Q1,1551.000,True,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,da,duration,2025-03-01,2025-05-31,2025,2,2025Q2,1696.000,True,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,da,duration,2025-06-01,2025-08-31,2025,3,2025Q3,1771.000,False,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-26-389274
-ORCL,Oracle,Hyperscaler,da,duration,2025-09-01,2025-11-30,2025,4,2025Q4,2110.000,True,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-25-315925
+ORCL,Oracle,Hyperscaler,da,duration,2025-06-01,2025-08-31,2025,3,2025Q3,1774.000,True,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,da,duration,2025-09-01,2025-11-30,2025,4,2025Q4,2107.000,False,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,da,duration,2025-12-01,2026-02-28,2026,1,2026Q1,2566.000,True,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,da,duration,2026-03-01,2026-05-31,2026,2,2026Q2,2847.000,True,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,da,duration,2026-06-01,2026-08-31,2026,3,2026Q3,3358.000,False,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,da,duration,2026-06-01,2026-08-31,2026,3,2026Q3,3327.000,True,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,da,duration,2026-09-01,2026-11-30,2026,4,2026Q4,4379.000,False,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,debt_issued,duration,2008-06-01,2008-08-31,2008,3,2008Q3,0.000,False,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001193125-09-195193
 ORCL,Oracle,Hyperscaler,debt_issued,duration,2008-09-01,2008-11-30,2008,4,2008Q4,0.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001193125-09-257212
 ORCL,Oracle,Hyperscaler,debt_issued,duration,2008-12-01,2009-02-28,2009,1,2009Q1,0.000,True,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001193125-10-070192
@@ -10630,10 +10669,11 @@ ORCL,Oracle,Hyperscaler,deferred_tax,duration,2024-09-01,2024-11-30,2024,4,2024Q
 ORCL,Oracle,Hyperscaler,deferred_tax,duration,2024-12-01,2025-02-28,2025,1,2025Q1,-496.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,deferred_tax,duration,2025-03-01,2025-05-31,2025,2,2025Q2,-540.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,deferred_tax,duration,2025-06-01,2025-08-31,2025,3,2025Q3,515.000,False,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-389274
-ORCL,Oracle,Hyperscaler,deferred_tax,duration,2025-09-01,2025-11-30,2025,4,2025Q4,-183.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-25-315925
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2025-09-01,2025-11-30,2025,4,2025Q4,-183.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,deferred_tax,duration,2025-12-01,2026-02-28,2026,1,2026Q1,-627.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,deferred_tax,duration,2026-03-01,2026-05-31,2026,2,2026Q2,-622.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,deferred_tax,duration,2026-06-01,2026-08-31,2026,3,2026Q3,-73.000,False,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,deferred_tax,duration,2026-09-01,2026-11-30,2026,4,2026Q4,534.000,True,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,depreciation,duration,2008-06-01,2008-08-31,2008,3,2008Q3,64.000,False,us-gaap:Depreciation,0001193125-09-195193
 ORCL,Oracle,Hyperscaler,depreciation,duration,2008-09-01,2008-11-30,2008,4,2008Q4,70.000,True,us-gaap:Depreciation,0001193125-09-257212
 ORCL,Oracle,Hyperscaler,depreciation,duration,2008-12-01,2009-02-28,2009,1,2009Q1,64.000,True,us-gaap:Depreciation,0001193125-10-070192
@@ -10702,19 +10742,21 @@ ORCL,Oracle,Hyperscaler,depreciation,duration,2024-06-01,2024-08-31,2024,3,2024Q
 ORCL,Oracle,Hyperscaler,depreciation,duration,2024-09-01,2024-11-30,2024,4,2024Q4,908.000,True,us-gaap:Depreciation,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,depreciation,duration,2024-12-01,2025-02-28,2025,1,2025Q1,1003.000,True,us-gaap:Depreciation,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,depreciation,duration,2025-03-01,2025-05-31,2025,2,2025Q2,1152.000,True,us-gaap:Depreciation,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,depreciation,duration,2025-06-01,2025-08-31,2025,3,2025Q3,1351.000,False,us-gaap:Depreciation,0001193125-26-389274
-ORCL,Oracle,Hyperscaler,depreciation,duration,2025-09-01,2025-11-30,2025,4,2025Q4,1704.000,True,us-gaap:Depreciation,0001193125-25-315925
+ORCL,Oracle,Hyperscaler,depreciation,duration,2025-06-01,2025-08-31,2025,3,2025Q3,1355.000,True,us-gaap:Depreciation,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,depreciation,duration,2025-09-01,2025-11-30,2025,4,2025Q4,1700.000,False,us-gaap:Depreciation,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,depreciation,duration,2025-12-01,2026-02-28,2026,1,2026Q1,2153.000,True,us-gaap:Depreciation,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,depreciation,duration,2026-03-01,2026-05-31,2026,2,2026Q2,2415.000,True,us-gaap:Depreciation,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,depreciation,duration,2026-06-01,2026-08-31,2026,3,2026Q3,3156.000,False,us-gaap:Depreciation,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,depreciation,duration,2026-06-01,2026-08-31,2026,3,2026Q3,3125.000,True,us-gaap:Depreciation,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,depreciation,duration,2026-09-01,2026-11-30,2026,4,2026Q4,4200.000,False,us-gaap:Depreciation,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,,2024-05-31,2024,2,2024Q2,0.000,False,us-gaap:FinanceLeaseLiability,0000950170-25-087926
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,,2025-02-28,2025,1,2025Q1,900.000,False,us-gaap:FinanceLeaseLiability,0000950170-25-037143
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,,2025-05-31,2025,2,2025Q2,2934.000,False,us-gaap:FinanceLeaseLiability,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,,2025-08-31,2025,3,2025Q3,4017.000,False,us-gaap:FinanceLeaseLiability,0001193125-25-200095
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,,2025-11-30,2025,4,2025Q4,4976.000,False,us-gaap:FinanceLeaseLiability,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,,2026-02-28,2026,1,2026Q1,6250.000,False,us-gaap:FinanceLeaseLiability,0001193125-26-101045
-ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,,2026-05-31,2026,2,2026Q2,7701.000,False,us-gaap:FinanceLeaseLiability,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,,2026-05-31,2026,2,2026Q2,7701.000,False,us-gaap:FinanceLeaseLiability,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,,2026-08-31,2026,3,2026Q3,9185.000,False,us-gaap:FinanceLeaseLiability,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,,2026-11-30,2026,4,2026Q4,10515.000,False,us-gaap:FinanceLeaseLiability,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,fin_lease_principal,duration,2024-06-01,2024-08-31,2024,3,2024Q3,0.000,False,us-gaap:FinanceLeasePrincipalPayments,0001193125-25-200095
 ORCL,Oracle,Hyperscaler,fin_lease_principal,duration,2024-09-01,2024-11-30,2024,4,2024Q4,0.000,True,us-gaap:FinanceLeasePrincipalPayments,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,fin_lease_principal,duration,2024-12-01,2025-02-28,2025,1,2025Q1,8.000,True,us-gaap:FinanceLeasePrincipalPayments,0001193125-26-101045
@@ -10731,10 +10773,11 @@ ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,,2024-11-30,2024,4,2024Q4,3
 ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,,2025-02-28,2025,1,2025Q1,300.667,True,filled:fin_lease_rou_added (annual residual),
 ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,2025-03-01,2025-05-31,2025,2,2025Q2,2019.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,2025-06-01,2025-08-31,2025,3,2025Q3,1122.000,False,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-389274
-ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,,2025-11-30,2025,4,2025Q4,1148.500,True,filled:fin_lease_rou_added (annual residual),
-ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,,2026-02-28,2026,1,2026Q1,1148.500,True,filled:fin_lease_rou_added (annual residual),
+ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,2025-09-01,2025-11-30,2025,4,2025Q4,1020.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,2025-12-01,2026-02-28,2026,1,2026Q1,1277.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,2026-03-01,2026-05-31,2026,2,2026Q2,1527.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,2026-06-01,2026-08-31,2026,3,2026Q3,1539.000,False,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,2026-09-01,2026-11-30,2026,4,2026Q4,1425.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,impairment,duration,2018-06-01,2018-08-31,2018,3,2018Q3,0.000,False,us-gaap:AssetImpairmentCharges,0001564590-19-034717
 ORCL,Oracle,Hyperscaler,impairment,duration,2018-09-01,2018-11-30,2018,4,2018Q4,0.000,True,us-gaap:AssetImpairmentCharges,0001564590-19-045966
 ORCL,Oracle,Hyperscaler,impairment,duration,2018-12-01,2019-02-28,2019,1,2019Q1,0.000,False,us-gaap:AssetImpairmentCharges,0001564590-20-010833
@@ -10811,11 +10854,12 @@ ORCL,Oracle,Hyperscaler,interest_expense,duration,2024-06-01,2024-08-31,2024,3,2
 ORCL,Oracle,Hyperscaler,interest_expense,duration,2024-09-01,2024-11-30,2024,4,2024Q4,866.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,interest_expense,duration,2024-12-01,2025-02-28,2025,1,2025Q1,892.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,interest_expense,duration,2025-03-01,2025-05-31,2025,2,2025Q2,978.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,interest_expense,duration,2025-06-01,2025-08-31,2025,3,2025Q3,923.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-389274
-ORCL,Oracle,Hyperscaler,interest_expense,duration,2025-09-01,2025-11-30,2025,4,2025Q4,1057.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-25-315925
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2025-06-01,2025-08-31,2025,3,2025Q3,923.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2025-09-01,2025-11-30,2025,4,2025Q4,1057.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,interest_expense,duration,2025-12-01,2026-02-28,2026,1,2026Q1,1180.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,interest_expense,duration,2026-03-01,2026-05-31,2026,2,2026Q2,1439.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,interest_expense,duration,2026-06-01,2026-08-31,2026,3,2026Q3,1428.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2026-06-01,2026-08-31,2026,3,2026Q3,1428.000,True,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,interest_expense,duration,2026-09-01,2026-11-30,2026,4,2026Q4,1531.000,False,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,lt_debt,instant,,2009-05-31,2009,2,2009Q2,9237.000,False,us-gaap:LongTermNotesPayable,0001193125-10-151896
 ORCL,Oracle,Hyperscaler,lt_debt,instant,,2009-08-31,2009,3,2009Q3,13723.000,False,us-gaap:LongTermNotesPayable,0001193125-09-195193
 ORCL,Oracle,Hyperscaler,lt_debt,instant,,2009-11-30,2009,4,2009Q4,13751.000,False,us-gaap:LongTermNotesPayable,0001193125-09-257212
@@ -10884,8 +10928,9 @@ ORCL,Oracle,Hyperscaler,lt_debt,instant,,2025-05-31,2025,2,2025Q2,92568.000,Fals
 ORCL,Oracle,Hyperscaler,lt_debt,instant,,2025-08-31,2025,3,2025Q3,91315.000,False,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001193125-25-200095
 ORCL,Oracle,Hyperscaler,lt_debt,instant,,2025-11-30,2025,4,2025Q4,108075.000,False,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,lt_debt,instant,,2026-02-28,2026,1,2026Q1,134605.000,False,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001193125-26-101045
-ORCL,Oracle,Hyperscaler,lt_debt,instant,,2026-05-31,2026,2,2026Q2,129541.000,False,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,lt_debt,instant,,2026-05-31,2026,2,2026Q2,129541.000,False,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,lt_debt,instant,,2026-08-31,2026,3,2026Q3,125337.000,False,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,lt_debt,instant,,2026-11-30,2026,4,2026Q4,134851.000,False,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,,2018-05-31,2018,2,2018Q2,45641.000,False,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001564590-19-023119
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,,2018-11-30,2018,4,2018Q4,38567.000,False,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001564590-18-031113
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,,2019-02-28,2019,1,2019Q1,25310.000,False,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001564590-19-008273
@@ -10917,8 +10962,9 @@ ORCL,Oracle,Hyperscaler,marketable_securities,instant,,2025-05-31,2025,2,2025Q2,
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,,2025-08-31,2025,3,2025Q3,560.000,False,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001193125-25-200095
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,,2025-11-30,2025,4,2025Q4,525.000,False,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,,2026-02-28,2026,1,2026Q1,677.000,False,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001193125-26-101045
-ORCL,Oracle,Hyperscaler,marketable_securities,instant,,2026-05-31,2026,2,2026Q2,605.000,False,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,marketable_securities,instant,,2026-05-31,2026,2,2026Q2,605.000,False,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,,2026-08-31,2026,3,2026Q3,708.000,False,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,marketable_securities,instant,,2026-11-30,2026,4,2026Q4,854.000,False,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,net_income,duration,2011-06-01,2011-08-31,2011,3,2011Q3,1840.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-12-513009
 ORCL,Oracle,Hyperscaler,net_income,duration,2011-09-01,2011-11-30,2011,4,2011Q4,2192.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-12-513009
 ORCL,Oracle,Hyperscaler,net_income,duration,2011-12-01,2012-02-29,2012,1,2012Q1,2498.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-13-122271
@@ -10975,11 +11021,12 @@ ORCL,Oracle,Hyperscaler,net_income,duration,2024-06-01,2024-08-31,2024,3,2024Q3,
 ORCL,Oracle,Hyperscaler,net_income,duration,2024-09-01,2024-11-30,2024,4,2024Q4,3151.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,net_income,duration,2024-12-01,2025-02-28,2025,1,2025Q1,2936.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,net_income,duration,2025-03-01,2025-05-31,2025,2,2025Q2,3427.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-26-402816
-ORCL,Oracle,Hyperscaler,net_income,duration,2025-06-01,2025-08-31,2025,3,2025Q3,2927.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-26-389274
-ORCL,Oracle,Hyperscaler,net_income,duration,2025-09-01,2025-11-30,2025,4,2025Q4,6135.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-25-315925
+ORCL,Oracle,Hyperscaler,net_income,duration,2025-06-01,2025-08-31,2025,3,2025Q3,2927.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,net_income,duration,2025-09-01,2025-11-30,2025,4,2025Q4,6135.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,net_income,duration,2025-12-01,2026-02-28,2026,1,2026Q1,3721.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,net_income,duration,2026-03-01,2026-05-31,2026,2,2026Q2,4201.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-26-402816
-ORCL,Oracle,Hyperscaler,net_income,duration,2026-06-01,2026-08-31,2026,3,2026Q3,4760.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,net_income,duration,2026-06-01,2026-08-31,2026,3,2026Q3,4760.000,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,net_income,duration,2026-09-01,2026-11-30,2026,4,2026Q4,4958.000,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,ocf,duration,2008-06-01,2008-08-31,2008,3,2008Q3,3240.000,False,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-09-195193
 ORCL,Oracle,Hyperscaler,ocf,duration,2008-09-01,2008-11-30,2008,4,2008Q4,750.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-09-257212
 ORCL,Oracle,Hyperscaler,ocf,duration,2008-12-01,2009-02-28,2009,1,2009Q1,2257.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-10-070192
@@ -11049,10 +11096,11 @@ ORCL,Oracle,Hyperscaler,ocf,duration,2024-09-01,2024-11-30,2024,4,2024Q4,1304.00
 ORCL,Oracle,Hyperscaler,ocf,duration,2024-12-01,2025-02-28,2025,1,2025Q1,5933.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,ocf,duration,2025-03-01,2025-05-31,2025,2,2025Q2,6157.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,ocf,duration,2025-06-01,2025-08-31,2025,3,2025Q3,8140.000,False,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-26-389274
-ORCL,Oracle,Hyperscaler,ocf,duration,2025-09-01,2025-11-30,2025,4,2025Q4,2066.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-25-315925
+ORCL,Oracle,Hyperscaler,ocf,duration,2025-09-01,2025-11-30,2025,4,2025Q4,2066.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,ocf,duration,2025-12-01,2026-02-28,2026,1,2026Q1,7151.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,ocf,duration,2026-03-01,2026-05-31,2026,2,2026Q2,14620.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,ocf,duration,2026-06-01,2026-08-31,2026,3,2026Q3,23103.000,False,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,ocf,duration,2026-09-01,2026-11-30,2026,4,2026Q4,6407.000,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,,2019-08-31,2019,3,2019Q3,2061.000,False,us-gaap:OperatingLeaseLiability,0001564590-19-034717
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,,2019-11-30,2019,4,2019Q4,1993.000,False,us-gaap:OperatingLeaseLiability,0001564590-19-045966
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,,2020-02-29,2020,1,2020Q1,1904.000,False,us-gaap:OperatingLeaseLiability,0001564590-20-010833
@@ -11066,8 +11114,9 @@ ORCL,Oracle,Hyperscaler,op_lease_liab,instant,,2025-05-31,2025,2,2025Q2,13450.00
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,,2025-08-31,2025,3,2025Q3,16290.000,False,us-gaap:OperatingLeaseLiability,0001193125-25-200095
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,,2025-11-30,2025,4,2025Q4,18679.000,False,us-gaap:OperatingLeaseLiability,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,,2026-02-28,2026,1,2026Q1,21310.000,False,us-gaap:OperatingLeaseLiability,0001193125-26-101045
-ORCL,Oracle,Hyperscaler,op_lease_liab,instant,,2026-05-31,2026,2,2026Q2,30190.000,False,us-gaap:OperatingLeaseLiability,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,op_lease_liab,instant,,2026-05-31,2026,2,2026Q2,30190.000,False,us-gaap:OperatingLeaseLiability,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,,2026-08-31,2026,3,2026Q3,34621.000,False,us-gaap:OperatingLeaseLiability,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,op_lease_liab,instant,,2026-11-30,2026,4,2026Q4,42488.000,False,us-gaap:OperatingLeaseLiability,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2019-06-01,2019-08-31,2019,3,2019Q3,2200.000,False,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-19-034717
 ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2019-09-01,2019-11-30,2019,4,2019Q4,0.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-19-045966
 ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2019-12-01,2020-02-29,2020,1,2020Q1,100.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-20-010833
@@ -11093,10 +11142,11 @@ ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,,2024-11-30,2024,4,2024Q4,18
 ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,,2025-02-28,2025,1,2025Q1,1801.333,True,filled:op_lease_rou_added (annual residual),
 ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2025-03-01,2025-05-31,2025,2,2025Q2,1566.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2025-06-01,2025-08-31,2025,3,2025Q3,3181.000,False,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-389274
-ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,,2025-11-30,2025,4,2025Q4,2828.000,True,filled:op_lease_rou_added (annual residual),
-ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,,2026-02-28,2026,1,2026Q1,2828.000,True,filled:op_lease_rou_added (annual residual),
+ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2025-09-01,2025-11-30,2025,4,2025Q4,2881.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2025-12-01,2026-02-28,2026,1,2026Q1,2775.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2026-03-01,2026-05-31,2026,2,2026Q2,9409.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2026-06-01,2026-08-31,2026,3,2026Q3,4903.000,False,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2026-09-01,2026-11-30,2026,4,2026Q4,8805.000,True,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,operating_income,duration,2008-06-01,2008-08-31,2008,3,2008Q3,1521.000,True,us-gaap:OperatingIncomeLoss,0001193125-09-257212
 ORCL,Oracle,Hyperscaler,operating_income,duration,2008-09-01,2008-11-30,2008,4,2008Q4,1975.000,False,us-gaap:OperatingIncomeLoss,0001193125-09-257212
 ORCL,Oracle,Hyperscaler,operating_income,duration,2008-12-01,2009-02-28,2009,1,2009Q1,1940.000,False,us-gaap:OperatingIncomeLoss,0001193125-10-070192
@@ -11165,11 +11215,12 @@ ORCL,Oracle,Hyperscaler,operating_income,duration,2024-06-01,2024-08-31,2024,3,2
 ORCL,Oracle,Hyperscaler,operating_income,duration,2024-09-01,2024-11-30,2024,4,2024Q4,4220.000,False,us-gaap:OperatingIncomeLoss,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,operating_income,duration,2024-12-01,2025-02-28,2025,1,2025Q1,4358.000,False,us-gaap:OperatingIncomeLoss,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,operating_income,duration,2025-03-01,2025-05-31,2025,2,2025Q2,5109.000,True,us-gaap:OperatingIncomeLoss,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,operating_income,duration,2025-06-01,2025-08-31,2025,3,2025Q3,4277.000,False,us-gaap:OperatingIncomeLoss,0001193125-26-389274
-ORCL,Oracle,Hyperscaler,operating_income,duration,2025-09-01,2025-11-30,2025,4,2025Q4,4731.000,False,us-gaap:OperatingIncomeLoss,0001193125-25-315925
+ORCL,Oracle,Hyperscaler,operating_income,duration,2025-06-01,2025-08-31,2025,3,2025Q3,4277.000,True,us-gaap:OperatingIncomeLoss,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,operating_income,duration,2025-09-01,2025-11-30,2025,4,2025Q4,4731.000,False,us-gaap:OperatingIncomeLoss,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,operating_income,duration,2025-12-01,2026-02-28,2026,1,2026Q1,5464.000,False,us-gaap:OperatingIncomeLoss,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,operating_income,duration,2026-03-01,2026-05-31,2026,2,2026Q2,6133.000,True,us-gaap:OperatingIncomeLoss,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,operating_income,duration,2026-06-01,2026-08-31,2026,3,2026Q3,6728.000,False,us-gaap:OperatingIncomeLoss,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,operating_income,duration,2026-06-01,2026-08-31,2026,3,2026Q3,6728.000,True,us-gaap:OperatingIncomeLoss,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,operating_income,duration,2026-09-01,2026-11-30,2026,4,2026Q4,7430.000,False,us-gaap:OperatingIncomeLoss,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,ppe_net,instant,,2009-05-31,2009,2,2009Q2,1922.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001193125-10-151896
 ORCL,Oracle,Hyperscaler,ppe_net,instant,,2009-08-31,2009,3,2009Q3,1924.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001193125-09-195193
 ORCL,Oracle,Hyperscaler,ppe_net,instant,,2009-11-30,2009,4,2009Q4,1956.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001193125-09-257212
@@ -11238,8 +11289,9 @@ ORCL,Oracle,Hyperscaler,ppe_net,instant,,2025-05-31,2025,2,2025Q2,43522.000,Fals
 ORCL,Oracle,Hyperscaler,ppe_net,instant,,2025-08-31,2025,3,2025Q3,53194.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001193125-25-200095
 ORCL,Oracle,Hyperscaler,ppe_net,instant,,2025-11-30,2025,4,2025Q4,67875.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,ppe_net,instant,,2026-02-28,2026,1,2026Q1,83617.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001193125-26-101045
-ORCL,Oracle,Hyperscaler,ppe_net,instant,,2026-05-31,2026,2,2026Q2,99957.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,ppe_net,instant,,2026-05-31,2026,2,2026Q2,99957.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,ppe_net,instant,,2026-08-31,2026,3,2026Q3,127845.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,ppe_net,instant,,2026-11-30,2026,4,2026Q4,152787.000,False,us-gaap:PropertyPlantAndEquipmentNet,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,purchase_commitments,instant,,2013-05-31,2013,2,2013Q2,806.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001193125-13-272832
 ORCL,Oracle,Hyperscaler,purchase_commitments,instant,,2014-05-31,2014,2,2014Q2,510.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001193125-14-251351
 ORCL,Oracle,Hyperscaler,purchase_commitments,instant,,2015-05-31,2015,2,2015Q2,1181.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001193125-15-235239
@@ -11257,6 +11309,7 @@ ORCL,Oracle,Hyperscaler,purchase_commitments,instant,,2025-11-30,2025,4,2025Q4,1
 ORCL,Oracle,Hyperscaler,purchase_commitments,instant,,2026-02-28,2026,1,2026Q1,11000.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,purchase_commitments,instant,,2026-05-31,2026,2,2026Q2,13309.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,purchase_commitments,instant,,2026-08-31,2026,3,2026Q3,34150.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,purchase_commitments,instant,,2026-11-30,2026,4,2026Q4,62196.000,False,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,revenue,duration,2008-06-01,2008-08-31,2008,3,2008Q3,5331.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-09-257212
 ORCL,Oracle,Hyperscaler,revenue,duration,2008-09-01,2008-11-30,2008,4,2008Q4,5607.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-09-257212
 ORCL,Oracle,Hyperscaler,revenue,duration,2008-12-01,2009-02-28,2009,1,2009Q1,5453.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-10-070192
@@ -11325,11 +11378,12 @@ ORCL,Oracle,Hyperscaler,revenue,duration,2024-06-01,2024-08-31,2024,3,2024Q3,133
 ORCL,Oracle,Hyperscaler,revenue,duration,2024-09-01,2024-11-30,2024,4,2024Q4,14059.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-25-315925
 ORCL,Oracle,Hyperscaler,revenue,duration,2024-12-01,2025-02-28,2025,1,2025Q1,14130.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,revenue,duration,2025-03-01,2025-05-31,2025,2,2025Q2,15903.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,revenue,duration,2025-06-01,2025-08-31,2025,3,2025Q3,14926.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-26-389274
-ORCL,Oracle,Hyperscaler,revenue,duration,2025-09-01,2025-11-30,2025,4,2025Q4,16058.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-25-315925
+ORCL,Oracle,Hyperscaler,revenue,duration,2025-06-01,2025-08-31,2025,3,2025Q3,14925.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,revenue,duration,2025-09-01,2025-11-30,2025,4,2025Q4,16058.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,revenue,duration,2025-12-01,2026-02-28,2026,1,2026Q1,17190.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,revenue,duration,2026-03-01,2026-05-31,2026,2,2026Q2,19184.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,revenue,duration,2026-06-01,2026-08-31,2026,3,2026Q3,19345.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,revenue,duration,2026-06-01,2026-08-31,2026,3,2026Q3,19345.000,True,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-26-497485
+ORCL,Oracle,Hyperscaler,revenue,duration,2026-09-01,2026-11-30,2026,4,2026Q4,22089.000,False,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,rpo,instant,,2018-08-31,2018,3,2018Q3,31300.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001564590-18-023315
 ORCL,Oracle,Hyperscaler,rpo,instant,,2018-11-30,2018,4,2018Q4,30100.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001564590-18-031113
 ORCL,Oracle,Hyperscaler,rpo,instant,,2019-02-28,2019,1,2019Q1,31500.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001564590-19-008273
@@ -11363,6 +11417,7 @@ ORCL,Oracle,Hyperscaler,rpo,instant,,2025-11-30,2025,4,2025Q4,523300.000,False,u
 ORCL,Oracle,Hyperscaler,rpo,instant,,2026-02-28,2026,1,2026Q1,552600.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,rpo,instant,,2026-05-31,2026,2,2026Q2,638000.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,rpo,instant,,2026-08-31,2026,3,2026Q3,664000.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,rpo,instant,,2026-11-30,2026,4,2026Q4,638000.000,False,us-gaap:RevenueRemainingPerformanceObligation,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,sbc,duration,2008-06-01,2008-08-31,2008,3,2008Q3,91.000,False,us-gaap:ShareBasedCompensation,0001193125-09-195193
 ORCL,Oracle,Hyperscaler,sbc,duration,2008-09-01,2008-11-30,2008,4,2008Q4,95.000,True,us-gaap:ShareBasedCompensation,0001193125-09-257212
 ORCL,Oracle,Hyperscaler,sbc,duration,2008-12-01,2009-02-28,2009,1,2009Q1,88.000,True,us-gaap:ShareBasedCompensation,0001193125-10-070192
@@ -11432,10 +11487,11 @@ ORCL,Oracle,Hyperscaler,sbc,duration,2024-09-01,2024-11-30,2024,4,2024Q4,1170.00
 ORCL,Oracle,Hyperscaler,sbc,duration,2024-12-01,2025-02-28,2025,1,2025Q1,1198.000,False,us-gaap:ShareBasedCompensation,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,sbc,duration,2025-03-01,2025-05-31,2025,2,2025Q2,1300.000,True,us-gaap:ShareBasedCompensation,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,sbc,duration,2025-06-01,2025-08-31,2025,3,2025Q3,1124.000,False,us-gaap:ShareBasedCompensation,0001193125-26-389274
-ORCL,Oracle,Hyperscaler,sbc,duration,2025-09-01,2025-11-30,2025,4,2025Q4,1156.000,False,us-gaap:ShareBasedCompensation,0001193125-25-315925
+ORCL,Oracle,Hyperscaler,sbc,duration,2025-09-01,2025-11-30,2025,4,2025Q4,1156.000,True,us-gaap:ShareBasedCompensation,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,sbc,duration,2025-12-01,2026-02-28,2026,1,2026Q1,1328.000,False,us-gaap:ShareBasedCompensation,0001193125-26-101045
 ORCL,Oracle,Hyperscaler,sbc,duration,2026-03-01,2026-05-31,2026,2,2026Q2,1203.000,True,us-gaap:ShareBasedCompensation,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,sbc,duration,2026-06-01,2026-08-31,2026,3,2026Q3,1127.000,False,us-gaap:ShareBasedCompensation,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,sbc,duration,2026-09-01,2026-11-30,2026,4,2026Q4,1140.000,True,us-gaap:ShareBasedCompensation,0001193125-26-497485
 SMCI,Super Micro,Chips & servers,capex,duration,2010-07-01,2010-09-30,2010,3,2010Q3,7.250,False,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-11-299490
 SMCI,Super Micro,Chips & servers,capex,duration,2010-10-01,2010-12-31,2010,4,2010Q4,1.025,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-12-041019
 SMCI,Super Micro,Chips & servers,capex,duration,2011-01-01,2011-03-31,2011,1,2011Q1,2.286,True,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001193125-12-215132
@@ -11979,15 +12035,15 @@ SMCI,Super Micro,Chips & servers,net_income,duration,2023-04-01,2023-06-30,2023,
 SMCI,Super Micro,Chips & servers,net_income,duration,2023-07-01,2023-09-30,2023,3,2023Q3,156.995,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-25-000005
 SMCI,Super Micro,Chips & servers,net_income,duration,2023-10-01,2023-12-31,2023,4,2023Q4,295.968,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-25-000006
 SMCI,Super Micro,Chips & servers,net_income,duration,2024-01-01,2024-03-31,2024,1,2024Q1,402.459,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-25-000014
-SMCI,Super Micro,Chips & servers,net_income,duration,2024-04-01,2024-06-30,2024,2,2024Q2,297.244,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,net_income,duration,2024-04-01,2024-06-30,2024,2,2024Q2,297.578,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000028
 SMCI,Super Micro,Chips & servers,net_income,duration,2024-07-01,2024-09-30,2024,3,2024Q3,424.327,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000007
 SMCI,Super Micro,Chips & servers,net_income,duration,2024-10-01,2024-12-31,2024,4,2024Q4,320.596,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000007
 SMCI,Super Micro,Chips & servers,net_income,duration,2025-01-01,2025-03-31,2025,1,2025Q1,108.777,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000014
-SMCI,Super Micro,Chips & servers,net_income,duration,2025-04-01,2025-06-30,2025,2,2025Q2,195.154,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,net_income,duration,2025-04-01,2025-06-30,2025,2,2025Q2,195.300,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000028
 SMCI,Super Micro,Chips & servers,net_income,duration,2025-07-01,2025-09-30,2025,3,2025Q3,168.285,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000027
 SMCI,Super Micro,Chips & servers,net_income,duration,2025-10-01,2025-12-31,2025,4,2025Q4,400.564,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000007
 SMCI,Super Micro,Chips & servers,net_income,duration,2026-01-01,2026-03-31,2026,1,2026Q1,483.387,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000014
-SMCI,Super Micro,Chips & servers,net_income,duration,2026-04-01,2026-06-30,2026,2,2026Q2,1178.217,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,net_income,duration,2026-04-01,2026-06-30,2026,2,2026Q2,1177.764,True,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000028
 SMCI,Super Micro,Chips & servers,net_income,duration,2026-07-01,2026-09-30,2026,3,2026Q3,1594.205,False,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000027
 SMCI,Super Micro,Chips & servers,ocf,duration,2010-07-01,2010-09-30,2010,3,2010Q3,16.923,False,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-11-299490
 SMCI,Super Micro,Chips & servers,ocf,duration,2010-10-01,2010-12-31,2010,4,2010Q4,3.976,True,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001193125-12-041019

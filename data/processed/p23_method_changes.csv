@@ -4,9 +4,9 @@ area,measure,value,value2,unit,note
 "Capex ÷ OCF, hyperscalers, 12 months to Sep 2026",… and OCF less stock pay,1.1536,,ratio,stock pay 94.6B; telecom-era options were not expensed
 "Capex ÷ OCF, hyperscalers, 12 months to Sep 2026",… and OCF less stock pay and deferred tax (stress),1.3469,,ratio,"deferred-tax add-back 90.3B (2025 law: bonus depreciation, R&D expensing); telecom deferred taxes not extracted, so AI-only"
 "Capex ÷ OCF, hyperscalers, 12 months to Sep 2026","Telecom carriers, year 3 (1999) / peak (2000)",1.2640,1.4069,ratio,restated peak 162%
-Capex ÷ EBITDA (margin- and tax-neutral),"Hyperscalers, 12 months to Sep 2026",1.0190,,ratio,
+Capex ÷ EBITDA (margin- and tax-neutral),"Hyperscalers, 12 months to Sep 2026",1.0191,,ratio,
 Capex ÷ EBITDA (margin- and tax-neutral),"Telecom carriers, year 3 (1999) / 2000",0.8967,1.0901,ratio,"1998 126% (WorldCom/MCI and Qwest/LCI merger charges cut EBITDA); AI EBITDA is after stock pay, telecom's was not"
-Capex ÷ EBITDA (margin- and tax-neutral),Capex ÷ D&A: hyperscalers / carriers' peak,3.9173,2.0823,ratio,"longer server lives lower D&A, which raises the AI ratio"
+Capex ÷ EBITDA (margin- and tax-neutral),Capex ÷ D&A: hyperscalers / carriers' peak,3.9180,2.0823,ratio,"longer server lives lower D&A, which raises the AI ratio"
 Latest quarter alone,"Hyperscaler capex + finance-lease assets ÷ OCF, 2026Q2",1.0173,,ratio,telecom has no quarterly panel to set beside it
 Latest quarter alone,"Hyperscaler capex + finance-lease assets ÷ OCF, 2026Q3",1.2128,,ratio,telecom has no quarterly panel to set beside it
 Alignment,Data-dated year 0: hyperscalers / carriers,2024.0000,1997.0000,year,"start of the latest run of 3+ straight years of capex growth above 30%; gap 27 (event-dated headline: 2023/1996, gap 27). Earlier hyperscaler runs: 2016 (the first cloud build-out)"
@@ -15,10 +15,10 @@ Alignment,"Carriers, constant three (AT&T, Sprint, WorldCom): 1999 / 2000",1.184
 Alignment,Median carrier: 1999 / 2000,1.2296,1.5777,ratio,
 Alignment,"Median hyperscaler, 12 months to Sep 2026",0.9101,,ratio,ORCL 173%; AMZN 131%; GOOGL 91%; MSFT 80%; META 79%
 "Net debt ÷ EBITDA, hyperscalers, Sep 2026",Net debt (as before),-0.0167,,ratio,
-"Net debt ÷ EBITDA, hyperscalers, Sep 2026",+ lease liabilities on the balance sheet,0.4184,,ratio,lease liabilities 310B (after the MSFT tagging fix)
-"Net debt ÷ EBITDA, hyperscalers, Sep 2026",+ present value of leases not yet commenced,1.6016,,ratio,"1,304B signed x PV factor 0.65 at 5.5% (Amazon's schedule)"
+"Net debt ÷ EBITDA, hyperscalers, Sep 2026",+ lease liabilities on the balance sheet,0.4185,,ratio,lease liabilities 310B (after the MSFT tagging fix)
+"Net debt ÷ EBITDA, hyperscalers, Sep 2026",+ present value of leases not yet commenced,1.6017,,ratio,"1,304B signed x PV factor 0.65 at 5.5% (Amazon's schedule)"
 "Net debt ÷ EBITDA, hyperscalers, Sep 2026",Telecom carriers: 1999 / 2000,1.9975,3.2843,ratio,
-"Net debt ÷ EBITDA, hyperscalers, Sep 2026",Oracle alone: net debt (+ leases),2.6007,3.8915,ratio,"capex ÷ OCF 173%, capex ÷ revenue 113%"
+"Net debt ÷ EBITDA, hyperscalers, Sep 2026",Oracle alone: net debt (+ leases),2.6033,3.8954,ratio,"capex ÷ OCF 173%, capex ÷ revenue 113%"
 Required revenue,"Before (P17-P22): capex + principal, all 5 yrs, 35%, no tax",439.2965,,US$B,
 Required revenue,"Capex + finance-lease assets taken on, otherwise as before",480.5865,,US$B,"vs cloud revenue 506B, added since 2022 416B"
 Required revenue,+ asset split 50% servers (5 yrs) / 50% buildings & power (20 yrs),341.9132,,US$B,"vs cloud revenue 506B, added since 2022 416B"

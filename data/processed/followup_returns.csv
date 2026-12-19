@@ -1,7 +1,7 @@
 group,measure,base_period,end_period,base_musd,end_musd,added_musd,capex_musd,return_on_capex,capex_lagged_musd,return_lagged,note
-Hyperscalers,ebitda,2022,2026 TTM,295709.0,712249.0,416540.0,1453714.75,0.28653489276352184,727923.75,0.5722302645022916,capex 2023Q1-2026Q3 incl. finance-lease assets; lagged = capex to 2025Q3
+Hyperscalers,ebitda,2022,2026 TTM,295709.0,712215.0,416506.0,1453714.75,0.28651150440621176,727923.75,0.5721835563134188,capex 2023Q1-2026Q3 incl. finance-lease assets; lagged = capex to 2025Q3
 Hyperscalers,operating_income,2022,2026 TTM,212867.0,526969.0,314102.0,1453714.75,0.2160685237595615,727923.75,0.43150398650957605,capex 2023Q1-2026Q3 incl. finance-lease assets; lagged = capex to 2025Q3
-Hyperscalers,ebitda per net PP&E added,2022Q4,2026Q3,476007.0,1609600.0,416540.0,1133593.0,0.36745110458515534,,,EBITDA added ÷ rise in net PP&E
+Hyperscalers,ebitda per net PP&E added,2022Q4,2026Q3,476007.0,1609600.0,416506.0,1133593.0,0.36742111145711026,,,EBITDA added ÷ rise in net PP&E
 "Telecom carriers (AT&T, Sprint, WorldCom)",ebitda,1996,1999,13867.400000000001,33885.0,20017.6,59252.6,0.3378349642041024,30116.6,0.6646699826673661,"includes profit bought through mergers (WorldCom-MCI 1998, AT&T-TCI 1999, AT&T-MediaOne 2000), so an upper bound"
 "Telecom carriers (AT&T, Sprint, WorldCom)",operating_income,1996,1999,9233.1,18440.0,9206.9,59252.6,0.15538389876562378,30116.6,0.3057084797088649,"includes profit bought through mergers (WorldCom-MCI 1998, AT&T-TCI 1999, AT&T-MediaOne 2000), so an upper bound"
 "Telecom carriers (AT&T, Sprint, WorldCom)",ebitda,1996,2000,13867.400000000001,32224.0,18356.6,93412.59999999999,0.1965109631891201,59252.6,0.3098024390490881,"includes profit bought through mergers (WorldCom-MCI 1998, AT&T-TCI 1999, AT&T-MediaOne 2000), so an upper bound"

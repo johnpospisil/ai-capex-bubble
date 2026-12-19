@@ -67,20 +67,20 @@ META,Meta,Hyperscaler,Purchase commitments,Quarterly,UnrecordedUnconditionalPurc
 META,Meta,Hyperscaler,Leases not yet commenced,Not in XBRL,,0,,,
 META,Meta,Hyperscaler,Server useful life,Not in XBRL,,0,,,
 META,Meta,Hyperscaler,Segment revenue,Not in XBRL,,0,,,
-ORCL,Oracle,Hyperscaler,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment|PaymentsForProceedsFromProductiveAssets,155,2008-05-31,2026-08-31,10-K|10-Q|10-Q/A
-ORCL,Oracle,Hyperscaler,D&A,Quarterly,Depreciation,155,2008-05-31,2026-08-31,10-K|10-Q|10-Q/A
-ORCL,Oracle,Hyperscaler,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities|NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,155,2008-05-31,2026-08-31,10-K|10-Q|10-Q/A
-ORCL,Oracle,Hyperscaler,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax|SalesRevenueNet,266,2008-05-31,2026-08-31,10-K|10-Q|10-Q/A
-ORCL,Oracle,Hyperscaler,Operating income,Quarterly,OperatingIncomeLoss,223,2008-05-31,2026-08-31,10-K|10-Q|10-Q/A
-ORCL,Oracle,Hyperscaler,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,138,2009-05-31,2026-08-31,10-K|10-Q|10-Q/A
-ORCL,Oracle,Hyperscaler,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,42,2019-08-31,2026-08-31,10-K|10-Q
-ORCL,Oracle,Hyperscaler,Finance lease liability,Quarterly,FinanceLeaseLiability|FinanceLeaseLiabilityNoncurrent,25,2024-05-31,2026-08-31,10-K|10-Q
+ORCL,Oracle,Hyperscaler,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment|PaymentsForProceedsFromProductiveAssets,157,2008-05-31,2026-11-30,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,D&A,Quarterly,Depreciation,159,2008-05-31,2026-11-30,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities|NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,157,2008-05-31,2026-11-30,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax|SalesRevenueNet,270,2008-05-31,2026-11-30,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,Operating income,Quarterly,OperatingIncomeLoss,227,2008-05-31,2026-11-30,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,140,2009-05-31,2026-11-30,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,46,2019-08-31,2026-11-30,10-K|10-Q
+ORCL,Oracle,Hyperscaler,Finance lease liability,Quarterly,FinanceLeaseLiability|FinanceLeaseLiabilityNoncurrent,29,2024-05-31,2026-11-30,10-K|10-Q
 ORCL,Oracle,Hyperscaler,Finance lease principal paid,Quarterly,FinanceLeasePrincipalPayments,7,2024-08-31,2026-02-28,10-K|10-Q
-ORCL,Oracle,Hyperscaler,Long-term debt,Quarterly,LongTermDebt|LongTermNotesAndLoans,81,2016-05-31,2026-08-31,10-K|10-Q
-ORCL,Oracle,Hyperscaler,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt|ProceedsFromIssuanceOfDebt|ProceedsFromIssuanceOfSeniorLongTermDebt|ProceedsFromDebtNetOfIssuanceCosts,122,2008-05-31,2026-05-31,10-K|10-Q|10-Q/A
-ORCL,Oracle,Hyperscaler,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,213,2007-05-31,2026-08-31,10-K|10-Q|10-Q/A
-ORCL,Oracle,Hyperscaler,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,33,2018-08-31,2026-08-31,10-K|10-Q
-ORCL,Oracle,Hyperscaler,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,17,2013-05-31,2026-08-31,10-K|10-Q
+ORCL,Oracle,Hyperscaler,Long-term debt,Quarterly,LongTermDebt|LongTermNotesAndLoans,83,2016-05-31,2026-11-30,10-K|10-Q
+ORCL,Oracle,Hyperscaler,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt|ProceedsFromIssuanceOfDebt|ProceedsFromIssuanceOfSeniorLongTermDebt|ProceedsFromDebtNetOfIssuanceCosts,124,2008-05-31,2026-11-30,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,215,2007-05-31,2026-11-30,10-K|10-Q|10-Q/A
+ORCL,Oracle,Hyperscaler,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,34,2018-08-31,2026-11-30,10-K|10-Q
+ORCL,Oracle,Hyperscaler,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,18,2013-05-31,2026-11-30,10-K|10-Q
 ORCL,Oracle,Hyperscaler,Leases not yet commenced,Not in XBRL,,0,,,
 ORCL,Oracle,Hyperscaler,Server useful life,Annual only,PropertyPlantAndEquipmentUsefulLifeMaximum,1,2012-05-31,2012-05-31,10-K
 ORCL,Oracle,Hyperscaler,Segment revenue,Not in XBRL,,0,,,
@@ -118,19 +118,19 @@ NBIS,Nebius,Neocloud,Purchase commitments,Not in XBRL,,0,,,
 NBIS,Nebius,Neocloud,Leases not yet commenced,Not in XBRL,,0,,,
 NBIS,Nebius,Neocloud,Server useful life,Not in XBRL,,0,,,
 NBIS,Nebius,Neocloud,Segment revenue,Not in XBRL,,0,,,
-NVDA,Nvidia,Chips & servers,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment|PaymentsToAcquireProductiveAssets,90,2010-01-31,2026-07-26,10-K|10-Q
-NVDA,Nvidia,Chips & servers,D&A,Quarterly,DepreciationDepletionAndAmortization|DepreciationAndAmortization|Depreciation,243,2008-01-27,2026-07-26,10-K|10-Q
-NVDA,Nvidia,Chips & servers,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities,161,2008-01-27,2026-07-26,10-K|10-Q
-NVDA,Nvidia,Chips & servers,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax,308,2008-01-27,2026-07-26,10-K|10-Q
-NVDA,Nvidia,Chips & servers,Operating income,Quarterly,OperatingIncomeLoss,225,2008-01-27,2026-07-26,10-K|10-Q
-NVDA,Nvidia,Chips & servers,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,138,2009-01-25,2026-07-26,10-K|10-Q
-NVDA,Nvidia,Chips & servers,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,94,2019-01-27,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment|PaymentsToAcquireProductiveAssets,92,2010-01-31,2026-10-25,10-K|10-Q
+NVDA,Nvidia,Chips & servers,D&A,Quarterly,DepreciationDepletionAndAmortization|DepreciationAndAmortization|Depreciation,245,2008-01-27,2026-10-25,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities,163,2008-01-27,2026-10-25,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax,312,2008-01-27,2026-10-25,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Operating income,Quarterly,OperatingIncomeLoss,229,2008-01-27,2026-10-25,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,140,2009-01-25,2026-10-25,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,97,2019-01-27,2026-10-25,10-K|10-Q
 NVDA,Nvidia,Chips & servers,Finance lease liability,Not in XBRL,,0,,,
 NVDA,Nvidia,Chips & servers,Finance lease principal paid,Not in XBRL,,0,,,
-NVDA,Nvidia,Chips & servers,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent,146,2013-01-27,2026-07-26,10-K|10-Q
-NVDA,Nvidia,Chips & servers,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt|ProceedsFromIssuanceOfDebt|ProceedsFromDebtNetOfIssuanceCosts,49,2015-10-25,2026-07-26,10-K|10-Q
-NVDA,Nvidia,Chips & servers,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,219,2007-01-28,2026-07-26,10-K|10-Q
-NVDA,Nvidia,Chips & servers,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,31,2019-01-27,2026-07-26,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent,150,2013-01-27,2026-10-25,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt|ProceedsFromIssuanceOfDebt|ProceedsFromDebtNetOfIssuanceCosts,51,2015-10-25,2026-10-25,10-K|10-Q
+NVDA,Nvidia,Chips & servers,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,221,2007-01-28,2026-10-25,10-K|10-Q
+NVDA,Nvidia,Chips & servers,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,32,2019-01-27,2026-10-25,10-K|10-Q
 NVDA,Nvidia,Chips & servers,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount|PurchaseObligation,20,2020-01-26,2026-01-25,10-K|10-Q
 NVDA,Nvidia,Chips & servers,Leases not yet commenced,Not in XBRL,,0,,,
 NVDA,Nvidia,Chips & servers,Server useful life,Annual only,PropertyPlantAndEquipmentUsefulLifeMaximum,1,2011-01-30,2011-01-30,10-K
@@ -152,20 +152,20 @@ AMD,AMD,Chips & servers,Purchase commitments,Quarterly,UnrecordedUnconditionalPu
 AMD,AMD,Chips & servers,Leases not yet commenced,Not in XBRL,,0,,,
 AMD,AMD,Chips & servers,Server useful life,Not in XBRL,,0,,,
 AMD,AMD,Chips & servers,Segment revenue,Not in XBRL,,0,,,
-AVGO,Broadcom,Chips & servers,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment,79,2016-10-30,2026-08-02,10-K|10-Q|8-K
-AVGO,Broadcom,Chips & servers,D&A,Quarterly,DepreciationDepletionAndAmortization|Depreciation,79,2016-10-30,2026-08-02,10-K|10-Q|8-K
-AVGO,Broadcom,Chips & servers,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities,79,2016-10-30,2026-08-02,10-K|10-Q|8-K
-AVGO,Broadcom,Chips & servers,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax|SalesRevenueNet,151,2016-10-30,2026-08-02,10-K|10-Q|8-K
-AVGO,Broadcom,Chips & servers,Operating income,Quarterly,OperatingIncomeLoss,147,2016-10-30,2026-08-02,10-K|10-Q|8-K
-AVGO,Broadcom,Chips & servers,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,70,2017-10-29,2026-08-02,10-K|10-Q|8-K
-AVGO,Broadcom,Chips & servers,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,26,2019-11-04,2025-11-02,10-K|10-Q
+AVGO,Broadcom,Chips & servers,Capex,Quarterly,PaymentsToAcquirePropertyPlantAndEquipment,82,2016-10-30,2026-11-01,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,D&A,Quarterly,DepreciationDepletionAndAmortization|Depreciation,82,2016-10-30,2026-11-01,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Operating cash flow,Quarterly,NetCashProvidedByUsedInOperatingActivities,82,2016-10-30,2026-11-01,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Revenue,Quarterly,Revenues|RevenueFromContractWithCustomerExcludingAssessedTax|SalesRevenueNet,154,2016-10-30,2026-11-01,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Operating income,Quarterly,OperatingIncomeLoss,150,2016-10-30,2026-11-01,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Net PP&E,Quarterly,PropertyPlantAndEquipmentNet,72,2017-10-29,2026-11-01,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Operating lease liability,Quarterly,OperatingLeaseLiability|OperatingLeaseLiabilityNoncurrent,29,2019-11-04,2026-11-01,10-K|10-Q
 AVGO,Broadcom,Chips & servers,Finance lease liability,Quarterly,FinanceLeaseLiability|FinanceLeaseLiabilityNoncurrent,50,2020-02-02,2025-08-03,10-K|10-Q
 AVGO,Broadcom,Chips & servers,Finance lease principal paid,Not in XBRL,,0,,,
-AVGO,Broadcom,Chips & servers,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent|LongTermDebtAndCapitalLeaseObligations,118,2017-10-29,2026-08-02,10-K|10-Q|8-K
-AVGO,Broadcom,Chips & servers,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt,77,2016-10-30,2026-08-02,10-K|10-Q|8-K
-AVGO,Broadcom,Chips & servers,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,108,2015-11-01,2026-08-02,10-K|10-Q|8-K
-AVGO,Broadcom,Chips & servers,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,22,2021-05-02,2026-08-02,10-K|10-Q
-AVGO,Broadcom,Chips & servers,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,35,2018-05-06,2026-08-02,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Long-term debt,Quarterly,LongTermDebt|LongTermDebtNoncurrent|LongTermDebtAndCapitalLeaseObligations,124,2017-10-29,2026-11-01,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Debt issued,Quarterly,ProceedsFromIssuanceOfLongTermDebt,80,2016-10-30,2026-11-01,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,Cash & equivalents,Quarterly,CashAndCashEquivalentsAtCarryingValue,110,2015-11-01,2026-11-01,10-K|10-Q|8-K
+AVGO,Broadcom,Chips & servers,RPO (backlog),Quarterly,RevenueRemainingPerformanceObligation,23,2021-05-02,2026-11-01,10-K|10-Q
+AVGO,Broadcom,Chips & servers,Purchase commitments,Quarterly,UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,36,2018-05-06,2026-11-01,10-K|10-Q|8-K
 AVGO,Broadcom,Chips & servers,Leases not yet commenced,Not in XBRL,,0,,,
 AVGO,Broadcom,Chips & servers,Server useful life,Not in XBRL,,0,,,
 AVGO,Broadcom,Chips & servers,Segment revenue,Not in XBRL,,0,,,

@@ -1,31 +1,31 @@
 folder,file,column,dtype,non_null,description
-processed,panel_quarterly.csv,ticker,str,12448,Stock ticker of the company (AI-era panel).
-processed,panel_quarterly.csv,company,str,12448,Company name.
-processed,panel_quarterly.csv,group,str,12448,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
-processed,panel_quarterly.csv,concept,str,12448,Standardised financial concept (see the concept list on the Data page).
-processed,panel_quarterly.csv,kind,str,12448,"`duration` (flow over a period, e.g. capex) or `instant` (balance at a date, e.g. debt)."
-processed,panel_quarterly.csv,start,str,8239,Start date of the reporting period (YYYY-MM-DD).
-processed,panel_quarterly.csv,end,str,12448,"End date of the reporting period, or the balance-sheet date for instants."
-processed,panel_quarterly.csv,cal_year,int64,12448,Calendar year the period is assigned to (fiscal periods mapped by their midpoint).
-processed,panel_quarterly.csv,cal_quarter,int64,12448,Calendar quarter number 1-4 the period is assigned to.
-processed,panel_quarterly.csv,cal_period,str,12448,"Calendar quarter label, e.g. 2026Q3."
-processed,panel_quarterly.csv,value_musd,float64,12448,"Value, US$ millions."
-processed,panel_quarterly.csv,derived,bool,12448,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
-processed,panel_quarterly.csv,source_tag,str,12448,XBRL tag the value comes from.
-processed,panel_quarterly.csv,accn,str,11944,SEC accession number of the filing the value comes from.
-processed,panel_annual.csv,ticker,str,3618,Stock ticker of the company (AI-era panel).
-processed,panel_annual.csv,company,str,3618,Company name.
-processed,panel_annual.csv,group,str,3618,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
-processed,panel_annual.csv,concept,str,3618,Standardised financial concept (see the concept list on the Data page).
-processed,panel_annual.csv,kind,str,3618,"`duration` (flow over a period, e.g. capex) or `instant` (balance at a date, e.g. debt)."
-processed,panel_annual.csv,fiscal_year,int64,3618,Company's fiscal year.
-processed,panel_annual.csv,start,str,2619,Start date of the reporting period (YYYY-MM-DD).
-processed,panel_annual.csv,end,str,3618,"End date of the reporting period, or the balance-sheet date for instants."
-processed,panel_annual.csv,cal_year,int64,3618,Calendar year the period is assigned to (fiscal periods mapped by their midpoint).
-processed,panel_annual.csv,value_musd,float64,3618,"Value, US$ millions."
-processed,panel_annual.csv,value_first_musd,float64,2619,"Value as first reported (before any later restatement), US$ millions."
-processed,panel_annual.csv,source_tag,str,3618,XBRL tag the value comes from.
-processed,panel_annual.csv,accn,str,3618,SEC accession number of the filing the value comes from.
+processed,panel_quarterly.csv,ticker,str,12504,Stock ticker of the company (AI-era panel).
+processed,panel_quarterly.csv,company,str,12504,Company name.
+processed,panel_quarterly.csv,group,str,12504,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
+processed,panel_quarterly.csv,concept,str,12504,Standardised financial concept (see the concept list on the Data page).
+processed,panel_quarterly.csv,kind,str,12504,"`duration` (flow over a period, e.g. capex) or `instant` (balance at a date, e.g. debt)."
+processed,panel_quarterly.csv,start,str,8277,Start date of the reporting period (YYYY-MM-DD).
+processed,panel_quarterly.csv,end,str,12504,"End date of the reporting period, or the balance-sheet date for instants."
+processed,panel_quarterly.csv,cal_year,int64,12504,Calendar year the period is assigned to (fiscal periods mapped by their midpoint).
+processed,panel_quarterly.csv,cal_quarter,int64,12504,Calendar quarter number 1-4 the period is assigned to.
+processed,panel_quarterly.csv,cal_period,str,12504,"Calendar quarter label, e.g. 2026Q3."
+processed,panel_quarterly.csv,value_musd,float64,12504,"Value, US$ millions."
+processed,panel_quarterly.csv,derived,bool,12504,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
+processed,panel_quarterly.csv,source_tag,str,12504,XBRL tag the value comes from.
+processed,panel_quarterly.csv,accn,str,12001,SEC accession number of the filing the value comes from.
+processed,panel_annual.csv,ticker,str,3636,Stock ticker of the company (AI-era panel).
+processed,panel_annual.csv,company,str,3636,Company name.
+processed,panel_annual.csv,group,str,3636,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
+processed,panel_annual.csv,concept,str,3636,Standardised financial concept (see the concept list on the Data page).
+processed,panel_annual.csv,kind,str,3636,"`duration` (flow over a period, e.g. capex) or `instant` (balance at a date, e.g. debt)."
+processed,panel_annual.csv,fiscal_year,int64,3636,Company's fiscal year.
+processed,panel_annual.csv,start,str,2631,Start date of the reporting period (YYYY-MM-DD).
+processed,panel_annual.csv,end,str,3636,"End date of the reporting period, or the balance-sheet date for instants."
+processed,panel_annual.csv,cal_year,int64,3636,Calendar year the period is assigned to (fiscal periods mapped by their midpoint).
+processed,panel_annual.csv,value_musd,float64,3636,"Value, US$ millions."
+processed,panel_annual.csv,value_first_musd,float64,2631,"Value as first reported (before any later restatement), US$ millions."
+processed,panel_annual.csv,source_tag,str,3636,XBRL tag the value comes from.
+processed,panel_annual.csv,accn,str,3636,SEC accession number of the filing the value comes from.
 processed,tag_availability.csv,ticker,str,238,Stock ticker of the company (AI-era panel).
 processed,tag_availability.csv,company,str,238,Company name.
 processed,tag_availability.csv,group,str,238,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
@@ -125,7 +125,7 @@ processed,ratios_company.csv,sbc,float64,163,"Stock-based compensation added bac
 processed,ratios_company.csv,deferred_tax,float64,163,"Deferred income taxes added back in operating cash flow, US$ millions (positive = cash taxes below the tax expense)."
 processed,ratios_company.csv,ocf_less_sbc,float64,367,"Operating cash flow less stock pay, US$ millions (telecom: operating cash flow; options were not expensed then)."
 processed,ratios_company.csv,ocf_core,float64,163,"Operating cash flow less stock pay and the deferred-tax add-back, US$ millions (AI panel only)."
-processed,ratios_company.csv,lease_liab,float64,108,"Operating plus finance lease liabilities at the period end, US$ millions."
+processed,ratios_company.csv,lease_liab,float64,109,"Operating plus finance lease liabilities at the period end, US$ millions."
 processed,ratios_company.csv,net_debt_incl_leases,float64,330,"Net debt plus lease liabilities, US$ millions (telecom: net debt)."
 processed,ratios_company.csv,capex_to_revenue,float64,367,Capex including leases ÷ revenue (fraction).
 processed,ratios_company.csv,capex_cash_to_revenue,float64,367,Cash capex ÷ revenue (fraction); sensitivity to the headline.
@@ -222,8 +222,8 @@ processed,wrong_if_test.csv,share_of_peak,float64,4,Hyperscaler value ÷ telecom
 processed,wrong_if_test.csv,threshold,str,5,Threshold the condition uses.
 processed,wrong_if_test.csv,holds,bool,5,True if the condition holds.
 processed,wrong_if_test.csv,reading,str,5,Plain-language reading of the result.
-processed,depreciation_sensitivity.csv,ticker,str,93,Stock ticker of the company (AI-era panel).
-processed,depreciation_sensitivity.csv,year,str,93,"Calendar year, or `TTM 2026Q3` for the twelve months to September 2026."
+processed,depreciation_sensitivity.csv,ticker,str,94,Stock ticker of the company (AI-era panel).
+processed,depreciation_sensitivity.csv,year,str,94,"Calendar year, or `TTM 2026Q3` for the twelve months to September 2026."
 processed,depreciation_sensitivity.csv,capex_incl_leases,float64,93,"Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions."
 processed,depreciation_sensitivity.csv,server_additions,float64,93,"Capex on servers and network equipment (capex incl. leases × server share), US$ millions."
 processed,depreciation_sensitivity.csv,dep_actual,float64,93,"Server depreciation under the lives actually used, US$ millions (model)."
@@ -238,20 +238,20 @@ processed,depreciation_sensitivity.csv,op_inc_3y,float64,89,"Operating income un
 processed,depreciation_sensitivity.csv,boost_pct_oi,float64,85,boost_vs_old ÷ operating income (fraction).
 processed,depreciation_sensitivity.csv,cut_3y_pct_oi,float64,85,cut_3y ÷ operating income (fraction).
 processed,depreciation_sensitivity.csv,server_dep_share_of_da,float64,89,Modelled server depreciation ÷ reported D&A (fraction).
-processed,depreciation_sensitivity_quarterly.csv,quarter,str,430,"Calendar quarter, e.g. 2026Q3."
-processed,depreciation_sensitivity_quarterly.csv,capex,float64,425,"Capital expenditure: cash purchases of property and equipment, US$ millions."
-processed,depreciation_sensitivity_quarterly.csv,fin_lease_rou_added,float64,185,"Right-of-use assets taken on under new finance leases in the period, US$ millions (quarters missing in the filings share the annual total; see ratios.py)."
-processed,depreciation_sensitivity_quarterly.csv,operating_income,float64,401,"Operating income, US$ millions."
-processed,depreciation_sensitivity_quarterly.csv,da,float64,380,"Depreciation and amortisation, US$ millions."
-processed,depreciation_sensitivity_quarterly.csv,capex_from_annual,object,425,True if the quarter's capex was spread from an annual figure (years before quarterly XBRL).
-processed,depreciation_sensitivity_quarterly.csv,capex_incl_leases,float64,430,"Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions."
-processed,depreciation_sensitivity_quarterly.csv,server_share,float64,430,Share of gross PP&E that is servers and network equipment (interpolated between year-ends).
-processed,depreciation_sensitivity_quarterly.csv,server_additions,float64,430,"capex_incl_leases × server_share, US$ millions."
-processed,depreciation_sensitivity_quarterly.csv,life_actual,float64,430,"Useful life in force for new servers in the quarter, years."
-processed,depreciation_sensitivity_quarterly.csv,dep_actual,float64,430,"Server depreciation under the lives actually used, US$ millions."
-processed,depreciation_sensitivity_quarterly.csv,dep_old,float64,430,"Server depreciation had the lives not been lengthened, US$ millions."
-processed,depreciation_sensitivity_quarterly.csv,dep_3y,float64,430,"Server depreciation under a 3-year life, US$ millions."
-processed,depreciation_sensitivity_quarterly.csv,ticker,str,430,Stock ticker of the company (AI-era panel).
+processed,depreciation_sensitivity_quarterly.csv,quarter,str,432,"Calendar quarter, e.g. 2026Q3."
+processed,depreciation_sensitivity_quarterly.csv,capex,float64,427,"Capital expenditure: cash purchases of property and equipment, US$ millions."
+processed,depreciation_sensitivity_quarterly.csv,fin_lease_rou_added,float64,186,"Right-of-use assets taken on under new finance leases in the period, US$ millions (quarters missing in the filings share the annual total; see ratios.py)."
+processed,depreciation_sensitivity_quarterly.csv,operating_income,float64,403,"Operating income, US$ millions."
+processed,depreciation_sensitivity_quarterly.csv,da,float64,382,"Depreciation and amortisation, US$ millions."
+processed,depreciation_sensitivity_quarterly.csv,capex_from_annual,object,427,True if the quarter's capex was spread from an annual figure (years before quarterly XBRL).
+processed,depreciation_sensitivity_quarterly.csv,capex_incl_leases,float64,432,"Capex including finance-lease assets taken on in the period (the report's headline capex from P23; telecom = cash capex), US$ millions."
+processed,depreciation_sensitivity_quarterly.csv,server_share,float64,432,Share of gross PP&E that is servers and network equipment (interpolated between year-ends).
+processed,depreciation_sensitivity_quarterly.csv,server_additions,float64,432,"capex_incl_leases × server_share, US$ millions."
+processed,depreciation_sensitivity_quarterly.csv,life_actual,float64,432,"Useful life in force for new servers in the quarter, years."
+processed,depreciation_sensitivity_quarterly.csv,dep_actual,float64,432,"Server depreciation under the lives actually used, US$ millions."
+processed,depreciation_sensitivity_quarterly.csv,dep_old,float64,432,"Server depreciation had the lives not been lengthened, US$ millions."
+processed,depreciation_sensitivity_quarterly.csv,dep_3y,float64,432,"Server depreciation under a 3-year life, US$ millions."
+processed,depreciation_sensitivity_quarterly.csv,ticker,str,432,Stock ticker of the company (AI-era panel).
 processed,depreciation_sensitivity_quarterly.csv,amzn_subset_share,float64,74,Amazon only: share of server additions in the 2025 shortened-life subset.
 processed,useful_life_model_check.csv,change_id,str,16,Identifier of the change (links to useful_life_changes.csv).
 processed,useful_life_model_check.csv,ticker,str,16,Stock ticker of the company (AI-era panel).
@@ -304,15 +304,15 @@ processed,required_revenue_comparators.csv,cloud_ttm_GOOGL,float64,16,"Google Cl
 processed,required_revenue_comparators.csv,cloud_ttm_AMZN,float64,31,"AWS revenue, twelve months, US$ millions."
 processed,required_revenue_comparators.csv,cloud_ttm_ORCL,float64,10,"Oracle Cloud Infrastructure revenue, twelve months, US$ millions."
 processed,required_revenue_comparators.csv,quarter,str,31,"Calendar quarter, e.g. 2026Q3."
-processed,cloud_revenue_quarterly.csv,ticker,str,94,Stock ticker of the company (AI-era panel).
-processed,cloud_revenue_quarterly.csv,segment,str,94,Segment reported.
-processed,cloud_revenue_quarterly.csv,quarter,str,94,"Calendar quarter, e.g. 2026Q3."
-processed,cloud_revenue_quarterly.csv,start,str,94,Start date of the reporting period (YYYY-MM-DD).
-processed,cloud_revenue_quarterly.csv,end,str,94,"End date of the reporting period, or the balance-sheet date for instants."
-processed,cloud_revenue_quarterly.csv,revenue_musd,float64,94,"Revenue in the quarter, US$ millions."
-processed,cloud_revenue_quarterly.csv,ttm_musd,float64,82,"Revenue, twelve months to the quarter, US$ millions (blank if a quarter is missing)."
-processed,cloud_revenue_quarterly.csv,derived,bool,94,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
-processed,cloud_revenue_quarterly.csv,accn,str,94,SEC accession number of the filing the value comes from.
+processed,cloud_revenue_quarterly.csv,ticker,str,95,Stock ticker of the company (AI-era panel).
+processed,cloud_revenue_quarterly.csv,segment,str,95,Segment reported.
+processed,cloud_revenue_quarterly.csv,quarter,str,95,"Calendar quarter, e.g. 2026Q3."
+processed,cloud_revenue_quarterly.csv,start,str,95,Start date of the reporting period (YYYY-MM-DD).
+processed,cloud_revenue_quarterly.csv,end,str,95,"End date of the reporting period, or the balance-sheet date for instants."
+processed,cloud_revenue_quarterly.csv,revenue_musd,float64,95,"Revenue in the quarter, US$ millions."
+processed,cloud_revenue_quarterly.csv,ttm_musd,float64,83,"Revenue, twelve months to the quarter, US$ millions (blank if a quarter is missing)."
+processed,cloud_revenue_quarterly.csv,derived,bool,95,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
+processed,cloud_revenue_quarterly.csv,accn,str,95,SEC accession number of the filing the value comes from.
 processed,qa_claims.csv,prompt,str,31,Project step the claim comes from (P05-P17).
 processed,qa_claims.csv,claim,str,31,The claim as stated.
 processed,qa_claims.csv,stated,float64,31,Value stated in the report.
@@ -504,21 +504,21 @@ reference,server_assets.csv,accn,str,82,SEC accession number of the filing the v
 reference,server_assets.csv,filed,str,82,Date the filing was made.
 reference,server_assets.csv,source_url,str,82,Link to the filing or page the value comes from.
 reference,server_assets.csv,source_note,str,82,"Where in the source the value sits (statement, note, page or section)."
-reference,commitments.csv,ticker,str,734,Stock ticker of the company (AI-era panel).
-reference,commitments.csv,company,str,734,Company name.
-reference,commitments.csv,period_end,str,734,Date the commitment is measured.
-reference,commitments.csv,item,str,734,"`leases_not_commenced`, `purchase_commitments`, `construction_commitments` or `rpo`."
-reference,commitments.csv,value_musd,float64,734,"Value, US$ millions."
-reference,commitments.csv,method,str,734,`xbrl` or `text` (quoted sentence).
-reference,commitments.csv,form,str,734,"SEC form type (10-K, 10-Q, 8-K, 20-F, 6-K, 424B2, ...)."
-reference,commitments.csv,filed,str,729,Date the filing was made.
-reference,commitments.csv,accn,str,734,SEC accession number of the filing the value comes from.
-reference,commitments.csv,source_url,str,734,Link to the filing or page the value comes from.
-reference,commitments.csv,source_note,str,734,"Where in the source the value sits (statement, note, page or section)."
+reference,commitments.csv,ticker,str,741,Stock ticker of the company (AI-era panel).
+reference,commitments.csv,company,str,741,Company name.
+reference,commitments.csv,period_end,str,741,Date the commitment is measured.
+reference,commitments.csv,item,str,741,"`leases_not_commenced`, `purchase_commitments`, `construction_commitments` or `rpo`."
+reference,commitments.csv,value_musd,float64,741,"Value, US$ millions."
+reference,commitments.csv,method,str,741,`xbrl` or `text` (quoted sentence).
+reference,commitments.csv,form,str,741,"SEC form type (10-K, 10-Q, 8-K, 20-F, 6-K, 424B2, ...)."
+reference,commitments.csv,filed,str,736,Date the filing was made.
+reference,commitments.csv,accn,str,741,SEC accession number of the filing the value comes from.
+reference,commitments.csv,source_url,str,741,Link to the filing or page the value comes from.
+reference,commitments.csv,source_note,str,741,"Where in the source the value sits (statement, note, page or section)."
 reference,commitments_latest.csv,ticker,str,14,Stock ticker of the company (AI-era panel).
 reference,commitments_latest.csv,company,str,14,Company name.
 reference,commitments_latest.csv,construction_commitments,float64,3,"Construction commitments, US$ millions."
-reference,commitments_latest.csv,leases_not_commenced,float64,8,"Leases signed but not yet started, US$ millions."
+reference,commitments_latest.csv,leases_not_commenced,float64,9,"Leases signed but not yet started, US$ millions."
 reference,commitments_latest.csv,purchase_commitments,float64,10,"Purchase commitments, US$ millions."
 reference,commitments_latest.csv,rpo,float64,11,"Remaining performance obligations, US$ millions."
 reference,commitments_latest.csv,as_of,str,14,Date of the commitments.
@@ -561,25 +561,25 @@ reference,ai_revenue_disclosed.csv,disclosure,str,3,Where disclosed.
 reference,ai_revenue_disclosed.csv,quote,str,3,The sentence or statement line quoted from the filing; checked automatically against the cached filing text.
 reference,ai_revenue_disclosed.csv,source_url,str,3,Link to the filing or page the value comes from.
 reference,ai_revenue_disclosed.csv,source_note,str,3,"Where in the source the value sits (statement, note, page or section)."
-reference,bond_issues.csv,ticker,str,154,Stock ticker of the company (AI-era panel).
-reference,bond_issues.csv,issued,str,154,Issue date.
-reference,bond_issues.csv,year,int64,154,"Year (calendar year for the AI panel, fiscal year for telecom)."
-reference,bond_issues.csv,instrument,str,154,Type of security.
-reference,bond_issues.csv,n_tranches,int64,154,Number of tranches.
-reference,bond_issues.csv,tranches,str,154,"Tranches (coupon, maturity, size)."
-reference,bond_issues.csv,currency,str,154,Currency of issue.
-reference,bond_issues.csv,principal_local_m,float64,154,"Principal in the issue currency, millions."
-reference,bond_issues.csv,usd_per_unit,float64,152,US$ per unit of the currency.
-reference,bond_issues.csv,fx_date,str,47,Date of the exchange rate.
-reference,bond_issues.csv,principal_musd,float64,154,"Principal, US$ millions."
-reference,bond_issues.csv,registered,str,154,"Registration type (e.g. registered via 424B prospectus, or private placement via 8-K)."
-reference,bond_issues.csv,form,str,154,"SEC form type (10-K, 10-Q, 8-K, 20-F, 6-K, 424B2, ...)."
-reference,bond_issues.csv,accn,str,154,SEC accession number of the filing the value comes from.
-reference,bond_issues.csv,source_url,str,154,Link to the filing or page the value comes from.
-reference,bond_issues.csv,source_note,str,154,"Where in the source the value sits (statement, note, page or section)."
-reference,bond_issues.csv,fx_source,str,47,Source of the exchange rate.
-reference,bond_issues.csv,quote,str,154,The sentence or statement line quoted from the filing; checked automatically against the cached filing text.
-reference,bond_issues.csv,quote_accn,str,154,Accession number of the filing the quote is from.
+reference,bond_issues.csv,ticker,str,138,Stock ticker of the company (AI-era panel).
+reference,bond_issues.csv,issued,str,138,Issue date.
+reference,bond_issues.csv,year,int64,138,"Year (calendar year for the AI panel, fiscal year for telecom)."
+reference,bond_issues.csv,instrument,str,138,Type of security.
+reference,bond_issues.csv,n_tranches,int64,138,Number of tranches.
+reference,bond_issues.csv,tranches,str,138,"Tranches (coupon, maturity, size)."
+reference,bond_issues.csv,currency,str,138,Currency of issue.
+reference,bond_issues.csv,principal_local_m,float64,138,"Principal in the issue currency, millions."
+reference,bond_issues.csv,usd_per_unit,float64,136,US$ per unit of the currency.
+reference,bond_issues.csv,fx_date,str,41,Date of the exchange rate.
+reference,bond_issues.csv,principal_musd,float64,138,"Principal, US$ millions."
+reference,bond_issues.csv,registered,str,138,"Registration type (e.g. registered via 424B prospectus, or private placement via 8-K)."
+reference,bond_issues.csv,form,str,138,"SEC form type (10-K, 10-Q, 8-K, 20-F, 6-K, 424B2, ...)."
+reference,bond_issues.csv,accn,str,138,SEC accession number of the filing the value comes from.
+reference,bond_issues.csv,source_url,str,138,Link to the filing or page the value comes from.
+reference,bond_issues.csv,source_note,str,138,"Where in the source the value sits (statement, note, page or section)."
+reference,bond_issues.csv,fx_source,str,41,Source of the exchange rate.
+reference,bond_issues.csv,quote,str,138,The sentence or statement line quoted from the filing; checked automatically against the cached filing text.
+reference,bond_issues.csv,quote_accn,str,138,Accession number of the filing the quote is from.
 reference,equity_offerings.csv,ticker,str,55,Stock ticker of the company (AI-era panel).
 reference,equity_offerings.csv,issued,str,55,Filing date.
 reference,equity_offerings.csv,form,str,55,"SEC form type (10-K, 10-Q, 8-K, 20-F, 6-K, 424B2, ...)."
