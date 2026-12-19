@@ -104,3 +104,16 @@ def test_noncash_coreweave():
     row = n[(n.ticker == "CRWV") & (n.fiscal_year_end == "2025-12-31")].iloc[0]
     assert row.noncash_ppe_additions == pytest.approx(11_151.0)
     assert row.noncash_to_cash_capex > 1  # vendor-financed additions exceeded cash capex
+
+
+def test_prospectus_not_fee_exhibit(monkeypatch):
+    # EDGAR's submissions list can name the filing-fee exhibit as a 424B2's primary document (P25 refresh)
+    import json
+
+    from acb.build import bonds
+    idx = {"directory": {"item": [{"name": "d37885dexfilingfees.htm", "size": "9000"},
+                                  {"name": "d37885d424b2.htm", "size": "800000"},
+                                  {"name": "0001193125-25-217490-index.htm", "size": ""}]}}
+    monkeypatch.setattr(bonds.sec_client, "fetch", lambda url, path, **k: json.dumps(idx).encode())
+    assert bonds.main_document(1341439, "0001193125-25-217490", "d37885dexfilingfees.htm") == "d37885d424b2.htm"
+    assert bonds.main_document(1341439, "x", "d1d424b2.htm") == "d1d424b2.htm"

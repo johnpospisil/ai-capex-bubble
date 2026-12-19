@@ -117,6 +117,27 @@ def _musd(amt: str, unit: str | None) -> float:
     return v / 1e6
 
 
+def main_document(cik: int, accn: str, doc: str) -> str:
+    """The prospectus itself. EDGAR's submissions list sometimes names the filing-fee exhibit
+    (e.g. d37885dexfilingfees.htm) as a 424B2's primary document; then take the prospectus from the filing's
+    index: the .htm named like the form (424b2/424b5), else the largest .htm that is not an exhibit."""
+    if "fee" not in doc.lower():
+        return doc
+    import json
+    nodash = accn.replace("-", "")
+    idx = json.loads(sec_client.fetch(f"{ARCHIVES}/{cik}/{nodash}/index.json",
+                                      sec_client.SEC_CACHE / "filing_index" / f"{accn}.json"))
+    items = [i for i in idx["directory"]["item"] if i["name"].lower().endswith(".htm")
+             and "fee" not in i["name"].lower() and "index" not in i["name"].lower()]
+    named = [i["name"] for i in items if re.search(r"424b[25]", i["name"], re.IGNORECASE)]
+    if named:
+        return named[0]
+    rest = [i for i in items if not re.search(r"(?i)(^|[_-]|d\d+d)ex", i["name"])]
+    if not rest:
+        raise RuntimeError(f"{accn}: no prospectus document besides {doc}")
+    return max(rest, key=lambda i: int(i.get("size") or 0))["name"]
+
+
 def filing_index() -> pd.DataFrame:
     tickers = sec_client.company_tickers()
     rows = []
@@ -127,7 +148,9 @@ def filing_index() -> pd.DataFrame:
         is_8k = (f["form"] == "8-K") & f["items"].fillna("").str.contains("2.03")
         for kind, sub in (("prospectus", f[is_pros]), ("8-K 2.03", f[is_8k])):
             rows += [dict(ticker=t, cik=tickers[t], source=kind, form=r.form, filed=r.filingDate,
-                          accn=r.accessionNumber, doc=r.primaryDocument) for r in sub.itertuples()]
+                          accn=r.accessionNumber,
+                          doc=main_document(tickers[t], r.accessionNumber, r.primaryDocument) if kind == "prospectus"
+                          else r.primaryDocument) for r in sub.itertuples()]
     rows += [dict(ticker=t, cik=tickers[t], source="8-K 2.03", form=form, filed=filed, accn=accn, doc=doc)
              for t, form, filed, accn, doc in EXTRA_8K]
     return pd.DataFrame(rows)
