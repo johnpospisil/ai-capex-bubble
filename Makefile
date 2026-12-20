@@ -37,8 +37,9 @@ qa:  ## Analysis QA (P18): recompute every headline claim, double counting, surv
 docs:  ## Data dictionary (P21): DATA.md, report/data.qmd, data/dictionary.csv, Parquet copy of every CSV
 	uv run python -m acb.build.data_dictionary
 
-figures:  ## Render all charts to report/figures
+figures:  ## Render all charts to report/figures (and the P26 share images)
 	uv run python -m acb.viz.figures
+	uv run python -m acb.viz.share
 
 report:  ## Render the Quarto site to report/_site
 	cd report && uv run quarto render

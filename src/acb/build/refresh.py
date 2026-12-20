@@ -42,7 +42,7 @@ HAND_CURATED = [
     ("models/qa.py: claims()", "Update each changed headline claim's stated value once the text is updated."),
     ("tests/", "Update pinned values in tests that fail only because a number moved."),
     ("report/ text, README.md, chart titles", ("Prose numbers and dates, and chart titles with "
-     "literal numbers in `viz/figures.py`.")),
+     "literal numbers in `viz/figures.py` and `viz/share.py`; the posts in `docs/p26_distribution.md`.")),
 ]
 
 

@@ -148,7 +148,7 @@ Much of the build-out is committed but not yet on the balance sheet. A lease is 
 
 Until 2024, the hyperscalers paid for almost everything from cash flow. They still mostly do, but they now borrow much more alongside it, and their cash cushions are shrinking.
 
-- **Bond issuance rose sharply.** The five hyperscalers issued about $14–43B a year in 2015–2024. That rose to **$108B in 2025** and **$286B in 2026** to November. Microsoft's November issue was its first bond since 2017.
+- **Bond issuance rose sharply.** The five hyperscalers issued up to $43B a year in 2015–2024 (none in 2018–19). That rose to **$108B in 2025** and **$286B in 2026** to November. Microsoft's November issue was its first bond since 2017.
 - **Net cash has turned into net debt at some companies:**
   - **Amazon** went from $54B of net cash at the end of 2025 to **$67B of net debt** in September 2026.
   - **Meta's** net cash has fallen to about zero.
