@@ -48,7 +48,7 @@ do not edit it by hand.
 | **Required AI revenue, latest quarter**<br>[`required_revenue_latest.csv`](data/processed/required_revenue_latest.csv) · [Parquet](data/processed/required_revenue_latest.parquet) | scenario | 108 | Every scenario at Q3 2026, with the lease layer and the comparison with cloud revenue. |
 | **Revenue comparators**<br>[`required_revenue_comparators.csv`](data/processed/required_revenue_comparators.csv) · [Parquet](data/processed/required_revenue_comparators.parquet) | calendar quarter | 31 | Cloud revenue and revenue added since 2022, the yardsticks for the required revenue. |
 | **Cloud segment revenue**<br>[`cloud_revenue_quarterly.csv`](data/processed/cloud_revenue_quarterly.csv) · [Parquet](data/processed/cloud_revenue_quarterly.parquet) | company × calendar quarter | 95 | Microsoft Cloud, Google Cloud, AWS and Oracle Cloud Infrastructure revenue from dimensional XBRL facts. |
-| **QA: headline claims recomputed**<br>[`qa_claims.csv`](data/processed/qa_claims.csv) · [Parquet](data/processed/qa_claims.parquet) | claim | 35 | Every headline number in the report, recomputed independently and compared with the stated value. |
+| **QA: headline claims recomputed**<br>[`qa_claims.csv`](data/processed/qa_claims.csv) · [Parquet](data/processed/qa_claims.parquet) | claim | 38 | Every headline number in the report, recomputed independently and compared with the stated value. |
 | **QA: data completeness**<br>[`qa_data_quality.csv`](data/processed/qa_data_quality.csv) · [Parquet](data/processed/qa_data_quality.parquet) | company × concept | 70 | Expected vs present quarters for each core concept, and negative values where none should be. |
 | **QA: double-counting checks**<br>[`qa_double_counting.csv`](data/processed/qa_double_counting.csv) · [Parquet](data/processed/qa_double_counting.parquet) | check | 5 | Places where the same dollars could be counted twice (e.g. Nvidia revenue is hyperscaler capex) and how the report handles each. |
 | **QA: first-reported vs latest values**<br>[`qa_first_vs_latest.csv`](data/processed/qa_first_vs_latest.csv) · [Parquet](data/processed/qa_first_vs_latest.parquet) | fiscal year | 11 | Hyperscaler ratios using values as first reported vs after later restatements. |
@@ -62,6 +62,8 @@ do not edit it by hand.
 | **Review follow-up: interest coverage**<br>[`followup_interest_coverage.csv`](data/processed/followup_interest_coverage.csv) · [Parquet](data/processed/followup_interest_coverage.parquet) | company × period | 15 | EBITDA and operating income divided by expensed interest (capitalised interest excluded), 2022 and the 12 months to Sep 2026; Nebius by fiscal year. Twelve-month interest is built from each filing's own figures (last fiscal year + year to date − the same period a year earlier). |
 | **Review follow-up: debt maturities**<br>[`followup_debt_maturities.csv`](data/processed/followup_debt_maturities.csv) · [Parquet](data/processed/followup_debt_maturities.parquet) | company | 6 | Principal due by year from each company's latest 10-K schedule (standard XBRL tags), against cash and marketable securities and four quarters of operating cash flow at that date. Nebius tags no schedule. |
 | **QA: telecom survivorship**<br>[`qa_survivorship.csv`](data/processed/qa_survivorship.csv) · [Parquet](data/processed/qa_survivorship.parquet) | telecom group × fiscal year | 50 | How many telecom companies report each year, and the ratios on the companies present. |
+| **Capex so far vs latest written guidance, fiscal year in progress**<br>[`capex_tracker.csv`](data/processed/capex_tracker.csv) · [Parquet](data/processed/capex_tracker.parquet) | company | 7 | For each hyperscaler and neocloud: capex reported so far in the fiscal year in progress (all quarters filed, not cut at the report's window), on the company's own capex definition, against its latest written full-year guidance, and the average a quarter the rest of the year needs to reach it. |
+| **Written capex guidance vs the outcome, finished fiscal years**<br>[`capex_guidance_vs_actual.csv`](data/processed/capex_guidance_vs_actual.csv) · [Parquet](data/processed/capex_guidance_vs_actual.parquet) | company × fiscal year | 5 | First and last written full-year guidance for each finished fiscal year, against the capex the company reported for the year, on its own capex definition. |
 
 ### `data/reference/` — hand-curated, every value cited
 
@@ -81,6 +83,7 @@ do not edit it by hand.
 | **Non-cash PP&E additions, incl. vendor-financed (cited)**<br>[`noncash_ppe.csv`](data/reference/noncash_ppe.csv) · [Parquet](data/reference/noncash_ppe.parquet) | company × fiscal year-end | 65 | Property and equipment added without cash in the year (e.g. CoreWeave's OEM-financed equipment), beside cash capex. |
 | **Nebius quarterly figures (cited)**<br>[`nebius_quarterly.csv`](data/reference/nebius_quarterly.csv) · [Parquet](data/reference/nebius_quarterly.parquet) | concept × quarter | 41 | Nebius files annual XBRL only (20-F), so its quarters come from the 6-K earnings releases. |
 | **GPU rental list prices over time (cited)**<br>[`gpu_rental_prices.csv`](data/reference/gpu_rental_prices.csv) · [Parquet](data/reference/gpu_rental_prices.parquet) | provider × GPU × month | 310 | On-demand list price per GPU-hour at Lambda, CoreWeave and RunPod for A100 80GB, H100 SXM, H200 and B200, read from monthly Internet Archive copies of their public price pages. List prices for hourly capacity, not contract prices. CoreWeave's a-la-carte prices (2022–24) include the vCPU and RAM its 2025 node gives each GPU, so the series compares like with like. |
+| **Full-year capex guidance written in earnings releases (cited)**<br>[`capex_guidance.csv`](data/reference/capex_guidance.csv) · [Parquet](data/reference/capex_guidance.parquet) | one guidance statement × fiscal year | 28 | Every full-year capex guidance figure the companies wrote into earnings releases filed with the SEC since 2023 (8-K Ex. 99; Nebius 6-K letters), each quoted and checked against the filing. Guidance given only on earnings calls is not included (Microsoft gives none in writing). |
 | **XBRL facts left out as filer tagging errors (cited)**<br>[`xbrl_fact_exclusions.csv`](data/reference/xbrl_fact_exclusions.csv) · [Parquet](data/reference/xbrl_fact_exclusions.parquet) | one fact | 2 | Facts a company tagged wrongly (e.g. one line of a table tagged as the total), each checked against the filing's printed table; the panel build skips them. |
 
 ## Concepts in the company panel
@@ -867,6 +870,64 @@ How many telecom companies report each year, and the ratios on the companies pre
 | `capex_to_ocf` | float64 | Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on. |
 | `capex_to_revenue` | float64 | Capex including leases ÷ revenue (fraction). |
 
+### `capex_tracker.csv` — Capex so far vs latest written guidance, fiscal year in progress
+
+For each hyperscaler and neocloud: capex reported so far in the fiscal year in progress (all quarters filed, not cut at the report's window), on the company's own capex definition, against its latest written full-year guidance, and the average a quarter the rest of the year needs to reach it.
+
+*One row:* company. *Source:* capex_guidance.csv; panel_quarterly (capex, finance-lease principal); Amazon's proceeds from property and equipment sales and incentives (XBRL). *Used in:* S2. Earnings tracker.
+
+| Column | Type | Description |
+|---|---|---|
+| `ticker` | str | Stock ticker of the company (AI-era panel). |
+| `company` | str | Company name. |
+| `fiscal_year` | int64 | Fiscal year in progress (Oracle: to May; Microsoft: to June). |
+| `quarters_reported` | int64 | Quarters of that fiscal year already reported. |
+| `latest_quarter_end` | str | End date of the latest quarter reported. |
+| `latest_quarter_busd` | float64 | Capex in the latest quarter, US$ billions, company's basis. |
+| `ytd_busd` | float64 | Capex reported so far in the fiscal year, US$ billions, company's basis. |
+| `basis` | str | The company's capex definition used for guidance and actuals. |
+| `guidance_filed` | str | Date of the latest written guidance for the year. |
+| `guide_low_busd` | float64 | Low end of that guidance, US$ billions. |
+| `guide_high_busd` | float64 | High end, US$ billions. |
+| `guide_mid_busd` | float64 | Midpoint, US$ billions. |
+| `first_guide_mid_busd` | float64 | Midpoint of the first written guidance for the year, US$ billions. |
+| `share_spent` | float64 | ytd_busd ÷ guide_mid_busd. |
+| `share_of_year` | float64 | quarters_reported ÷ 4. |
+| `implied_rest_busd` | float64 | guide_mid_busd − ytd_busd: capex left to reach the midpoint, US$ billions. |
+| `implied_per_quarter_busd` | float64 | implied_rest_busd ÷ quarters left, US$ billions. |
+| `implied_per_quarter_low_busd` | float64 | Same, to reach the low end of the guidance. |
+| `implied_per_quarter_high_busd` | float64 | Same, to reach the high end of the guidance. |
+| `source_url` | str | Link to the release with the latest guidance. |
+| `quote` | str | The guidance sentence quoted. |
+| `implied_vs_latest` | float64 | implied_per_quarter_busd ÷ latest_quarter_busd − 1 (positive: must spend more a quarter than in the latest quarter). |
+| `next_year_low_busd` | float64 | Low end of guidance for the following fiscal year, if written, US$ billions. |
+| `next_year_high_busd` | float64 | High end of that guidance, US$ billions. |
+| `next_year_filed` | str | Date that guidance was filed. |
+
+### `capex_guidance_vs_actual.csv` — Written capex guidance vs the outcome, finished fiscal years
+
+First and last written full-year guidance for each finished fiscal year, against the capex the company reported for the year, on its own capex definition.
+
+*One row:* company × fiscal year. *Source:* capex_guidance.csv; panel_quarterly. *Used in:* S2. Earnings tracker.
+
+| Column | Type | Description |
+|---|---|---|
+| `ticker` | str | Stock ticker of the company (AI-era panel). |
+| `company` | str | Company name. |
+| `fiscal_year` | int64 | Company's fiscal year. |
+| `statements` | int64 | Number of written guidance statements for the year. |
+| `first_filed` | str | Date of the first written guidance. |
+| `first_low_busd` | int64 | Its low end, US$ billions. |
+| `first_high_busd` | int64 | Its high end, US$ billions. |
+| `last_filed` | str | Date of the last written guidance. |
+| `last_low_busd` | int64 | Its low end, US$ billions. |
+| `last_high_busd` | int64 | Its high end, US$ billions. |
+| `actual_busd` | float64 | Capex for the fiscal year, US$ billions, company's basis. |
+| `actual_vs_first_mid` | float64 | actual_busd ÷ first midpoint − 1. |
+| `actual_vs_last_mid` | float64 | actual_busd ÷ last midpoint − 1. |
+| `within_last_range` | bool | True if the actual fell within the last written range. |
+| `basis` | str | The company's capex definition used for guidance and actuals. |
+
 ### `telecom_financials.csv` — Telecom financials, 1995-2002 (cited)
 
 Annual figures for the 18 telecom-era companies read from their 10-Ks, each with the statement line quoted, plus a second, independent check against the next year's 10-K.
@@ -1170,6 +1231,30 @@ On-demand list price per GPU-hour at Lambda, CoreWeave and RunPod for A100 80GB,
 | `quote` | str | The text the price was read from. |
 | `source_url` | str | Link to the filing or page the value comes from. |
 | `source_note` | str | Where in the source the value sits (statement, note, page or section). |
+
+### `capex_guidance.csv` — Full-year capex guidance written in earnings releases (cited)
+
+Every full-year capex guidance figure the companies wrote into earnings releases filed with the SEC since 2023 (8-K Ex. 99; Nebius 6-K letters), each quoted and checked against the filing. Guidance given only on earnings calls is not included (Microsoft gives none in writing).
+
+*One row:* one guidance statement × fiscal year. *Source:* 8-K / 6-K earnings-release exhibits on SEC EDGAR. *Used in:* S2. Earnings tracker.
+
+| Column | Type | Description |
+|---|---|---|
+| `ticker` | str | Stock ticker of the company (AI-era panel). |
+| `company` | str | Company name. |
+| `fiscal_year` | int64 | Fiscal year the guidance is for (Oracle: year ending May; others calendar years). |
+| `filed` | str | Date the earnings release was filed. |
+| `low_busd` | int64 | Low end of the guided range, US$ billions (equal to high_busd for a single figure). |
+| `high_busd` | int64 | High end of the guided range, US$ billions. |
+| `mid_busd` | float64 | Midpoint, US$ billions. |
+| `prior_low_busd` | float64 | Low end of the earlier range the same sentence cites, if any. |
+| `prior_high_busd` | float64 | High end of the earlier range the same sentence cites, if any. |
+| `basis` | str | The company's capex definition the guidance and the actuals use. |
+| `quote` | str | The sentence or statement line quoted from the filing; checked automatically against the cached filing text. |
+| `source_url` | str | Link to the filing or page the value comes from. |
+| `source_note` | str | Where in the source the value sits (statement, note, page or section). |
+| `change_busd` | float64 | Change in the midpoint from the previous written statement for the same year (or from the prior range quoted), US$ billions. |
+| `change` | str | `first`, `raised`, `lowered` or `unchanged`, from change_busd. |
 
 ### `xbrl_fact_exclusions.csv` — XBRL facts left out as filer tagging errors (cited)
 

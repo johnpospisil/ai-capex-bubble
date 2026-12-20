@@ -39,6 +39,8 @@ HAND_CURATED = [
     ("data/reference/noncash_ppe.csv", "Non-cash PP&E additions, at a new fiscal year-end."),
     ("data/reference/xbrl_fact_exclusions.csv", ("Filer tagging errors found in the revised history above "
      "(checked against the printed table, quoted).")),
+    ("build/capex_guidance.py: GUIDANCE", ("Capex guidance in the new earnings releases: see the section above; "
+     "add each statement with its quote, then check the tracker page text.")),
     ("models/qa.py: claims()", "Update each changed headline claim's stated value once the text is updated."),
     ("tests/", "Update pinned values in tests that fail only because a number moved."),
     ("report/ text, README.md, chart titles", ("Prose numbers and dates, and chart titles with "
@@ -155,6 +157,21 @@ def required_central() -> tuple[float | None, float | None, str, str]:
 
 
 # ---------------------------------------------------------------- 3. markdown
+def guidance_section() -> list[str]:
+    """Capex guidance sentences in new earnings releases that `build/capex_guidance.py` does not list yet."""
+    from acb.build import capex_guidance
+    try:
+        new = capex_guidance.scan()
+    except Exception as e:  # noqa: BLE001 - the changelog must still be written
+        return ["### New capex guidance", "", f"Scan failed: {e}", ""]
+    L = ["### New capex guidance in earnings releases", ""]
+    if new.empty:
+        return L + ["No guidance sentence outside `GUIDANCE` in `build/capex_guidance.py`.", ""]
+    L += [(f"{len(new)} sentences look like capex guidance and are not in `GUIDANCE` yet: add each that is (quote, "
+          "range, fiscal year), then rebuild the tracker."), "", "| Company | Filed | Sentence |", "|---|---|---|"]
+    return L + [f"| {r.ticker} | {r.filed} | {r.sentence.replace('|', '/')[:300]} |" for r in new.itertuples()] + [""]
+
+
 def changelog(window_before: str, window_after: str, tests: str = "") -> str:
     L = ["## Quarterly refresh", "",
          ("Automated pull of the latest SEC filings. Review the changes below, update the hand-curated tables "
@@ -210,6 +227,8 @@ def changelog(window_before: str, window_after: str, tests: str = "") -> str:
               "`models/qa.py`."), "", "| Claim | Published | Now | Where |", "|---|---|---|---|"]
         L += [f"| {r.claim} | {_fmt(r.stated, r.unit)} | {_fmt(r.recomputed, r.unit)} | {r.doc} |"
               for r in cl.itertuples()] + [""]
+
+    L += guidance_section()
 
     if tests:
         L += ["### Tests", "", "```", tests.strip()[-3000:], "```", ""]

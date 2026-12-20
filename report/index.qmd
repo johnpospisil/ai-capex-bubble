@@ -6,7 +6,7 @@ description: "Read from SEC filings: how much the largest tech companies spend o
 ---
 
 ::: {.callout-note appearance="simple"}
-**Version 1.1** (first quarterly refresh, 19 Dec 2026). Data to the twelve months ending September 2026 (filings to mid-December 2026); the headline figures are unchanged from version 1.0. Every figure comes from company filings or official statistics unless it is marked as reported in the press. Code and data are open: [GitHub](https://github.com/johnpospisil/ai-capex-bubble) · [Data](data.qmd) · [Methods](methods.qmd) · DOI: [10.5281/zenodo.25309993](https://doi.org/10.5281/zenodo.25309993). The analysis had an AI-assisted review, not a review by a finance professional ([details](review.qmd)).
+**Version 1.1** (first quarterly refresh, 19 Dec 2026). Data to the twelve months ending September 2026 (filings to mid-December 2026); the headline figures are unchanged from version 1.0. Every figure comes from company filings or official statistics unless it is marked as reported in the press. Code and data are open: [GitHub](https://github.com/johnpospisil/ai-capex-bubble) · [Data](data.qmd) · [Methods](methods.qmd) · DOI: [10.5281/zenodo.25309993](https://doi.org/10.5281/zenodo.25309993). The analysis had an AI-assisted review, not a review by a finance professional ([details](review.qmd)). Latest quarter's capex against each company's written guidance: [earnings tracker](tracker.qmd).
 :::
 
 ## The question

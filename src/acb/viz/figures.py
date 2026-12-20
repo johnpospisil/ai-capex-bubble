@@ -1470,6 +1470,120 @@ def gpu_rental_prices() -> list[Path]:
     return save(fig, "s1_gpu_rental_prices", width=1400, height=620)
 
 
+def _fy_label(t: str, fy: int) -> str:
+    return f"FY{fy} (to May)" if t == "ORCL" else str(fy)
+
+
+def capex_vs_guidance() -> list[Path]:
+    """S2: latest quarter's capex vs the average a quarter the rest of the year must run at to meet written guidance."""
+    d = pd.read_csv(PROCESSED / "capex_tracker.csv")
+    d = d[d.implied_per_quarter_busd.notna()].sort_values("implied_vs_latest").reset_index(drop=True)
+    d.to_csv(FIGURES / "s2_capex_vs_guidance.csv", index=False)
+    up, down = CATEGORICAL[0], CATEGORICAL[1]
+    fig = go.Figure()
+    for i, r in d.iterrows():
+        y = f"<b>{r.company}</b><br><span style='font-size:11px'>{_fy_label(r.ticker, r.fiscal_year)} · "\
+            f"{4 - r.quarters_reported} quarter{'s' if 4 - r.quarters_reported > 1 else ''} left · guidance of "\
+            f"{pd.Timestamp(r.guidance_filed):%-d %b %Y}</span>"
+        col = up if r.implied_vs_latest > 0 else down
+        fig.add_trace(go.Scatter(x=[r.latest_quarter_busd, r.implied_per_quarter_busd], y=[y, y], mode="lines",
+                                 line=dict(color=LIGHT["axis"], width=2), showlegend=False, hoverinfo="skip"))
+        fig.add_trace(go.Scatter(
+            x=[r.latest_quarter_busd], y=[y], mode="markers", name="Latest quarter reported",
+            marker=dict(size=12, color=LIGHT["surface"], line=dict(color=LIGHT["ink2"], width=2.5)),
+            showlegend=i == 0, legendgroup="latest",
+            hovertemplate=f"{r.company}: latest quarter (to {r.latest_quarter_end}) ${r.latest_quarter_busd:.1f}B"
+                          "<extra></extra>"))
+        lo, hi = r.implied_per_quarter_low_busd, r.implied_per_quarter_high_busd
+        fig.add_trace(go.Scatter(
+            x=[r.implied_per_quarter_busd], y=[y], mode="markers",
+            name=("Needed a quarter for the rest of the year: more than the latest" if r.implied_vs_latest > 0 else
+                  "Needed a quarter for the rest of the year: less than the latest") + " (midpoint; bar: range)",
+            marker=dict(size=13, color=col, line=dict(color=LIGHT["surface"], width=2)),
+            error_x=dict(type="data", symmetric=False, array=[hi - r.implied_per_quarter_busd],
+                         arrayminus=[r.implied_per_quarter_busd - lo], color=col, thickness=2, width=6),
+            showlegend=bool(i == 0 or (r.implied_vs_latest > 0) != (d.implied_vs_latest.iloc[i - 1] > 0)),
+            legendgroup=f"implied{r.implied_vs_latest > 0}",
+            hovertemplate=(f"{r.company}: guidance ${r.guide_low_busd:g}–{r.guide_high_busd:g}B for the year, "
+                           f"${r.ytd_busd:.1f}B spent so far<br>needs ${r.implied_per_quarter_busd:.1f}B a quarter "
+                           f"(${lo:.1f}–{hi:.1f}B)<extra></extra>")))
+        word = "up" if r.implied_vs_latest > 0 else "down"
+        fig.add_annotation(x=max(r.latest_quarter_busd, hi), y=y, xanchor="left", xshift=14, showarrow=False,
+                           text=f"&#36;{r.latest_quarter_busd:.1f}B → &#36;{r.implied_per_quarter_busd:.1f}B, "
+                                f"<b>{word} {abs(r.implied_vs_latest):.0%}</b>",
+                           font=dict(size=12, color=LIGHT["ink"]))
+    fig.update_xaxes(title="US$ billion of capex a quarter", tickprefix="$", rangemode="tozero",
+                     range=[0, d[["latest_quarter_busd", "implied_per_quarter_high_busd"]].max().max() * 1.45])
+    fig.update_yaxes(autorange="reversed", showgrid=False)
+    fig.update_layout(
+        title=dict(text="To meet their written guidance, Meta, CoreWeave and Nebius must spend more a quarter for the"
+                        " rest of the year; Amazon and Oracle can spend less<br><sup>Latest quarter's capex (ring) vs"
+                        " the average a quarter the rest of the fiscal year must run at to reach the latest full-year"
+                        " guidance in an earnings release (dot).<br>Each company's own capex basis: Meta includes"
+                        " finance-lease principal; Amazon is net of proceeds and incentives. Guidance given only on"
+                        " earnings calls is not included, so some figures may since have been raised.</sup>",
+                   yref="container", y=0.97, yanchor="top"),
+        legend=dict(orientation="h", x=0, y=-0.15, yanchor="top", traceorder="normal"), margin=dict(l=330, r=40, t=130, b=130),
+        hovermode="closest")
+    return save(fig, "s2_capex_vs_guidance", width=1300, height=640)
+
+
+def guidance_history() -> list[Path]:
+    """S2: every written full-year capex guidance statement, by company and fiscal year, with the actual."""
+    g = pd.read_csv(REFERENCE / "capex_guidance.csv", parse_dates=["filed"])
+    va = pd.read_csv(PROCESSED / "capex_guidance_vs_actual.csv")
+    order = [t for t in ["META", "GOOGL", "AMZN", "ORCL", "CRWV", "NBIS"] if t in set(g.ticker)]
+    years = sorted(g.fiscal_year.unique())
+    ycol = {y: CATEGORICAL[i] for i, y in enumerate(years)}
+    g.to_csv(FIGURES / "s2_guidance_history.csv", index=False)
+    fig = make_subplots(rows=2, cols=3, subplot_titles=[f"<b>{COMPANIES[t][0]}</b>" for t in order],
+                        horizontal_spacing=0.07, vertical_spacing=0.17)
+    shown = set()
+    for k, t in enumerate(order):
+        row, col = k // 3 + 1, k % 3 + 1
+        for fy, s in g[g.ticker == t].groupby("fiscal_year"):
+            c = ycol[fy]
+            lab = _fy_label(t, fy) if t == "ORCL" else str(fy)
+            fig.add_trace(go.Scatter(
+                x=s.filed, y=s.mid_busd, mode="lines+markers", line=dict(color=c, width=2),
+                marker=dict(size=9, color=c, line=dict(color=LIGHT["surface"], width=2)),
+                error_y=dict(type="data", symmetric=False, array=s.high_busd - s.mid_busd,
+                             arrayminus=s.mid_busd - s.low_busd, color=c, thickness=2, width=4),
+                name=f"Guidance for {fy}", legendgroup=str(fy), showlegend=fy not in shown,
+                customdata=np.c_[s.low_busd, s.high_busd, s.change],
+                hovertemplate=f"{COMPANIES[t][0]} {lab}<br>%{{x|%-d %b %Y}}: $%{{customdata[0]:g}}–%{{customdata[1]:g}}B"
+                              " (%{customdata[2]})<extra></extra>"), row=row, col=col)
+            shown.add(fy)
+            a = va[(va.ticker == t) & (va.fiscal_year == fy)]
+            if len(a):
+                fye = COMPANIES[t][2]
+                x = pd.Timestamp(year=fy, month=fye, day=1) + pd.offsets.MonthEnd(0) + pd.Timedelta(days=35)
+                v = float(a.actual_busd.iloc[0])
+                fig.add_trace(go.Scatter(
+                    x=[x], y=[v], mode="markers+text", text=[f"${v:.0f}B"], textposition="middle right",
+                    textfont=dict(size=10, color=LIGHT["ink"]),
+                    marker=dict(symbol="diamond", size=11, color=LIGHT["surface"], line=dict(color=c, width=2.5)),
+                    name="Actual for the year", legendgroup="actual", showlegend=False,
+                    hovertemplate=f"{COMPANIES[t][0]} {lab} actual: ${v:.1f}B<extra></extra>", cliponaxis=False),
+                    row=row, col=col)
+        fig.update_yaxes(tickprefix="$", ticksuffix="B", rangemode="tozero", row=row, col=col)
+        fig.update_xaxes(range=["2022-12-01", "2027-03-31"], dtick="M12", tickformat="%Y", showgrid=False,
+                         ticklabelstandoff=8, row=row, col=col)
+    fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name="Actual for the year (colour of its year)",
+                             marker=dict(symbol="diamond", size=11, color=LIGHT["surface"],
+                                         line=dict(color=LIGHT["ink2"], width=2.5)), legendgroup="actual"), row=1, col=1)
+    fig.update_layout(
+        title=dict(text="Meta raised its written capex guidance at all 10 updates in 2024–2026, after cutting it in"
+                        " 2023, and spent above its first range in 2024 and 2025<br><sup>Full-year capex guidance in each earnings release"
+                        " (dot: midpoint; bar: range) and the year's actual (diamond), US$ billion, each company's own"
+                        " basis; Oracle's fiscal years end in May.<br>Only guidance written in SEC filings; companies also update guidance on earnings"
+                        " calls (Microsoft only there), which is not shown.</sup>",
+                   yref="container", y=0.97, yanchor="top"),
+        legend=dict(orientation="h", x=0, y=-0.1, yanchor="top"), margin=dict(l=60, r=50, t=135, b=90),
+        hovermode="closest")
+    return save(fig, "s2_guidance_history", width=1400, height=820)
+
+
 def social_card() -> list[Path]:
     """Social card (1200 x 630, Open Graph / X): the headline number beside a compact hero chart."""
     from acb.models.hero import AI_START, TELECOM_START, aligned
@@ -1521,6 +1635,7 @@ if __name__ == "__main__":
     for fn in (social_card, tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
                bonds_and_leases, funding_gap, telecom_capex, ratio_small_multiples,
                hero_capex_to_ocf, hero_alignment_sensitivity, depreciation_effect, model_check,
-               required_revenue_fan, robustness, fragile_end, returns_and_coverage, gpu_rental_prices):
+               required_revenue_fan, robustness, fragile_end, returns_and_coverage, gpu_rental_prices,
+               capex_vs_guidance, guidance_history):
         for p in fn():
             print(p)

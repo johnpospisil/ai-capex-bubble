@@ -200,7 +200,35 @@ def claims() -> pd.DataFrame:
         0.005, "ratio", "docs/s1_gpu_prices.md")
     add("S1", "CoreWeave H100 on-demand price per GPU-hour, latest (US$)", 8.07,
         h[h.provider == "CoreWeave"]["last"].iloc[0], 0.005, "US$", "docs/s1_gpu_prices.md")
+    # S2: written capex guidance vs capex reported so far
+    cg = capex_guidance_checks()
+    add("S2", "Meta: capex a quarter needed for the rest of 2026 to reach its guidance midpoint, vs Q3 2026", 0.55,
+        cg["meta_needed_vs_latest"], 0.005, "ratio", "docs/s2_capex_tracker.md")
+    add("S2", "Meta: guidance updates in 2024-2026 that raised the midpoint (of 10)", 10, cg["meta_raised"], 0,
+        "count", "docs/s2_capex_tracker.md")
+    add("S2", "Meta 2025 capex incl. finance-lease principal (US$B; release prints $72.22B)", 72.22,
+        cg["meta_2025_actual"], 0.01, "US$B", "docs/s2_capex_tracker.md")
     return pd.DataFrame(rows)
+
+
+def capex_guidance_checks() -> dict[str, float]:
+    """S2, recomputed from the cited guidance table and the quarterly panel, not from capex_tracker.csv."""
+    g = pd.read_csv(REFERENCE / "capex_guidance.csv").sort_values(["ticker", "fiscal_year", "filed"])
+    q = pd.read_parquet(PROCESSED / "panel_quarterly.parquet")
+    q = q[q.concept.isin(["capex", "fin_lease_principal"])].pivot_table(
+        index=["ticker", "end"], columns="concept", values="value_musd").reset_index()
+    meta = q[(q.ticker == "META") & (q.end.dt.year == 2026)]
+    meta_ytd = (meta.capex + meta.fin_lease_principal).sum() / 1e3
+    last_q = (meta.capex + meta.fin_lease_principal).iloc[-1] / 1e3
+    mg = g[(g.ticker == "META") & (g.fiscal_year == 2026)].iloc[-1]
+    rest = 4 - len(meta)
+    m = g[(g.ticker == "META") & (g.fiscal_year >= 2024)]
+    upd = m.groupby("fiscal_year").mid_busd.diff().dropna()
+    needed = ((mg.low_busd + mg.high_busd) / 2 - meta_ytd) / rest / last_q - 1 if rest else float("nan")
+    return {"meta_needed_vs_latest": needed,
+            "meta_updates": len(upd), "meta_raised": int((upd > 0).sum()), "statements": len(g),
+            "meta_2025_actual": float(q[(q.ticker == "META") & (q.end.dt.year == 2025)]
+                                      [["capex", "fin_lease_principal"]].sum().sum() / 1e3)}
 
 
 def gpu_price_changes() -> pd.DataFrame:

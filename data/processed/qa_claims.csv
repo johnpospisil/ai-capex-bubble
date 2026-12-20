@@ -34,3 +34,6 @@ S1,"H100 rental price change over the latest 12 months, lowest of 3 clouds",0.31
 S1,"H100 rental price change over the latest 12 months, highest of 3 clouds",0.47,0.4682,0.005,ratio,True,docs/s1_gpu_prices.md
 S1,"A100 latest rental price vs its first archived price, lowest of 3 clouds",0.16,0.1616,0.005,ratio,True,docs/s1_gpu_prices.md
 S1,"CoreWeave H100 on-demand price per GPU-hour, latest (US$)",8.07,8.07,0.005,US$,True,docs/s1_gpu_prices.md
+S2,"Meta: capex a quarter needed for the rest of 2026 to reach its guidance midpoint, vs Q3 2026",0.55,0.5521,0.005,ratio,True,docs/s2_capex_tracker.md
+S2,Meta: guidance updates in 2024-2026 that raised the midpoint (of 10),10.0,10.0,0.0,count,True,docs/s2_capex_tracker.md
+S2,Meta 2025 capex incl. finance-lease principal (US$B; release prints $72.22B),72.22,72.215,0.01,US$B,True,docs/s2_capex_tracker.md

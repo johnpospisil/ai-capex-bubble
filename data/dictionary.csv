@@ -313,14 +313,14 @@ processed,cloud_revenue_quarterly.csv,revenue_musd,float64,95,"Revenue in the qu
 processed,cloud_revenue_quarterly.csv,ttm_musd,float64,83,"Revenue, twelve months to the quarter, US$ millions (blank if a quarter is missing)."
 processed,cloud_revenue_quarterly.csv,derived,bool,95,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
 processed,cloud_revenue_quarterly.csv,accn,str,95,SEC accession number of the filing the value comes from.
-processed,qa_claims.csv,prompt,str,35,Project step the claim comes from (P05-P17).
-processed,qa_claims.csv,claim,str,35,The claim as stated.
-processed,qa_claims.csv,stated,float64,35,Value stated in the report.
-processed,qa_claims.csv,recomputed,float64,35,Value recomputed independently.
-processed,qa_claims.csv,tolerance,float64,35,Largest difference accepted.
-processed,qa_claims.csv,unit,str,35,Unit of the values.
-processed,qa_claims.csv,ok,bool,35,True if recomputed is within tolerance of stated.
-processed,qa_claims.csv,doc,str,35,Note or document where the claim is made.
+processed,qa_claims.csv,prompt,str,38,Project step the claim comes from (P05-P17).
+processed,qa_claims.csv,claim,str,38,The claim as stated.
+processed,qa_claims.csv,stated,float64,38,Value stated in the report.
+processed,qa_claims.csv,recomputed,float64,38,Value recomputed independently.
+processed,qa_claims.csv,tolerance,float64,38,Largest difference accepted.
+processed,qa_claims.csv,unit,str,38,Unit of the values.
+processed,qa_claims.csv,ok,bool,38,True if recomputed is within tolerance of stated.
+processed,qa_claims.csv,doc,str,38,Note or document where the claim is made.
 processed,qa_data_quality.csv,ticker,str,70,Stock ticker of the company (AI-era panel).
 processed,qa_data_quality.csv,concept,str,70,Standardised financial concept (see the concept list on the Data page).
 processed,qa_data_quality.csv,expected,int64,70,Quarters expected.
@@ -435,6 +435,46 @@ processed,qa_survivorship.csv,n_companies,int64,50,Number of companies with data
 processed,qa_survivorship.csv,companies,str,50,"Companies present, pipe-separated."
 processed,qa_survivorship.csv,capex_to_ocf,float64,40,Capex including leases ÷ operating cash flow (fraction; above 1 means capex exceeds the cash the business generates). From P23 capex includes finance-lease assets when taken on.
 processed,qa_survivorship.csv,capex_to_revenue,float64,50,Capex including leases ÷ revenue (fraction).
+processed,capex_tracker.csv,ticker,str,7,Stock ticker of the company (AI-era panel).
+processed,capex_tracker.csv,company,str,7,Company name.
+processed,capex_tracker.csv,fiscal_year,int64,7,Fiscal year in progress (Oracle: to May; Microsoft: to June).
+processed,capex_tracker.csv,quarters_reported,int64,7,Quarters of that fiscal year already reported.
+processed,capex_tracker.csv,latest_quarter_end,str,7,End date of the latest quarter reported.
+processed,capex_tracker.csv,latest_quarter_busd,float64,7,"Capex in the latest quarter, US$ billions, company's basis."
+processed,capex_tracker.csv,ytd_busd,float64,7,"Capex reported so far in the fiscal year, US$ billions, company's basis."
+processed,capex_tracker.csv,basis,str,7,The company's capex definition used for guidance and actuals.
+processed,capex_tracker.csv,guidance_filed,str,6,Date of the latest written guidance for the year.
+processed,capex_tracker.csv,guide_low_busd,float64,6,"Low end of that guidance, US$ billions."
+processed,capex_tracker.csv,guide_high_busd,float64,6,"High end, US$ billions."
+processed,capex_tracker.csv,guide_mid_busd,float64,6,"Midpoint, US$ billions."
+processed,capex_tracker.csv,first_guide_mid_busd,float64,6,"Midpoint of the first written guidance for the year, US$ billions."
+processed,capex_tracker.csv,share_spent,float64,6,ytd_busd ÷ guide_mid_busd.
+processed,capex_tracker.csv,share_of_year,float64,6,quarters_reported ÷ 4.
+processed,capex_tracker.csv,implied_rest_busd,float64,6,"guide_mid_busd − ytd_busd: capex left to reach the midpoint, US$ billions."
+processed,capex_tracker.csv,implied_per_quarter_busd,float64,6,"implied_rest_busd ÷ quarters left, US$ billions."
+processed,capex_tracker.csv,implied_per_quarter_low_busd,float64,6,"Same, to reach the low end of the guidance."
+processed,capex_tracker.csv,implied_per_quarter_high_busd,float64,6,"Same, to reach the high end of the guidance."
+processed,capex_tracker.csv,source_url,str,6,Link to the release with the latest guidance.
+processed,capex_tracker.csv,quote,str,6,The guidance sentence quoted.
+processed,capex_tracker.csv,implied_vs_latest,float64,6,implied_per_quarter_busd ÷ latest_quarter_busd − 1 (positive: must spend more a quarter than in the latest quarter).
+processed,capex_tracker.csv,next_year_low_busd,float64,1,"Low end of guidance for the following fiscal year, if written, US$ billions."
+processed,capex_tracker.csv,next_year_high_busd,float64,1,"High end of that guidance, US$ billions."
+processed,capex_tracker.csv,next_year_filed,str,1,Date that guidance was filed.
+processed,capex_guidance_vs_actual.csv,ticker,str,5,Stock ticker of the company (AI-era panel).
+processed,capex_guidance_vs_actual.csv,company,str,5,Company name.
+processed,capex_guidance_vs_actual.csv,fiscal_year,int64,5,Company's fiscal year.
+processed,capex_guidance_vs_actual.csv,statements,int64,5,Number of written guidance statements for the year.
+processed,capex_guidance_vs_actual.csv,first_filed,str,5,Date of the first written guidance.
+processed,capex_guidance_vs_actual.csv,first_low_busd,int64,5,"Its low end, US$ billions."
+processed,capex_guidance_vs_actual.csv,first_high_busd,int64,5,"Its high end, US$ billions."
+processed,capex_guidance_vs_actual.csv,last_filed,str,5,Date of the last written guidance.
+processed,capex_guidance_vs_actual.csv,last_low_busd,int64,5,"Its low end, US$ billions."
+processed,capex_guidance_vs_actual.csv,last_high_busd,int64,5,"Its high end, US$ billions."
+processed,capex_guidance_vs_actual.csv,actual_busd,float64,5,"Capex for the fiscal year, US$ billions, company's basis."
+processed,capex_guidance_vs_actual.csv,actual_vs_first_mid,float64,5,actual_busd ÷ first midpoint − 1.
+processed,capex_guidance_vs_actual.csv,actual_vs_last_mid,float64,5,actual_busd ÷ last midpoint − 1.
+processed,capex_guidance_vs_actual.csv,within_last_range,bool,5,True if the actual fell within the last written range.
+processed,capex_guidance_vs_actual.csv,basis,str,5,The company's capex definition used for guidance and actuals.
 reference,telecom_financials.csv,company,str,830,Company name.
 reference,telecom_financials.csv,group,str,830,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
 reference,telecom_financials.csv,fiscal_year,int64,830,Company's fiscal year.
@@ -613,6 +653,21 @@ reference,gpu_rental_prices.csv,note,str,310,"How the price was read (per GPU as
 reference,gpu_rental_prices.csv,quote,str,310,The text the price was read from.
 reference,gpu_rental_prices.csv,source_url,str,310,Link to the filing or page the value comes from.
 reference,gpu_rental_prices.csv,source_note,str,310,"Where in the source the value sits (statement, note, page or section)."
+reference,capex_guidance.csv,ticker,str,28,Stock ticker of the company (AI-era panel).
+reference,capex_guidance.csv,company,str,28,Company name.
+reference,capex_guidance.csv,fiscal_year,int64,28,Fiscal year the guidance is for (Oracle: year ending May; others calendar years).
+reference,capex_guidance.csv,filed,str,28,Date the earnings release was filed.
+reference,capex_guidance.csv,low_busd,int64,28,"Low end of the guided range, US$ billions (equal to high_busd for a single figure)."
+reference,capex_guidance.csv,high_busd,int64,28,"High end of the guided range, US$ billions."
+reference,capex_guidance.csv,mid_busd,float64,28,"Midpoint, US$ billions."
+reference,capex_guidance.csv,prior_low_busd,float64,15,"Low end of the earlier range the same sentence cites, if any."
+reference,capex_guidance.csv,prior_high_busd,float64,15,"High end of the earlier range the same sentence cites, if any."
+reference,capex_guidance.csv,basis,str,28,The company's capex definition the guidance and the actuals use.
+reference,capex_guidance.csv,quote,str,28,The sentence or statement line quoted from the filing; checked automatically against the cached filing text.
+reference,capex_guidance.csv,source_url,str,28,Link to the filing or page the value comes from.
+reference,capex_guidance.csv,source_note,str,28,"Where in the source the value sits (statement, note, page or section)."
+reference,capex_guidance.csv,change_busd,float64,19,"Change in the midpoint from the previous written statement for the same year (or from the prior range quoted), US$ billions."
+reference,capex_guidance.csv,change,str,28,"`first`, `raised`, `lowered` or `unchanged`, from change_busd."
 reference,xbrl_fact_exclusions.csv,ticker,str,2,Stock ticker of the company (AI-era panel).
 reference,xbrl_fact_exclusions.csv,tag,str,2,"Taxonomy and tag, e.g. us-gaap:ShareBasedCompensation."
 reference,xbrl_fact_exclusions.csv,start,str,2,Period start.

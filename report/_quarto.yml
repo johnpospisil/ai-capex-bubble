@@ -32,6 +32,8 @@ website:
     left:
       - href: index.qmd
         text: Report
+      - href: tracker.qmd
+        text: Tracker
       - href: methods.qmd
         text: Methods
       - href: methods_notes.md

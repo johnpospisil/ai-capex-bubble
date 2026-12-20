@@ -1,0 +1,6 @@
+ticker,company,fiscal_year,statements,first_filed,first_low_busd,first_high_busd,last_filed,last_low_busd,last_high_busd,actual_busd,actual_vs_first_mid,actual_vs_last_mid,within_last_range,basis
+GOOGL,Alphabet,2025,3,2025-02-04,75,75,2025-10-29,91,93,91.45,0.2193,-0.006,True,purchases of property and equipment
+META,Meta,2023,4,2023-02-01,30,33,2023-10-25,27,29,28.1,-0.1078,0.0037,True,capex incl. principal payments on finance leases
+META,Meta,2024,5,2023-10-25,30,35,2024-10-30,38,40,39.22,0.2069,0.0058,True,capex incl. principal payments on finance leases
+META,Meta,2025,4,2025-01-29,60,65,2025-10-29,70,72,72.22,0.1554,0.0171,False,capex incl. principal payments on finance leases
+ORCL,Oracle,2026,1,2026-03-10,50,50,2026-03-10,50,50,55.66,0.1133,0.1133,False,capital expenditures (cash flow statement)

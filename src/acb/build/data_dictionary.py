@@ -567,6 +567,64 @@ FILES: dict[str, FileDoc] = {
          "usd_per_gpu_hour": "On-demand list price, US$ per GPU-hour.",
          "note": "How the price was read (per GPU as listed, machine price ÷ GPUs, or a-la-carte total).",
          "quote": "The text the price was read from."}),
+    "capex_guidance.csv": FileDoc(
+        "Full-year capex guidance written in earnings releases (cited)", "one guidance statement × fiscal year",
+        "Every full-year capex guidance figure the companies wrote into earnings releases filed with the SEC since"
+        " 2023 (8-K Ex. 99; Nebius 6-K letters), each quoted and checked against the filing. Guidance given only on"
+        " earnings calls is not included (Microsoft gives none in writing).",
+        "8-K / 6-K earnings-release exhibits on SEC EDGAR.", "S2. Earnings tracker",
+        {"fiscal_year": "Fiscal year the guidance is for (Oracle: year ending May; others calendar years).",
+         "filed": "Date the earnings release was filed.",
+         "low_busd": "Low end of the guided range, US$ billions (equal to high_busd for a single figure).",
+         "high_busd": "High end of the guided range, US$ billions.", "mid_busd": "Midpoint, US$ billions.",
+         "prior_low_busd": "Low end of the earlier range the same sentence cites, if any.",
+         "prior_high_busd": "High end of the earlier range the same sentence cites, if any.",
+         "basis": "The company's capex definition the guidance and the actuals use.",
+         "change_busd": "Change in the midpoint from the previous written statement for the same year (or from the "
+                        "prior range quoted), US$ billions.",
+         "change": "`first`, `raised`, `lowered` or `unchanged`, from change_busd."}),
+    "capex_tracker.csv": FileDoc(
+        "Capex so far vs latest written guidance, fiscal year in progress", "company",
+        "For each hyperscaler and neocloud: capex reported so far in the fiscal year in progress (all quarters filed,"
+        " not cut at the report's window), on the company's own capex definition, against its latest written"
+        " full-year guidance, and the average a quarter the rest of the year needs to reach it.",
+        "capex_guidance.csv; panel_quarterly (capex, finance-lease principal); Amazon's proceeds from property and"
+        " equipment sales and incentives (XBRL).", "S2. Earnings tracker",
+        {"fiscal_year": "Fiscal year in progress (Oracle: to May; Microsoft: to June).",
+         "quarters_reported": "Quarters of that fiscal year already reported.",
+         "latest_quarter_end": "End date of the latest quarter reported.",
+         "latest_quarter_busd": "Capex in the latest quarter, US$ billions, company's basis.",
+         "ytd_busd": "Capex reported so far in the fiscal year, US$ billions, company's basis.",
+         "basis": "The company's capex definition used for guidance and actuals.",
+         "guidance_filed": "Date of the latest written guidance for the year.",
+         "guide_low_busd": "Low end of that guidance, US$ billions.",
+         "guide_high_busd": "High end, US$ billions.", "guide_mid_busd": "Midpoint, US$ billions.",
+         "first_guide_mid_busd": "Midpoint of the first written guidance for the year, US$ billions.",
+         "share_spent": "ytd_busd ÷ guide_mid_busd.", "share_of_year": "quarters_reported ÷ 4.",
+         "implied_rest_busd": "guide_mid_busd − ytd_busd: capex left to reach the midpoint, US$ billions.",
+         "implied_per_quarter_busd": "implied_rest_busd ÷ quarters left, US$ billions.",
+         "implied_per_quarter_low_busd": "Same, to reach the low end of the guidance.",
+         "implied_per_quarter_high_busd": "Same, to reach the high end of the guidance.",
+         "implied_vs_latest": "implied_per_quarter_busd ÷ latest_quarter_busd − 1 (positive: must spend more a "
+                              "quarter than in the latest quarter).",
+         "source_url": "Link to the release with the latest guidance.", "quote": "The guidance sentence quoted.",
+         "next_year_low_busd": "Low end of guidance for the following fiscal year, if written, US$ billions.",
+         "next_year_high_busd": "High end of that guidance, US$ billions.",
+         "next_year_filed": "Date that guidance was filed."}),
+    "capex_guidance_vs_actual.csv": FileDoc(
+        "Written capex guidance vs the outcome, finished fiscal years", "company × fiscal year",
+        "First and last written full-year guidance for each finished fiscal year, against the capex the company"
+        " reported for the year, on its own capex definition.", "capex_guidance.csv; panel_quarterly.",
+        "S2. Earnings tracker",
+        {"statements": "Number of written guidance statements for the year.",
+         "first_filed": "Date of the first written guidance.", "first_low_busd": "Its low end, US$ billions.",
+         "first_high_busd": "Its high end, US$ billions.", "last_filed": "Date of the last written guidance.",
+         "last_low_busd": "Its low end, US$ billions.", "last_high_busd": "Its high end, US$ billions.",
+         "actual_busd": "Capex for the fiscal year, US$ billions, company's basis.",
+         "actual_vs_first_mid": "actual_busd ÷ first midpoint − 1.",
+         "actual_vs_last_mid": "actual_busd ÷ last midpoint − 1.",
+         "within_last_range": "True if the actual fell within the last written range.",
+         "basis": "The company's capex definition used for guidance and actuals."}),
     "xbrl_fact_exclusions.csv": FileDoc(
         "XBRL facts left out as filer tagging errors (cited)", "one fact",
         "Facts a company tagged wrongly (e.g. one line of a table tagged as the total), each checked against the "
