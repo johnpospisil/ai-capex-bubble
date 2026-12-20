@@ -5,14 +5,16 @@ abstract: >-
   Capital spending, depreciation, lease commitments, debt and cloud revenue of 14 AI-era companies
   (2015-2026, from SEC XBRL filings), compared with 18 companies of the 1995-2002 telecom boom
   (hand-extracted from 10-K filings, every value cited). Includes ratio panels, a depreciation
-  sensitivity model, a required-revenue scenario model and the report's figures.
+  sensitivity model, a required-revenue scenario model and the report's figures. Since v1.2.0 also
+  archived GPU rental list prices, written capex guidance from earnings releases, and the AI labs'
+  (OpenAI, Anthropic, xAI) funding, revenue and compute commitments, each labelled by source kind.
 type: dataset
 authors:
   - family-names: Pospisil
     given-names: John
-version: 1.1.0
+version: 1.2.0
 doi: 10.5281/zenodo.25309993
-date-released: 2026-12-19
+date-released: 2026-12-20
 license: CC-BY-4.0
 repository-code: "https://github.com/johnpospisil/ai-capex-bubble"
 url: "https://johnpospisil.github.io/ai-capex-bubble/"

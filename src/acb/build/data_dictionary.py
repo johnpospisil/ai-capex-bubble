@@ -27,7 +27,7 @@ from acb.config import PROCESSED, REFERENCE, ROOT
 
 REPO = "https://github.com/johnpospisil/ai-capex-bubble"
 RAW_URL = f"{REPO}/raw/main/data"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 
 @dataclass(frozen=True)
