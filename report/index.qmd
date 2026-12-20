@@ -119,6 +119,20 @@ When a company buys a server, it spreads the cost over the server's "useful life
 
 [Interactive chart](figures/p16_depreciation_effect.html) · [Data](figures/p16_depreciation_effect.csv) · [Model vs disclosed effects](figures/p16_model_check.html)
 
+### What the rental market says about chip lives
+
+How long a chip is worth something depends on what it can still earn. The public price pages of three GPU clouds (Lambda, CoreWeave and RunPod), read from monthly Internet Archive copies, give a cited record of hourly rental prices since 2022:
+
+- **Rental list prices rose in 2026 at all three clouds, for every chip generation.** Over the latest twelve months the H100's on-demand price rose by 31% to 47% (to $3.99–$8.07 per GPU-hour), and the newer B200's by 34% to 67%.
+- **Six-year-old chips still rent for more than they did when newer.** The A100, in clouds since late 2020, now lists at $2.19–$4.24 per GPU-hour, above its first archived price at every cloud (by 16% to 123%). The H100 is back at or above its 2023 launch prices.
+- **So far, this supports the companies' five- and six-year lives** rather than the three-year case above: older chips are still in demand.
+
+These are list prices for capacity rented by the hour, the marginal market. Most AI capacity is sold on multi-year contracts at prices that are not public, and a shortage can end quickly: in 2024 the H100's list price fell by about a third at RunPod in four months. The series shows direction, not the average price paid.
+
+![On-demand GPU rental list prices per GPU-hour at Lambda, CoreWeave and RunPod, for the A100, H100 and B200, 2022–2026.](figures/s1_gpu_rental_prices.png){fig-alt="Three step-line panels. A100 80GB: prices between about $1.25 and $3.65 per GPU-hour from 2022 to 2025, rising in 2026 to $2.19 (RunPod), $2.79 (Lambda) and $4.24 (CoreWeave). H100 SXM: CoreWeave about $6.20 from 2023 to 2025, rising to $8.07 in December 2026; Lambda and RunPod between $2.59 and $4.69, falling to $2.99 in late 2024 and rising to $3.99 and $4.39 in 2026. B200: from 2025, rising to $6.69 (Lambda), $8.99 (RunPod) and $14.38 (CoreWeave)."}
+
+[Interactive chart](figures/s1_gpu_rental_prices.html) · [Data](figures/s1_gpu_rental_prices.csv) · every price with its archive link: [`gpu_rental_prices.csv`](https://github.com/johnpospisil/ai-capex-bubble/blob/main/data/reference/gpu_rental_prices.csv)
+
 The telecom parallel is close. Fibre builders' reported profits also depended on long asset lives. When demand fell short, the assets were written down in 2001–02.
 
 ## 4. Off the balance sheet

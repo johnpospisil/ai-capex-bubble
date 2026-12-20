@@ -188,7 +188,35 @@ def claims() -> pd.DataFrame:
         o = _ttm([tick], ["operating_income", "da", "interest_expense"])
         add("P23+", f"{tick} EBITDA ÷ interest expense, 12 months to {MONTH}", stated,
             (o.operating_income + o.da) / o.interest_expense, 0.05, "×", "docs/p23_followups.md")
+    # S1: GPU rental list prices (archived price pages)
+    g = gpu_price_changes()
+    h = g[g.gpu == "H100 SXM"]
+    add("S1", "H100 rental price change over the latest 12 months, lowest of 3 clouds", 0.31, h.chg_1y.min(), 0.005,
+        "ratio", "docs/s1_gpu_prices.md")
+    add("S1", "H100 rental price change over the latest 12 months, highest of 3 clouds", 0.47, h.chg_1y.max(), 0.005,
+        "ratio", "docs/s1_gpu_prices.md")
+    a = g[g.gpu == "A100 80GB"]
+    add("S1", "A100 latest rental price vs its first archived price, lowest of 3 clouds", 0.16, a.vs_first.min(),
+        0.005, "ratio", "docs/s1_gpu_prices.md")
+    add("S1", "CoreWeave H100 on-demand price per GPU-hour, latest (US$)", 8.07,
+        h[h.provider == "CoreWeave"]["last"].iloc[0], 0.005, "US$", "docs/s1_gpu_prices.md")
     return pd.DataFrame(rows)
+
+
+def gpu_price_changes() -> pd.DataFrame:
+    """Per GPU and cloud: first, lowest, a-year-earlier and latest list price, and the changes (S1)."""
+    d = pd.read_csv(REFERENCE / "gpu_rental_prices.csv")
+    rows = []
+    for (gpu, prov), x in d.groupby(["gpu", "provider"]):
+        x = x.sort_values("month").set_index("month").usd_per_gpu_hour
+        last = x.index[-1]
+        prior = x[x.index <= f"{int(last[:4]) - 1}{last[4:]}"]
+        rows.append(dict(gpu=gpu, provider=prov, first_month=x.index[0], first=x.iloc[0], low=x.min(),
+                         year_ago_month=prior.index[-1] if len(prior) else None,
+                         year_ago=prior.iloc[-1] if len(prior) else float("nan"), last_month=last, last=x.iloc[-1]))
+    r = pd.DataFrame(rows)
+    r["chg_1y"], r["vs_first"] = r["last"] / r.year_ago - 1, r["last"] / r["first"] - 1
+    return r
 
 
 # ---------------------------------------------------------------- 2. double counting

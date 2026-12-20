@@ -554,6 +554,19 @@ FILES: dict[str, FileDoc] = {
         "Nebius quarterly figures (cited)", "concept × quarter",
         "Nebius files annual XBRL only (20-F), so its quarters come from the 6-K earnings releases.",
         "Nebius 6-K earnings releases.", "Panel input"),
+    "gpu_rental_prices.csv": FileDoc(
+        "GPU rental list prices over time (cited)", "provider × GPU × month",
+        "On-demand list price per GPU-hour at Lambda, CoreWeave and RunPod for A100 80GB, H100 SXM, H200 and B200,"
+        " read from monthly Internet Archive copies of their public price pages. List prices for hourly capacity,"
+        " not contract prices. CoreWeave's a-la-carte prices (2022–24) include the vCPU and RAM its 2025 node gives"
+        " each GPU, so the series compares like with like.",
+        "Internet Archive (Wayback Machine) copies of lambdalabs.com, lambda.ai, coreweave.com and runpod.io price"
+        " pages.", "S1. GPU rental prices",
+        {"provider": "GPU cloud.", "gpu": "GPU model (A100 80GB, H100 SXM, H200, B200).",
+         "month": "Month of the archived copy (YYYY-MM).", "snapshot": "Date the archive captured the page.",
+         "usd_per_gpu_hour": "On-demand list price, US$ per GPU-hour.",
+         "note": "How the price was read (per GPU as listed, machine price ÷ GPUs, or a-la-carte total).",
+         "quote": "The text the price was read from."}),
     "xbrl_fact_exclusions.csv": FileDoc(
         "XBRL facts left out as filer tagging errors (cited)", "one fact",
         "Facts a company tagged wrongly (e.g. one line of a table tagged as the total), each checked against the "

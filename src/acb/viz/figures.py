@@ -1420,6 +1420,56 @@ def returns_and_coverage() -> list[Path]:
     return save(fig, "p23_returns_and_coverage", width=1300, height=640)
 
 
+GPU_LAUNCH = {"A100 80GB": "Nov 2020", "H100 SXM": "Mar 2023", "B200": "2025"}  # first cloud availability
+
+
+def gpu_rental_prices() -> list[Path]:
+    """S1: on-demand GPU rental list prices by provider, one panel per GPU generation."""
+    d = pd.read_csv(REFERENCE / "gpu_rental_prices.csv")
+    d["date"] = pd.to_datetime(d.month + "-15")
+    gpus = ["A100 80GB", "H100 SXM", "B200"]
+    provs = {"CoreWeave": CATEGORICAL[1], "Lambda": CATEGORICAL[2], "RunPod": CATEGORICAL[3]}
+    d[d.gpu.isin(gpus)].to_csv(FIGURES / "s1_gpu_rental_prices.csv", index=False)
+    fig = make_subplots(rows=1, cols=3, shared_yaxes=True, horizontal_spacing=0.035,
+                        subplot_titles=[f"<b>{g}</b> (in clouds from {GPU_LAUNCH[g]})" for g in gpus])
+    for c, g in enumerate(gpus, start=1):
+        ends = d[d.gpu == g].sort_values("date").groupby("provider").usd_per_gpu_hour.last().sort_values()
+        shift, prev = {}, None
+        for prov, v in ends.items():  # end labels closer than $0.45: push the higher one up
+            shift[prov] = 0 if prev is None or v - prev[1] > 0.45 else shift[prev[0]] + 14
+            prev = (prov, v)
+        for prov, col in provs.items():
+            x = d[(d.gpu == g) & (d.provider == prov)].set_index("date").usd_per_gpu_hour.sort_index()
+            if x.empty:
+                continue
+            full = x.reindex(pd.date_range(x.index.min(), x.index.max(), freq="MS") + pd.Timedelta(days=14))
+            fig.add_trace(go.Scatter(
+                x=full.index, y=full.values, mode="lines", line=dict(color=col, width=2.5, shape="hv"),
+                name=prov, legendgroup=prov, showlegend=c == 1, connectgaps=False,
+                hovertemplate=f"{prov} · {g}<br>%{{x|%b %Y}}: $%{{y:.2f}} per GPU-hour<extra></extra>"), row=1, col=c)
+            fig.add_trace(go.Scatter(x=[x.index[-1]], y=[x.iloc[-1]], mode="markers+text", text=[f"${x.iloc[-1]:.2f}"],
+                                     textposition="middle right", textfont=dict(size=11, color=LIGHT["ink"]),
+                                     marker=dict(size=8, color=col, line=dict(width=2, color=LIGHT["surface"])),
+                                     showlegend=False, hoverinfo="skip", cliponaxis=False), row=1, col=c)
+            if shift.get(prov):
+                fig.data[-1].text = [""]
+                fig.add_annotation(x=x.index[-1], y=x.iloc[-1], text=f"${x.iloc[-1]:.2f}", showarrow=False,
+                                   xanchor="left", xshift=8, yshift=shift[prov], font=dict(size=11, color=LIGHT["ink"]),
+                                   row=1, col=c)
+        fig.update_xaxes(range=["2022-06-01", "2027-04-01"], dtick="M12", tickformat="%Y", showgrid=False, row=1, col=c)
+    fig.update_yaxes(title="US$ per GPU-hour, on-demand list price", tickprefix="$", range=[0, 15.5], row=1, col=1)
+    fig.update_layout(
+        title=dict(text="GPU rental list prices rose in 2026 at all three clouds, for six-year-old A100s as well as new"
+                        " chips<br><sup>On-demand list price per GPU-hour, read from Internet Archive copies of each"
+                        " cloud's price page, one a month. CoreWeave 2022–24 includes the CPU and memory its 2025 node"
+                        " gives each GPU.<br>List prices for hourly capacity, the marginal market: most AI capacity"
+                        " is sold on multi-year contracts at prices that are not public. Gaps: months the archive"
+                        " kept no price.</sup>", yref="container", y=0.97, yanchor="top"),
+        legend=dict(orientation="h", x=0, y=-0.12, yanchor="top"), margin=dict(l=80, r=60, t=125, b=100),
+        hovermode="closest")
+    return save(fig, "s1_gpu_rental_prices", width=1400, height=620)
+
+
 def social_card() -> list[Path]:
     """Social card (1200 x 630, Open Graph / X): the headline number beside a compact hero chart."""
     from acb.models.hero import AI_START, TELECOM_START, aligned
@@ -1471,6 +1521,6 @@ if __name__ == "__main__":
     for fn in (social_card, tag_availability_heatmap, capex_stacked, macro_context, commitments_vs_capex, leases_not_commenced, deal_network,
                bonds_and_leases, funding_gap, telecom_capex, ratio_small_multiples,
                hero_capex_to_ocf, hero_alignment_sensitivity, depreciation_effect, model_check,
-               required_revenue_fan, robustness, fragile_end, returns_and_coverage):
+               required_revenue_fan, robustness, fragile_end, returns_and_coverage, gpu_rental_prices):
         for p in fn():
             print(p)

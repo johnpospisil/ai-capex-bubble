@@ -48,7 +48,7 @@ do not edit it by hand.
 | **Required AI revenue, latest quarter**<br>[`required_revenue_latest.csv`](data/processed/required_revenue_latest.csv) · [Parquet](data/processed/required_revenue_latest.parquet) | scenario | 108 | Every scenario at Q3 2026, with the lease layer and the comparison with cloud revenue. |
 | **Revenue comparators**<br>[`required_revenue_comparators.csv`](data/processed/required_revenue_comparators.csv) · [Parquet](data/processed/required_revenue_comparators.parquet) | calendar quarter | 31 | Cloud revenue and revenue added since 2022, the yardsticks for the required revenue. |
 | **Cloud segment revenue**<br>[`cloud_revenue_quarterly.csv`](data/processed/cloud_revenue_quarterly.csv) · [Parquet](data/processed/cloud_revenue_quarterly.parquet) | company × calendar quarter | 95 | Microsoft Cloud, Google Cloud, AWS and Oracle Cloud Infrastructure revenue from dimensional XBRL facts. |
-| **QA: headline claims recomputed**<br>[`qa_claims.csv`](data/processed/qa_claims.csv) · [Parquet](data/processed/qa_claims.parquet) | claim | 31 | Every headline number in the report, recomputed independently and compared with the stated value. |
+| **QA: headline claims recomputed**<br>[`qa_claims.csv`](data/processed/qa_claims.csv) · [Parquet](data/processed/qa_claims.parquet) | claim | 35 | Every headline number in the report, recomputed independently and compared with the stated value. |
 | **QA: data completeness**<br>[`qa_data_quality.csv`](data/processed/qa_data_quality.csv) · [Parquet](data/processed/qa_data_quality.parquet) | company × concept | 70 | Expected vs present quarters for each core concept, and negative values where none should be. |
 | **QA: double-counting checks**<br>[`qa_double_counting.csv`](data/processed/qa_double_counting.csv) · [Parquet](data/processed/qa_double_counting.parquet) | check | 5 | Places where the same dollars could be counted twice (e.g. Nvidia revenue is hyperscaler capex) and how the report handles each. |
 | **QA: first-reported vs latest values**<br>[`qa_first_vs_latest.csv`](data/processed/qa_first_vs_latest.csv) · [Parquet](data/processed/qa_first_vs_latest.parquet) | fiscal year | 11 | Hyperscaler ratios using values as first reported vs after later restatements. |
@@ -80,6 +80,7 @@ do not edit it by hand.
 | **Equity offerings**<br>[`equity_offerings.csv`](data/reference/equity_offerings.csv) · [Parquet](data/reference/equity_offerings.parquet) | offering filing | 56 | Share offering filings by the panel companies (used to separate equity from debt funding). |
 | **Non-cash PP&E additions, incl. vendor-financed (cited)**<br>[`noncash_ppe.csv`](data/reference/noncash_ppe.csv) · [Parquet](data/reference/noncash_ppe.parquet) | company × fiscal year-end | 65 | Property and equipment added without cash in the year (e.g. CoreWeave's OEM-financed equipment), beside cash capex. |
 | **Nebius quarterly figures (cited)**<br>[`nebius_quarterly.csv`](data/reference/nebius_quarterly.csv) · [Parquet](data/reference/nebius_quarterly.parquet) | concept × quarter | 41 | Nebius files annual XBRL only (20-F), so its quarters come from the 6-K earnings releases. |
+| **GPU rental list prices over time (cited)**<br>[`gpu_rental_prices.csv`](data/reference/gpu_rental_prices.csv) · [Parquet](data/reference/gpu_rental_prices.parquet) | provider × GPU × month | 310 | On-demand list price per GPU-hour at Lambda, CoreWeave and RunPod for A100 80GB, H100 SXM, H200 and B200, read from monthly Internet Archive copies of their public price pages. List prices for hourly capacity, not contract prices. CoreWeave's a-la-carte prices (2022–24) include the vCPU and RAM its 2025 node gives each GPU, so the series compares like with like. |
 | **XBRL facts left out as filer tagging errors (cited)**<br>[`xbrl_fact_exclusions.csv`](data/reference/xbrl_fact_exclusions.csv) · [Parquet](data/reference/xbrl_fact_exclusions.parquet) | one fact | 2 | Facts a company tagged wrongly (e.g. one line of a table tagged as the total), each checked against the filing's printed table; the panel build skips them. |
 
 ## Concepts in the company panel
@@ -1149,6 +1150,24 @@ Nebius files annual XBRL only (20-F), so its quarters come from the 6-K earnings
 | `form` | str | SEC form type (10-K, 10-Q, 8-K, 20-F, 6-K, 424B2, ...). |
 | `accn` | str | SEC accession number of the filing the value comes from. |
 | `filed` | str | Date the filing was made. |
+| `source_url` | str | Link to the filing or page the value comes from. |
+| `source_note` | str | Where in the source the value sits (statement, note, page or section). |
+
+### `gpu_rental_prices.csv` — GPU rental list prices over time (cited)
+
+On-demand list price per GPU-hour at Lambda, CoreWeave and RunPod for A100 80GB, H100 SXM, H200 and B200, read from monthly Internet Archive copies of their public price pages. List prices for hourly capacity, not contract prices. CoreWeave's a-la-carte prices (2022–24) include the vCPU and RAM its 2025 node gives each GPU, so the series compares like with like.
+
+*One row:* provider × GPU × month. *Source:* Internet Archive (Wayback Machine) copies of lambdalabs.com, lambda.ai, coreweave.com and runpod.io price pages. *Used in:* S1. GPU rental prices.
+
+| Column | Type | Description |
+|---|---|---|
+| `provider` | str | GPU cloud. |
+| `gpu` | str | GPU model (A100 80GB, H100 SXM, H200, B200). |
+| `month` | str | Month of the archived copy (YYYY-MM). |
+| `snapshot` | str | Date the archive captured the page. |
+| `usd_per_gpu_hour` | float64 | On-demand list price, US$ per GPU-hour. |
+| `note` | str | How the price was read (per GPU as listed, machine price ÷ GPUs, or a-la-carte total). |
+| `quote` | str | The text the price was read from. |
 | `source_url` | str | Link to the filing or page the value comes from. |
 | `source_note` | str | Where in the source the value sits (statement, note, page or section). |
 

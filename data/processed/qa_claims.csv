@@ -30,3 +30,7 @@ P23+,"Neocloud capex ÷ EBITDA, 12 months to Sep 2026",8.05,8.0528,0.05,ratio,Tr
 P23+,Hyperscaler EBITDA added since 2022 ÷ capex since 2023,0.29,0.2865,0.005,ratio,True,docs/p23_followups.md
 P23+,"ORCL EBITDA ÷ interest expense, 12 months to Sep 2026",6.65,6.6424,0.05,×,True,docs/p23_followups.md
 P23+,"CRWV EBITDA ÷ interest expense, 12 months to Sep 2026",2.46,2.458,0.05,×,True,docs/p23_followups.md
+S1,"H100 rental price change over the latest 12 months, lowest of 3 clouds",0.31,0.3111,0.005,ratio,True,docs/s1_gpu_prices.md
+S1,"H100 rental price change over the latest 12 months, highest of 3 clouds",0.47,0.4682,0.005,ratio,True,docs/s1_gpu_prices.md
+S1,"A100 latest rental price vs its first archived price, lowest of 3 clouds",0.16,0.1616,0.005,ratio,True,docs/s1_gpu_prices.md
+S1,"CoreWeave H100 on-demand price per GPU-hour, latest (US$)",8.07,8.07,0.005,US$,True,docs/s1_gpu_prices.md

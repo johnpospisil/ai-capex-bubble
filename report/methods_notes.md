@@ -33,7 +33,7 @@ The [reviewer packet](review.qmd) was read by two independent AI reviewers, brie
   - On cash flow less stock pay and the deferred-tax add-back (135%), they reach the carriers' range. Telecom-era cash flow had neither add-back, so this stress case is a fair like-for-like reading.
   - On EBITDA, the hyperscalers (102%) are above the carriers at the same stage (90%) and a little below their 2000 level (109%).
 - **The revenue-requirement finding (P17) is a scenario result, not a measurement.** It must always be shown with its assumptions and its range.
-- **All 31 headline claims recompute**, by an independent route, to the figure stated.
+- **All 35 headline claims recompute**, by an independent route, to the figure stated.
 
 ## Methodology review
 

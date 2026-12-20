@@ -313,14 +313,14 @@ processed,cloud_revenue_quarterly.csv,revenue_musd,float64,95,"Revenue in the qu
 processed,cloud_revenue_quarterly.csv,ttm_musd,float64,83,"Revenue, twelve months to the quarter, US$ millions (blank if a quarter is missing)."
 processed,cloud_revenue_quarterly.csv,derived,bool,95,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
 processed,cloud_revenue_quarterly.csv,accn,str,95,SEC accession number of the filing the value comes from.
-processed,qa_claims.csv,prompt,str,31,Project step the claim comes from (P05-P17).
-processed,qa_claims.csv,claim,str,31,The claim as stated.
-processed,qa_claims.csv,stated,float64,31,Value stated in the report.
-processed,qa_claims.csv,recomputed,float64,31,Value recomputed independently.
-processed,qa_claims.csv,tolerance,float64,31,Largest difference accepted.
-processed,qa_claims.csv,unit,str,31,Unit of the values.
-processed,qa_claims.csv,ok,bool,31,True if recomputed is within tolerance of stated.
-processed,qa_claims.csv,doc,str,31,Note or document where the claim is made.
+processed,qa_claims.csv,prompt,str,35,Project step the claim comes from (P05-P17).
+processed,qa_claims.csv,claim,str,35,The claim as stated.
+processed,qa_claims.csv,stated,float64,35,Value stated in the report.
+processed,qa_claims.csv,recomputed,float64,35,Value recomputed independently.
+processed,qa_claims.csv,tolerance,float64,35,Largest difference accepted.
+processed,qa_claims.csv,unit,str,35,Unit of the values.
+processed,qa_claims.csv,ok,bool,35,True if recomputed is within tolerance of stated.
+processed,qa_claims.csv,doc,str,35,Note or document where the claim is made.
 processed,qa_data_quality.csv,ticker,str,70,Stock ticker of the company (AI-era panel).
 processed,qa_data_quality.csv,concept,str,70,Standardised financial concept (see the concept list on the Data page).
 processed,qa_data_quality.csv,expected,int64,70,Quarters expected.
@@ -604,6 +604,15 @@ reference,nebius_quarterly.csv,accn,str,41,SEC accession number of the filing th
 reference,nebius_quarterly.csv,filed,str,41,Date the filing was made.
 reference,nebius_quarterly.csv,source_url,str,41,Link to the filing or page the value comes from.
 reference,nebius_quarterly.csv,source_note,str,41,"Where in the source the value sits (statement, note, page or section)."
+reference,gpu_rental_prices.csv,provider,str,310,GPU cloud.
+reference,gpu_rental_prices.csv,gpu,str,310,"GPU model (A100 80GB, H100 SXM, H200, B200)."
+reference,gpu_rental_prices.csv,month,str,310,Month of the archived copy (YYYY-MM).
+reference,gpu_rental_prices.csv,snapshot,str,310,Date the archive captured the page.
+reference,gpu_rental_prices.csv,usd_per_gpu_hour,float64,310,"On-demand list price, US$ per GPU-hour."
+reference,gpu_rental_prices.csv,note,str,310,"How the price was read (per GPU as listed, machine price ÷ GPUs, or a-la-carte total)."
+reference,gpu_rental_prices.csv,quote,str,310,The text the price was read from.
+reference,gpu_rental_prices.csv,source_url,str,310,Link to the filing or page the value comes from.
+reference,gpu_rental_prices.csv,source_note,str,310,"Where in the source the value sits (statement, note, page or section)."
 reference,xbrl_fact_exclusions.csv,ticker,str,2,Stock ticker of the company (AI-era panel).
 reference,xbrl_fact_exclusions.csv,tag,str,2,"Taxonomy and tag, e.g. us-gaap:ShareBasedCompensation."
 reference,xbrl_fact_exclusions.csv,start,str,2,Period start.

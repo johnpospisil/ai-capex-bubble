@@ -12,6 +12,7 @@ ingest:  ## Download SEC XBRL + filing text, BEA/Treasury/Census macro (cached i
 	uv run python -m acb.ingest.sec_companyfacts
 	uv run python -m acb.ingest.macro
 	uv run python -m acb.ingest.filing_text
+	uv run python -m acb.ingest.gpu_prices
 
 build:  ## Standardise tags, build panels and reference tables
 	uv run python -m acb.build.standardise_tags
@@ -22,6 +23,7 @@ build:  ## Standardise tags, build panels and reference tables
 	uv run python -m acb.build.debt
 	uv run python -m acb.build.telecom
 	uv run python -m acb.build.server_assets
+	uv run python -m acb.build.gpu_prices
 
 models:  ## Ratios (P14), hero (P15), depreciation sensitivity (P16), required revenue (P17), review changes (P23)
 	uv run python -m acb.models.ratios

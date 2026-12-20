@@ -118,7 +118,8 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 
 ### Stretch
 
-- [ ] **S1: GPU rental prices** as a demand signal (public price trackers, cited).
+- [x] ✅ DONE! **S1: GPU rental prices** as a demand signal (public price trackers, cited). _Done 2026-12-20: `ingest/gpu_prices.py` caches 192 monthly Internet Archive copies of Lambda, CoreWeave and RunPod price pages; `build/gpu_prices.py` → data/reference/gpu_rental_prices.csv (310 on-demand prices, A100/H100/H200/B200, each quoted with its archive URL; CoreWeave 2022–24 a-la-carte prices put on the 2025 node basis); every series rose over the latest 12 months (H100 up 31–47%, B200 up 34–67%) and six-year-old A100s rent above their first archived prices (up 16–123%), which supports 5–6 year lives for now; report section 3 subsection, 4 QA claims (35 in all); notes in docs/s1_gpu_prices.md._
+  Visuals: GPU rental list prices by cloud — `report/figures/s1_gpu_rental_prices.png` · https://johnpospisil.github.io/ai-capex-bubble/figures/s1_gpu_rental_prices.html (table: `s1_gpu_rental_prices.csv`)
 - [ ] **S2: Earnings-season tracker page** showing latest-quarter capex vs guidance.
 - [ ] **S3: Private AI labs** (OpenAI, Anthropic, xAI) reported funding and compute commitments, clearly labelled as non-filing sources.
 
@@ -165,3 +166,4 @@ Small enough for laptop pandas/DuckDB; no database or cloud storage needed. Publ
 | P26 | Share image: hyperscaler bond issuance by year (tall) | `report/figures/p26_bonds_tall.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p26_bonds_tall.png |
 | P26 | Share image: neoclouds vs fibre builders, capex ÷ revenue (wide) | `report/figures/p26_fragile_end_wide.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p26_fragile_end_wide.png |
 | P26 | Share image: neoclouds vs fibre builders, capex ÷ revenue (tall) | `report/figures/p26_fragile_end_tall.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/p26_fragile_end_tall.png |
+| S1 | GPU rental list prices (A100, H100, B200) at Lambda, CoreWeave, RunPod, 2022–2026 | `report/figures/s1_gpu_rental_prices.png` | https://johnpospisil.github.io/ai-capex-bubble/figures/s1_gpu_rental_prices.html |
