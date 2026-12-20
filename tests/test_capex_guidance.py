@@ -63,3 +63,10 @@ def test_published_tables_cited_and_consistent():
     x = t[t.implied_per_quarter_busd.notna()]
     rest = 4 - x.quarters_reported
     assert ((x.guide_mid_busd - x.ytd_busd) / rest).round(2).sub(x.implied_per_quarter_busd).abs().max() < 0.02
+
+
+@pytest.mark.sources
+def test_fixed_ciks_match_sec():
+    from acb.ingest import sec_client
+    m = sec_client.company_tickers()
+    assert {t: m[t] for t in cg.TICKERS} == cg.CIK

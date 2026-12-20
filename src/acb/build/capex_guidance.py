@@ -151,13 +151,18 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+# SEC company numbers, fixed so that source links can be built without SEC access (CI, fresh clones)
+CIK = {"MSFT": 789019, "GOOGL": 1652044, "AMZN": 1018724, "META": 1326801, "ORCL": 1341439,
+       "CRWV": 1769628, "NBIS": 1513845}
+
+
 def exhibit_url(ticker: str, accn: str, doc: str) -> str:
-    cik = sec_client.company_tickers()[ticker]
+    cik = CIK[ticker]
     return f"{ARCHIVES}/{cik}/{accn.replace('-', '')}/{doc}"
 
 
 def exhibit_text(ticker: str, accn: str, doc: str) -> str:
-    cik = sec_client.company_tickers()[ticker]
+    cik = CIK[ticker]
     nd = accn.replace("-", "")
     return html_to_text(sec_client.fetch(f"{ARCHIVES}/{cik}/{nd}/{doc}", SEC_CACHE / "exhibits" / str(cik) / f"{nd}_{doc}"))
 
@@ -183,7 +188,7 @@ def verify() -> list[str]:
 
 def _release_exhibits(ticker: str, since: str = SCAN_SINCE) -> list[tuple[str, str, str]]:
     """(filed, accn, doc) for every exhibit of an earnings 8-K (Item 2.02) or a 6-K."""
-    cik = sec_client.company_tickers()[ticker]
+    cik = CIK[ticker]
     f = edgar_text.filings(cik)
     f = f[(f.filingDate >= since) & (((f.form == "8-K") & f["items"].fillna("").str.contains("2.02"))
                                      | (f.form == "6-K"))]
