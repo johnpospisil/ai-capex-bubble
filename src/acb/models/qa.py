@@ -208,6 +208,16 @@ def claims() -> pd.DataFrame:
         "count", "docs/s2_capex_tracker.md")
     add("S2", "Meta 2025 capex incl. finance-lease principal (US$B; release prints $72.22B)", 72.22,
         cg["meta_2025_actual"], 0.01, "US$B", "docs/s2_capex_tracker.md")
+    # S3: the AI labs (Anthropic and SpaceX filings; OpenAI announcements, press and suppliers' filings)
+    lab = ai_lab_checks()
+    add("S3", "Anthropic: compute commitments ÷ annualised Q3 2026 revenue", 13.3, lab["ant_commit_x_rev"], 0.05, "×",
+        "docs/s3_ai_labs.md")
+    add("S3", "xAI (SpaceX AI segment): capex ÷ revenue, Jan-Sep 2026", 3.7, lab["xai_capex_x_rev"], 0.05, "×",
+        "docs/s3_ai_labs.md")
+    add("S3", "OpenAI: compute commitments disclosed in its suppliers' filings (US$B)", 410, lab["oai_filed_busd"], 0.5,
+        "US$B", "docs/s3_ai_labs.md")
+    add("S3", "SpaceX's largest AI customer: share of its AI-segment revenue, Q3 2026", 0.67, lab["xai_top_customer"],
+        0.005, "ratio", "docs/s3_ai_labs.md")
     return pd.DataFrame(rows)
 
 
@@ -229,6 +239,23 @@ def capex_guidance_checks() -> dict[str, float]:
             "meta_updates": len(upd), "meta_raised": int((upd > 0).sum()), "statements": len(g),
             "meta_2025_actual": float(q[(q.ticker == "META") & (q.end.dt.year == 2025)]
                                       [["capex", "fin_lease_principal"]].sum().sum() / 1e3)}
+
+
+def ai_lab_checks() -> dict[str, float]:
+    """S3, recomputed from the cited financials table and deals.csv, not from ai_labs_summary.csv."""
+    f = pd.read_csv(REFERENCE / "ai_lab_financials.csv")
+
+    def v(lab: str, metric: str, period: str) -> float:
+        return float(f[(f.lab == lab) & (f.metric == metric) & (f.period == period)].value_musd.iloc[0])
+
+    d = pd.read_csv(REFERENCE / "deals.csv")
+    oai = d[(d.payer == "OpenAI") & (d.deal_type == "compute_contract") & (d.disclosure == "disclosed in filing")]
+    spacex_q3 = 14_575  # SpaceX consolidated revenue, Q3 2026 (10-Q segment table, the same row as the AI segment's)
+    return {"ant_commit_x_rev": v("Anthropic", "commitments_total", "2026-09-30") / (v("Anthropic", "revenue", "2026Q3") * 4),
+            "xai_capex_x_rev": v("xAI", "capex", "9M2026") / v("xAI", "revenue", "9M2026"),
+            "oai_filed_busd": oai.size_musd.sum() / 1e3,
+            "xai_top_customer": v("xAI", "customer_revenue_share", "2026Q3") / 100 * spacex_q3
+            / v("xAI", "revenue", "2026Q3")}
 
 
 def gpu_price_changes() -> pd.DataFrame:

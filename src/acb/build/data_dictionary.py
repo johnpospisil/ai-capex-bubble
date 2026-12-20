@@ -40,6 +40,18 @@ class FileDoc:
     columns: dict[str, str] | None = None  # file-specific column meanings (override COMMON)
 
 
+_S3_SOURCE = ("Anthropic 424B4 prospectus; SpaceX 424B4 and 10-Q; Microsoft 10-Q (SEC EDGAR); OpenAI announcements"
+              " and press reports, read from Internet Archive copies.")
+_S3_COLS = {
+    "lab": "AI lab: OpenAI, Anthropic or xAI (xAI = SpaceX's AI segment since the Feb 2026 merger).",
+    "note": "Caveat or detail for the row.",
+    "source_kind": "SEC filing, company announcement or press report.",
+    "source_url": "Filing URL on SEC EDGAR, or the Internet Archive copy of the web page.",
+    "source_note": "Which filing or page, and its date.",
+    "quote": "Text quoted from the source; checked automatically against the cached filing or archived page.",
+}
+
+
 # ------------------------------------------------------------------ columns shared by several files
 COMMON: dict[str, str] = {
     "ticker": "Stock ticker of the company (AI-era panel).",
@@ -625,6 +637,56 @@ FILES: dict[str, FileDoc] = {
          "actual_vs_last_mid": "actual_busd ÷ last midpoint − 1.",
          "within_last_range": "True if the actual fell within the last written range.",
          "basis": "The company's capex definition used for guidance and actuals."}),
+    **{name: FileDoc(title, grain, about, _S3_SOURCE, "S3. AI labs", {**_S3_COLS, **cols})
+       for name, (title, grain, about, cols) in {
+        "ai_lab_funding.csv": (
+            "AI labs: money raised (cited)", "one funding round or issue",
+            ("Equity rounds, IPOs and parent-company debt of OpenAI, Anthropic and xAI since 2024 (Anthropic and xAI"
+            " from SEC filings; OpenAI from its own announcements). xAI's 2026 rows are SpaceX's, which owns xAI."),
+            {"date": "Month the round closed (YYYY-MM), or year where the filing gives only the year.",
+             "round": "Round or instrument.", "amount_musd": "Amount raised, US$ millions (net for IPOs).",
+             "post_money_valuation_busd": "Post-money valuation, US$ billions, only where the source states it."}),
+        "ai_lab_commitments.csv": (
+            "AI labs: compute commitments by supplier (cited)", "lab × supplier agreement",
+            ("Multi-year compute and infrastructure commitments by counterparty. Anthropic: its prospectus. OpenAI:"
+            " the contracts in deals.csv (mostly its suppliers' filings; Oracle's $300B reported). xAI: SpaceX's"
+            " company-wide total (xAI mainly builds rather than rents)."),
+            {"counterparty": "Supplier (or 'All suppliers' for a company-wide total).",
+             "amount_musd": "Committed spend, US$ millions.",
+             "basis": "How the amount is stated: at least, up to, about, more than, stated.",
+             "term": "Period the commitment runs over, as stated.",
+             "in_stated_total": "True if the amount is part of the lab's stated commitments total.",
+             "deal_id": "Row id in deals.csv (OpenAI rows)."}),
+        "ai_lab_financials.csv": (
+            "AI labs: revenue, operating income, capex, commitments, cash (cited)", "lab × metric × period",
+            ("Anthropic from its IPO prospectus; xAI as SpaceX's AI segment (which also holds X) from SpaceX's"
+            " prospectus and 10-Q; OpenAI's revenue run rates from its announcements and press reports, and"
+            " Microsoft's revenue from OpenAI from Microsoft's 10-Q."),
+            {"metric": "What the value measures (see metric_description).",
+             "period": "FY2025, 9M2026 (Jan-Sep), 2026Q3, or the as-of date (YYYY-MM-DD) for stocks and run rates.",
+             "value_musd": "Value, US$ millions (customer_revenue_share: percent).",
+             "metric_description": "Plain-language meaning of the metric."}),
+        "ai_labs_summary.csv": (
+            "AI labs: revenue, commitments, money raised and capex compared", "lab",
+            ("One row per lab: annual revenue (latest quarter × 4 where filed; else the latest reported run rate),"
+            " compute commitments and their multiple of revenue, money raised since 2024, capex ÷ revenue."),
+            {"revenue_basis": "How annual_revenue_musd is measured.",
+             "revenue_kind": "Source kind of the revenue figure.",
+             "commitments_musd": "Total compute commitments as stated, US$ millions.",
+             "commitments_basis": "What the commitments figure covers.",
+             "commitments_kind": "Source kind of the commitments figure.",
+             "commitments_next_12m_musd": "Commitments due in the next 12 months, US$ millions (Anthropic only).",
+             "capex_9m2026_musd": "Capex, January-September 2026, US$ millions.",
+             "revenue_9m2026_musd": "Revenue, January-September 2026, US$ millions.",
+             "operating_income_9m2026_musd": "Operating income, January-September 2026, US$ millions.",
+             "commitments_in_filings_musd": "Commitments disclosed in SEC filings (OpenAI: its suppliers'), US$M.",
+             "commitments_by_supplier_musd": "Sum of the supplier rows in ai_lab_commitments.csv inside the total.",
+             "annual_revenue_musd": "Annual revenue as described in revenue_basis, US$ millions.",
+             "commitments_x_revenue": "commitments_musd ÷ annual_revenue_musd.",
+             "commitments_in_filings_x_revenue": "commitments_in_filings_musd ÷ annual_revenue_musd.",
+             "raised_since_2024_musd": "Sum of ai_lab_funding.csv rows dated 2024 or later, US$ millions.",
+             "capex_x_revenue_9m2026": "capex_9m2026_musd ÷ revenue_9m2026_musd."}),
+    }.items()},
     "xbrl_fact_exclusions.csv": FileDoc(
         "XBRL facts left out as filer tagging errors (cited)", "one fact",
         "Facts a company tagged wrongly (e.g. one line of a table tagged as the total), each checked against the "

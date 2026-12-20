@@ -51,7 +51,7 @@ CC BY 4.0 licence. The code that builds them is in the [repository](https://gith
 | **Required AI revenue, latest quarter**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_latest.csv"><code class="wrap">required_<wbr>revenue_<wbr>latest.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_latest.parquet) | scenario | 108 | Every scenario at Q3 2026, with the lease layer and the comparison with cloud revenue. |
 | **Revenue comparators**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_comparators.csv"><code class="wrap">required_<wbr>revenue_<wbr>comparators.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/required_revenue_comparators.parquet) | calendar quarter | 31 | Cloud revenue and revenue added since 2022, the yardsticks for the required revenue. |
 | **Cloud segment revenue**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/cloud_revenue_quarterly.csv"><code class="wrap">cloud_<wbr>revenue_<wbr>quarterly.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/cloud_revenue_quarterly.parquet) | company × calendar quarter | 95 | Microsoft Cloud, Google Cloud, AWS and Oracle Cloud Infrastructure revenue from dimensional XBRL facts. |
-| **QA: headline claims recomputed**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.csv"><code class="wrap">qa_<wbr>claims.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.parquet) | claim | 38 | Every headline number in the report, recomputed independently and compared with the stated value. |
+| **QA: headline claims recomputed**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.csv"><code class="wrap">qa_<wbr>claims.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_claims.parquet) | claim | 42 | Every headline number in the report, recomputed independently and compared with the stated value. |
 | **QA: data completeness**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_data_quality.csv"><code class="wrap">qa_<wbr>data_<wbr>quality.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_data_quality.parquet) | company × concept | 70 | Expected vs present quarters for each core concept, and negative values where none should be. |
 | **QA: double-counting checks**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_double_counting.csv"><code class="wrap">qa_<wbr>double_<wbr>counting.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_double_counting.parquet) | check | 5 | Places where the same dollars could be counted twice (e.g. Nvidia revenue is hyperscaler capex) and how the report handles each. |
 | **QA: first-reported vs latest values**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_first_vs_latest.csv"><code class="wrap">qa_<wbr>first_<wbr>vs_<wbr>latest.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_first_vs_latest.parquet) | fiscal year | 11 | Hyperscaler ratios using values as first reported vs after later restatements. |
@@ -67,6 +67,7 @@ CC BY 4.0 licence. The code that builds them is in the [repository](https://gith
 | **QA: telecom survivorship**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_survivorship.csv"><code class="wrap">qa_<wbr>survivorship.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/qa_survivorship.parquet) | telecom group × fiscal year | 50 | How many telecom companies report each year, and the ratios on the companies present. |
 | **Capex so far vs latest written guidance, fiscal year in progress**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/capex_tracker.csv"><code class="wrap">capex_<wbr>tracker.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/capex_tracker.parquet) | company | 7 | For each hyperscaler and neocloud: capex reported so far in the fiscal year in progress (all quarters filed, not cut at the report's window), on the company's own capex definition, against its latest written full-year guidance, and the average a quarter the rest of the year needs to reach it. |
 | **Written capex guidance vs the outcome, finished fiscal years**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/capex_guidance_vs_actual.csv"><code class="wrap">capex_<wbr>guidance_<wbr>vs_<wbr>actual.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/capex_guidance_vs_actual.parquet) | company × fiscal year | 5 | First and last written full-year guidance for each finished fiscal year, against the capex the company reported for the year, on its own capex definition. |
+| **AI labs: revenue, commitments, money raised and capex compared**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/ai_labs_summary.csv"><code class="wrap">ai_<wbr>labs_<wbr>summary.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/processed/ai_labs_summary.parquet) | lab | 3 | One row per lab: annual revenue (latest quarter × 4 where filed; else the latest reported run rate), compute commitments and their multiple of revenue, money raised since 2024, capex ÷ revenue. |
 
 ## Hand-curated, every value cited (`data/reference/`)
 
@@ -87,6 +88,9 @@ CC BY 4.0 licence. The code that builds them is in the [repository](https://gith
 | **Nebius quarterly figures (cited)**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/nebius_quarterly.csv"><code class="wrap">nebius_<wbr>quarterly.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/nebius_quarterly.parquet) | concept × quarter | 41 | Nebius files annual XBRL only (20-F), so its quarters come from the 6-K earnings releases. |
 | **GPU rental list prices over time (cited)**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/gpu_rental_prices.csv"><code class="wrap">gpu_<wbr>rental_<wbr>prices.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/gpu_rental_prices.parquet) | provider × GPU × month | 310 | On-demand list price per GPU-hour at Lambda, CoreWeave and RunPod for A100 80GB, H100 SXM, H200 and B200, read from monthly Internet Archive copies of their public price pages. List prices for hourly capacity, not contract prices. CoreWeave's a-la-carte prices (2022–24) include the vCPU and RAM its 2025 node gives each GPU, so the series compares like with like. |
 | **Full-year capex guidance written in earnings releases (cited)**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/capex_guidance.csv"><code class="wrap">capex_<wbr>guidance.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/capex_guidance.parquet) | one guidance statement × fiscal year | 28 | Every full-year capex guidance figure the companies wrote into earnings releases filed with the SEC since 2023 (8-K Ex. 99; Nebius 6-K letters), each quoted and checked against the filing. Guidance given only on earnings calls is not included (Microsoft gives none in writing). |
+| **AI labs: money raised (cited)**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/ai_lab_funding.csv"><code class="wrap">ai_<wbr>lab_<wbr>funding.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/ai_lab_funding.parquet) | one funding round or issue | 13 | Equity rounds, IPOs and parent-company debt of OpenAI, Anthropic and xAI since 2024 (Anthropic and xAI from SEC filings; OpenAI from its own announcements). xAI's 2026 rows are SpaceX's, which owns xAI. |
+| **AI labs: compute commitments by supplier (cited)**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/ai_lab_commitments.csv"><code class="wrap">ai_<wbr>lab_<wbr>commitments.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/ai_lab_commitments.parquet) | lab × supplier agreement | 17 | Multi-year compute and infrastructure commitments by counterparty. Anthropic: its prospectus. OpenAI: the contracts in deals.csv (mostly its suppliers' filings; Oracle's $300B reported). xAI: SpaceX's company-wide total (xAI mainly builds rather than rents). |
+| **AI labs: revenue, operating income, capex, commitments, cash (cited)**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/ai_lab_financials.csv"><code class="wrap">ai_<wbr>lab_<wbr>financials.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/ai_lab_financials.parquet) | lab × metric × period | 42 | Anthropic from its IPO prospectus; xAI as SpaceX's AI segment (which also holds X) from SpaceX's prospectus and 10-Q; OpenAI's revenue run rates from its announcements and press reports, and Microsoft's revenue from OpenAI from Microsoft's 10-Q. |
 | **XBRL facts left out as filer tagging errors (cited)**<br><a href="https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/xbrl_fact_exclusions.csv"><code class="wrap">xbrl_<wbr>fact_<wbr>exclusions.csv</code></a> · [Parquet](https://github.com/johnpospisil/ai-capex-bubble/raw/main/data/reference/xbrl_fact_exclusions.parquet) | one fact | 2 | Facts a company tagged wrongly (e.g. one line of a table tagged as the total), each checked against the filing's printed table; the panel build skips them. |
 
 ## Concepts in the company panel
@@ -955,6 +959,32 @@ First and last written full-year guidance for each finished fiscal year, against
 | `within_last_range` | bool | True if the actual fell within the last written range. |
 | `basis` | str | The company's capex definition used for guidance and actuals. |
 
+### `ai_labs_summary.csv` — AI labs: revenue, commitments, money raised and capex compared
+
+One row per lab: annual revenue (latest quarter × 4 where filed; else the latest reported run rate), compute commitments and their multiple of revenue, money raised since 2024, capex ÷ revenue.
+
+*One row:* lab. *Source:* Anthropic 424B4 prospectus; SpaceX 424B4 and 10-Q; Microsoft 10-Q (SEC EDGAR); OpenAI announcements and press reports, read from Internet Archive copies. *Used in:* S3. AI labs.
+
+| Column | Type | Description |
+|---|---|---|
+| `lab` | str | AI lab: OpenAI, Anthropic or xAI (xAI = SpaceX's AI segment since the Feb 2026 merger). |
+| `revenue_basis` | str | How annual_revenue_musd is measured. |
+| `revenue_kind` | str | Source kind of the revenue figure. |
+| `commitments_musd` | float64 | Total compute commitments as stated, US$ millions. |
+| `commitments_basis` | str | What the commitments figure covers. |
+| `commitments_kind` | str | Source kind of the commitments figure. |
+| `commitments_next_12m_musd` | float64 | Commitments due in the next 12 months, US$ millions (Anthropic only). |
+| `capex_9m2026_musd` | float64 | Capex, January-September 2026, US$ millions. |
+| `revenue_9m2026_musd` | float64 | Revenue, January-September 2026, US$ millions. |
+| `operating_income_9m2026_musd` | float64 | Operating income, January-September 2026, US$ millions. |
+| `commitments_in_filings_musd` | float64 | Commitments disclosed in SEC filings (OpenAI: its suppliers'), US$M. |
+| `commitments_by_supplier_musd` | float64 | Sum of the supplier rows in ai_lab_commitments.csv inside the total. |
+| `annual_revenue_musd` | float64 | Annual revenue as described in revenue_basis, US$ millions. |
+| `commitments_x_revenue` | float64 | commitments_musd ÷ annual_revenue_musd. |
+| `commitments_in_filings_x_revenue` | float64 | commitments_in_filings_musd ÷ annual_revenue_musd. |
+| `raised_since_2024_musd` | float64 | Sum of ai_lab_funding.csv rows dated 2024 or later, US$ millions. |
+| `capex_x_revenue_9m2026` | float64 | capex_9m2026_musd ÷ revenue_9m2026_musd. |
+
 ### `telecom_financials.csv` — Telecom financials, 1995-2002 (cited)
 
 Annual figures for the 18 telecom-era companies read from their 10-Ks, each with the statement line quoted, plus a second, independent check against the next year's 10-K.
@@ -1282,6 +1312,65 @@ Every full-year capex guidance figure the companies wrote into earnings releases
 | `source_note` | str | Where in the source the value sits (statement, note, page or section). |
 | `change_busd` | float64 | Change in the midpoint from the previous written statement for the same year (or from the prior range quoted), US$ billions. |
 | `change` | str | `first`, `raised`, `lowered` or `unchanged`, from change_busd. |
+
+### `ai_lab_funding.csv` — AI labs: money raised (cited)
+
+Equity rounds, IPOs and parent-company debt of OpenAI, Anthropic and xAI since 2024 (Anthropic and xAI from SEC filings; OpenAI from its own announcements). xAI's 2026 rows are SpaceX's, which owns xAI.
+
+*One row:* one funding round or issue. *Source:* Anthropic 424B4 prospectus; SpaceX 424B4 and 10-Q; Microsoft 10-Q (SEC EDGAR); OpenAI announcements and press reports, read from Internet Archive copies. *Used in:* S3. AI labs.
+
+| Column | Type | Description |
+|---|---|---|
+| `lab` | str | AI lab: OpenAI, Anthropic or xAI (xAI = SpaceX's AI segment since the Feb 2026 merger). |
+| `date` | str | Month the round closed (YYYY-MM), or year where the filing gives only the year. |
+| `round` | str | Round or instrument. |
+| `amount_musd` | float64 | Amount raised, US$ millions (net for IPOs). |
+| `post_money_valuation_busd` | float64 | Post-money valuation, US$ billions, only where the source states it. |
+| `note` | str | Caveat or detail for the row. |
+| `quote` | str | Text quoted from the source; checked automatically against the cached filing or archived page. |
+| `source_kind` | str | SEC filing, company announcement or press report. |
+| `source_url` | str | Filing URL on SEC EDGAR, or the Internet Archive copy of the web page. |
+| `source_note` | str | Which filing or page, and its date. |
+
+### `ai_lab_commitments.csv` — AI labs: compute commitments by supplier (cited)
+
+Multi-year compute and infrastructure commitments by counterparty. Anthropic: its prospectus. OpenAI: the contracts in deals.csv (mostly its suppliers' filings; Oracle's $300B reported). xAI: SpaceX's company-wide total (xAI mainly builds rather than rents).
+
+*One row:* lab × supplier agreement. *Source:* Anthropic 424B4 prospectus; SpaceX 424B4 and 10-Q; Microsoft 10-Q (SEC EDGAR); OpenAI announcements and press reports, read from Internet Archive copies. *Used in:* S3. AI labs.
+
+| Column | Type | Description |
+|---|---|---|
+| `lab` | str | AI lab: OpenAI, Anthropic or xAI (xAI = SpaceX's AI segment since the Feb 2026 merger). |
+| `counterparty` | str | Supplier (or 'All suppliers' for a company-wide total). |
+| `amount_musd` | float64 | Committed spend, US$ millions. |
+| `basis` | str | How the amount is stated: at least, up to, about, more than, stated. |
+| `term` | str | Period the commitment runs over, as stated. |
+| `in_stated_total` | bool | True if the amount is part of the lab's stated commitments total. |
+| `note` | str | Caveat or detail for the row. |
+| `quote` | str | Text quoted from the source; checked automatically against the cached filing or archived page. |
+| `deal_id` | str | Row id in deals.csv (OpenAI rows). |
+| `source_kind` | str | SEC filing, company announcement or press report. |
+| `source_url` | str | Filing URL on SEC EDGAR, or the Internet Archive copy of the web page. |
+| `source_note` | str | Which filing or page, and its date. |
+
+### `ai_lab_financials.csv` — AI labs: revenue, operating income, capex, commitments, cash (cited)
+
+Anthropic from its IPO prospectus; xAI as SpaceX's AI segment (which also holds X) from SpaceX's prospectus and 10-Q; OpenAI's revenue run rates from its announcements and press reports, and Microsoft's revenue from OpenAI from Microsoft's 10-Q.
+
+*One row:* lab × metric × period. *Source:* Anthropic 424B4 prospectus; SpaceX 424B4 and 10-Q; Microsoft 10-Q (SEC EDGAR); OpenAI announcements and press reports, read from Internet Archive copies. *Used in:* S3. AI labs.
+
+| Column | Type | Description |
+|---|---|---|
+| `lab` | str | AI lab: OpenAI, Anthropic or xAI (xAI = SpaceX's AI segment since the Feb 2026 merger). |
+| `metric` | str | What the value measures (see metric_description). |
+| `period` | str | FY2025, 9M2026 (Jan-Sep), 2026Q3, or the as-of date (YYYY-MM-DD) for stocks and run rates. |
+| `value_musd` | float64 | Value, US$ millions (customer_revenue_share: percent). |
+| `metric_description` | str | Plain-language meaning of the metric. |
+| `note` | str | Caveat or detail for the row. |
+| `quote` | str | Text quoted from the source; checked automatically against the cached filing or archived page. |
+| `source_kind` | str | SEC filing, company announcement or press report. |
+| `source_url` | str | Filing URL on SEC EDGAR, or the Internet Archive copy of the web page. |
+| `source_note` | str | Which filing or page, and its date. |
 
 ### `xbrl_fact_exclusions.csv` — XBRL facts left out as filer tagging errors (cited)
 

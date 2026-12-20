@@ -206,6 +206,37 @@ Several of the largest AI deals send money from a supplier to a customer that th
 
 27 of the 39 deals are disclosed in filings, and each quote is checked against the filing. The other 12 are company announcements or press reports and are labelled as such.
 
+### The AI labs: what their own filings now show
+
+Two of the three largest AI labs now file with the SEC. **Anthropic** listed in November 2026. **xAI** has been part of SpaceX since February 2026, and SpaceX listed in June 2026; it reports xAI as its AI segment, which also includes X (formerly Twitter). **OpenAI** is still private. Its figures below are its own announcements, press reports (labelled) and what its suppliers and investors disclose.
+
+::: {.column-page}
+![The AI labs' revenue, money raised, capex and compute commitments, and Anthropic's quarterly revenue against the commitments it must pay over the next year.](figures/s3_ai_labs.png){fig-alt="Left: bars in US$ billions. Anthropic: revenue $68B a year at its Q3 2026 rate, capex $0.9B in January to September 2026, $232B raised since 2024, compute commitments $901B (13 times revenue). OpenAI, mostly from its own statements and press reports: revenue $50B (September run rate), capex not disclosed, $169B raised, commitments $1.4 trillion (28 times revenue), of which $410B is in its suppliers' filings (8 times). xAI: revenue $30B a year, capex $40B (3.7 times revenue), $130B raised including SpaceX's IPO and bonds, SpaceX's commitments $38B. Right: Anthropic's quarterly revenue rises from $0.4B in Q1 2025 to $17.0B in Q3 2026, just below the $17.7B a quarter of commitments due in the next 12 months."}
+:::
+
+[Interactive chart](figures/s3_ai_labs.html) · [Data](figures/s3_ai_labs.csv)
+
+- **Anthropic has committed about $901B to compute, 13 times its revenue.** The commitments run to 2045; the revenue is its Q3 2026 rate ($68B a year). $70.7B falls due in the 12 months after September 2026, about what it brings in at its Q3 pace. Its quarterly revenue is up about twelvefold in a year, from $1.4B to $17.0B. Before its IPO raised about $105B, it held $132B in cash and short-term investments.
+- **Anthropic rents its compute rather than building it.** Its capex was only $0.9B in January to September 2026. Its largest commitments:
+  - Broadcom equipment leases: $161B
+  - Google: $121B
+  - xAI: up to $121B
+  - Amazon: $110B
+  - Microsoft: $47B
+  - Nscale: $45B
+  - Lambda: $41B
+
+  These are the same contracts that show up in its suppliers' backlogs elsewhere in this report.
+- **xAI builds its compute.** SpaceX's AI segment spent $40.0B on capex in January to September 2026, **3.7 times** its revenue ($10.9B). That is about the neoclouds' 3.8 times and nearly double the fibre builders' 2000 peak of 2.0 times. In Q3 alone capex was 2.2 times revenue, and the segment made a small operating profit ($0.4B), after losing $6.4B in 2025.
+- **The labs also sell to each other.** One customer, which SpaceX does not name, brought in 34.5% of SpaceX's Q3 revenue: about $5.0B, or two-thirds of its AI segment's revenue. Anthropic's filing shows it agreed to buy up to $120.5B of compute from xAI, about $3.1B a month once all capacity is delivered (expected December 2026).
+- **OpenAI's commitments are 8 to 28 times its revenue.** Its chief executive put them at about $1.4T over eight years in November 2025. That is 28 times the September 2026 run rate of almost $50B a year it reportedly gave investors (one source). The part its suppliers disclose in their own filings is $410B, 8 times that run rate. Microsoft, which owns about 24% of OpenAI, booked $10.0B of revenue from OpenAI in Q3 2026 alone, including revenue-sharing payments.
+- **Money raised since 2024:**
+  - Anthropic: $232B, including its IPO (filed).
+  - OpenAI: $169B (its announcements). A reported further $11B in November 2026 is not counted, because no archived copy of the report could be checked.
+  - xAI: $130B. This includes SpaceX's IPO and bonds, which fund all of SpaceX.
+
+These are commitments, not forecasts. Some can be cancelled or depend on the supplier delivering capacity: about $35B of Anthropic's Lambda agreement can currently be ended by either party. None of this says the labs will or will not meet them.
+
 ## 7. The revenue gap
 
 How much revenue does the capital already bought need? A data centre earns its keep only if its revenue covers its running costs, the wear on its equipment (depreciation) and a normal return on the money tied up (the cost of capital).
@@ -228,7 +259,7 @@ On those assumptions, **the capex bought so far would need about $259B a year of
 - **Cloud revenue** (Microsoft Cloud, Google Cloud, AWS, Oracle Cloud Infrastructure): **$506B** in the last twelve months.
 - **Revenue added since 2022:** **$416B**. This is the generous yardstick. It credits all cloud growth and all of Meta's growth (through ads) to AI. The central requirement is below it. Cloud growth alone is $291B, also above the central requirement.
 - **AI revenue the companies disclose:** Microsoft's AI business at a $37B run rate and AWS's at more than $25B. Together that is **$62B**, about **a quarter** of the central requirement.
-- **AI labs' run rates** (press reports): OpenAI $20B at the end of 2025, Anthropic more than $65B by July 2026. Much of this money is paid *to* the clouds, so it is not extra revenue on top of theirs.
+- **AI labs' run rates** (press reports): OpenAI $20B at the end of 2025, Anthropic more than $65B by July 2026. Since then Anthropic's filing shows $17.0B of revenue in Q3 2026 ($68B a year), and OpenAI reportedly told investors almost $50B a year in September ([the AI labs](#the-ai-labs-what-their-own-filings-now-show)). Much of this money is paid *to* the clouds, so it is not extra revenue on top of theirs.
 - **A test that needs no margin assumption:** before tax, the capital charge alone is about $130B a year. The hyperscalers' EBITDA has risen by $417B since 2022, from $296B to $712B.
 
 **A backward-looking check: are profits growing with the capex?** The hyperscalers' EBITDA has risen by $417B a year since 2022, while they have spent $1,454B on capex since the start of 2023. Each dollar of capex has come with about **29 cents** of extra yearly EBITDA, or **57 cents** counting only the capex spent at least a year earlier, which is more likely to be in service. The telecom carriers at the same stage (1996 to 1999) showed 34% and 66%, but their profits include the companies they bought (MCI, TCI, MediaOne). By 2000 their return had fallen to 20%. Both figures credit all profit growth to the capex, including growth that has nothing to do with AI, such as Meta's ads.

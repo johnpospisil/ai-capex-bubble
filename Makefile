@@ -25,6 +25,7 @@ build:  ## Standardise tags, build panels and reference tables
 	uv run python -m acb.build.server_assets
 	uv run python -m acb.build.gpu_prices
 	uv run python -m acb.build.capex_guidance
+	uv run python -m acb.build.ai_labs
 
 models:  ## Ratios (P14), hero (P15), depreciation sensitivity (P16), required revenue (P17), review changes (P23)
 	uv run python -m acb.models.ratios

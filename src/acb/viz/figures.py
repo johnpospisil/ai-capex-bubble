@@ -1584,6 +1584,108 @@ def guidance_history() -> list[Path]:
     return save(fig, "s2_guidance_history", width=1400, height=820)
 
 
+def ai_labs() -> list[Path]:
+    """S3: the AI labs' revenue, money raised, compute commitments and capex; Anthropic's revenue vs commitments due."""
+    s = pd.read_csv(PROCESSED / "ai_labs_summary.csv").set_index("lab")
+    fin = pd.read_csv(REFERENCE / "ai_lab_financials.csv")
+    labs = ["Anthropic", "OpenAI", "xAI"]
+    measures = [  # (column, label, colour)
+        ("annual_revenue_musd", "Revenue, annualised", CATEGORICAL[0]),
+        ("capex_9m2026_musd", "Capex, Jan–Sep 2026", CATEGORICAL[3]),
+        ("raised_since_2024_musd", "Money raised since 2024", CATEGORICAL[1]),
+        ("commitments_musd", "Compute commitments", CATEGORICAL[2]),
+    ]
+    filed = {  # is the value from an SEC filing?
+        ("OpenAI", "annual_revenue_musd"): False, ("OpenAI", "raised_since_2024_musd"): False,
+        ("OpenAI", "commitments_musd"): False,
+    }
+    rows = []
+    for lab in labs:
+        for col, label, colour in measures:
+            v = s.loc[lab, col]
+            rows.append(dict(lab=lab, measure=label, value_busd=None if pd.isna(v) else v / 1000,
+                             from_filing=filed.get((lab, col), True), colour=colour))
+    d = pd.DataFrame(rows)
+    q = fin[(fin.lab == "Anthropic") & (fin.metric == "revenue") & fin.period.str.match(r"^\d{4}Q\d$")].copy()
+    due_q = s.loc["Anthropic", "commitments_next_12m_musd"] / 4 / 1000
+    out = pd.concat([d.drop(columns="colour"), q.assign(measure="Anthropic quarterly revenue",
+                                                        value_busd=q.value_musd / 1000, from_filing=True)
+                     [["lab", "measure", "period", "value_busd", "from_filing"]]], ignore_index=True)
+    out.to_csv(FIGURES / "s3_ai_labs.csv", index=False)
+
+    fig = make_subplots(rows=1, cols=2, column_widths=[0.6, 0.4], horizontal_spacing=0.1,
+                        subplot_titles=["<b>Revenue, money raised, capex and commitments</b> (US$ billion)",
+                                        "<b>Anthropic: revenue a quarter vs commitments due</b>"])
+    for col, label, colour in measures:
+        sub = d[d.measure == label]
+        y = [[r.lab for r in sub.itertuples()], [label] * len(sub)]
+        fig.add_trace(go.Bar(
+            x=sub.value_busd, y=y, orientation="h", name=label, marker_color=colour,
+            marker_line=dict(color=colour, width=1),
+            marker_pattern=dict(shape=["" if f else "/" for f in sub.from_filing], fgcolor=LIGHT["surface"],
+                                fillmode="overlay", solidity=0.4, size=8),
+            hovertemplate="%{y}: $%{x:,.1f}B<extra></extra>"), row=1, col=1)
+    oai_filed = s.loc["OpenAI", "commitments_in_filings_musd"] / 1000
+    fig.add_trace(go.Bar(x=[oai_filed], y=[["OpenAI"], ["Compute commitments"]], orientation="h",
+                         marker_color=CATEGORICAL[2], showlegend=False,
+                         hovertemplate=f"OpenAI: ${oai_filed:,.0f}B disclosed in its suppliers' filings<extra></extra>"),
+                  row=1, col=1)
+    fig.add_trace(go.Bar(x=[0], y=[["Anthropic"], ["Revenue, annualised"]], name="Hatched: not from an SEC filing "
+                         "(company statement or press report)", marker_color=LIGHT["ink2"], hoverinfo="skip",
+                         marker_pattern=dict(shape="/", fgcolor=LIGHT["surface"], fillmode="overlay", solidity=0.4,
+                                             size=8)), row=1, col=1)
+    text = {
+        ("Anthropic", "Revenue, annualised"): f"&#36;{s.loc['Anthropic', 'annual_revenue_musd'] / 1000:.0f}B (Q3 × 4)",
+        ("Anthropic", "Capex, Jan–Sep 2026"): f"&#36;{s.loc['Anthropic', 'capex_9m2026_musd'] / 1000:.1f}B: rents "
+                                               "and leases its compute",
+        ("Anthropic", "Compute commitments"): f"&#36;{s.loc['Anthropic', 'commitments_musd'] / 1000:.0f}B, "
+                                              f"<b>{s.loc['Anthropic', 'commitments_x_revenue']:.0f}×</b> revenue",
+        ("OpenAI", "Revenue, annualised"): f"&#36;{s.loc['OpenAI', 'annual_revenue_musd'] / 1000:.0f}B (Sep run rate, "
+                                           "reported)",
+        ("OpenAI", "Capex, Jan–Sep 2026"): "not disclosed",
+        ("OpenAI", "Compute commitments"): f"&#36;{s.loc['OpenAI', 'commitments_musd'] / 1e6:.1f}T (CEO, Nov 2025), "
+                                           f"<b>{s.loc['OpenAI', 'commitments_x_revenue']:.0f}×</b>; solid: "
+                                           f"&#36;{oai_filed:.0f}B in suppliers' filings, "
+                                           f"<b>{s.loc['OpenAI', 'commitments_in_filings_x_revenue']:.0f}×</b>",
+        ("xAI", "Revenue, annualised"): f"&#36;{s.loc['xAI', 'annual_revenue_musd'] / 1000:.0f}B (AI segment, Q3 × 4)",
+        ("xAI", "Capex, Jan–Sep 2026"): f"&#36;{s.loc['xAI', 'capex_9m2026_musd'] / 1000:.0f}B, "
+                                        f"<b>{s.loc['xAI', 'capex_x_revenue_9m2026']:.1f}×</b> its revenue",
+        ("xAI", "Compute commitments"): f"&#36;{s.loc['xAI', 'commitments_musd'] / 1000:.0f}B (SpaceX, all "
+                                        "businesses): builds rather than rents",
+    }
+    for r in d.itertuples():
+        v = 0 if pd.isna(r.value_busd) else r.value_busd
+        t = text.get((r.lab, r.measure), f"&#36;{v:,.0f}B")
+        fig.add_trace(go.Scatter(x=[v], y=[[r.lab], [r.measure]], mode="text", text=[t],
+                                 textposition="middle right", textfont=dict(size=11, color=LIGHT["ink"]),
+                                 showlegend=False, hoverinfo="skip", cliponaxis=False), row=1, col=1)
+    fig.update_xaxes(range=[0, 2150], tickprefix="$", ticksuffix="B", row=1, col=1)
+    fig.update_yaxes(autorange="reversed", showgrid=False, tickfont=dict(size=12), row=1, col=1)
+
+    qlab = [p.replace("Q", " Q") for p in q.period]
+    fig.add_trace(go.Bar(x=qlab, y=q.value_musd / 1000, marker_color=CATEGORICAL[0], showlegend=False,
+                         text=[f"&#36;{v / 1000:.1f}B" for v in q.value_musd], textposition="outside",
+                         textfont=dict(size=11, color=LIGHT["ink"]), cliponaxis=False,
+                         hovertemplate="%{x}: revenue $%{y:.1f}B<extra></extra>"), row=1, col=2)
+    fig.add_hline(y=due_q, line=dict(color=CATEGORICAL[2], width=2, dash="dash"), row=1, col=2)
+    fig.add_annotation(x=0, y=due_q, xref="x2 domain", yref="y2", xanchor="left", yanchor="bottom", showarrow=False,
+                       text=f"Commitments due in the 12 months after Sep 2026:<br>&#36;{due_q * 4:.1f}B, or "
+                            f"&#36;{due_q:.1f}B a quarter on average", align="left",
+                       font=dict(size=11, color=LIGHT["ink"]))
+    fig.update_yaxes(tickprefix="$", ticksuffix="B", range=[0, 24], row=1, col=2)
+    fig.update_layout(
+        barmode="overlay", bargap=0.25,
+        title=dict(text="Anthropic's compute commitments are 13 times its annualised revenue and OpenAI's 8 to 28 "
+                        "times; xAI spent 3.7 times its revenue on capex this year<br><sup>Anthropic and xAI (inside "
+                        "SpaceX) now file with the SEC; OpenAI's figures are its own statements and press reports "
+                        "(hatched), except the $410B its suppliers disclose.<br>Commitments are multi-year (Anthropic"
+                        "'s run to 2045); revenue is the latest quarter × 4 or the latest reported run rate. xAI's "
+                        "segment also holds X (formerly Twitter).</sup>", yref="container", y=0.97, yanchor="top"),
+        legend=dict(orientation="h", x=0, y=-0.1, yanchor="top"), margin=dict(l=300, r=40, t=135, b=95),
+        hovermode="closest")
+    return save(fig, "s3_ai_labs", width=1600, height=720)
+
+
 def social_card() -> list[Path]:
     """Social card (1200 x 630, Open Graph / X): the headline number beside a compact hero chart."""
     from acb.models.hero import AI_START, TELECOM_START, aligned
@@ -1636,6 +1738,6 @@ if __name__ == "__main__":
                bonds_and_leases, funding_gap, telecom_capex, ratio_small_multiples,
                hero_capex_to_ocf, hero_alignment_sensitivity, depreciation_effect, model_check,
                required_revenue_fan, robustness, fragile_end, returns_and_coverage, gpu_rental_prices,
-               capex_vs_guidance, guidance_history):
+               capex_vs_guidance, guidance_history, ai_labs):
         for p in fn():
             print(p)

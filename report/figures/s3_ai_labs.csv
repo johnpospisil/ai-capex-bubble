@@ -1,0 +1,20 @@
+lab,measure,value_busd,from_filing,period
+Anthropic,"Revenue, annualised",67.824,True,
+Anthropic,"Capex, Jan–Sep 2026",0.925,True,
+Anthropic,Money raised since 2024,231.76770000000002,True,
+Anthropic,Compute commitments,900.9,True,
+OpenAI,"Revenue, annualised",50.0,False,
+OpenAI,"Capex, Jan–Sep 2026",,True,
+OpenAI,Money raised since 2024,168.6,False,
+OpenAI,Compute commitments,1400.0,False,
+xAI,"Revenue, annualised",30.24,True,
+xAI,"Capex, Jan–Sep 2026",39.995,True,
+xAI,Money raised since 2024,130.314,True,
+xAI,Compute commitments,37.84,True,
+Anthropic,Anthropic quarterly revenue,0.376,True,2025Q1
+Anthropic,Anthropic quarterly revenue,0.787,True,2025Q2
+Anthropic,Anthropic quarterly revenue,1.382,True,2025Q3
+Anthropic,Anthropic quarterly revenue,2.04,True,2025Q4
+Anthropic,Anthropic quarterly revenue,4.731,True,2026Q1
+Anthropic,Anthropic quarterly revenue,11.555,True,2026Q2
+Anthropic,Anthropic quarterly revenue,16.956,True,2026Q3

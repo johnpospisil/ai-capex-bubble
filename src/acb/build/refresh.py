@@ -41,6 +41,8 @@ HAND_CURATED = [
      "(checked against the printed table, quoted).")),
     ("build/capex_guidance.py: GUIDANCE", ("Capex guidance in the new earnings releases: see the section above; "
      "add each statement with its quote, then check the tracker page text.")),
+    ("build/ai_labs.py", ("AI labs: Anthropic's and SpaceX's new 10-Qs (revenue, AI-segment capex, commitments), "
+     "OpenAI's announcements and suppliers' filings; quote each, archive web pages (`ingest/web_archive.py`).")),
     ("models/qa.py: claims()", "Update each changed headline claim's stated value once the text is updated."),
     ("tests/", "Update pinned values in tests that fail only because a number moved."),
     ("report/ text, README.md, chart titles", ("Prose numbers and dates, and chart titles with "

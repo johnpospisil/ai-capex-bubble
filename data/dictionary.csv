@@ -313,14 +313,14 @@ processed,cloud_revenue_quarterly.csv,revenue_musd,float64,95,"Revenue in the qu
 processed,cloud_revenue_quarterly.csv,ttm_musd,float64,83,"Revenue, twelve months to the quarter, US$ millions (blank if a quarter is missing)."
 processed,cloud_revenue_quarterly.csv,derived,bool,95,"True if the value was computed rather than read directly (e.g. Q4 = full year minus nine months, or a year spread evenly over its quarters)."
 processed,cloud_revenue_quarterly.csv,accn,str,95,SEC accession number of the filing the value comes from.
-processed,qa_claims.csv,prompt,str,38,Project step the claim comes from (P05-P17).
-processed,qa_claims.csv,claim,str,38,The claim as stated.
-processed,qa_claims.csv,stated,float64,38,Value stated in the report.
-processed,qa_claims.csv,recomputed,float64,38,Value recomputed independently.
-processed,qa_claims.csv,tolerance,float64,38,Largest difference accepted.
-processed,qa_claims.csv,unit,str,38,Unit of the values.
-processed,qa_claims.csv,ok,bool,38,True if recomputed is within tolerance of stated.
-processed,qa_claims.csv,doc,str,38,Note or document where the claim is made.
+processed,qa_claims.csv,prompt,str,42,Project step the claim comes from (P05-P17).
+processed,qa_claims.csv,claim,str,42,The claim as stated.
+processed,qa_claims.csv,stated,float64,42,Value stated in the report.
+processed,qa_claims.csv,recomputed,float64,42,Value recomputed independently.
+processed,qa_claims.csv,tolerance,float64,42,Largest difference accepted.
+processed,qa_claims.csv,unit,str,42,Unit of the values.
+processed,qa_claims.csv,ok,bool,42,True if recomputed is within tolerance of stated.
+processed,qa_claims.csv,doc,str,42,Note or document where the claim is made.
 processed,qa_data_quality.csv,ticker,str,70,Stock ticker of the company (AI-era panel).
 processed,qa_data_quality.csv,concept,str,70,Standardised financial concept (see the concept list on the Data page).
 processed,qa_data_quality.csv,expected,int64,70,Quarters expected.
@@ -475,6 +475,23 @@ processed,capex_guidance_vs_actual.csv,actual_vs_first_mid,float64,5,actual_busd
 processed,capex_guidance_vs_actual.csv,actual_vs_last_mid,float64,5,actual_busd ÷ last midpoint − 1.
 processed,capex_guidance_vs_actual.csv,within_last_range,bool,5,True if the actual fell within the last written range.
 processed,capex_guidance_vs_actual.csv,basis,str,5,The company's capex definition used for guidance and actuals.
+processed,ai_labs_summary.csv,lab,str,3,"AI lab: OpenAI, Anthropic or xAI (xAI = SpaceX's AI segment since the Feb 2026 merger)."
+processed,ai_labs_summary.csv,revenue_basis,str,3,How annual_revenue_musd is measured.
+processed,ai_labs_summary.csv,revenue_kind,str,3,Source kind of the revenue figure.
+processed,ai_labs_summary.csv,commitments_musd,float64,3,"Total compute commitments as stated, US$ millions."
+processed,ai_labs_summary.csv,commitments_basis,str,3,What the commitments figure covers.
+processed,ai_labs_summary.csv,commitments_kind,str,3,Source kind of the commitments figure.
+processed,ai_labs_summary.csv,commitments_next_12m_musd,float64,1,"Commitments due in the next 12 months, US$ millions (Anthropic only)."
+processed,ai_labs_summary.csv,capex_9m2026_musd,float64,2,"Capex, January-September 2026, US$ millions."
+processed,ai_labs_summary.csv,revenue_9m2026_musd,float64,2,"Revenue, January-September 2026, US$ millions."
+processed,ai_labs_summary.csv,operating_income_9m2026_musd,float64,2,"Operating income, January-September 2026, US$ millions."
+processed,ai_labs_summary.csv,commitments_in_filings_musd,float64,3,"Commitments disclosed in SEC filings (OpenAI: its suppliers'), US$M."
+processed,ai_labs_summary.csv,commitments_by_supplier_musd,float64,3,Sum of the supplier rows in ai_lab_commitments.csv inside the total.
+processed,ai_labs_summary.csv,annual_revenue_musd,float64,3,"Annual revenue as described in revenue_basis, US$ millions."
+processed,ai_labs_summary.csv,commitments_x_revenue,float64,3,commitments_musd ÷ annual_revenue_musd.
+processed,ai_labs_summary.csv,commitments_in_filings_x_revenue,float64,3,commitments_in_filings_musd ÷ annual_revenue_musd.
+processed,ai_labs_summary.csv,raised_since_2024_musd,float64,3,"Sum of ai_lab_funding.csv rows dated 2024 or later, US$ millions."
+processed,ai_labs_summary.csv,capex_x_revenue_9m2026,float64,2,capex_9m2026_musd ÷ revenue_9m2026_musd.
 reference,telecom_financials.csv,company,str,830,Company name.
 reference,telecom_financials.csv,group,str,830,"Company group (Hyperscaler, Neocloud, Chips & servers, DC landlord, Control; telecom: Carrier, Fibre / CLEC, Data centres, Vendor)."
 reference,telecom_financials.csv,fiscal_year,int64,830,Company's fiscal year.
@@ -668,6 +685,38 @@ reference,capex_guidance.csv,source_url,str,28,Link to the filing or page the va
 reference,capex_guidance.csv,source_note,str,28,"Where in the source the value sits (statement, note, page or section)."
 reference,capex_guidance.csv,change_busd,float64,19,"Change in the midpoint from the previous written statement for the same year (or from the prior range quoted), US$ billions."
 reference,capex_guidance.csv,change,str,28,"`first`, `raised`, `lowered` or `unchanged`, from change_busd."
+reference,ai_lab_funding.csv,lab,str,13,"AI lab: OpenAI, Anthropic or xAI (xAI = SpaceX's AI segment since the Feb 2026 merger)."
+reference,ai_lab_funding.csv,date,str,13,"Month the round closed (YYYY-MM), or year where the filing gives only the year."
+reference,ai_lab_funding.csv,round,str,13,Round or instrument.
+reference,ai_lab_funding.csv,amount_musd,float64,13,"Amount raised, US$ millions (net for IPOs)."
+reference,ai_lab_funding.csv,post_money_valuation_busd,float64,3,"Post-money valuation, US$ billions, only where the source states it."
+reference,ai_lab_funding.csv,note,str,6,Caveat or detail for the row.
+reference,ai_lab_funding.csv,quote,str,13,Text quoted from the source; checked automatically against the cached filing or archived page.
+reference,ai_lab_funding.csv,source_kind,str,13,"SEC filing, company announcement or press report."
+reference,ai_lab_funding.csv,source_url,str,13,"Filing URL on SEC EDGAR, or the Internet Archive copy of the web page."
+reference,ai_lab_funding.csv,source_note,str,13,"Which filing or page, and its date."
+reference,ai_lab_commitments.csv,lab,str,17,"AI lab: OpenAI, Anthropic or xAI (xAI = SpaceX's AI segment since the Feb 2026 merger)."
+reference,ai_lab_commitments.csv,counterparty,str,17,Supplier (or 'All suppliers' for a company-wide total).
+reference,ai_lab_commitments.csv,amount_musd,float64,17,"Committed spend, US$ millions."
+reference,ai_lab_commitments.csv,basis,str,17,"How the amount is stated: at least, up to, about, more than, stated."
+reference,ai_lab_commitments.csv,term,str,10,"Period the commitment runs over, as stated."
+reference,ai_lab_commitments.csv,in_stated_total,bool,17,True if the amount is part of the lab's stated commitments total.
+reference,ai_lab_commitments.csv,note,str,15,Caveat or detail for the row.
+reference,ai_lab_commitments.csv,quote,str,17,Text quoted from the source; checked automatically against the cached filing or archived page.
+reference,ai_lab_commitments.csv,deal_id,str,7,Row id in deals.csv (OpenAI rows).
+reference,ai_lab_commitments.csv,source_kind,str,17,"SEC filing, company announcement or press report."
+reference,ai_lab_commitments.csv,source_url,str,17,"Filing URL on SEC EDGAR, or the Internet Archive copy of the web page."
+reference,ai_lab_commitments.csv,source_note,str,17,"Which filing or page, and its date."
+reference,ai_lab_financials.csv,lab,str,42,"AI lab: OpenAI, Anthropic or xAI (xAI = SpaceX's AI segment since the Feb 2026 merger)."
+reference,ai_lab_financials.csv,metric,str,42,What the value measures (see metric_description).
+reference,ai_lab_financials.csv,period,str,42,"FY2025, 9M2026 (Jan-Sep), 2026Q3, or the as-of date (YYYY-MM-DD) for stocks and run rates."
+reference,ai_lab_financials.csv,value_musd,float64,42,"Value, US$ millions (customer_revenue_share: percent)."
+reference,ai_lab_financials.csv,metric_description,str,42,Plain-language meaning of the metric.
+reference,ai_lab_financials.csv,note,str,36,Caveat or detail for the row.
+reference,ai_lab_financials.csv,quote,str,42,Text quoted from the source; checked automatically against the cached filing or archived page.
+reference,ai_lab_financials.csv,source_kind,str,42,"SEC filing, company announcement or press report."
+reference,ai_lab_financials.csv,source_url,str,42,"Filing URL on SEC EDGAR, or the Internet Archive copy of the web page."
+reference,ai_lab_financials.csv,source_note,str,42,"Which filing or page, and its date."
 reference,xbrl_fact_exclusions.csv,ticker,str,2,Stock ticker of the company (AI-era panel).
 reference,xbrl_fact_exclusions.csv,tag,str,2,"Taxonomy and tag, e.g. us-gaap:ShareBasedCompensation."
 reference,xbrl_fact_exclusions.csv,start,str,2,Period start.
