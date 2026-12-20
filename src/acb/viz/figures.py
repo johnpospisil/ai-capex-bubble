@@ -336,7 +336,8 @@ DEAL_TYPES = [  # fixed categorical slot order
 NODE_ALIAS = {"xAI (via SPV)": "xAI", "Blue Owl-led investors": "DC JV investors\n(Blue Owl etc.)",
               "JV investors": "DC JV investors\n(Blue Owl etc.)", "Financial partners": "Broadcom XPV\nfinanciers",
               "SoftBank, OpenAI, Oracle, MGX": "Stargate\n(SoftBank, OpenAI,\nOracle, MGX)",
-              "Cloud providers": "Cloud providers\n(Nvidia rent-back)"}
+              "Cloud providers": "Cloud providers\n(Nvidia rent-back)",
+              "Other suppliers (IPO placement)": "Other suppliers\n(Anthropic IPO)"}
 NODE_POS = {  # labs in the middle; buyers/clouds left, chips right, neoclouds bottom, financiers top
     "OpenAI": (0.0, 0.18), "Anthropic": (0.05, -0.42), "xAI": (0.55, 0.62),
     "Microsoft": (-1.0, 0.45), "Amazon": (-1.05, -0.1), "Alphabet": (-0.85, -0.62), "Oracle": (-0.55, 0.9),
@@ -345,6 +346,7 @@ NODE_POS = {  # labs in the middle; buyers/clouds left, chips right, neoclouds b
     "Nvidia": (1.05, 0.25), "AMD": (0.95, -0.4), "Broadcom": (0.85, 0.85), "Intel": (1.35, 0.7),
     "Stargate\n(SoftBank, OpenAI,\nOracle, MGX)": (0.0, 1.2), "DC JV investors\n(Blue Owl etc.)": (-1.15, -1.35),
     "Broadcom XPV\nfinanciers": (1.3, 1.2), "Cloud providers\n(Nvidia rent-back)": (1.35, -0.85),
+    "Nscale": (1.05, -1.2), "Lambda": (0.6, -1.45), "Other suppliers\n(Anthropic IPO)": (1.4, -0.2),
 }
 
 
@@ -430,9 +432,10 @@ def deal_network() -> list[Path]:
         hovertext=[f"<b>{n.replace(chr(10), ' ')}</b><br>Deals touching this party: &#36;{tot.get(n, 0) / 1e3:,.0f}B"
                    " (disclosed sizes)" for n in names], hoverinfo="text", showlegend=False))
     openai_out = d[(d.payer == "OpenAI")].size_musd.sum() / 1e3
+    anthropic_out = d[(d.payer == "Anthropic")].size_musd.sum() / 1e3
     fig.update_layout(
-        title=dict(text=f"Who pays whom in the AI build-out: OpenAI alone has committed about &#36;{openai_out:,.0f}B"
-                        " to its compute suppliers"
+        title=dict(text=f"Who pays whom in the AI build-out: OpenAI has committed about &#36;{openai_out:,.0f}B to its"
+                        f" compute suppliers, and Anthropic about &#36;{anthropic_out:,.0f}B"
                         "<br><sup>Arrows point from the party paying (or investing, or guaranteeing) to the party"
                         " receiving. Line width = deal size. Major deals 2023–2026; hover for terms and sources.</sup>"),
         xaxis=dict(visible=False, range=[-1.6, 1.75]), yaxis=dict(visible=False, range=[-1.55, 1.45], scaleanchor="x"),
@@ -440,7 +443,7 @@ def deal_network() -> list[Path]:
         margin=dict(l=20, r=300, t=110, b=70), hoverlabel=dict(align="left"),
     )
     fig.add_annotation(
-        text="Sources: data/reference/deals.csv. Solid = figure in a 10-K/10-Q/20-F/6-K (quote verified); dashed = company"
+        text="Sources: data/reference/deals.csv. Solid = figure in a 10-K/10-Q/20-F/6-K or prospectus (quote verified); dashed = company"
              " announcement or media report; dotted = size not disclosed, or a plan rather than a contract (Stargate,"
              "<br>&#36;500B over four years). 'Up to' amounts drawn at stated value. Not shown: Nvidia's 2025 &#36;100B letter"
              " of intent to OpenAI, superseded by the &#36;30B equity investment (2026); it remains in deals.csv.",

@@ -76,7 +76,7 @@ do not edit it by hand.
 | **Server and network equipment in gross PP&E (cited)**<br>[`server_assets.csv`](data/reference/server_assets.csv) · [Parquet](data/reference/server_assets.parquet) | company × year-end | 82 | Each company's server and network equipment class of property and equipment, as a share of gross PP&E. |
 | **Off-balance-sheet commitments (cited)**<br>[`commitments.csv`](data/reference/commitments.csv) · [Parquet](data/reference/commitments.parquet) | company × period end × item | 741 | Leases signed but not yet started, purchase commitments, construction commitments and remaining performance obligations (RPO) over time. |
 | **Commitments vs a year of capex**<br>[`commitments_latest.csv`](data/reference/commitments_latest.csv) · [Parquet](data/reference/commitments_latest.parquet) | company | 14 | Latest commitments beside twelve months of capex. |
-| **AI deal map (cited)**<br>[`deals.csv`](data/reference/deals.csv) · [Parquet](data/reference/deals.parquet) | deal | 39 | Major AI deals since 2019: chip-maker stakes in customers, cloud contracts with AI labs, joint ventures, vendor financing. `disclosure` says whether the size is in a filing or only reported. |
+| **AI deal map (cited)**<br>[`deals.csv`](data/reference/deals.csv) · [Parquet](data/reference/deals.parquet) | deal | 49 | Major AI deals since 2019: chip-maker stakes in customers, cloud contracts with AI labs, joint ventures, vendor financing. `disclosure` says whether the size is in a filing or only reported. |
 | **AI lab revenue (reported, not filed)**<br>[`ai_lab_revenue.csv`](data/reference/ai_lab_revenue.csv) · [Parquet](data/reference/ai_lab_revenue.parquet) | AI lab | 4 | Annualised revenue of private AI labs, used to size their commitments. These figures are reported, not from filings. |
 | **AI revenue run rates disclosed by hyperscalers (cited)**<br>[`ai_revenue_disclosed.csv`](data/reference/ai_revenue_disclosed.csv) · [Parquet](data/reference/ai_revenue_disclosed.parquet) | disclosure | 3 | AI revenue run rates Microsoft and Amazon disclosed in earnings releases filed as 8-K exhibits. |
 | **Bond issues (cited)**<br>[`bond_issues.csv`](data/reference/bond_issues.csv) · [Parquet](data/reference/bond_issues.parquet) | bond issue | 155 | Large bond issues by the panel companies, from 424B prospectus covers, 8-K Item 2.03 and Nebius 6-Ks; non-dollar issues converted at ECB reference rates. |
@@ -1118,7 +1118,7 @@ Major AI deals since 2019: chip-maker stakes in customers, cloud contracts with 
 | `payee` | str | Party paid. |
 | `deal_type` | str | `compute_contract`, `equity_investment`, `chip_supply_with_warrant`, `vendor_financing` or `jv_spv`. |
 | `size_musd` | float64 | Deal size, US$ millions. |
-| `size_basis` | str | How the size is stated (`stated`, `up to`, `plan`, ...). |
+| `size_basis` | str | How the size is stated: `stated`, `up to`, `at least`, `not disclosed`, `plan`, or `derived` (computed from stated figures; see `structure`). |
 | `structure` | str | How the deal works. |
 | `disclosure` | str | `disclosed in filing` or `reported` (not in a filing). |
 | `source_kind` | str | Kind of source (filing, press release, news). |

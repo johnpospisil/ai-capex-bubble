@@ -584,28 +584,28 @@ reference,commitments_latest.csv,capex_ttm,float64,14,"Cash capex, twelve months
 reference,commitments_latest.csv,capex_incl_leases_ttm,float64,14,"Capex incl. leases, twelve months, US$ millions."
 reference,commitments_latest.csv,off_balance_commitments,float64,13,"Leases not commenced + purchase + construction commitments, US$ millions."
 reference,commitments_latest.csv,commitments_to_capex,float64,8,off_balance_commitments ÷ capex_incl_leases_ttm (years of capex).
-reference,deals.csv,id,str,39,Deal identifier.
-reference,deals.csv,date,str,39,Announcement or filing date.
-reference,deals.csv,payer,str,39,Party paying.
-reference,deals.csv,payee,str,39,Party paid.
-reference,deals.csv,deal_type,str,39,"`compute_contract`, `equity_investment`, `chip_supply_with_warrant`, `vendor_financing` or `jv_spv`."
-reference,deals.csv,size_musd,float64,35,"Deal size, US$ millions."
-reference,deals.csv,size_basis,str,39,"How the size is stated (`stated`, `up to`, `plan`, ...)."
-reference,deals.csv,structure,str,39,How the deal works.
-reference,deals.csv,disclosure,str,39,`disclosed in filing` or `reported` (not in a filing).
-reference,deals.csv,source_kind,str,39,"Kind of source (filing, press release, news)."
-reference,deals.csv,source_url,str,39,Link to the filing or page the value comes from.
-reference,deals.csv,filer,str,27,Company whose filing discloses it.
-reference,deals.csv,accn,str,27,SEC accession number of the filing the value comes from.
-reference,deals.csv,capacity_gw,float64,9,"Data-centre capacity in gigawatts, where stated."
-reference,deals.csv,term_years,float64,12,"Contract length, years."
-reference,deals.csv,payer_revenue_musd,float64,32,"Payer's annual revenue, US$ millions."
-reference,deals.csv,payer_revenue_basis,str,32,Source of the payer's revenue.
-reference,deals.csv,size_x_payer_revenue,float64,29,size_musd ÷ payer_revenue_musd.
-reference,deals.csv,payee_revenue_musd,float64,31,"Payee's annual revenue, US$ millions."
-reference,deals.csv,payee_revenue_basis,str,31,Source of the payee's revenue.
-reference,deals.csv,size_x_payee_revenue,float64,27,size_musd ÷ payee_revenue_musd.
-reference,deals.csv,source_note,str,39,"Where in the source the value sits (statement, note, page or section)."
+reference,deals.csv,id,str,49,Deal identifier.
+reference,deals.csv,date,str,49,Announcement or filing date.
+reference,deals.csv,payer,str,49,Party paying.
+reference,deals.csv,payee,str,49,Party paid.
+reference,deals.csv,deal_type,str,49,"`compute_contract`, `equity_investment`, `chip_supply_with_warrant`, `vendor_financing` or `jv_spv`."
+reference,deals.csv,size_musd,float64,46,"Deal size, US$ millions."
+reference,deals.csv,size_basis,str,49,"How the size is stated: `stated`, `up to`, `at least`, `not disclosed`, `plan`, or `derived` (computed from stated figures; see `structure`)."
+reference,deals.csv,structure,str,49,How the deal works.
+reference,deals.csv,disclosure,str,49,`disclosed in filing` or `reported` (not in a filing).
+reference,deals.csv,source_kind,str,49,"Kind of source (filing, press release, news)."
+reference,deals.csv,source_url,str,49,Link to the filing or page the value comes from.
+reference,deals.csv,filer,str,39,Company whose filing discloses it.
+reference,deals.csv,accn,str,39,SEC accession number of the filing the value comes from.
+reference,deals.csv,capacity_gw,float64,7,"Data-centre capacity in gigawatts, where stated."
+reference,deals.csv,term_years,float64,15,"Contract length, years."
+reference,deals.csv,payer_revenue_musd,float64,42,"Payer's annual revenue, US$ millions."
+reference,deals.csv,payer_revenue_basis,str,42,Source of the payer's revenue.
+reference,deals.csv,size_x_payer_revenue,float64,39,size_musd ÷ payer_revenue_musd.
+reference,deals.csv,payee_revenue_musd,float64,38,"Payee's annual revenue, US$ millions."
+reference,deals.csv,payee_revenue_basis,str,38,Source of the payee's revenue.
+reference,deals.csv,size_x_payee_revenue,float64,35,size_musd ÷ payee_revenue_musd.
+reference,deals.csv,source_note,str,49,"Where in the source the value sits (statement, note, page or section)."
 reference,ai_lab_revenue.csv,party,str,4,AI lab.
 reference,ai_lab_revenue.csv,as_of,str,4,Date of the figure.
 reference,ai_lab_revenue.csv,annualized_revenue_musd,int64,4,"Annualised revenue, US$ millions."

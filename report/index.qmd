@@ -192,19 +192,22 @@ Several of the largest AI deals send money from a supplier to a customer that th
   | CoreWeave | $22B |
 
   That is about **35 times** OpenAI's annual revenue at the end of 2025 ($20B). It equals about **35% of those four suppliers' entire contracted backlog**.
+- **Anthropic has committed about $666B to eight named suppliers**, according to its IPO prospectus. Its largest are Broadcom equipment leases ($161B), Google ($121B), xAI (up to $121B) and Amazon ($110B); the full list is in [the AI labs](#the-ai-labs-what-their-own-filings-now-show) below. Its total commitments, including other agreements, are $901B.
 - **Investors are also customers:**
   - **Amazon** invests $50B in OpenAI, which commits $138B to AWS.
+  - **Google** bought $10B of Anthropic's preferred stock in 2026 and will lend it up to $20B more. Anthropic has committed at least $121B to Google Cloud.
   - **Nvidia** invests in CoreWeave, Nebius, Anthropic and OpenAI. It also rents back capacity built on its own chips ($30B).
+  - **Anthropic's suppliers bought $26.0B of its shares at its IPO:** Google, Nvidia, AMD, Broadcom, Micron, Microsoft and TSMC.
 - **Vendor financing like 2000:**
   - Nvidia guarantees up to **$105B** of lease obligations for a campus that hosts OpenAI.
-  - Broadcom's $35B vehicle finances its own chips for a customer.
-  - AMD pays OpenAI in warrants (up to about 10% of AMD) for buying its GPUs.
+  - Broadcom's $35B vehicle finances its own chips for a customer. Separately, Broadcom can lend Anthropic up to **$42B** to pay the rent on $161B of Broadcom equipment leases.
+  - AMD pays OpenAI in warrants (up to about 10% of AMD) for buying its GPUs. With Anthropic it works the other way round: AMD commits to buy up to $5B of Anthropic's stock as its GPUs are deployed, and Anthropic expects to spend more than $20B on AMD systems.
 
-![Who pays whom: the major AI deals between chip makers, clouds and AI labs.](figures/p11_deal_network.png){fig-alt="Network diagram linking OpenAI, Anthropic and xAI with Microsoft, Amazon, Alphabet, Oracle, Meta, CoreWeave, Nebius, Nvidia, AMD and Broadcom by deal size and type."}
+![Who pays whom: the major AI deals between chip makers, clouds and AI labs.](figures/p11_deal_network.png){fig-alt="Network diagram linking OpenAI, Anthropic and xAI with Microsoft, Amazon, Alphabet, Oracle, Meta, CoreWeave, Nebius, Nscale, Lambda, Nvidia, AMD and Broadcom by deal size and type. OpenAI has committed about $710B to compute suppliers and Anthropic about $666B."}
 
 [Interactive chart](figures/p11_deal_network.html) · [Deal edges (CSV)](figures/p11_deal_network_edges.csv)
 
-27 of the 39 deals are disclosed in filings, and each quote is checked against the filing. The other 12 are company announcements or press reports and are labelled as such.
+39 of the 49 deals are disclosed in filings, and each quote is checked against the filing. The other 10 are company announcements or press reports and are labelled as such. Anthropic's prospectus replaced three earlier entries: its Azure commitment (announced at $30B, now at least $47.2B), its Google deal (size not announced, now at least $121.3B) and its AWS commitment (more than $100B in Amazon's filing, now at least $110.0B).
 
 ### The AI labs: what their own filings now show
 

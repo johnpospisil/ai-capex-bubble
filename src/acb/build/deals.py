@@ -5,7 +5,8 @@ their customers, chip-purchase deals paid partly in the supplier's own stock (wa
 joint ventures / SPVs, and vendor financing (guarantees, GPU-backed vehicles, backstops).
 
 Every row is hand-entered and cited:
-  * disclosure == "disclosed in filing": the figure is in a 10-K/10-Q/20-F/6-K of a panel company;
+  * disclosure == "disclosed in filing": the figure is in a 10-K/10-Q/20-F/6-K of a panel company, or in
+    Anthropic's IPO prospectus (424B4, Nov 2026);
     `quote` is verbatim and build() checks it against the cached filing text (ingest/filing_text.py).
   * disclosure == "reported": the figure comes from a company announcement or a media report
     (`source_kind`), cited by URL. Not independently verifiable from filings.
@@ -58,8 +59,11 @@ class Deal:
 
 
 def _sec(cik: int, accn: str, doc: str) -> str:
-    """Placeholder: FILING rows get their URL from the filing index at build time (see build())."""
-    return ""
+    """The filing document's URL. build() prefers the URL recorded in the filing-text index (same document)."""
+    return f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/{doc}"
+
+
+ANT_ACCN, ANT_DOC = "0001628280-26-074944", "anthropicpbc-424b4.htm"  # Anthropic's IPO prospectus (filer "ANT")
 
 
 DEALS = [
@@ -105,11 +109,83 @@ DEALS = [
          FILING, "10-Q", _sec(1018724, "0001018724-26-000014", "amzn-20260331.htm"),
          "we entered into a financing arrangement to make available to Anthropic an aggregate facility not to exceed "
          "$20.0 billion", "AMZN", "0001018724-26-000014"),
-    Deal("ANTHROPIC-AWS-100", "2026-06", "Anthropic", "Amazon", "compute_contract", 100_000, "stated",
-         "Expanded multi-year AWS commitment incl. AWS chips (\"more than\" $100B)", FILING, "10-Q",
-         _sec(1018724, "0001018724-26-000026", "amzn-20260630.htm"),
-         "AWS and Anthropic announced an expansion of the strategic collaboration and existing multi-year commitment by "
-         "more than $100.0 billion over 10.0 years", "AMZN", "0001018724-26-000026", term_years=10),
+    # ---- Anthropic's own IPO prospectus (424B4, 19 Nov 2026). Replaces three earlier rows: its Google TPU deal
+    # (announced Oct 2025, size not disclosed), its $30B Azure commitment (Microsoft's announcement) and Amazon's
+    # "more than $100B" AWS expansion (Amazon's 10-Q), which the prospectus states as at least $110.0B.
+    Deal("ANTHROPIC-AZURE-47", "2025-11", "Anthropic", "Microsoft", "compute_contract", 47_200, "at least",
+         "Azure commitment Nov 2026 - Jun 2033, up to $49.2B; amended Feb-Nov 2026 (announced at $30B in Nov 2025)",
+         FILING, "424B4", _sec(2130357, ANT_ACCN, ANT_DOC),
+         "In November 2025, we entered into an agreement with Microsoft, which was subsequently amended between "
+         "February and November 2026, pursuant to which we committed to spend an aggregate of at least $47.2 billion "
+         "and up to $49.2 billion between November 2026 and June 2033, regardless of actual usage", "ANT", ANT_ACCN,
+         term_years=6.6),
+    Deal("ANTHROPIC-GOOGLE-121", "2026-03", "Anthropic", "Alphabet", "compute_contract", 121_300, "at least",
+         "Google Cloud hosting (TPUs) Apr 2026 - Jul 2033, amended May-Oct 2026; a further $125-150B of TPU compute "
+         "from 2028 has no fixed amount and is not included", FILING, "424B4", _sec(2130357, ANT_ACCN, ANT_DOC),
+         "In March 2026, we entered into a CSP hosting agreement with Google, which was subsequently amended between "
+         "May and October 2026, pursuant to which we committed to spend at least approximately $121.3 billion",
+         "ANT", ANT_ACCN, term_years=7.3),
+    Deal("ANTHROPIC-BROADCOM-161", "2026-03", "Anthropic", "Broadcom", "compute_contract", 161_200, "stated",
+         "Five-year master equipment leases of TPU-based hardware (finance leases), incl. the March 2026 lease; "
+         "Broadcom has assigned parts to financing entities", FILING, "424B4", _sec(2130357, ANT_ACCN, ANT_DOC),
+         "Our rent payments over the life of these leases are equal to an aggregate of approximately $161.2 billion "
+         "excluding interest", "ANT", ANT_ACCN, term_years=5),
+    Deal("ANTHROPIC-AWS-110", "2026-04", "Anthropic", "Amazon", "compute_contract", 110_000, "at least",
+         "AWS commitment May 2026 - Apr 2036 (Amazon's 10-Q: expansion by 'more than $100.0 billion')", FILING,
+         "424B4", _sec(2130357, ANT_ACCN, ANT_DOC),
+         "In April 2026, we entered into an agreement with Amazon, pursuant to which we committed to spend an "
+         "aggregate of at least $110.0 billion between May 2026 and April 2036, regardless of actual usage", "ANT",
+         ANT_ACCN, term_years=10),
+    Deal("ANTHROPIC-XAI-120", "2026-05", "Anthropic", "xAI", "compute_contract", 120_500, "up to",
+         "Nvidia GPU compute from SpaceXAI (xAI, a SpaceX subsidiary), into 2029; about $3.1B a month once delivered; "
+         "cancellable on 90 days' notice after Jan/Mar 2027", FILING, "424B4", _sec(2130357, ANT_ACCN, ANT_DOC),
+         "Under the SpaceXAI Arrangements, we agreed to spend an aggregate of up to $120.5 billion over terms "
+         "extending into 2029", "ANT", ANT_ACCN),
+    Deal("ANTHROPIC-AMD-HELIOS", "2026-07", "Anthropic", "AMD", "compute_contract", 20_000, "at least",
+         "Hardware supply agreement for AMD Helios rack systems (MI450 GPUs) from 2027; no fixed dollar amount, "
+         "'exceed $20.0 billion' if the initial tranche is bought in full", FILING, "424B4",
+         _sec(2130357, ANT_ACCN, ANT_DOC),
+         "If we procure the full amount of this initial committed capacity, we expect aggregate expenditures to "
+         "exceed $20.0 billion over the term of the agreement", "ANT", ANT_ACCN),
+    Deal("ANTHROPIC-NSCALE-45", "2026-08", "Anthropic", "Nscale", "compute_contract", 44_600, "up to",
+         "Nvidia GPU services into 2033; fees only as capacity is delivered; Nscale must still finance the GPUs",
+         FILING, "424B4", _sec(2130357, ANT_ACCN, ANT_DOC),
+         "Under the Nscale Services Agreements, we agreed to spend an aggregate of up to approximately $44.6 billion "
+         "over terms extending into 2033", "ANT", ANT_ACCN),
+    Deal("ANTHROPIC-LAMBDA-41", "2026-08", "Anthropic", "Lambda", "compute_contract", 41_300, "stated",
+         "Nvidia GPU compute into 2034 (May, Jun, Aug 2026 agreements); the $34.9B August agreement is terminable by "
+         "either party (Lambda missed a facility-lease date)", FILING, "424B4", _sec(2130357, ANT_ACCN, ANT_DOC),
+         "Under the Lambda Agreements, we agreed to spend an aggregate of approximately $41.3 billion over terms "
+         "extending into 2034", "ANT", ANT_ACCN),
+    Deal("GOOGL-ANTHROPIC-EQ-2026", "2026-03", "Alphabet", "Anthropic", "equity_investment", 10_000, "stated",
+         "Series G-2 preferred: 38.6M shares x $259.1364 = about $10.0B, in the Google 2026 note purchase agreement",
+         FILING, "424B4", _sec(2130357, ANT_ACCN, ANT_DOC),
+         "In March 2026 (unaudited), the Company entered into a note purchase agreement (the \"Google 2026 NPA\") with "
+         "Google LLC (\"Google\"), which included a commitment to sell 38.6 million shares of the Company's Series G-2 "
+         "redeemable convertible preferred stock at $259.1364 per share", "ANT", ANT_ACCN),
+    Deal("GOOGL-ANTHROPIC-NOTES", "2026-03", "Alphabet", "Anthropic", "vendor_financing", 20_000, "up to",
+         "Note facility from the cloud supplier to its customer, draw period to Dec 2030; cut to $10.0B when Google "
+         "buys $10.0B of shares in the IPO's concurrent private placement", FILING, "424B4",
+         _sec(2130357, ANT_ACCN, ANT_DOC),
+         "Will be reduced from $20.0 billion to $10.0 billion upon the closing of the concurrent private placement",
+         "ANT", ANT_ACCN),
+    Deal("AVGO-ANTHROPIC-NOTES", "2026-03", "Broadcom", "Anthropic", "vendor_financing", 42_000, "up to",
+         "Convertible-note facility from the chip supplier (or its financial partner) to finance Anthropic's rent "
+         "under the 2026 Broadcom equipment lease", FILING, "424B4", _sec(2130357, ANT_ACCN, ANT_DOC),
+         "we have the ability to issue, if needed, up to $42.0 billion in aggregate principal amount of convertible "
+         "promissory notes to Broadcom", "ANT", ANT_ACCN),
+    Deal("AMD-ANTHROPIC-EQ", "2026-07", "AMD", "Anthropic", "equity_investment", 5_000, "up to",
+         "Chip supplier commits to buy its customer's stock, drawn as AMD GPUs are delivered and deployed; $2.5B of it "
+         "used in the IPO's concurrent private placement", FILING, "424B4", _sec(2130357, ANT_ACCN, ANT_DOC),
+         "AMD has provided a commitment to purchase up to $5.0 billion of our Class N common stock", "ANT", ANT_ACCN),
+    Deal("SUPPLIERS-ANTHROPIC-IPO", "2026-11", "Other suppliers (IPO placement)", "Anthropic", "equity_investment",
+         13_500, "derived",
+         "Concurrent private placement at the IPO price: $26.0B in all from Google, Nvidia, AMD, Broadcom, Micron, "
+         "Microsoft and TSMC; shown net of Google's $10.0B and AMD's $2.5B, which are counted in the rows above",
+         FILING, "424B4", _sec(2130357, ANT_ACCN, ANT_DOC),
+         "pursuant to which they have agreed, severally and not jointly, to purchase an aggregate of $26.0 billion of "
+         "our Class N common stock in a private placement at a price per share equal to the initial public offering "
+         "price", "ANT", ANT_ACCN),
     # ---- CoreWeave
     Deal("OPENAI-CRWV-11.9", "2025-03", "OpenAI", "CoreWeave", "compute_contract", 11_900, "up to",
          "Master services agreement; OpenAI also received $350M of CoreWeave stock", FILING, "10-Q",
@@ -226,19 +302,10 @@ DEALS = [
          "company announcement", "https://openai.com/index/announcing-the-stargate-project/",
          "The Stargate Project intends to invest $500 billion over the next four years building AI infrastructure "
          "for OpenAI.", term_years=4),
-    Deal("ANTHROPIC-GOOGLE-TPU", "2025-10", "Anthropic", "Alphabet", "compute_contract", None, "not disclosed",
-         "Up to one million TPUs, well over 1 GW in 2026; 'tens of billions of dollars'", REPORTED,
-         "company announcement", "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
-         "Anthropic to expand use of Google Cloud TPUs, up to one million TPUs, worth tens of billions of dollars.",
-         capacity_gw=1),
     Deal("META-GOOGLE-CLOUD", "2025-08", "Meta", "Alphabet", "compute_contract", 10_000, "stated",
          "At least $10B over six years for Google Cloud servers and storage", REPORTED, "media report (Bloomberg)",
          "https://www.bloomberg.com/news/articles/2025-08-22/meta-signs-10-billion-google-cloud-computing-deal-amid-ai-race",
          "Meta signs $10 billion Google Cloud computing deal; companies did not confirm terms.", term_years=6),
-    Deal("ANTHROPIC-AZURE-30", "2025-11", "Anthropic", "Microsoft", "compute_contract", 30_000, "stated",
-         "Azure compute purchase plus up to 1 GW of additional capacity", REPORTED, "company announcement",
-         "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/",
-         "Anthropic has committed to purchase $30 billion of Azure compute capacity.", capacity_gw=1),
     Deal("MSFT-ANTHROPIC-EQ", "2025-11", "Microsoft", "Anthropic", "equity_investment", 5_000, "up to",
          "Same partnership as the $30B Azure commitment", REPORTED, "company announcement",
          "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/",
@@ -339,7 +406,7 @@ def build() -> pd.DataFrame:
     for d in DEALS:
         row = d.__dict__.copy()
         if d.disclosure == FILING:
-            row["source_url"] = urls[d.accn]  # the filing's own primary document
+            row["source_url"] = urls.get(d.accn, d.source_url)  # the filing's own primary document
         for side in ("payer", "payee"):
             rev, basis = annual_revenue(getattr(d, side), d.date, ttm)
             row[f"{side}_revenue_musd"] = rev

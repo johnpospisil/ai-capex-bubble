@@ -38,7 +38,7 @@ How each figure in the [report](index.qmd) was built. The step-by-step notes for
   - Anthropic's IPO prospectus (424B4, November 2026).
   - SpaceX's prospectus and 10-Q, which report xAI as the AI segment (it also includes X).
   - For OpenAI, which files nothing: Microsoft's 10-Q, its suppliers' filings, and its own announcements and press reports. These web pages are read from Internet Archive copies, so the quoted text can be checked.
-- **Reported, not filed:** OpenAI's revenue run rates and commitments total, and 12 of the 39 deals. These are flagged in the data and labelled in the report.
+- **Reported, not filed:** OpenAI's revenue run rates and commitments total, and 10 of the 49 deals. These are flagged in the data and labelled in the report.
 
 **Citations.** Every hand-entered number carries a source URL and a note, and verbatim quotes are checked against the cached filing text when the data is built.
 

@@ -524,7 +524,8 @@ FILES: dict[str, FileDoc] = {
         "8-K, 10-K, 10-Q filings; company press releases and news reports where flagged.", "8. Circularity",
         {"id": "Deal identifier.", "date": "Announcement or filing date.", "payer": "Party paying.", "payee": "Party paid.",
          "deal_type": "`compute_contract`, `equity_investment`, `chip_supply_with_warrant`, `vendor_financing` or `jv_spv`.",
-         "size_musd": "Deal size, US$ millions.", "size_basis": "How the size is stated (`stated`, `up to`, `plan`, ...).",
+         "size_musd": "Deal size, US$ millions.", "size_basis": ("How the size is stated: `stated`, `up to`, `at least`, `not disclosed`, `plan`, or "
+                        "`derived` (computed from stated figures; see `structure`)."),
          "structure": "How the deal works.", "disclosure": "`disclosed in filing` or `reported` (not in a filing).",
          "source_kind": "Kind of source (filing, press release, news).", "filer": "Company whose filing discloses it.",
          "capacity_gw": "Data-centre capacity in gigawatts, where stated.", "term_years": "Contract length, years.",
