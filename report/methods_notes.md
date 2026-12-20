@@ -79,7 +79,7 @@ The [reviewer packet](review.qmd) was read by two independent AI reviewers, brie
 
    | Overlap | Size | Handling |
    |---|---|---|
-   | Nvidia's data-centre revenue (Oct 2025–Jul 2026) vs hyperscaler + neocloud capex in the same calendar quarters | $278B vs $635B (**44%**) | Supplier revenue is never added to buyer capex. |
+   | Nvidia's data-centre revenue (Jan–Oct 2026) vs hyperscaler + neocloud capex in the same calendar quarters | $334B vs $772B (**43%**) | Supplier revenue is never added to buyer capex. |
    | CoreWeave revenue from Microsoft (67% of 2025 revenue, quote checked in CoreWeave's 10-K) | $3.4B, a third of CoreWeave's 2025 cash capex | It is Microsoft's operating cost, not its capex, so the capex totals don't count it twice. The capacity is resold inside Microsoft Cloud, so P17 shows the neocloud layer separately. |
    | OpenAI's compute commitments vs the RPO of Microsoft, Oracle, Amazon and CoreWeave | $710B vs $2.06T (**35%**) | Shown side by side, never added. This is a concentration on one customer with a $20B run rate. |
    | P17 layers (neoclouds + leases not yet started) | 67% on top of the hyperscaler layer | The headline uses the hyperscaler layer only. Once the leases start, finance leases enter `capex_incl_leases` as assets taken on, so the quarterly refresh must drop them from the lease layer. |
@@ -125,7 +125,7 @@ Each claim was recomputed by plain sums over the processed or reference tables, 
 | Carriers' capex ÷ OCF, 1999, i.e. year 3 (P15) | 126% | 126.4% |
 | Carriers' capex ÷ revenue, 2000 (P15) | 28% | 28.1% |
 | Leases not yet started: four hyperscalers / plus Oracle and CoreWeave (P10) | $1,016B / $1.35T | $1,015.8B / $1.351T |
-| Bond issues: count, total, hyperscalers 2025, hyperscalers 2026 (P12) | 154, $990B, $108B, $286B | 154, $990.3B, $107.9B, $286.4B |
+| Bond issues: count, total, hyperscalers 2025, hyperscalers 2026 (P12) | 155, $991B, $108B, $286B | 155, $991.1B, $107.9B, $286.4B |
 | OpenAI compute commitments, and multiple of run rate (P11) | $710B, 35× | $710.4B, 35.5× |
 | Longer server lives raised hyperscaler operating income (P16) | $35.8B | $35.76B |
 | Computers + communication equipment ÷ GDP, 2026 Q3 vs 2000 Q4 (P23, like-for-like) | 2.22% vs 2.24% | same |

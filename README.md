@@ -77,7 +77,7 @@ tests/           pytest suite, incl. JS-vs-Python parity tests for the calculato
 
 See [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button uses it). Each release is archived on Zenodo; [10.5281/zenodo.25309993](https://doi.org/10.5281/zenodo.25309993) always points to the latest version.
 
-> Pospisil, J. (2026). *Building Ahead of Demand: Is the AI Capex Boom a Bubble?* Data and code, version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25309993
+> Pospisil, J. (2026). *Building Ahead of Demand: Is the AI Capex Boom a Bubble?* Data and code, version 1.1.0. Zenodo. https://doi.org/10.5281/zenodo.25309993
 
 ## Licence
 

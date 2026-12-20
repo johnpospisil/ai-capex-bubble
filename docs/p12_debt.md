@@ -8,7 +8,7 @@ Built 2026-12-10 by `src/acb/build/bonds.py` and `src/acb/build/debt.py` (both r
 
 | File | What it holds |
 |---|---|
-| `data/reference/bond_issues.csv` | 154 bond issues since 2015 by the 14 panel companies, $990B in total. One row per issue, with the tranches, currency, principal (local and US$), filing, URL, the cover or 8-K text it was read from (`quote`), and the FX source. |
+| `data/reference/bond_issues.csv` | 155 bond issues since 2015 by the 14 panel companies, $991B in total (154 and $990B at v1.0; the Dec 2026 refresh added Equinix's notes of 8 Dec 2026). One row per issue, with the tranches, currency, principal (local and US$), filing, URL, the cover or 8-K text it was read from (`quote`), and the FX source. |
 | `data/reference/equity_offerings.csv` | Equity and mandatory-convertible-preferred prospectuses (no sizes: see caveats). |
 | `data/reference/noncash_ppe.csv` | Property and equipment added but not paid in cash in the year (XBRL `CapitalExpendituresIncurredButNotYetPaid`), next to cash capex. |
 | `data/processed/funding_annual.csv` / `.parquet` | Company × calendar year: operating cash flow, capex, finance-lease principal, capex incl. leases, cash flow left after capex, capex ÷ OCF, bonds issued, total debt, cash + securities, net debt. |
