@@ -139,8 +139,8 @@ def claims() -> pd.DataFrame:
         (four + c.loc[["ORCL", "CRWV"], "leases_not_commenced"].sum()) / 1e6, 0.005, "US$T", "docs/p10_commitments.md")
 
     b = pd.read_csv(REFERENCE / "bond_issues.csv")
-    add("P12", "Bond issues found (count)", 154, len(b), 0, "count", "docs/p12_debt.md")
-    add("P12", "Bond issues, total principal (US$B)", 990, b.principal_musd.sum() / 1e3, 0.5, "US$B", "docs/p12_debt.md")
+    add("P12", "Bond issues found (count)", 155, len(b), 0, "count", "docs/p12_debt.md")
+    add("P12", "Bond issues, total principal (US$B)", 991, b.principal_musd.sum() / 1e3, 0.5, "US$B", "docs/p12_debt.md")
     hb = b[b.ticker.isin(HYP)].groupby("year").principal_musd.sum() / 1e3
     add("P12", "Hyperscaler bonds issued in 2025 (US$B)", 108, hb.get(2025, 0), 0.5, "US$B", "docs/p12_debt.md")
     add("P12", "Hyperscaler bonds issued in 2026 to November (US$B)", 286, hb.get(2026, 0), 0.5, "US$B",

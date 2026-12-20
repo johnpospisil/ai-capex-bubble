@@ -2,7 +2,7 @@ ticker,company,fiscal_year_end_month,latest_fiscal_quarter_end,latest_calendar_q
 AAPL,Apple,9,2026-09-26,2026Q3,4,73,0,0,True,True
 AMD,AMD,12,2026-09-26,2026Q3,4,69,0,0,True,True
 AMZN,Amazon,12,2026-09-30,2026Q3,0,74,0,0,True,True
-AVGO,Broadcom,10,2026-08-02,2026Q2,-33,37,0,0,True,False
+AVGO,Broadcom,10,2026-11-01,2026Q3,-32,38,0,0,True,True
 CRWV,CoreWeave,12,2026-09-30,2026Q3,0,11,0,0,True,True
 DLR,Digital Realty,12,2026-09-30,2026Q3,0,65,0,0,True,True
 EQIX,Equinix,12,2026-09-30,2026Q3,0,69,0,0,True,True
@@ -10,6 +10,6 @@ GOOGL,Alphabet,12,2026-09-30,2026Q3,0,48,0,0,True,True
 META,Meta,12,2026-09-30,2026Q3,0,61,0,0,True,True
 MSFT,Microsoft,6,2026-09-30,2026Q3,0,73,0,0,True,True
 NBIS,Nebius,12,2026-09-30,2026Q3,0,7,0,0,True,True
-NVDA,Nvidia,1,2026-07-26,2026Q2,-26,62,0,0,True,False
-ORCL,Oracle,5,2026-08-31,2026Q3,30,65,0,0,True,True
+NVDA,Nvidia,1,2026-10-25,2026Q3,-25,63,0,0,True,True
+ORCL,Oracle,5,2026-11-30,2026Q4,31,66,0,0,True,True
 SMCI,Super Micro,6,2026-09-30,2026Q3,0,65,0,0,True,True

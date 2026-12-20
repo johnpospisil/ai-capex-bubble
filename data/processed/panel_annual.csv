@@ -929,8 +929,9 @@ AVGO,Broadcom,Chips & servers,capex,duration,2020,2019-11-04,2020-11-01,2020,463
 AVGO,Broadcom,Chips & servers,capex,duration,2021,2020-11-02,2021-10-31,2021,443.000,443.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,capex,duration,2022,2021-11-01,2022-10-30,2022,424.000,424.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,capex,duration,2023,2022-10-31,2023-10-29,2023,452.000,452.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,capex,duration,2024,2023-10-30,2024-11-03,2024,548.000,548.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,capex,duration,2025,2024-11-04,2025-11-02,2025,623.000,623.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,capex,duration,2024,2023-10-30,2024-11-03,2024,548.000,548.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,capex,duration,2025,2024-11-04,2025-11-02,2025,623.000,623.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,capex,duration,2026,2025-11-03,2026-11-01,2026,1958.000,1958.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,cash,instant,2017,,2017-10-29,2017,11204.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-20-000226
 AVGO,Broadcom,Chips & servers,cash,instant,2018,,2018-11-04,2018,4292.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-21-000153
 AVGO,Broadcom,Chips & servers,cash,instant,2019,,2019-11-03,2019,5055.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-21-000153
@@ -939,7 +940,8 @@ AVGO,Broadcom,Chips & servers,cash,instant,2021,,2021-10-31,2021,12163.000,,us-g
 AVGO,Broadcom,Chips & servers,cash,instant,2022,,2022-10-30,2022,12416.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,cash,instant,2023,,2023-10-29,2023,14189.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,cash,instant,2024,,2024-11-03,2024,9348.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,cash,instant,2025,,2025-11-02,2025,16178.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,cash,instant,2025,,2025-11-02,2025,16178.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,cash,instant,2026,,2026-11-01,2026,28624.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,da,duration,2016,2015-11-02,2016-10-30,2016,3038.000,3038.000,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,da,duration,2017,2016-10-31,2017-10-29,2017,4726.000,4726.000,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,da,duration,2018,2017-10-30,2018-11-04,2018,4060.000,4060.000,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-20-000226
@@ -948,8 +950,9 @@ AVGO,Broadcom,Chips & servers,da,duration,2020,2019-11-04,2020-11-01,2020,6790.0
 AVGO,Broadcom,Chips & servers,da,duration,2021,2020-11-02,2021-10-31,2021,5942.000,5942.000,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,da,duration,2022,2021-11-01,2022-10-30,2022,4888.000,4888.000,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,da,duration,2023,2022-10-31,2023-10-29,2023,3749.000,3749.000,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,da,duration,2024,2023-10-30,2024-11-03,2024,9860.000,9860.000,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,da,duration,2025,2024-11-04,2025-11-02,2025,8636.000,8636.000,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,da,duration,2024,2023-10-30,2024-11-03,2024,9860.000,9860.000,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,da,duration,2025,2024-11-04,2025-11-02,2025,8636.000,8636.000,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,da,duration,2026,2025-11-03,2026-11-01,2026,8617.000,8617.000,us-gaap:Depreciation+avgo:Amortizationofacquisitionrelatedintangibleassetscostofproductssold+avgo:Amortizationofacquisitionrelatedintangibleassetsoperatingexpenses,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2016,2015-11-02,2016-10-30,2016,19510.000,19510.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2017,2016-10-31,2017-10-29,2017,17426.000,17426.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2018,2017-10-30,2018-11-04,2018,0.000,0.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-20-000226
@@ -958,8 +961,9 @@ AVGO,Broadcom,Chips & servers,debt_issued,duration,2020,2019-11-04,2020-11-01,20
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2021,2020-11-02,2021-10-31,2021,9904.000,9904.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2022,2021-11-01,2022-10-30,2022,1935.000,1935.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,debt_issued,duration,2023,2022-10-31,2023-10-29,2023,0.000,0.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,debt_issued,duration,2024,2023-10-30,2024-11-03,2024,39954.000,39954.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,debt_issued,duration,2025,2024-11-04,2025-11-02,2025,15666.000,15666.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,debt_issued,duration,2024,2023-10-30,2024-11-03,2024,39954.000,39954.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,debt_issued,duration,2025,2024-11-04,2025-11-02,2025,15666.000,15666.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,debt_issued,duration,2026,2025-11-03,2026-11-01,2026,4474.000,4474.000,us-gaap:ProceedsFromIssuanceOfLongTermDebt,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,deferred_tax,duration,2016,2015-11-02,2016-10-30,2016,418.000,418.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,deferred_tax,duration,2017,2016-10-31,2017-10-29,2017,-235.000,-235.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,deferred_tax,duration,2018,2017-10-30,2018-11-04,2018,-8548.000,-8548.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-20-000226
@@ -968,8 +972,9 @@ AVGO,Broadcom,Chips & servers,deferred_tax,duration,2020,2019-11-04,2020-11-01,2
 AVGO,Broadcom,Chips & servers,deferred_tax,duration,2021,2020-11-02,2021-10-31,2021,-997.000,-997.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,deferred_tax,duration,2022,2021-11-01,2022-10-30,2022,-45.000,-45.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,deferred_tax,duration,2023,2022-10-31,2023-10-29,2023,-501.000,-501.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,deferred_tax,duration,2024,2023-10-30,2024-11-03,2024,1965.000,1965.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,deferred_tax,duration,2025,2024-11-04,2025-11-02,2025,-2033.000,-2033.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2024,2023-10-30,2024-11-03,2024,1965.000,1965.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2025,2024-11-04,2025-11-02,2025,-2033.000,-2033.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,deferred_tax,duration,2026,2025-11-03,2026-11-01,2026,-731.000,-731.000,us-gaap:DeferredIncomeTaxExpenseBenefit|us-gaap:DeferredIncomeTaxesAndTaxCredits,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,depreciation,duration,2016,2015-11-02,2016-10-30,2016,402.000,402.000,us-gaap:Depreciation,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,depreciation,duration,2017,2016-10-31,2017-10-29,2017,451.000,451.000,us-gaap:Depreciation,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,depreciation,duration,2018,2017-10-30,2018-11-04,2018,515.000,515.000,us-gaap:Depreciation,0001730168-20-000226
@@ -978,8 +983,9 @@ AVGO,Broadcom,Chips & servers,depreciation,duration,2020,2019-11-04,2020-11-01,2
 AVGO,Broadcom,Chips & servers,depreciation,duration,2021,2020-11-02,2021-10-31,2021,539.000,539.000,us-gaap:Depreciation,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,depreciation,duration,2022,2021-11-01,2022-10-30,2022,529.000,529.000,us-gaap:Depreciation,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,depreciation,duration,2023,2022-10-31,2023-10-29,2023,502.000,502.000,us-gaap:Depreciation,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,depreciation,duration,2024,2023-10-30,2024-11-03,2024,593.000,593.000,us-gaap:Depreciation,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,depreciation,duration,2025,2024-11-04,2025-11-02,2025,574.000,574.000,us-gaap:Depreciation,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,depreciation,duration,2024,2023-10-30,2024-11-03,2024,593.000,593.000,us-gaap:Depreciation,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,depreciation,duration,2025,2024-11-04,2025-11-02,2025,574.000,574.000,us-gaap:Depreciation,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,depreciation,duration,2026,2025-11-03,2026-11-01,2026,669.000,669.000,us-gaap:Depreciation,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,2020,,2020-11-01,2020,68.000,,us-gaap:FinanceLeaseLiability,0001730168-20-000226
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,2021,,2021-10-31,2021,65.000,,us-gaap:FinanceLeaseLiability,0001730168-21-000153
 AVGO,Broadcom,Chips & servers,fin_lease_liab,instant,2022,,2022-10-30,2022,59.000,,us-gaap:FinanceLeaseLiability,0001730168-22-000118
@@ -1004,8 +1010,9 @@ AVGO,Broadcom,Chips & servers,interest_expense,duration,2020,2019-11-04,2020-11-
 AVGO,Broadcom,Chips & servers,interest_expense,duration,2021,2020-11-02,2021-10-31,2021,1885.000,1885.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,interest_expense,duration,2022,2021-11-01,2022-10-30,2022,1737.000,1737.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,interest_expense,duration,2023,2022-10-31,2023-10-29,2023,1622.000,1622.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,interest_expense,duration,2024,2023-10-30,2024-11-03,2024,3953.000,3953.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,interest_expense,duration,2025,2024-11-04,2025-11-02,2025,3210.000,3210.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2024,2023-10-30,2024-11-03,2024,3953.000,3953.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2025,2024-11-04,2025-11-02,2025,3210.000,3210.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,interest_expense,duration,2026,2025-11-03,2026-11-01,2026,3005.000,3005.000,us-gaap:InterestExpenseNonoperating|us-gaap:InterestExpense|us-gaap:InterestExpenseDebt,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,lt_debt,instant,2017,,2017-10-29,2017,17548.000,,us-gaap:LongTermDebt,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,lt_debt,instant,2018,,2018-11-04,2018,17493.000,,us-gaap:LongTermDebt,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,lt_debt,instant,2019,,2019-11-03,2019,32798.000,,us-gaap:LongTermDebt,0001730168-20-000164
@@ -1014,7 +1021,8 @@ AVGO,Broadcom,Chips & servers,lt_debt,instant,2021,,2021-10-31,2021,39665.000,,u
 AVGO,Broadcom,Chips & servers,lt_debt,instant,2022,,2022-10-30,2022,41218.000,,us-gaap:DebtInstrumentCarryingAmount,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,lt_debt,instant,2023,,2023-10-29,2023,40815.000,,us-gaap:DebtInstrumentCarryingAmount,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,lt_debt,instant,2024,,2024-11-03,2024,69847.000,,us-gaap:DebtInstrumentCarryingAmount,0001730168-25-000098
-AVGO,Broadcom,Chips & servers,lt_debt,instant,2025,,2025-11-02,2025,65136.000,,us-gaap:LongTermDebt,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,lt_debt,instant,2025,,2025-11-02,2025,65136.000,,us-gaap:LongTermDebt,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,lt_debt,instant,2026,,2026-11-01,2026,57223.000,,us-gaap:LongTermDebt,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,net_income,duration,2016,2015-11-02,2016-10-30,2016,-1739.000,-1739.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,net_income,duration,2017,2016-10-31,2017-10-29,2017,1692.000,1692.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,net_income,duration,2018,2017-10-30,2018-11-04,2018,12259.000,12259.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-18-000084
@@ -1024,7 +1032,8 @@ AVGO,Broadcom,Chips & servers,net_income,duration,2021,2020-11-02,2021-10-31,202
 AVGO,Broadcom,Chips & servers,net_income,duration,2022,2021-11-01,2022-10-30,2022,11495.000,11495.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,net_income,duration,2023,2022-10-31,2023-10-29,2023,14082.000,14082.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,net_income,duration,2024,2023-10-30,2024-11-03,2024,5895.000,5895.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-24-000139
-AVGO,Broadcom,Chips & servers,net_income,duration,2025,2024-11-04,2025-11-02,2025,23126.000,23126.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,net_income,duration,2025,2024-11-04,2025-11-02,2025,23126.000,23126.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,net_income,duration,2026,2025-11-03,2026-11-01,2026,45466.000,45466.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,ocf,duration,2016,2015-11-02,2016-10-30,2016,3411.000,3411.000,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,ocf,duration,2017,2016-10-31,2017-10-29,2017,6551.000,6551.000,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,ocf,duration,2018,2017-10-30,2018-11-04,2018,8880.000,8880.000,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-20-000226
@@ -1033,8 +1042,9 @@ AVGO,Broadcom,Chips & servers,ocf,duration,2020,2019-11-04,2020-11-01,2020,12061
 AVGO,Broadcom,Chips & servers,ocf,duration,2021,2020-11-02,2021-10-31,2021,13764.000,13764.000,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,ocf,duration,2022,2021-11-01,2022-10-30,2022,16736.000,16736.000,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,ocf,duration,2023,2022-10-31,2023-10-29,2023,18085.000,18085.000,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,ocf,duration,2024,2023-10-30,2024-11-03,2024,19962.000,19962.000,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,ocf,duration,2025,2024-11-04,2025-11-02,2025,27537.000,27537.000,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,ocf,duration,2024,2023-10-30,2024-11-03,2024,19962.000,19962.000,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,ocf,duration,2025,2024-11-04,2025-11-02,2025,27537.000,27537.000,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,ocf,duration,2026,2025-11-03,2026-11-01,2026,47239.000,47239.000,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,2019,,2019-11-04,2019,591.000,,us-gaap:OperatingLeaseLiability,0001730168-20-000226
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,2020,,2020-11-01,2020,627.000,,us-gaap:OperatingLeaseLiability,0001730168-20-000226
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,2021,,2021-10-31,2021,543.000,,us-gaap:OperatingLeaseLiability,0001730168-21-000153
@@ -1042,12 +1052,14 @@ AVGO,Broadcom,Chips & servers,op_lease_liab,instant,2022,,2022-10-30,2022,463.00
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,2023,,2023-10-29,2023,419.000,,us-gaap:OperatingLeaseLiability,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,2024,,2024-11-03,2024,1350.000,,us-gaap:OperatingLeaseLiability,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,op_lease_liab,instant,2025,,2025-11-02,2025,1325.000,,us-gaap:OperatingLeaseLiability,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,op_lease_liab,instant,2026,,2026-11-01,2026,1159.000,,us-gaap:OperatingLeaseLiability,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2020,2019-11-04,2020-11-01,2020,682.000,682.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-22-000118
 AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2021,2020-11-02,2021-10-31,2021,92.000,92.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2022,2021-11-01,2022-10-30,2022,16.000,16.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2023,2022-10-31,2023-10-29,2023,28.000,28.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2024,2023-10-30,2024-11-03,2024,1165.000,1165.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2025,2024-11-04,2025-11-02,2025,220.000,220.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2024,2023-10-30,2024-11-03,2024,1165.000,1165.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2025,2024-11-04,2025-11-02,2025,220.000,220.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,op_lease_rou_added,duration,2026,2025-11-03,2026-11-01,2026,239.000,239.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,operating_income,duration,2016,2015-11-02,2016-10-30,2016,-409.000,-409.000,us-gaap:OperatingIncomeLoss,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,operating_income,duration,2017,2016-10-31,2017-10-29,2017,2371.000,2383.000,us-gaap:OperatingIncomeLoss,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,operating_income,duration,2018,2017-10-30,2018-11-04,2018,5135.000,5135.000,us-gaap:OperatingIncomeLoss,0001730168-20-000226
@@ -1056,8 +1068,9 @@ AVGO,Broadcom,Chips & servers,operating_income,duration,2020,2019-11-04,2020-11-
 AVGO,Broadcom,Chips & servers,operating_income,duration,2021,2020-11-02,2021-10-31,2021,8519.000,8519.000,us-gaap:OperatingIncomeLoss,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,operating_income,duration,2022,2021-11-01,2022-10-30,2022,14225.000,14225.000,us-gaap:OperatingIncomeLoss,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,operating_income,duration,2023,2022-10-31,2023-10-29,2023,16207.000,16207.000,us-gaap:OperatingIncomeLoss,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,operating_income,duration,2024,2023-10-30,2024-11-03,2024,13463.000,13463.000,us-gaap:OperatingIncomeLoss,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,operating_income,duration,2025,2024-11-04,2025-11-02,2025,25484.000,25484.000,us-gaap:OperatingIncomeLoss,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,operating_income,duration,2024,2023-10-30,2024-11-03,2024,13463.000,13463.000,us-gaap:OperatingIncomeLoss,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,operating_income,duration,2025,2024-11-04,2025-11-02,2025,25484.000,25484.000,us-gaap:OperatingIncomeLoss,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,operating_income,duration,2026,2025-11-03,2026-11-01,2026,54742.000,54742.000,us-gaap:OperatingIncomeLoss,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,ppe_net,instant,2017,,2017-10-29,2017,2599.000,,us-gaap:PropertyPlantAndEquipmentNet,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,ppe_net,instant,2018,,2018-11-04,2018,2635.000,,us-gaap:PropertyPlantAndEquipmentNet,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,ppe_net,instant,2019,,2019-11-03,2019,2565.000,,us-gaap:PropertyPlantAndEquipmentNet,0001730168-20-000226
@@ -1066,7 +1079,8 @@ AVGO,Broadcom,Chips & servers,ppe_net,instant,2021,,2021-10-31,2021,2348.000,,us
 AVGO,Broadcom,Chips & servers,ppe_net,instant,2022,,2022-10-30,2022,2223.000,,us-gaap:PropertyPlantAndEquipmentNet,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,ppe_net,instant,2023,,2023-10-29,2023,2154.000,,us-gaap:PropertyPlantAndEquipmentNet,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,ppe_net,instant,2024,,2024-11-03,2024,2521.000,,us-gaap:PropertyPlantAndEquipmentNet,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,ppe_net,instant,2025,,2025-11-02,2025,2530.000,,us-gaap:PropertyPlantAndEquipmentNet,0001730168-26-000080
+AVGO,Broadcom,Chips & servers,ppe_net,instant,2025,,2025-11-02,2025,2530.000,,us-gaap:PropertyPlantAndEquipmentNet,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,ppe_net,instant,2026,,2026-11-01,2026,3908.000,,us-gaap:PropertyPlantAndEquipmentNet,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,purchase_commitments,instant,2018,,2018-11-04,2018,852.000,,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,purchase_commitments,instant,2019,,2019-11-03,2019,716.000,,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,purchase_commitments,instant,2020,,2020-11-01,2020,966.000,,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-20-000226
@@ -1075,6 +1089,7 @@ AVGO,Broadcom,Chips & servers,purchase_commitments,instant,2022,,2022-10-30,2022
 AVGO,Broadcom,Chips & servers,purchase_commitments,instant,2023,,2023-10-29,2023,447.000,,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,purchase_commitments,instant,2024,,2024-11-03,2024,569.000,,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,purchase_commitments,instant,2025,,2025-11-02,2025,132.000,,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,purchase_commitments,instant,2026,,2026-11-01,2026,130471.000,,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,revenue,duration,2016,2015-11-02,2016-10-30,2016,13240.000,13240.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,revenue,duration,2017,2016-10-31,2017-10-29,2017,17636.000,17636.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,revenue,duration,2018,2017-10-30,2018-11-04,2018,20848.000,20848.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-18-000084
@@ -1083,13 +1098,15 @@ AVGO,Broadcom,Chips & servers,revenue,duration,2020,2019-11-04,2020-11-01,2020,2
 AVGO,Broadcom,Chips & servers,revenue,duration,2021,2020-11-02,2021-10-31,2021,27450.000,27450.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,revenue,duration,2022,2021-11-01,2022-10-30,2022,33203.000,33203.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,revenue,duration,2023,2022-10-31,2023-10-29,2023,35819.000,35819.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,revenue,duration,2024,2023-10-30,2024-11-03,2024,51574.000,51574.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,revenue,duration,2025,2024-11-04,2025-11-02,2025,63887.000,63887.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,revenue,duration,2024,2023-10-30,2024-11-03,2024,51574.000,51574.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,revenue,duration,2025,2024-11-04,2025-11-02,2025,63887.000,63887.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,revenue,duration,2026,2025-11-03,2026-11-01,2026,106531.000,106531.000,us-gaap:Revenues|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax|us-gaap:SalesRevenueNet,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,rpo,instant,2021,,2021-10-31,2021,13600.000,,us-gaap:RevenueRemainingPerformanceObligation,0001730168-21-000153
 AVGO,Broadcom,Chips & servers,rpo,instant,2022,,2022-10-30,2022,23600.000,,us-gaap:RevenueRemainingPerformanceObligation,0001730168-22-000118
 AVGO,Broadcom,Chips & servers,rpo,instant,2023,,2023-10-29,2023,20300.000,,us-gaap:RevenueRemainingPerformanceObligation,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,rpo,instant,2024,,2024-11-03,2024,20500.000,,us-gaap:RevenueRemainingPerformanceObligation,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,rpo,instant,2025,,2025-11-02,2025,33300.000,,us-gaap:RevenueRemainingPerformanceObligation,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,rpo,instant,2026,,2026-11-01,2026,186000.000,,us-gaap:RevenueRemainingPerformanceObligation,0001730168-26-000094
 AVGO,Broadcom,Chips & servers,sbc,duration,2016,2015-11-02,2016-10-30,2016,679.000,679.000,us-gaap:ShareBasedCompensation,0001730168-18-000084
 AVGO,Broadcom,Chips & servers,sbc,duration,2017,2016-10-31,2017-10-29,2017,921.000,921.000,us-gaap:ShareBasedCompensation,0001730168-20-000126
 AVGO,Broadcom,Chips & servers,sbc,duration,2018,2017-10-30,2018-11-04,2018,1227.000,1227.000,us-gaap:ShareBasedCompensation,0001730168-20-000226
@@ -1098,8 +1115,9 @@ AVGO,Broadcom,Chips & servers,sbc,duration,2020,2019-11-04,2020-11-01,2020,1976.
 AVGO,Broadcom,Chips & servers,sbc,duration,2021,2020-11-02,2021-10-31,2021,1704.000,1704.000,us-gaap:ShareBasedCompensation,0001730168-23-000096
 AVGO,Broadcom,Chips & servers,sbc,duration,2022,2021-11-01,2022-10-30,2022,1533.000,1533.000,us-gaap:ShareBasedCompensation,0001730168-24-000139
 AVGO,Broadcom,Chips & servers,sbc,duration,2023,2022-10-31,2023-10-29,2023,2171.000,2171.000,us-gaap:ShareBasedCompensation,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,sbc,duration,2024,2023-10-30,2024-11-03,2024,5741.000,5741.000,us-gaap:ShareBasedCompensation,0001730168-25-000121
-AVGO,Broadcom,Chips & servers,sbc,duration,2025,2024-11-04,2025-11-02,2025,7568.000,7568.000,us-gaap:ShareBasedCompensation,0001730168-25-000121
+AVGO,Broadcom,Chips & servers,sbc,duration,2024,2023-10-30,2024-11-03,2024,5741.000,5741.000,us-gaap:ShareBasedCompensation,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,sbc,duration,2025,2024-11-04,2025-11-02,2025,7568.000,7568.000,us-gaap:ShareBasedCompensation,0001730168-26-000094
+AVGO,Broadcom,Chips & servers,sbc,duration,2026,2025-11-03,2026-11-01,2026,8328.000,8328.000,us-gaap:ShareBasedCompensation,0001730168-26-000094
 CRWV,CoreWeave,Neocloud,capex,duration,2023,2023-01-01,2023-12-31,2023,2943.000,2943.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,capex,duration,2024,2024-01-01,2024-12-31,2024,8702.000,8702.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001769628-26-000104
 CRWV,CoreWeave,Neocloud,capex,duration,2025,2025-01-01,2025-12-31,2025,10309.000,10309.000,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment|us-gaap:PaymentsToAcquireProductiveAssets,0001769628-26-000104
@@ -2739,7 +2757,7 @@ NVDA,Nvidia,Chips & servers,cash,instant,2022,,2022-01-30,2021,1990.000,,us-gaap
 NVDA,Nvidia,Chips & servers,cash,instant,2023,,2023-01-29,2022,3389.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-24-000029
 NVDA,Nvidia,Chips & servers,cash,instant,2024,,2024-01-28,2023,7280.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-25-000023
 NVDA,Nvidia,Chips & servers,cash,instant,2025,,2025-01-26,2024,8589.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-26-000021
-NVDA,Nvidia,Chips & servers,cash,instant,2026,,2026-01-25,2025,10605.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,cash,instant,2026,,2026-01-25,2025,10605.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,da,duration,2008,2007-01-29,2008-01-27,2007,133.192,133.192,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-10-000006
 NVDA,Nvidia,Chips & servers,da,duration,2009,2008-01-28,2009-01-25,2008,185.023,185.023,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-11-000015
 NVDA,Nvidia,Chips & servers,da,duration,2010,2009-01-26,2010-01-31,2009,196.664,196.664,us-gaap:DepreciationDepletionAndAmortization|us-gaap:DepreciationAmortizationAndAccretionNet|us-gaap:DepreciationAndAmortization,0001045810-12-000013
@@ -2846,7 +2864,7 @@ NVDA,Nvidia,Chips & servers,lt_debt,instant,2022,,2022-01-30,2021,10946.000,,us-
 NVDA,Nvidia,Chips & servers,lt_debt,instant,2023,,2023-01-29,2022,10953.000,,us-gaap:LongTermDebt,0001045810-24-000029
 NVDA,Nvidia,Chips & servers,lt_debt,instant,2024,,2024-01-28,2023,9709.000,,us-gaap:LongTermDebt,0001045810-25-000023
 NVDA,Nvidia,Chips & servers,lt_debt,instant,2025,,2025-01-26,2024,8463.000,,us-gaap:LongTermDebt,0001045810-26-000021
-NVDA,Nvidia,Chips & servers,lt_debt,instant,2026,,2026-01-25,2025,8468.000,,us-gaap:LongTermDebt,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,lt_debt,instant,2026,,2026-01-25,2025,8468.000,,us-gaap:LongTermDebt,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,marketable_securities,instant,2009,,2009-01-25,2008,837.702,,us-gaap:MarketableSecuritiesCurrent,0001045810-10-000006
 NVDA,Nvidia,Chips & servers,marketable_securities,instant,2010,,2010-01-31,2009,1281.006,,us-gaap:MarketableSecuritiesCurrent,0001045810-11-000015
 NVDA,Nvidia,Chips & servers,marketable_securities,instant,2011,,2011-01-30,2010,1825.202,,us-gaap:MarketableSecuritiesCurrent,0001045810-12-000013
@@ -2953,7 +2971,7 @@ NVDA,Nvidia,Chips & servers,ppe_net,instant,2022,,2022-01-30,2021,2778.000,,us-g
 NVDA,Nvidia,Chips & servers,ppe_net,instant,2023,,2023-01-29,2022,3807.000,,us-gaap:PropertyPlantAndEquipmentNet,0001045810-24-000029
 NVDA,Nvidia,Chips & servers,ppe_net,instant,2024,,2024-01-28,2023,3914.000,,us-gaap:PropertyPlantAndEquipmentNet,0001045810-25-000023
 NVDA,Nvidia,Chips & servers,ppe_net,instant,2025,,2025-01-26,2024,6283.000,,us-gaap:PropertyPlantAndEquipmentNet,0001045810-26-000021
-NVDA,Nvidia,Chips & servers,ppe_net,instant,2026,,2026-01-25,2025,10383.000,,us-gaap:PropertyPlantAndEquipmentNet,0001045810-26-000075
+NVDA,Nvidia,Chips & servers,ppe_net,instant,2026,,2026-01-25,2025,10383.000,,us-gaap:PropertyPlantAndEquipmentNet,0001045810-26-000101
 NVDA,Nvidia,Chips & servers,purchase_commitments,instant,2020,,2020-01-26,2019,186.000,,us-gaap:PurchaseObligation,0001045810-20-000010
 NVDA,Nvidia,Chips & servers,purchase_commitments,instant,2021,,2021-01-31,2020,317.000,,us-gaap:PurchaseObligation,0001045810-21-000010
 NVDA,Nvidia,Chips & servers,purchase_commitments,instant,2022,,2022-01-30,2021,10296.000,,us-gaap:PurchaseObligation,0001045810-22-000036
@@ -3041,7 +3059,7 @@ ORCL,Oracle,Hyperscaler,cash,instant,2022,,2022-05-31,2022,21383.000,,us-gaap:Ca
 ORCL,Oracle,Hyperscaler,cash,instant,2023,,2023-05-31,2023,9765.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0000950170-24-075605
 ORCL,Oracle,Hyperscaler,cash,instant,2024,,2024-05-31,2024,10454.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0000950170-25-087926
 ORCL,Oracle,Hyperscaler,cash,instant,2025,,2025-05-31,2025,10786.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,cash,instant,2026,,2026-05-31,2026,31289.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,cash,instant,2026,,2026-05-31,2026,31289.000,,us-gaap:CashAndCashEquivalentsAtCarryingValue,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,da,duration,2008,2007-06-01,2008-05-31,2008,1480.000,1480.000,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-10-151896
 ORCL,Oracle,Hyperscaler,da,duration,2009,2008-06-01,2009-05-31,2009,1976.000,1976.000,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-11-174819
 ORCL,Oracle,Hyperscaler,da,duration,2010,2009-06-01,2010-05-31,2010,2271.000,2271.000,us-gaap:Depreciation+us-gaap:AmortizationOfIntangibleAssets,0001193125-12-284007
@@ -3120,7 +3138,7 @@ ORCL,Oracle,Hyperscaler,depreciation,duration,2025,2024-06-01,2025-05-31,2025,38
 ORCL,Oracle,Hyperscaler,depreciation,duration,2026,2025-06-01,2026-05-31,2026,7623.000,7623.000,us-gaap:Depreciation,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2024,,2024-05-31,2024,0.000,,us-gaap:FinanceLeaseLiability,0000950170-25-087926
 ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2025,,2025-05-31,2025,2934.000,,us-gaap:FinanceLeaseLiability,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2026,,2026-05-31,2026,7701.000,,us-gaap:FinanceLeaseLiability,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,fin_lease_liab,instant,2026,,2026-05-31,2026,7701.000,,us-gaap:FinanceLeaseLiability,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,fin_lease_principal,duration,2025,2024-06-01,2025-05-31,2025,27.000,27.000,us-gaap:FinanceLeasePrincipalPayments,0000950170-25-087926
 ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,2024,2023-06-01,2024-05-31,2024,0.000,0.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-277521
 ORCL,Oracle,Hyperscaler,fin_lease_rou_added,duration,2025,2024-06-01,2025-05-31,2025,2921.000,2900.000,us-gaap:RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability|us-gaap:CapitalLeaseObligationsIncurred,0001193125-26-277521
@@ -3177,7 +3195,7 @@ ORCL,Oracle,Hyperscaler,lt_debt,instant,2022,,2022-05-31,2022,75859.000,,us-gaap
 ORCL,Oracle,Hyperscaler,lt_debt,instant,2023,,2023-05-31,2023,90481.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0000950170-24-075605
 ORCL,Oracle,Hyperscaler,lt_debt,instant,2024,,2024-05-31,2024,86869.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0000950170-25-087926
 ORCL,Oracle,Hyperscaler,lt_debt,instant,2025,,2025-05-31,2025,92568.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,lt_debt,instant,2026,,2026-05-31,2026,129541.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,lt_debt,instant,2026,,2026-05-31,2026,129541.000,,us-gaap:NotesPayableCurrent+us-gaap:LongTermNotesAndLoans,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,2018,,2018-05-31,2018,45641.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001564590-19-023119
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,2019,,2019-05-31,2019,17313.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001564590-20-030125
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,2020,,2020-05-31,2020,5818.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001564590-21-033616
@@ -3186,7 +3204,7 @@ ORCL,Oracle,Hyperscaler,marketable_securities,instant,2022,,2022-05-31,2022,519.
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,2023,,2023-05-31,2023,422.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0000950170-24-075605
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,2024,,2024-05-31,2024,207.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0000950170-25-087926
 ORCL,Oracle,Hyperscaler,marketable_securities,instant,2025,,2025-05-31,2025,417.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,marketable_securities,instant,2026,,2026-05-31,2026,605.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,marketable_securities,instant,2026,,2026-05-31,2026,605.000,,us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,net_income,duration,2008,2007-06-01,2008-05-31,2008,5581.000,5581.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-10-151896
 ORCL,Oracle,Hyperscaler,net_income,duration,2009,2008-06-01,2009-05-31,2009,5677.000,5677.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-10-151896
 ORCL,Oracle,Hyperscaler,net_income,duration,2010,2009-06-01,2010-05-31,2010,6135.000,6230.000,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001193125-12-284007
@@ -3231,7 +3249,7 @@ ORCL,Oracle,Hyperscaler,op_lease_liab,instant,2022,,2022-05-31,2022,3658.000,,us
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,2023,,2023-05-31,2023,4849.000,,us-gaap:OperatingLeaseLiability,0000950170-23-028914
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,2024,,2024-05-31,2024,7545.000,,us-gaap:OperatingLeaseLiability,0000950170-25-087926
 ORCL,Oracle,Hyperscaler,op_lease_liab,instant,2025,,2025-05-31,2025,13450.000,,us-gaap:OperatingLeaseLiability,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,op_lease_liab,instant,2026,,2026-05-31,2026,30190.000,,us-gaap:OperatingLeaseLiability,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,op_lease_liab,instant,2026,,2026-05-31,2026,30190.000,,us-gaap:OperatingLeaseLiability,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2020,2019-06-02,2020-05-31,2020,849.000,849.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-20-030125
 ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2021,2020-06-01,2021-05-31,2021,1700.000,1700.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-21-033616
 ORCL,Oracle,Hyperscaler,op_lease_rou_added,duration,2022,2021-06-01,2022-05-31,2022,1900.000,1900.000,us-gaap:RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability,0001564590-22-023675
@@ -3275,7 +3293,7 @@ ORCL,Oracle,Hyperscaler,ppe_net,instant,2022,,2022-05-31,2022,9716.000,,us-gaap:
 ORCL,Oracle,Hyperscaler,ppe_net,instant,2023,,2023-05-31,2023,17069.000,,us-gaap:PropertyPlantAndEquipmentNet,0000950170-24-075605
 ORCL,Oracle,Hyperscaler,ppe_net,instant,2024,,2024-05-31,2024,21536.000,,us-gaap:PropertyPlantAndEquipmentNet,0000950170-25-087926
 ORCL,Oracle,Hyperscaler,ppe_net,instant,2025,,2025-05-31,2025,43522.000,,us-gaap:PropertyPlantAndEquipmentNet,0001193125-26-277521
-ORCL,Oracle,Hyperscaler,ppe_net,instant,2026,,2026-05-31,2026,99957.000,,us-gaap:PropertyPlantAndEquipmentNet,0001193125-26-389274
+ORCL,Oracle,Hyperscaler,ppe_net,instant,2026,,2026-05-31,2026,99957.000,,us-gaap:PropertyPlantAndEquipmentNet,0001193125-26-497485
 ORCL,Oracle,Hyperscaler,purchase_commitments,instant,2013,,2013-05-31,2013,806.000,,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001193125-13-272832
 ORCL,Oracle,Hyperscaler,purchase_commitments,instant,2014,,2014-05-31,2014,510.000,,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001193125-14-251351
 ORCL,Oracle,Hyperscaler,purchase_commitments,instant,2015,,2015-05-31,2015,1181.000,,us-gaap:UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount,0001193125-15-235239
@@ -3494,9 +3512,9 @@ SMCI,Super Micro,Chips & servers,net_income,duration,2020,2019-07-01,2020-06-30,
 SMCI,Super Micro,Chips & servers,net_income,duration,2021,2020-07-01,2021-06-30,2021,111.865,111.865,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-23-000036
 SMCI,Super Micro,Chips & servers,net_income,duration,2022,2021-07-01,2022-06-30,2022,285.163,285.163,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-25-000004
 SMCI,Super Micro,Chips & servers,net_income,duration,2023,2022-07-01,2023-06-30,2023,639.998,639.998,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-25-000027
-SMCI,Super Micro,Chips & servers,net_income,duration,2024,2023-07-01,2024-06-30,2024,1152.666,1152.666,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000022
-SMCI,Super Micro,Chips & servers,net_income,duration,2025,2024-07-01,2025-06-30,2025,1048.854,1048.854,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000022
-SMCI,Super Micro,Chips & servers,net_income,duration,2026,2025-07-01,2026-06-30,2026,2230.453,2230.453,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000022
+SMCI,Super Micro,Chips & servers,net_income,duration,2024,2023-07-01,2024-06-30,2024,1153.000,1152.666,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000028
+SMCI,Super Micro,Chips & servers,net_income,duration,2025,2024-07-01,2025-06-30,2025,1049.000,1048.854,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000028
+SMCI,Super Micro,Chips & servers,net_income,duration,2026,2025-07-01,2026-06-30,2026,2230.000,2230.453,us-gaap:NetIncomeLoss|us-gaap:ProfitLoss,0001375365-26-000028
 SMCI,Super Micro,Chips & servers,ocf,duration,2010,2009-07-01,2010-06-30,2010,-2.174,-2.174,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001445305-12-002860
 SMCI,Super Micro,Chips & servers,ocf,duration,2011,2010-07-01,2011-06-30,2011,8.480,8.480,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001445305-13-002262
 SMCI,Super Micro,Chips & servers,ocf,duration,2012,2011-07-01,2012-06-30,2012,16.467,16.467,us-gaap:NetCashProvidedByUsedInOperatingActivities|us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations,0001445305-14-003958
